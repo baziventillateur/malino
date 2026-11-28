@@ -1087,7 +1087,7 @@ const PRAISE=['Bravo !','Super !','Génial !','Trop fort !','Excellent !','Champ
 const OOPS=['Oups !','Presque !','Pas grave !','On apprend !'];
 
 // ---------- Maths : niveaux ----------
-function mk(a,op,b){const ans=op==='+'?a+b:op==='-'?a-b:op==='x'?a*b:10-a;return {key:a+op+b,a,op,b,ans};}
+function mk(a,op,b){const ans=op==='+'?a+b:op==='-'?a-b:op==='x'?a*b:op==='/'?a/b:10-a;return {key:a+op+b,a,op,b,ans};}
 function addUpTo(m){const r=[];for(let a=1;a<m;a++)for(let b=1;a+b<=m;b++)r.push(mk(a,'+',b));return r;}
 function subUpTo(m){const r=[];for(let a=2;a<=m;a++)for(let b=1;b<a;b++)r.push(mk(a,'-',b));return r;}
 const MATH_LEVELS=[
@@ -1114,12 +1114,18 @@ const MATH_LEVELS=[
  {e:'🦉',n:'Tables de 6 et de 7',t:9,gen:()=>{const r=[];for(let a=1;a<=10;a++){r.push(mk(a,'x',6));r.push(mk(a,'x',7));}return r;}},
  {e:'🦅',n:'Tables de 8 et de 9',t:9,gen:()=>{const r=[];for(let a=1;a<=10;a++){r.push(mk(a,'x',8));r.push(mk(a,'x',9));}return r;}},
  {e:'🏆',n:'Toutes les tables mélangées (2 à 9)',t:10,gen:()=>{const r=[];for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)r.push(mk(a,'x',b));return r;}},
- {e:'💥',n:'Multiplier par 10 et par 100',t:10,gen:()=>{const r=[];for(let a=2;a<=30;a++)r.push(mk(a,'x',10));for(let a=2;a<=9;a++)r.push(mk(a,'x',100));return r;}}
+ {e:'💥',n:'Multiplier par 10 et par 100',t:10,gen:()=>{const r=[];for(let a=2;a<=30;a++)r.push(mk(a,'x',10));for(let a=2;a<=9;a++)r.push(mk(a,'x',100));return r;}},
+ {e:'➗',n:'Divisions : tables de 2, 3, 4, 5',t:10,gen:()=>{const r=[];for(let b=2;b<=5;b++)for(let q=1;q<=10;q++)r.push(mk(b*q,'/',b));return r;}},
+ {e:'🔪',n:'Divisions : tables de 6 à 9',t:10,gen:()=>{const r=[];for(let b=6;b<=9;b++)for(let q=1;q<=10;q++)r.push(mk(b*q,'/',b));return r;}},
+ {e:'🧮',n:'Multiplier un nombre à 2 chiffres (23 × 4)',t:10,gen:()=>{const r=[];for(let a=12;a<=39;a++)if(a%10)for(let b=2;b<=9;b++)r.push(mk(a,'x',b));return r;}},
+ {e:'🏔️',n:'Grandes additions à 3 chiffres (248 + 375)',t:10,gen:()=>{const r=[];for(let a=108;a<=891;a+=37)for(let b=104;b<=797;b+=53)if(a+b<=999&&a%10&&b%10)r.push(mk(a,'+',b));return r;}},
+ {e:'🗻',n:'Grandes soustractions à 3 chiffres (452 − 168)',t:10,gen:()=>{const r=[];for(let a=212;a<=941;a+=41)for(let b=108;b<a-40;b+=59)if(a%10&&b%10)r.push(mk(a,'-',b));return r;}},
+ {e:'🚀',n:'Multiplier deux nombres à 2 chiffres (12 × 15)',t:10,gen:()=>{const r=[];for(let a=11;a<=25;a++)for(let b=11;b<=19;b++)r.push(mk(a,'x',b));return r;}}
 ];
 function mSample(arr,n,seed){const r=rng(seed);return rShuf(r,arr).slice(0,n);}
 const _mf={};
 const mathFacts=l=>_mf[l]||(_mf[l]=MATH_LEVELS[l-1].gen());
-const OPS={'+':'+','-':'−','x':'×'},OPW={'+':'plus','-':'moins','x':'fois'};
+const OPS={'+':'+','-':'−','x':'×','/':'÷'},OPW={'+':'plus','-':'moins','x':'fois','/':'divisé par'};
 const fQ=(f,slot)=>f.op==='c'?`${f.a} + ${slot} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${slot}`;
 const fFull=f=>f.op==='c'?`${f.a} + ${f.ans} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${f.ans}`;
 const fSay=f=>f.op==='c'?`${f.a} plus combien égale 10 ?`:`${f.a} ${OPW[f.op]} ${f.b} ?`;
@@ -3713,8 +3719,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.51';
+const VERSION='2.52';
 const VERSIONS=[
+ ['2.52','28/11/2026 15:10','6 nouveaux mondes de maths pour CM1-CM2 : divisions, multiplications à 2 chiffres, additions et soustractions à 3 chiffres'],
  ['2.51','28/11/2026 14:10','4 nouveaux mondes de maths (tables de 6 à 9, toutes les tables, ×10 et ×100) ; classes CE2, CM1, CM2 et 6e à l’inscription ; repère de classe approximatif (≈) dans le tableau de bord'],
  ['2.50','28/11/2026 13:40','Tableau de bord : plus d’étiquette CP/CE1/CE2 (non fiable), seulement le monde atteint ; repères de vitesse retirés ou précisés ; nouvel onglet Jeux'],
  ['2.49','28/11/2026 11:30','La chouette de Malino prend vie : elle saute de joie sur les séries et les gros événements (niveau, coffre, badge), et encourage avec un clin d’œil après une erreur. Réglable dans Espace parents › Son et voix'],
@@ -3892,7 +3899,7 @@ const Kpi={dom:'math',k:'sc',
     const r=L.filter(s=>s.lvl===W).slice(-3),n=r.reduce((a,s)=>a+(s.n||0),0),ok=r.reduce((a,s)=>a+(s.ok||0),0);
     return {W,p:(W-1)+(n?Math.min(1,ok/n):0)};},
   score(dom,p){return Math.round(p/this.N(dom)*1000);},
-  niv(dom,p){const N=this.N(dom),B=dom==='math'?[['CP',0,12],['CE1',12,20],['CE2',20,N]]:[['GS',0,2],['CP',2,12],['CE1',12,N]];
+  niv(dom,p){const N=this.N(dom),B=dom==='math'?[['CP',0,12],['CE1',12,20],['CE2',20,24],['CM1',24,27],['CM2',27,N]]:[['GS',0,2],['CP',2,12],['CE1',12,N]];
     let c=B[B.length-1][0];for(const [b,a,e] of B){if(p<e){c=b;break;}}
     return {c,B,t:`Monde ${Math.min(N,Math.floor(p)+1)} sur ${N}`,ap:c==='GS'?'Grande section':c};},
   rep(dom,c){return null;},
@@ -3959,7 +3966,7 @@ function paneKpi(){
     <div class="kfoot"><span>📅 <b>${c.j}</b> jour${c.j>1?'s':''} joué${c.j>1?'s':''} ce mois</span><span>⏱️ <b>${fmtDur(c.min*60)}</b></span><span>🔥 série <b>${curStreak()}</b></span></div>
     <div class="kch"><div class="kchh"><b>${kt}</b> · mois par mois</div><div class="seg kchs">${ks.map(([k,l])=>`<button class="${K.k===k?'on':''}" data-act="kpik" data-arg="${k}">${l}</button>`).join('')}</div>${kpiChart(pts,{fmt:unit,max:K.k==='sc'?0:K.k==='acc'?100:0,title:kt+' par mois'})}</div>
     <details class="kinfo"><summary>Comment ces chiffres sont calculés ?</summary><ul>
-      <li><b>Score</b> : chaque monde réussi vaut ${math?50:Math.round(1000/N)} points, plus la réussite sur le monde en cours, sur 1000. Le repère de classe (≈) est approximatif, d’après les grandes lignes du programme : c’est une progression dans Malino, pas une évaluation scolaire. Seul l’enseignant peut situer précisément un enfant.</li>
+      <li><b>Score</b> : chaque monde réussi vaut ${math?50:Math.round(1000/N)} points, plus la réussite sur le monde en cours, sur 1000. Le repère de classe (≈) est approximatif, d’après les grandes lignes du programme : c’est une progression dans Malino, pas une évaluation scolaire. Les fractions et les nombres décimaux ne sont pas encore dans Malino. Seul l’enseignant peut situer précisément un enfant.</li>
       ${math?`<li><b>Vitesse</b> : calculs justes en une minute, d’après son temps de réponse. Cette vitesse sert à suivre ses progrès d’un mois à l’autre, pas à le comparer à une classe.</li><li><b>Par cœur</b> : un calcul est su par cœur quand il est juste 3 fois de suite, en moins de 3 secondes.</li>`
         :`<li><b>Vitesse</b> : mots lus par minute en lecture éclair (le mot s’affiche puis disparaît). Les repères de l’Éducation nationale (50, 70, 90 mots/min en fin de CP, CE1, CE2) concernent la lecture à voix haute : ici la mesure est différente, donc indicative.</li><li><b>Maîtrisés</b> : sons, syllabes et mots justes 3 fois de suite.</li>`}
       <li><b>Réussite</b> : la bonne zone est entre 75 et 90 %. Au-dessus, c’est trop facile ; en dessous, trop difficile.</li></ul></details></section>`;
@@ -4772,7 +4779,7 @@ const Onb={i:0,d:{},
     if(this.i===1){
       if(d.enfant){S.name=d.enfant;if(Acct.list.length&&Acct.pid){const r=Acct.list.find(x=>x.id===Acct.pid);if(r)r.nom=d.enfant;}}
       this.genre(d.genre);
-      if(d.classe&&!S.sessions.length&&!S.xp){const L={gs:[1,1],cp:[1,3],ce1:[3,6],ce2:[16,13],cm1:[21,15],cm2:[22,17],'6e':[23,19]}[d.classe];S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);Limite.gagne('math',S.settings.mathLevel);Limite.gagne('fr',S.settings.frLevel);}
+      if(d.classe&&!S.sessions.length&&!S.xp){const L={gs:[1,1],cp:[1,3],ce1:[3,6],ce2:[16,13],cm1:[25,15],cm2:[28,17],'6e':[30,19]}[d.classe];S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);Limite.gagne('math',S.settings.mathLevel);Limite.gagne('fr',S.settings.frLevel);}
       S.welcomed=true;save();
     }
     if(this.i===0&&d.prenom){Offre.gp=Offre.gp||d.prenom;Offre.ip=Offre.ip||d.prenom;if(Acct.sb)Acct.sb.rpc('maj_parent',{p_prenom:d.prenom,p_onb:false}).then(()=>{});}
