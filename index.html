@@ -1939,6 +1939,8 @@ function sndPanel(){const idx=Math.max(0,SNDOPT.findIndex(o=>o.m===S.settings.sn
 function sndToggle(){const st=S.settings;if(st.sndMode==='off'){st.sndMode=st.sndLast||'soft';}else{st.sndLast=st.sndMode;st.sndMode='off';}save();sndPaint();}
 // Admin : navigation libre dans les mondes d'un jeu à thème (choix du niveau de départ)
 const isAdminU=()=>!!(Plan.info&&Plan.info.admin);
+// Choix libre des mondes et accès à tout : uniquement le profil nommé « Test », même si le compte connecté est admin
+const isTestU=()=>String((typeof S!=='undefined'&&S&&S.name)||'').trim().toLowerCase()==='test';
 function adminLvPick(kind){const isM=kind!=='fr',L=isM?MATH_LEVELS:FR_LEVELS,T={mtrain:'Maths',msprint:'Défi éclair',moubli:'Défi des oublis',fr:'Lecture'}[kind];queueModal(`<h2 style="margin:6px 0 2px">${esc(T)}</h2><p class="hint" style="margin:0 0 8px">Mode admin : choisis le monde où commencer</p><div class="thpk">${L.map((x,i)=>`<button class="btn p block thpb" data-act="adminlv" data-arg="${kind}|${i+1}">${i+1}. ${esc(x.n)}</button>`).join('')}</div><button class="btn g block" data-act="mclose" style="margin-top:8px">Annuler</button>`);}
 function thPick(k){const T=THEMES[k];queueModal(`<h2 style="margin:6px 0 2px">${T.e} ${esc(T.n)}</h2><p class="hint" style="margin:0 0 8px">Mode admin : choisis le monde où commencer</p><div class="thpk">${T.levels.map((L,i)=>`<button class="btn p block thpb" data-act="adminmonde" data-arg="${k}|${i+1}">${i+1}. ${esc(L.n)}</button>`).join('')}</div><button class="btn g block" data-act="mclose" style="margin-top:8px">Annuler</button>`);}
 // Explication d'une étape de la mission du jour (tap sur la puce)
@@ -2070,7 +2072,7 @@ const keyOf=(sub,lv,x)=>(sub==='fr'?'f':sub)+lv+':'+itemKey(x);
 const makeQ=(sub,lv,x)=>sub==='fr'?frQ(lv,x):Object.assign({key:keyOf(sub,lv,x),type:'gen',lv,fastMs:7000},THEMES[sub].levels[lv-1].q(x));
 const dayDone=d=>!!d&&Object.keys(d).some(k=>k!=='chest'&&d[k]);
 function themesHTML(){const st=S.settings,ids=Object.keys(THEMES).filter(k=>st.thOn[k]!==false);if(!ids.length)return '';const lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;
-  return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(k=>{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isAdminU())return `<button class="tt tlock" data-act="${isAdminU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span></small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}).join('')}</div>`;}
+  return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(k=>{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span></small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}).join('')}</div>`;}
 // Liste courte : seulement le monde en cours ; tous les autres derrière « Voir tous les mondes »
 const LVOPEN={};
 function lvlList(id,levels,cur,row){const c=Math.min(Math.max(cur||1,1),levels.length),open=LVOPEN[id];
@@ -3720,8 +3722,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.53';
+const VERSION='2.54';
 const VERSIONS=[
+ ['2.54','28/11/2026 16:15','Choix libre des mondes et accès à tout : uniquement pour le profil « Test » (plus pour les comptes admin ni pour les autres enfants)'],
  ['2.53','28/11/2026 15:50','Accueil : « Changer d’enfant » déplacé sous le profil, à gauche, au lieu du coin droit'],
  ['2.52','28/11/2026 15:10','6 nouveaux mondes de maths pour CM1-CM2 : divisions, multiplications à 2 chiffres, additions et soustractions à 3 chiffres'],
  ['2.51','28/11/2026 14:10','4 nouveaux mondes de maths (tables de 6 à 9, toutes les tables, ×10 et ×100) ; classes CE2, CM1, CM2 et 6e à l’inscription ; repère de classe approximatif (≈) dans le tableau de bord'],
@@ -4037,10 +4040,10 @@ const ACT={
   dide(a){const [id,k]=a.split('|'),st=Dem.P[id],x=Dem.idee(k);if(!st||!x)return;Dem.lireTextes(id);st.e=x[1];st.t=x[2];const t=document.getElementById('dt-'+id);if(t)t.value='';Dem.parentDessiner();},
   dok(a){Dem.repondre(a,true);},dno(a){Dem.repondre(a,false);},
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
-  startmath(){if(isAdminU())return adminLvPick('mtrain');startGame('math','train');},
-  startsprint(a,el){if(isAdminU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
-  startoubli(a,el){if(isAdminU())return adminLvPick('moubli');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{oubli:true});},
-  startfr(a,el){if(isAdminU())return adminLvPick('fr');if(el.classList.contains('locked'))return lockedMsg();startGame('fr','train');},
+  startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
+  startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
+  startoubli(a,el){if(isTestU())return adminLvPick('moubli');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{oubli:true});},
+  startfr(a,el){if(isTestU())return adminLvPick('fr');if(el.classList.contains('locked'))return lockedMsg();startGame('fr','train');},
   gofr(){startGame('fr','train');},
   sndpanel(){sndPanel();},
   sndtoggle(){sndToggle();},
@@ -4050,7 +4053,7 @@ const ACT={
   mgo(k){nextModal();({math:()=>startGame('math','train'),fr:()=>startGame('fr','train'),defi:()=>startGame('math','sprint',{oubli:true}),chest:()=>ACT.chest()})[k]();},
   adminlv(a){const [kind,n]=a.split('|'),k=+n;nextModal();if(kind==='fr'){S.settings.frLevel=k;save();startGame('fr','train',{adm:true});return;}S.settings.mathLevel=k;save();if(kind==='mtrain')startGame('math','train',{adm:true});else if(kind==='msprint')startGame('math','sprint',{adm:true});else startGame('math','sprint',{oubli:true,adm:true});},
   adminmonde(a){const [k,n]=a.split('|');S.settings.lv[k]=+n;save();nextModal();startGame(k,'train',{adm:true});},
-  starttheme(a,el){if(!THEMES[a])return;if(isAdminU())return thPick(a);if(!thUnlocked(a))return ACT.thlocked(a);if(el.classList.contains('locked'))return lockedMsg();startGame(a,'train');},
+  starttheme(a,el){if(!THEMES[a])return;if(isTestU())return thPick(a);if(!thUnlocked(a))return ACT.thlocked(a);if(el.classList.contains('locked'))return lockedMsg();startGame(a,'train');},
   thlocked(k){const T=THEMES[k],n=T.unlock-levelInfo(S.xp).level;Sound.play('tap');toast(`🔒 ${T.n} se débloque au niveau ${T.unlock} : encore ${n} niveau${n>1?'x':''} !`);if(S.settings.voice)Voice.say(`${T.n} se débloque au niveau ${T.unlock}. Encore ${n} niveau${n>1?'x':''} !`);},
   setth(a){const [k,n]=a.split('|');if(+n>Plan.thMax(k))return Offre.open('theme');if(!Limite.ok(k,+n))return;S.settings.lv[k]=+n;save();toast(`${THEMES[k].n} : monde ${n}`);keepScroll(render);},
   cofopen(id){Coffre.open(id);},
@@ -4622,7 +4625,7 @@ const Plan={info:null,
   paye(){const i=this.info||{};return this.plus()&&(!!i.paye||!!i.admin);},
   offert(){return this.plus()&&!this.paye();},
   jours(){const i=this.info;if(!i||!i.essai_fin)return 14;return Math.max(0,Math.ceil((Date.parse(i.essai_fin)-Date.now())/864e5));},
-  thMax(k){if(FREE_TH.includes(k)||this.paye()||isAdminU())return 99;if(this.plus())return Math.max(1,Math.round(+CFG.plusOff||8));return this.kind()==='gratuit'?1:3;},
+  thMax(k){if(FREE_TH.includes(k)||this.paye()||isTestU())return 99;if(this.plus())return Math.max(1,Math.round(+CFG.plusOff||8));return this.kind()==='gratuit'?1:3;},
   // compte admin : jusqu'à 8 profils (plafond de la base)
   maxProfils(){if(this.info&&this.info.admin)return 8;return this.plus()?4:this.kind()==='gratuit'?1:2;},
   pill(){const k=this.kind();
