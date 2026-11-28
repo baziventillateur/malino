@@ -537,6 +537,31 @@ h1,h2,h3,h4{font-weight:700}
 .imsc2{display:flex;align-items:center;gap:10px}.imsc2 div{flex:1}.imsc2 b{display:block;font-size:16px}.imsc2 small{color:#667;font-size:13px}.ime{font-size:34px}
 .imc{border:0;background:#EEF0F7;border-radius:50%;width:28px;height:28px}
 .imbar{height:10px;border-radius:6px;background:#E6E9F4;margin:8px 0 3px;overflow:hidden}.imbar i{display:block;height:100%;background:linear-gradient(90deg,#4CD964,#FFD23F)}.imp{display:block;margin-bottom:8px;color:#667}
+.imdk,.imfl,.imfog{position:absolute;left:-300px;right:-300px;pointer-events:none}
+.imdk{top:0;background:linear-gradient(to bottom,#07021f 0%,rgba(18,6,60,.94) 30%,rgba(40,14,90,.62) 70%,transparent 100%)}
+.imstr{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:imtw 2.4s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes imtw{50%{transform:scale(.4);filter:brightness(.4)}}
+.imem{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFB347;box-shadow:0 0 8px 2px #FF6A00;animation:imem var(--sp) ease-in infinite;animation-delay:var(--dl);pointer-events:none}
+@keyframes imem{0%{transform:translate(0,40px);opacity:0}20%{opacity:1}100%{transform:translate(22px,-130px) scale(.3);opacity:0}}
+.imfog{height:130px;background:radial-gradient(ellipse at center,rgba(190,150,255,.38),transparent 70%);filter:blur(10px);animation:imfog var(--sp) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes imfog{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+.imfl{top:0;background:linear-gradient(to bottom,rgba(220,200,255,.9),transparent);opacity:0;animation:imfl 8s infinite}
+@keyframes imfl{0%,91%,94%,100%{opacity:0}92%{opacity:.85}93%{opacity:.1}95.5%{opacity:.55}97%{opacity:0}}
+.imspot{position:absolute;width:340px;height:340px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(255,244,170,.32) 0 7deg,transparent 7deg 22deg);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 72%);mask-image:radial-gradient(closest-side,#000 25%,transparent 72%);animation:imspin 16s linear infinite}
+@keyframes imspin{to{transform:rotate(360deg)}}
+.imn.lk .imbl{filter:drop-shadow(0 8px 6px rgba(0,0,0,.55)) drop-shadow(0 0 9px var(--ac));opacity:1}
+.imn.lk .imnum{background:#2a2058;color:#EBDDFF;box-shadow:0 0 8px var(--ac)}
+.imau{position:absolute;left:50%;top:20px;width:var(--sz);height:calc(var(--sz)*.62);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--ac),transparent 72%);opacity:.75;filter:blur(5px);mix-blend-mode:screen;animation:imau var(--sp) ease-in-out infinite;pointer-events:none}
+@keyframes imau{50%{opacity:.25;transform:translate(-50%,-50%) scale(1.25)}}
+.imsm{position:absolute;left:calc(50% + var(--x));top:16px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--ac),transparent 70%);filter:blur(6px);opacity:0;animation:imsm var(--sp) ease-out infinite;animation-delay:var(--dl);pointer-events:none;z-index:3}
+@keyframes imsm{0%{transform:translate(-50%,10px) scale(.5);opacity:0}25%{opacity:.8}100%{transform:translate(-50%,-62px) scale(2.2);opacity:0}}
+.imst.fr{background:var(--ac);opacity:.55;box-shadow:0 0 6px var(--ac)}
+.imcr{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:26px;animation:imcr 1.8s ease-in-out infinite;filter:drop-shadow(0 0 10px gold);z-index:4}
+@keyframes imcr{50%{transform:translate(-50%,-8px) scale(1.12)}}
+.imrp{position:absolute;left:50%;top:20px;width:60px;height:30px;margin:-15px 0 0 -30px;border-radius:50%;border:3px solid #FFE27A;opacity:0;animation:imrp 2.2s ease-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
+@keyframes imrp{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.imsp{position:absolute;right:-6px;top:-6px;font-size:14px;animation:imtw 1.6s ease-in-out infinite;z-index:3}
+.imn.now .imbl{filter:drop-shadow(0 0 14px #FFE27A) drop-shadow(0 10px 6px rgba(0,40,90,.35))}
 .slot{display:inline-block;min-width:1.25em;padding:0 .12em;border-radius:16px;background:var(--soft);color:var(--mut);border:4px dashed #D5D9EA;line-height:1.1;text-align:center}
 .slot.filled{color:var(--ink);border-style:solid;border-color:var(--v);background:#F1EDFF}
 .slot.ok{background:#DCFCE7;border:4px solid var(--g);color:var(--gd)}
@@ -3773,8 +3798,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.61';
+const VERSION='2.62';
 const VERSIONS=[
+ ['2.62','28/11/2026 20:40','Mode immersif : plus on monte, plus c’est sombre et intense (aura colorée, fumée, étoiles, braises, éclairs), le monde en cours est éclairé, couronne au dernier monde'],
  ['2.61','28/11/2026 20:15','La chouette dit coucou à l’accueil, danse après une belle partie (2 ou 3 étoiles) et son bec bouge quand la voix parle.'],
  ['2.60','28/11/2026 19:10','Classe de l’enfant : demandée une fois à l’enfant au prochain lancement, modifiable ensuite par les parents (Espace parents › Compte)'],
  ['2.59','28/11/2026 18:40','Mode immersif : archipel de tous les jeux, zoom dans un jeu pour voir ses mondes, panneau du bas qui ne cache plus la carte'],
@@ -4811,7 +4837,7 @@ const Imm={k:null,sel:0,last:null,
   close(){const el=document.getElementById('imm');if(el)el.remove();},
   clouds(H){return [0,1,2,3,4,5].map(i=>`<span class="imcl" style="top:${40+i*(H/6.5)}px;--sp:${40+i*9}s;--dl:-${i*11}s;font-size:${30+i%3*12}px">☁️</span>`).join('');},
   top(title,back){return `<div class="imtop"><button class="imx" data-act="${back?'immb':'immx'}">${back?'‹':'✕'}</button><b>${title} <em>BÊTA</em></b>${back?'<button class="imx" data-act="immx">✕</button>':''}</div>`;},
-  blk(c,t,w,h2){const k=w/64;return `<polygon points="4,20 32,34 32,${34+t} 4,${20+t}" fill="${this.sh(c,.78)}"/><polygon points="60,20 32,34 32,${34+t} 60,${20+t}" fill="${this.sh(c,.6)}"/><polygon points="32,6 60,20 32,34 4,20" fill="${c}"/><polygon points="32,6 60,20 32,34 4,20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;},
+  blk(c,t,sk){return `<polygon points="4,20 32,34 32,${34+t} 4,${20+t}" fill="${this.sh(c,.78)}"/><polygon points="60,20 32,34 32,${34+t} 60,${20+t}" fill="${this.sh(c,.6)}"/><polygon points="32,6 60,20 32,34 4,20" fill="${c}"/><polygon points="32,6 60,20 32,34 4,20" fill="none" stroke="${sk||'#fff'}" stroke-opacity="${sk?1:.5}" stroke-width="${sk?2.2:1.5}"/>`;},
   // ----- vue 1 : l'archipel -----
   hub(anim){
     const el=document.getElementById('imm');if(!el)return;const I=this.isl(),H=80+I.length*104+90;let st='',nd='';
@@ -4846,18 +4872,28 @@ const Imm={k:null,sel:0,last:null,
   at(n){const g=this.geo();let w=0;for(let i=0;i<g.P.length;i++){if(g.P[i].st)continue;w++;if(w===n)return g.pt(g.P[i]);}return g.pt(g.P[0]);},
   info(n){const k=this.k,cur=Limite.cur(k),m=(()=>{try{return levelMastery(k,n);}catch(e){return 0;}})();
     const done=n<cur||m>=.75;return {n,cur,m,done,open:n<=Limite.max(k),isCur:n===cur,stars:m>=.95?3:m>=.75?2:m>=.4?1:0};},
+  dk(h,f){const n=parseInt(h.slice(1),16),c=x=>Math.max(0,Math.min(255,Math.round(x*f))).toString(16).padStart(2,'0');return '#'+c(n>>16)+c((n>>8)&255)+c(n&255);},
+  hue(t){const A=[265,320,375,405],sg=Math.min(2,Math.floor(t*3)),f=t*3-sg;return ((A[sg]+(A[sg+1]-A[sg])*f)%360).toFixed(0);},
   map(zoom){
-    const el=document.getElementById('imm');if(!el)return;const k=this.k,L=this.L(),g=this.geo(),cur=Limite.cur(k),o=this.isl().find(x=>x.id===k)||{n:'',c:'#7ED957'};
-    let nodes=[],dec='',path='',w=0;
-    for(let i=0;i<g.P.length;i++){const p=g.pt(g.P[i]);if(g.P[i].st)path+=`<i class="imst ${Math.ceil((i+1)/3)<cur?'d':''}" style="left:${p.x-9}px;top:${p.y-5}px;--dl:${(i%7)*.15}s"></i>`;}
-    for(let i=0;i<g.P.length;i++){if(g.P[i].st)continue;w++;const p=g.pt(g.P[i]),inf=this.info(w),b=this.BIO[Math.floor((w-1)/5)%6],base=(k==='math'||k==='fr')?b[0]:o.c,c=inf.open?base:'#B8BFCC',t=inf.done?22:inf.open?16:8;
-      nodes.push(`<div class="imn ${inf.isCur?'now':''} ${inf.open?'':'lk'}" data-act="immn" data-arg="${w}" style="left:${p.x-32}px;top:${p.y-20}px;--dl:${(w%5)*.4}s;z-index:${1000-Math.round(p.y)}">
-        ${inf.stars?`<span class="imstar">${'⭐'.repeat(inf.stars)}</span>`:''}${inf.isCur?'<span class="imarr">⬇️</span>':''}
-        <div class="imbl"><svg viewBox="0 0 64 ${44+t}" width="64" height="${44+t}">${this.blk(c,t)}<text x="32" y="26" text-anchor="middle" font-size="19">${inf.open?esc((L[w-1]&&L[w-1].e)||'⭐'):'🔒'}</text></svg><b class="imnum">${w}</b></div></div>`);
-      if(w%2===0||w===3){const s=(w*37)%50,side=w%4<2?-1:1,dxp=Math.max(10,Math.min(330,p.x+side*(110+s%40)));dec+=`<span class="imdec" style="left:${dxp}px;top:${p.y+(w*13)%50-25}px;--dl:${(w%6)*.5}s">${b[1]}</span>`;}}
-    const av=this.sel?this.at(this.sel):this.at(cur);
-    el.innerHTML=this.top(`${o.e||''} ${esc(o.n)}`,true)+`<div class="imsc" id="imsc"><div class="imw ${zoom?'imenter':''}" style="height:${g.H}px">${this.clouds(g.H)}${path}${dec}${nodes.reverse().join('')}<div class="imav" id="imav" style="left:${av.x-23}px;top:${av.y-58}px"><div class="imavi">${avatarSVG(S.avatar)}</div><i></i></div></div></div><div class="imsh" id="imsh"></div>`;
-    const sc=document.getElementById('imsc'),a=this.at(cur);sc.scrollTop=Math.max(0,a.y-260);
+    const el=document.getElementById('imm');if(!el)return;const k=this.k,L=this.L(),g=this.geo(),cur=Limite.cur(k),N=Limite.n(k),o=this.isl().find(x=>x.id===k)||{n:'',c:'#7ED957'};
+    let nodes=[],dec='',path='',w=0;const ca=this.at(cur),cy=Math.max(120,ca.y-30);
+    for(let i=0;i<g.P.length;i++){const p=g.pt(g.P[i]);if(g.P[i].st){const lv=Math.ceil((i+1)/3),far=lv>=cur?Math.min(1,(lv-cur)/Math.max(1,N-cur)):0;path+=`<i class="imst ${lv<cur?'d':''} ${far>0?'fr':''}" style="left:${p.x-9}px;top:${p.y-5}px;--dl:${(i%7)*.15}s;${far>0?`--ac:hsl(${this.hue(far)},90%,60%);`:''}"></i>`;}}
+    for(let i=0;i<g.P.length;i++){if(g.P[i].st)continue;w++;const p=g.pt(g.P[i]),inf=this.info(w),b=this.BIO[Math.floor((w-1)/5)%6],base=(k==='math'||k==='fr')?b[0]:o.c;
+      const t=inf.open?0:Math.min(1,Math.max(.05,(w-cur)/Math.max(1,N-cur))),col=`hsl(${this.hue(t)},90%,58%)`,lock=!inf.open,c=lock?this.dk(base,.42-.16*t):base,th=inf.done?22:inf.open?16:8+Math.round(t*8),last=w===N;
+      const au=lock?`<i class="imau" style="--ac:${col};--sp:${(3.4-2.1*t).toFixed(2)}s;--sz:${Math.round(78+t*60)}px"></i>`+(t>.1?[0,1,2].map(j=>`<i class="imsm" style="--ac:${col};--dl:${-j*1.3}s;--x:${(j-1)*14}px;--sp:${(4.2-1.6*t).toFixed(1)}s"></i>`).join(''):''):'';
+      nodes.push(`<div class="imn ${inf.isCur?'now':''} ${lock?'lk':''}" data-act="immn" data-arg="${w}" style="left:${p.x-32}px;top:${p.y-20}px;--dl:${(w%5)*.4}s;--ac:${col};z-index:${1000-Math.round(p.y)}">${au}
+        ${inf.isCur?'<i class="imrp"></i><i class="imrp" style="--dl:1.1s"></i>':''}${inf.done?'<span class="imsp">✨</span>':''}
+        ${inf.stars?`<span class="imstar">${'⭐'.repeat(inf.stars)}</span>`:''}${inf.isCur?'<span class="imarr">⬇️</span>':''}${last&&lock?'<span class="imcr">👑</span>':''}
+        <div class="imbl"><svg viewBox="0 0 64 ${44+t*0+th}" width="64" height="${44+th}">${this.blk(c,th,lock?col:null)}<text x="32" y="26" text-anchor="middle" font-size="19">${inf.open?esc((L[w-1]&&L[w-1].e)||'⭐'):'🔒'}</text></svg><b class="imnum">${w}</b></div></div>`);
+      if(w%2===0||w===3){const s=(w*37)%50,left=w%4<2,dxp=left?4+s%22:312+s%18;dec+=`<span class="imdec" style="left:${dxp}px;top:${p.y+(w*13)%50-25}px;--dl:${(w%6)*.5}s;${p.y<cy?'filter:brightness(.55) drop-shadow(0 0 6px #7C3AED)':''}">${b[1]}</span>`;}}
+    let sky='';const Z=Math.max(cy,60);
+    for(let i=0;i<46;i++){const y=(i*97)%Math.round(Z),x=(i*53)%760-200;sky+=`<i class="imstr" style="left:${x}px;top:${y}px;--dl:${(i%9)*.35}s;opacity:${(.25+.75*(1-y/Z)).toFixed(2)}"></i>`;}
+    for(let i=0;i<18;i++){const y=Math.round(Z*(.15+.85*((i*37)%100)/100)),x=(i*83)%720-180;sky+=`<i class="imem" style="left:${x}px;top:${y}px;--dl:${-(i%7)*.9}s;--sp:${3+(i%5)*.7}s"></i>`;}
+    [.2,.45,.7].forEach((f,i)=>{sky+=`<i class="imfog" style="top:${Math.round(Z*f)}px;--dl:${-i*9}s;--sp:${26+i*8}s"></i>`;});
+    const back=`<div class="imdk" style="height:${Math.round(Z)}px"></div>${sky}<div class="imfl" style="height:${Math.round(Z*.8)}px"></div><div class="imspot" style="left:${ca.x-170}px;top:${ca.y-170}px"></div>`;
+    const av=this.sel?this.at(this.sel):ca;
+    el.innerHTML=this.top(`${o.e||''} ${esc(o.n)}`,true)+`<div class="imsc" id="imsc"><div class="imw ${zoom?'imenter':''}" style="height:${g.H}px">${back}${this.clouds(g.H)}${path}${dec}${nodes.reverse().join('')}<div class="imav" id="imav" style="left:${av.x-23}px;top:${av.y-58}px"><div class="imavi">${avatarSVG(S.avatar)}</div><i></i></div></div></div><div class="imsh" id="imsh"></div>`;
+    const sc=document.getElementById('imsc');sc.scrollTop=Math.max(0,ca.y-260);
     if(this.sel)this.sheet(this.sel);},
   back(){if(!this.k)return this.close();const w=document.querySelector('#imm .imw');if(w)w.classList.add('zout');setTimeout(()=>{this.k=null;this.sel=0;this.hub(true);},300);},
   pick(n){this.sel=n;const q=this.at(n),a=document.getElementById('imav');
@@ -4867,7 +4903,7 @@ const Imm={k:null,sel:0,last:null,
   sheet(n){const s=document.getElementById('imsh');if(!s)return;const inf=this.info(n),x=this.L()[n-1]||{},pc=Math.round(inf.m*100);
     s.className='imsh on';
     s.innerHTML=`<div class="imsc2"><span class="ime">${inf.open?esc(x.e||'⭐'):'🔒'}</span><div><b>Monde ${n}</b><small>${esc(x.n||'')}</small></div><button class="imc" data-act="immc">✕</button></div>
-      <div class="imbar"><i style="width:${pc}%"></i></div><small class="imp">${inf.open?`${pc} % maîtrisé ${'⭐'.repeat(inf.stars)}`:'Monde pas encore débloqué'}</small>
+      <div class="imbar"><i style="width:${pc}%"></i></div><small class="imp">${inf.open?`${pc} % maîtrisé ${'⭐'.repeat(inf.stars)}`:(n-inf.cur<=3?'🔮 Bientôt à ta portée…':n-inf.cur<=8?'🌌 Un monde mystérieux…':'🔥 Légendaire : réservé aux meilleurs ! 👑')}</small>
       <button class="btn ${inf.open?'g':'o'} block" data-act="immgo" data-arg="${n}">${inf.open?'Jouer ce monde 🎮':'Jouer quand même (admin)'}</button>`;},
   go(n){const k=this.k;this.close();if(k==='math')ACT.adminlv('mtrain|'+n);else if(k==='fr')ACT.adminlv('fr|'+n);else ACT.adminmonde(k+'|'+n);}};
 Object.assign(ACT,{immersif(){Imm.open();},immx(){Imm.close();},immb(){Imm.back();},immi(a){Imm.enter(a);},immn(a){Imm.pick(+a);},
