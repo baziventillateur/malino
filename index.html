@@ -499,6 +499,7 @@ h1,h2,h3,h4{font-weight:700}
 .qcard{position:relative;background:#fff;border-radius:28px;padding:30px 14px 26px;text-align:center;box-shadow:0 6px 0 rgba(36,38,58,.1);margin-bottom:16px;min-height:clamp(180px,26vh,260px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .qcard.in{animation:qin .22s ease-out}
 .q{font-size:clamp(44px,13vw,72px);font-weight:700;white-space:nowrap;line-height:1.2}
+.q.dh{white-space:normal;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(30px,9.5vw,50px);line-height:1.15}.q.dh .dbe{display:flex;align-items:center;gap:10px}
 .slot{display:inline-block;min-width:1.25em;padding:0 .12em;border-radius:16px;background:var(--soft);color:var(--mut);border:4px dashed #D5D9EA;line-height:1.1;text-align:center}
 .slot.filled{color:var(--ink);border-style:solid;border-color:var(--v);background:#F1EDFF}
 .slot.ok{background:#DCFCE7;border:4px solid var(--g);color:var(--gd)}
@@ -1134,7 +1135,7 @@ const dhFacts=lv=>{const r=[],t=lv<8?0:lv<20?1:2,dm=t===0?10:t===1?30:60,hm=t===
 const OPS={'+':'+','-':'−','x':'×','/':'÷'},OPW={'+':'plus','-':'moins','x':'fois','/':'divisé par'};
 const DH=f=>f.op==='D'||f.op==='H';
 const dhTxt=f=>f.op==='D'?`Le double de ${f.a}`:`La moitié de ${f.a}`;
-const fQ=(f,slot)=>DH(f)?`${dhTxt(f)} = ${slot}`:f.op==='c'?`${f.a} + ${slot} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${slot}`;
+const fQ=(f,slot)=>DH(f)?`<span class="dbq">${dhTxt(f)}</span><span class="dbe">= ${slot}</span>`:f.op==='c'?`${f.a} + ${slot} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${slot}`;
 const fFull=f=>DH(f)?`${dhTxt(f)} = ${f.ans}`:f.op==='c'?`${f.a} + ${f.ans} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${f.ans}`;
 const fSay=f=>DH(f)?`${dhTxt(f).toLowerCase()} ?`:f.op==='c'?`${f.a} plus combien égale 10 ?`:`${f.a} ${OPW[f.op]} ${f.b} ?`;
 const fSayFull=f=>DH(f)?`${dhTxt(f).toLowerCase()} égale ${f.ans}`:f.op==='c'?`${f.a} plus ${f.ans} égale 10`:`${f.a} ${OPW[f.op]} ${f.b} égale ${f.ans}`;
@@ -3036,7 +3037,7 @@ function drawQ(){
   VoixC.preload([q.afterSay?VoixC.key(q.afterSay,q.afterLang):'',...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&c.say).map(c=>VoixC.key(c.say,c.lang)),...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&c.rec).map(c=>'son:'+c.rec)]);
   if(G.sub==='arabe')ArAudio.preload([q.afterLang?q.afterSay:'',...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&/^ar/.test(c.lang||'')).map(c=>c.say)]);
   let h=qi.kind==='retry'?'<div class="retry">À toi ! 💪</div>':qi.kind==='review'?'<div class="retry rev">On revoit 🔁</div>':'';
-  if(q.type==='math'){h+=`<div class="q">${fQ(q.f,'<span class="slot" id="slot">?</span>')}</div>`;if(G.mode!=='sprint')h+='<div class="tbar"><i id="tbar"></i></div>';}
+  if(q.type==='math'){h+=`<div class="q${DH(q.f)?' dh':''}">${fQ(q.f,'<span class="slot" id="slot">?</span>')}</div>`;if(G.mode!=='sprint')h+='<div class="tbar"><i id="tbar"></i></div>';}
   else{
     h+=`<div class="inst">${q.inst}</div>`;
     if(q.type==='gen')h+=q.html?`<div id="${q.flashHide?'flashw':'qh'}">${q.html}</div>`:'';
@@ -3730,8 +3731,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.56';
+const VERSION='2.57';
 const VERSIONS=[
+ ['2.57','28/11/2026 17:30','Doubles et moitiés : la question passe sur deux lignes, elle ne déborde plus de l’écran'],
  ['2.56','28/11/2026 17:10','Un enfant peut être placé à un monde depuis l’admin : l’appareil applique la consigne lui-même (avant, il écrasait la modification)'],
  ['2.55','28/11/2026 16:40','Nouveau défi « Doubles et moitiés » : 60 secondes, trois paliers de difficulté selon le monde'],
  ['2.54','28/11/2026 16:15','Choix libre des mondes et accès à tout : uniquement pour le profil « Test » (plus pour les comptes admin ni pour les autres enfants)'],
