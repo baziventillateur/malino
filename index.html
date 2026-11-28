@@ -785,7 +785,7 @@ h1,h2,h3,h4{font-weight:700}
 .kring b{font-size:30px;line-height:1;color:#2B2160;font-variant-numeric:tabular-nums}.kring small{font-size:11px;color:var(--ink2);font-weight:700}
 .kst{display:flex;flex-direction:column;gap:2px;min-width:0}.klab{font-size:12px;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}.kniv{font-size:19px;font-weight:800;color:#2B2160;line-height:1.15}.kdl small{font-size:12px;color:var(--ink2)}
 .kd{font-style:normal;font-size:12.5px;font-weight:800;border-radius:99px;padding:1px 8px;display:inline-block}.kd.up{background:#E3F9F0;color:#0B7A57}.kd.dn{background:#F1F2F6;color:#6B7088}.kd.eq{background:#F1F2F6;color:#6B7088}
-.kj{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #ECEEF5}.kj .ke{font-size:24px}.kjm{flex:1;min-width:0}.kjm b{display:block;font-size:14px}.kjm small{color:var(--ink2);font-size:12px}.kjb{height:6px;border-radius:9px;background:#F1F2F6;margin-top:4px;overflow:hidden}.kjb i{display:block;height:100%;background:linear-gradient(90deg,#B9A8FF,#7B5CFF)}.kj em{font-style:normal;font-weight:800;color:#5A3BE0;font-size:14px}
+.kap{font-size:12px;color:var(--ink2);font-weight:700}.kj{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #ECEEF5}.kj .ke{font-size:24px}.kjm{flex:1;min-width:0}.kjm b{display:block;font-size:14px}.kjm small{color:var(--ink2);font-size:12px}.kjb{height:6px;border-radius:9px;background:#F1F2F6;margin-top:4px;overflow:hidden}.kjb i{display:block;height:100%;background:linear-gradient(90deg,#B9A8FF,#7B5CFF)}.kj em{font-style:normal;font-weight:800;color:#5A3BE0;font-size:14px}
 .klad{position:relative;display:flex;gap:2px;height:22px;margin:12px 0 4px;border-radius:99px;overflow:hidden;background:#F1F2F6}
 .klad span{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#6B7088;border-right:2px solid #fff}.klad span:last-of-type{border-right:0}.klad span.on{color:#fff}
 .klad i{position:absolute;left:0;top:0;bottom:0;z-index:1;background:linear-gradient(90deg,#B9A8FF,#7B5CFF);border-radius:99px 0 0 99px}
@@ -1111,6 +1111,10 @@ const MATH_LEVELS=[
  {e:'⛏️',n:'Soustractions avec retenue (32 − 5)',t:7,gen:()=>{const r=[];for(let t=2;t<=9;t++)for(let u=0;u<=7;u++)for(let b=u+1;b<=9;b++)r.push(mk(t*10+u,'-',b));return mSample(r,40,72);}},
  {e:'🌀',n:'Tables de 2, 3, 4 et 5 mélangées',t:8,gen:()=>{const r=[];[2,3,4,5].forEach(b=>{for(let a=2;a<=10;a++)r.push(mk(a,'x',b));});return r;}},
  {e:'☄️',n:'Grandes additions (47 + 38)',t:9,gen:()=>{const r=[];for(let a=13;a<=69;a++)for(let b=12;b<=49;b++)if(a+b<=99&&a%10&&b%10)r.push(mk(a,'+',b));return mSample(r,40,73);}},
+ {e:'🦉',n:'Tables de 6 et de 7',t:9,gen:()=>{const r=[];for(let a=1;a<=10;a++){r.push(mk(a,'x',6));r.push(mk(a,'x',7));}return r;}},
+ {e:'🦅',n:'Tables de 8 et de 9',t:9,gen:()=>{const r=[];for(let a=1;a<=10;a++){r.push(mk(a,'x',8));r.push(mk(a,'x',9));}return r;}},
+ {e:'🏆',n:'Toutes les tables mélangées (2 à 9)',t:10,gen:()=>{const r=[];for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)r.push(mk(a,'x',b));return r;}},
+ {e:'💥',n:'Multiplier par 10 et par 100',t:10,gen:()=>{const r=[];for(let a=2;a<=30;a++)r.push(mk(a,'x',10));for(let a=2;a<=9;a++)r.push(mk(a,'x',100));return r;}}
 ];
 function mSample(arr,n,seed){const r=rng(seed);return rShuf(r,arr).slice(0,n);}
 const _mf={};
@@ -3709,8 +3713,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.50';
+const VERSION='2.51';
 const VERSIONS=[
+ ['2.51','28/11/2026 14:10','4 nouveaux mondes de maths (tables de 6 à 9, toutes les tables, ×10 et ×100) ; classes CE2, CM1, CM2 et 6e à l’inscription ; repère de classe approximatif (≈) dans le tableau de bord'],
  ['2.50','28/11/2026 13:40','Tableau de bord : plus d’étiquette CP/CE1/CE2 (non fiable), seulement le monde atteint ; repères de vitesse retirés ou précisés ; nouvel onglet Jeux'],
  ['2.49','28/11/2026 11:30','La chouette de Malino prend vie : elle saute de joie sur les séries et les gros événements (niveau, coffre, badge), et encourage avec un clin d’œil après une erreur. Réglable dans Espace parents › Son et voix'],
  ['2.48','24/11/2026 23:55','Admin : choix du monde pour Maths, Défi éclair, Défi des oublis et Lecture'],
@@ -3887,7 +3892,9 @@ const Kpi={dom:'math',k:'sc',
     const r=L.filter(s=>s.lvl===W).slice(-3),n=r.reduce((a,s)=>a+(s.n||0),0),ok=r.reduce((a,s)=>a+(s.ok||0),0);
     return {W,p:(W-1)+(n?Math.min(1,ok/n):0)};},
   score(dom,p){return Math.round(p/this.N(dom)*1000);},
-  niv(dom,p){return {c:'',B:[],t:`Monde ${Math.min(this.N(dom),Math.floor(p)+1)} sur ${this.N(dom)}`};},
+  niv(dom,p){const N=this.N(dom),B=dom==='math'?[['CP',0,12],['CE1',12,20],['CE2',20,N]]:[['GS',0,2],['CP',2,12],['CE1',12,N]];
+    let c=B[B.length-1][0];for(const [b,a,e] of B){if(p<e){c=b;break;}}
+    return {c,B,t:`Monde ${Math.min(N,Math.floor(p)+1)} sur ${N}`,ap:c==='GS'?'Grande section':c};},
   rep(dom,c){return null;},
   mois(ym){const cur=ym===this.ym(),t=cur?Date.now():this.fin(ym),t0=this.fin(this.prev(ym))+1,M=(S.sessions||[]).filter(s=>s.t>=t0&&s.t<=t);
     const m=M.filter(s=>s.type==='math'),f=M.filter(s=>s.type==='fr');
@@ -3946,13 +3953,13 @@ function paneKpi(){
   const pts=K.mois6().map(m=>({lab:K.lab(m),tip:K.lab(m,1),y:kv(K.get(m),K.k)}));
   const kt=ks.find(x=>x[0]===K.k)[1];
   return `<section class="acard kpi"><div class="kpt"><h3>📈 Tableau de bord</h3><span>${K.lab(ym,1)}</span></div>${seg}
-    <div class="khero"><div class="kring"><b>${sc}</b><small>/ 1000</small></div><div class="kst"><span class="klab">${math?'Score de calcul':'Score de lecture'}</span><span class="kniv">${nv.t}</span><span class="kdl">${prem?'<i class="kd eq">1er mois</i>':dl(sc,sc0)+' <small>ce mois</small>'}</span></div></div>
+    <div class="khero"><div class="kring"><b>${sc}</b><small>/ 1000</small></div><div class="kst"><span class="klab">${math?'Score de calcul':'Score de lecture'}</span><span class="kniv">${nv.t}</span><span class="kap">Repère approximatif : ≈ ${nv.ap}</span><span class="kdl">${prem?'<i class="kd eq">1er mois</i>':dl(sc,sc0)+' <small>ce mois</small>'}</span></div></div>
     ${lad}<p class="kmonde">${L?L.e:''} Monde ${pos.W}/${N} : <b>${esc(L?L.n:'')}</b></p>
     <div class="ktiles">${T.map(tile).join('')}</div>
     <div class="kfoot"><span>📅 <b>${c.j}</b> jour${c.j>1?'s':''} joué${c.j>1?'s':''} ce mois</span><span>⏱️ <b>${fmtDur(c.min*60)}</b></span><span>🔥 série <b>${curStreak()}</b></span></div>
     <div class="kch"><div class="kchh"><b>${kt}</b> · mois par mois</div><div class="seg kchs">${ks.map(([k,l])=>`<button class="${K.k===k?'on':''}" data-act="kpik" data-arg="${k}">${l}</button>`).join('')}</div>${kpiChart(pts,{fmt:unit,max:K.k==='sc'?0:K.k==='acc'?100:0,title:kt+' par mois'})}</div>
     <details class="kinfo"><summary>Comment ces chiffres sont calculés ?</summary><ul>
-      <li><b>Score</b> : chaque monde réussi vaut ${math?50:Math.round(1000/N)} points, plus la réussite sur le monde en cours, sur 1000. C’est une progression dans Malino, pas un niveau de classe : seul l’enseignant peut situer un enfant par rapport au programme.</li>
+      <li><b>Score</b> : chaque monde réussi vaut ${math?50:Math.round(1000/N)} points, plus la réussite sur le monde en cours, sur 1000. Le repère de classe (≈) est approximatif, d’après les grandes lignes du programme : c’est une progression dans Malino, pas une évaluation scolaire. Seul l’enseignant peut situer précisément un enfant.</li>
       ${math?`<li><b>Vitesse</b> : calculs justes en une minute, d’après son temps de réponse. Cette vitesse sert à suivre ses progrès d’un mois à l’autre, pas à le comparer à une classe.</li><li><b>Par cœur</b> : un calcul est su par cœur quand il est juste 3 fois de suite, en moins de 3 secondes.</li>`
         :`<li><b>Vitesse</b> : mots lus par minute en lecture éclair (le mot s’affiche puis disparaît). Les repères de l’Éducation nationale (50, 70, 90 mots/min en fin de CP, CE1, CE2) concernent la lecture à voix haute : ici la mesure est différente, donc indicative.</li><li><b>Maîtrisés</b> : sons, syllabes et mots justes 3 fois de suite.</li>`}
       <li><b>Réussite</b> : la bonne zone est entre 75 et 90 %. Au-dessus, c’est trop facile ; en dessous, trop difficile.</li></ul></details></section>`;
@@ -4723,7 +4730,7 @@ const Onb={i:0,d:{},
         <label class="fld">Votre prénom<input id="oPrenom" maxlength="40" autocomplete="given-name" placeholder="Ex. : Émilie" value="${esc(d.prenom)}"></label>`,
       ()=>`<div class="oico">🧒</div><h2>Votre enfant</h2><label class="fld">Son prénom<input id="oEnfant" maxlength="20" autocomplete="off" placeholder="Ex. : Léo" value="${esc(d.enfant)}"></label>
         <p class="olab">Garçon ou fille ?</p><div class="ochips">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${d.genre===c?'on':''}" data-act="onbset" data-arg="genre|${c}">${l}</button>`).join('')}</div>
-        <p class="olab">Sa classe</p><div class="ochips">${[['gs','Grande section'],['cp','CP'],['ce1','CE1']].map(([c,l])=>`<button class="${d.classe===c?'on':''}" data-act="onbset" data-arg="classe|${c}">${l}</button>`).join('')}</div>
+        <p class="olab">Sa classe</p><div class="ochips">${[['gs','Grande section'],['cp','CP'],['ce1','CE1'],['ce2','CE2'],['cm1','CM1'],['cm2','CM2'],['6e','6e']].map(([c,l])=>`<button class="${d.classe===c?'on':''}" data-act="onbset" data-arg="classe|${c}">${l}</button>`).join('')}</div>
         <p class="otip">👨‍👩‍👧 Vous avez plusieurs enfants ? Ajoutez-les ensuite dans <b>Espace parents › Compte</b> : chacun a son profil, ses niveaux et ses récompenses${k==='plus'?' (jusqu’à 4 enfants)':' (2 pendant l’essai, jusqu’à 4 avec Malino+)'}.</p>`,
       ()=>`<div class="oico">🎮</div><h2>Comment ça marche ?</h2>
         <div class="ocards"><div><span>🎯</span><b>Une mission par jour</b><small>Les maths, la lecture, puis le coffre. 10 minutes suffisent.</small></div><div><span>🪙</span><b>Des pièces et des niveaux</b><small>Chaque bonne réponse rapporte. Les niveaux ouvrent de nouveaux jeux.</small></div><div><span>🗝️</span><b>Des coffres</b><small>Gagnés en jouant, ils s’ouvrent au bout de ${CFG.cofH} h.</small></div><div><span>🔑</span><b>De vrais cadeaux</b><small>Une clé 🔑 après ${CFG.keyDays} jours de jeu (ou dans un coffre) pour demander un cadeau à ses parents.</small></div><div><span>🔒</span><b>L’espace parents</b><small>Réglages, progrès et cadeaux, protégé par un code.</small></div></div>
@@ -4765,7 +4772,7 @@ const Onb={i:0,d:{},
     if(this.i===1){
       if(d.enfant){S.name=d.enfant;if(Acct.list.length&&Acct.pid){const r=Acct.list.find(x=>x.id===Acct.pid);if(r)r.nom=d.enfant;}}
       this.genre(d.genre);
-      if(d.classe&&!S.sessions.length&&!S.xp){const L={gs:[1,1],cp:[1,3],ce1:[3,6]}[d.classe];S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);Limite.gagne('math',S.settings.mathLevel);Limite.gagne('fr',S.settings.frLevel);}
+      if(d.classe&&!S.sessions.length&&!S.xp){const L={gs:[1,1],cp:[1,3],ce1:[3,6],ce2:[16,13],cm1:[21,15],cm2:[22,17],'6e':[23,19]}[d.classe];S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);Limite.gagne('math',S.settings.mathLevel);Limite.gagne('fr',S.settings.frLevel);}
       S.welcomed=true;save();
     }
     if(this.i===0&&d.prenom){Offre.gp=Offre.gp||d.prenom;Offre.ip=Offre.ip||d.prenom;if(Acct.sb)Acct.sb.rpc('maj_parent',{p_prenom:d.prenom,p_onb:false}).then(()=>{});}
