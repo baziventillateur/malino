@@ -3730,8 +3730,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.55';
+const VERSION='2.56';
 const VERSIONS=[
+ ['2.56','28/11/2026 17:10','Un enfant peut être placé à un monde depuis l’admin : l’appareil applique la consigne lui-même (avant, il écrasait la modification)'],
  ['2.55','28/11/2026 16:40','Nouveau défi « Doubles et moitiés » : 60 secondes, trois paliers de difficulté selon le monde'],
  ['2.54','28/11/2026 16:15','Choix libre des mondes et accès à tout : uniquement pour le profil « Test » (plus pour les comptes admin ni pour les autres enfants)'],
  ['2.53','28/11/2026 15:50','Accueil : « Changer d’enfant » déplacé sous le profil, à gauche, au lieu du coin droit'],
@@ -4257,6 +4258,19 @@ const Dev={
     }catch(e){}finally{this.busy=0;}}
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Dev.sync();});
+// Consignes du parent/admin (ex. placer un enfant à un monde) : déposées dans la base, appliquées par l'appareil lui-même puis effacées
+// (nécessaire parce que l'appareil renvoie tout son état et écraserait une modification faite directement dans la base)
+const Consigne={busy:0,async verifier(){
+  try{if(this.busy||document.hidden||!Acct.user||!Acct.pid||!Acct.sb||SCR==='game')return;this.busy=1;
+    const {data,error}=await Acct.sb.from('consignes').select('id,cle,valeur').eq('profil_id',Acct.pid);if(error||!data||!data.length)return;
+    let n=0;for(const c of data){const v=+c.valeur;
+      if(c.cle==='mathLevel'&&v>=1&&v<=MATH_LEVELS.length){S.settings.mathLevel=v;Limite.gagne('math',v);n++;}
+      else if(c.cle==='frLevel'&&v>=1&&v<=FR_LEVELS.length){S.settings.frLevel=v;Limite.gagne('fr',v);n++;}}
+    await Acct.sb.from('consignes').delete().in('id',data.map(c=>c.id));
+    if(n){save();Acct.push();toast('Ton monde a été ajusté ✅');if(SCR==='home')render();}
+  }catch(e){}finally{this.busy=0;}}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Consigne.verifier();});
+setInterval(()=>Consigne.verifier(),40000);setTimeout(()=>Consigne.verifier(),4000);
 document.addEventListener('keydown',ev=>{if(!$('#pkD')||Acct.view!=='pair')return;if(/^\d$/.test(ev.key))Acct.kpTape(ev.key);else if(ev.key==='Backspace')Acct.kpTape('x');else if(ev.key==='Enter')Acct.kpTape('ok');});
 // page parent : la liste des appareils, l'ajout par code, les réglages de chacun
 const DevP={L:[],tout:0,
