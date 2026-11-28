@@ -563,6 +563,13 @@ h1,h2,h3,h4{font-weight:700}
 .imsp{position:absolute;right:-6px;top:-6px;font-size:14px;animation:imtw 1.6s ease-in-out infinite;z-index:3}
 .imw.imcam{animation:imcam .9s ease-in-out}@keyframes imcam{40%{transform:scale(1.07)}}
 .imw>.imstr,.imw>.imfog,.imw>.imem{translate:0 var(--py,0px)}
+.amgros{text-align:center;position:relative;overflow:hidden;padding:6px 4px}
+.amray{position:absolute;left:50%;top:6px;width:300px;height:300px;margin-left:-150px;background:repeating-conic-gradient(rgba(255,210,63,.4) 0 9deg,transparent 9deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 75%);mask-image:radial-gradient(closest-side,#000 30%,transparent 75%);animation:imspin 10s linear infinite;pointer-events:none}
+.amavw{position:relative;width:112px;height:112px;margin:8px auto 4px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #FFD23F,0 8px 22px rgba(0,0,0,.3);animation:amboing 1s ease-out both,imbob 1.8s 1s ease-in-out infinite}
+.amavw svg{width:100%;height:100%;border-radius:50%}.amon{position:absolute;right:4px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#22C55E;border:3px solid #fff;animation:imtw 1.2s infinite}
+@keyframes amboing{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.25) rotate(6deg);opacity:1}100%{transform:scale(1)}}
+.amgros h2{position:relative;margin:12px 0 4px;font-size:25px;line-height:1.15;animation:amboing .7s .2s both}.amgros.rj h2{color:#12B886}.amgros p{position:relative;margin:0 0 12px;font-size:16px}
+.amgo{animation:amgo 1.3s ease-in-out infinite;position:relative}@keyframes amgo{50%{transform:scale(1.05)}}
 .imbs{position:absolute;font-size:16px;z-index:3000;pointer-events:none;animation:imbs .9s ease-out forwards;filter:drop-shadow(0 0 6px var(--c))}
 @keyframes imbs{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(160deg);opacity:0}}
 .imn.imshake .imbl{animation:imshake .6s ease-in-out}@keyframes imshake{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -3329,7 +3336,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
     (data.salons||[]).forEach(x=>{x.defi=null;x.etoiles=null;x.evts=this.sansDefi(x.evts);});/* mode Défi retiré */this.d=data;this.d.pid=pid;this.t=Date.now();return data;},
   frais(){return this.d&&this.d.pid===Acct.pid?this.d:null;},
   sansDefi(L){return (L||[]).filter(e=>e.type!=='defi'&&e.type!=='defi_joue');},
-  maj(){if(!this.ok()||this.load||Date.now()-this.t<45000)return;const avant=JSON.stringify(this.frais());this.load=this.charger('accueil').finally(()=>{this.load=null;if(SCR!=='home')return;this.nouveaux();if(!modalOpen&&JSON.stringify(this.frais())!==avant)render();setTimeout(()=>this.recoModal(),900);});},
+  maj(){if(!this.ok()||this.load||Date.now()-this.t<45000)return;const avant=JSON.stringify(this.frais());this.load=this.charger('accueil').finally(()=>{this.load=null;if(SCR!=='home')return;this.nouveaux();if(!modalOpen&&JSON.stringify(this.frais())!==avant)render();setTimeout(()=>{this.recoModal();this.ligne();},900);});},
   // objectif d'équipe atteint : on le dit dès l'accueil (une fois par salon et par semaine)
   recoModal(){const d=this.frais();if(!d||SCR!=='home'||modalOpen)return;const x=d.salons.find(s=>this.gagne(s)&&!s.recompense_prise);if(!x)return;
     const k=x.id+'|'+(x.manche||d.semaine),vu=this.lsGet('amis-reco-')||{};if(vu[k])return;vu[k]=1;this.lsSet('amis-reco-',vu);
@@ -3347,8 +3354,22 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
   nouveaux(){const d=this.frais();if(!d)return;let vu=this.lsGet('amis-vu-');const premier=!vu;vu=vu||{};const q=[];
     d.salons.forEach(x=>{const last=vu[x.id]||0;(x.evts||[]).slice().sort((a,b)=>a.id-b.id).forEach(e=>{if(e.id>last&&(!e.moi||e.type==='objectif')&&e.type!=='cree'&&(!premier||Date.now()-new Date(e.le)<864e5))q.push([x,e]);});vu[x.id]=Math.max(last,this.maxEv(x));});
     this.lsSet('amis-vu-',vu);(premier?q.slice(-1):q.slice(-3)).forEach(it=>{this.nq.push(it);(this.nouv=this.nouv||new Set()).add(it[1].id);});if(!this.nOn)this.nSuite();},
+  // grosse notification plein écran : un copain rejoint la partie, ou il est connecté
+  grosse(x,kind){const c=x.copain||{},n=esc(this.nom(c)),R=kind==='rejoint';
+    queueModal(`<div class="amgros ${R?'rj':'lg'}"><div class="amray"></div><div class="amavw">${avatarSVG(c.avatar)}<i class="amon"></i></div>
+      <h2>${R?`${n} a rejoint la partie ! 🎉`:`${n} est connecté ! 🟢`}</h2>
+      <p>${R?'Il t’attend, viens jouer avec lui !':'C’est le moment : va jouer avec ton copain !'}</p>
+      <button class="btn g block amgo" data-act="amisgo">🎮 Jouer avec ${n}</button><button class="btn o sm" data-act="mclose" style="margin-top:6px">Plus tard</button></div>`);
+    try{[['unlock',0],['level',380],['reward',900],['badge',1500]].forEach(([k,d])=>setTimeout(()=>this.son(k),R?d:d+0));}catch(z){}
+    try{Confetti.burst(R?140:50);if(R)setTimeout(()=>Confetti.burst(100),700);}catch(z){}
+    setTimeout(()=>this.direTexte(R?`${this.nom(c)} a rejoint la partie ! Il t’attend !`:`${this.nom(c)} est connecté ! Va jouer avec lui !`),600);
+    try{if(navigator.vibrate)navigator.vibrate(R?[120,60,120,60,260]:[100,50,100]);}catch(z){}},
+  ligne(){if(modalOpen||SCR!=='home'||!this.ok())return;const d=this.frais();if(!d)return;
+    const x=(d.salons||[]).find(s=>this.actif(s)&&s.copain&&s.copain.en_ligne);if(!x)return;
+    const m=this.lsGet('amis-lg-')||{};if(Date.now()-(m[x.id]||0)<30*60000)return;m[x.id]=Date.now();this.lsSet('amis-lg-',m);this.grosse(x,'ligne');},
   nq:[],
   nSuite(){const it=this.nq.shift();if(!it){this.nOn=0;return;}this.nOn=1;const [x,e]=it,[ic,t]=this.evTxt(e,x.copain);
+    if(e.type==='rejoint'&&SCR!=='game'){this.grosse(x,'rejoint');setTimeout(()=>this.nSuite(),60);return;}
     let b=document.getElementById('amnot');if(!b){b=document.createElement('div');b.id='amnot';b.className='amnot';document.body.appendChild(b);b.onclick=()=>{b.classList.remove('on');if(SCR!=='amis'&&SCR!=='game')ACT.amis();};}
     b.innerHTML=`${e.type==='objectif'?'<span class="amnic">🏆</span>':this.av(x.copain,'sm')}<p>${t}</p><span class="amnic am-ic">${ic}</span>`;
     b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
@@ -3803,8 +3824,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.65';
+const VERSION='2.66';
 const VERSIONS=[
+ ['2.66','28/11/2026 22:20','Entre amis : grosse notification plein écran avec fanfare, confettis et voix quand un copain rejoint la partie ; rappel « il est connecté, va jouer avec lui » quand un copain est en ligne'],
  ['2.65','28/11/2026 21:50','Entre amis et « Changer d’enfant » toujours affichés (plus de bouton qui apparaît en retard ou pas du tout, plus de verrou après la séance de maths)'],
  ['2.64','28/11/2026 21:30','Mode immersif : la caméra vole vers ton monde à l’ouverture, suit l’avatar quand il saute et zoome légèrement, ciel en parallaxe'],
  ['2.63','28/11/2026 21:10','Mode immersif : explosion d’étincelles en touchant un monde (secousse et fumée violette si bloqué), ambiance étoilée et brume sur l’archipel'],
@@ -4108,6 +4130,7 @@ const ACT={
   amispartage(c){Amis.partage(c);},amisajout(){Amis.ajout();},amkp(k){Amis.kpTape(k);},amisparent(){closeAllModals();Amis.goSec=1;adminTab='compte';ACT.parent();},
   amiscreer(){Amis.creer();},amisvoircode(id){Amis.codeModal(id);},amisjeu(id){Amis.jeu(id);},amisjeuok(a){Amis.jeuOk(a);},amisquitk(id){Amis.quitter(id);},amisth(k){Amis.th=k;Amis.sel('amisth',k);},amisobj(n){Amis.obj=+n;Amis.sel('amisobj',n);},
   amisplus(g,el){document.querySelectorAll('#modal .'+g+' .xtra').forEach(b=>b.classList.remove('xtra'));if(el)el.remove();},amiscreer2(){Amis.creer2();},
+  amisgo(){closeAllModals();ACT.amis('',null);},
   amiscode(){Amis.code();},amiscode2(){Amis.code2();},
   amismot(id){Amis.motModal(id);},amismotc(k){Amis.mot=k;Amis.dire(k,Amis.voix);Amis.sel('amismotc',k);},amisvoix(k){Amis.voix=k;Amis.dire(Amis.mot,k);Amis.sel('amisvoix',k);},amisenvoi(){Amis.envoi();},
   amisdire(a){const [m,v]=String(a).split('|');Amis.dire(m,v);},
