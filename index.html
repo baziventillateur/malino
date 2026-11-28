@@ -561,6 +561,8 @@ h1,h2,h3,h4{font-weight:700}
 .imrp{position:absolute;left:50%;top:20px;width:60px;height:30px;margin:-15px 0 0 -30px;border-radius:50%;border:3px solid #FFE27A;opacity:0;animation:imrp 2.2s ease-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
 @keyframes imrp{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.9);opacity:0}}
 .imsp{position:absolute;right:-6px;top:-6px;font-size:14px;animation:imtw 1.6s ease-in-out infinite;z-index:3}
+.imw.imcam{animation:imcam .9s ease-in-out}@keyframes imcam{40%{transform:scale(1.07)}}
+.imw>.imstr,.imw>.imfog,.imw>.imem{translate:0 var(--py,0px)}
 .imbs{position:absolute;font-size:16px;z-index:3000;pointer-events:none;animation:imbs .9s ease-out forwards;filter:drop-shadow(0 0 6px var(--c))}
 @keyframes imbs{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(160deg);opacity:0}}
 .imn.imshake .imbl{animation:imshake .6s ease-in-out}@keyframes imshake{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -3801,8 +3803,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.63';
+const VERSION='2.64';
 const VERSIONS=[
+ ['2.64','28/11/2026 21:30','Mode immersif : la caméra vole vers ton monde à l’ouverture, suit l’avatar quand il saute et zoome légèrement, ciel en parallaxe'],
  ['2.63','28/11/2026 21:10','Mode immersif : explosion d’étincelles en touchant un monde (secousse et fumée violette si bloqué), ambiance étoilée et brume sur l’archipel'],
  ['2.62','28/11/2026 20:40','Mode immersif : plus on monte, plus c’est sombre et intense (aura colorée, fumée, étoiles, braises, éclairs), le monde en cours est éclairé, couronne au dernier monde'],
  ['2.61','28/11/2026 20:15','La chouette dit coucou à l’accueil, danse après une belle partie (2 ou 3 étoiles) et son bec bouge quand la voix parle.'],
@@ -4899,13 +4902,17 @@ const Imm={k:null,sel:0,last:null,
     const back=`<div class="imdk" style="height:${Math.round(Z)}px"></div>${sky}<div class="imfl" style="height:${Math.round(Z*.8)}px"></div><div class="imspot" style="left:${ca.x-170}px;top:${ca.y-170}px"></div>`;
     const av=this.sel?this.at(this.sel):ca;
     el.innerHTML=this.top(`${o.e||''} ${esc(o.n)}`,true)+`<div class="imsc" id="imsc"><div class="imw ${zoom?'imenter':''}" style="height:${g.H}px">${back}${this.clouds(g.H)}${path}${dec}${nodes.reverse().join('')}<div class="imav" id="imav" style="left:${av.x-23}px;top:${av.y-58}px"><div class="imavi">${avatarSVG(S.avatar)}</div><i></i></div></div></div><div class="imsh" id="imsh"></div>`;
-    const sc=document.getElementById('imsc');sc.scrollTop=Math.max(0,ca.y-260);
+    const sc=document.getElementById('imsc'),wv=sc.firstElementChild,tgt=Math.max(0,ca.y-sc.clientHeight*.5);
+    sc.addEventListener('scroll',()=>wv.style.setProperty('--py',(sc.scrollTop*.22)+'px'),{passive:true});
+    if(zoom){sc.scrollTop=sc.scrollHeight;setTimeout(()=>{try{sc.scrollTo({top:tgt,behavior:'smooth'});}catch(e){sc.scrollTop=tgt;}},450);}else sc.scrollTop=tgt;
     if(this.sel)this.sheet(this.sel);},
   back(){if(!this.k)return this.close();const w=document.querySelector('#imm .imw');if(w)w.classList.add('zout');setTimeout(()=>{this.k=null;this.sel=0;this.hub(true);},300);},
   burst(q,col,em){const w=document.querySelector('#imm .imw');if(!w)return;
     for(let i=0;i<16;i++){const a=i/16*6.283,d=40+(i*17)%38,e=document.createElement('span');e.className='imbs';e.textContent=em[i%em.length];
       e.style.cssText=`left:${q.x-8}px;top:${q.y-14}px;--dx:${Math.round(Math.cos(a)*d)}px;--dy:${Math.round(Math.sin(a)*d*.7-20)}px;--c:${col}`;w.appendChild(e);setTimeout(()=>e.remove(),1000);}},
-  pick(n){this.sel=n;const q=this.at(n),a=document.getElementById('imav');
+  pick(n){this.sel=n;const q=this.at(n),a=document.getElementById('imav'),sc0=document.getElementById('imsc'),w0=document.querySelector('#imm .imw');
+    if(sc0)try{sc0.scrollTo({top:Math.max(0,q.y-sc0.clientHeight*.5),behavior:'smooth'});}catch(e){}
+    if(w0){w0.style.transformOrigin=q.x+'px '+q.y+'px';w0.classList.remove('imcam');void w0.offsetWidth;w0.classList.add('imcam');}
     if(a){a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');a.style.left=(q.x-23)+'px';a.style.top=(q.y-58)+'px';}
     try{SFX&&SFX.play&&SFX.play('tap');}catch(e){}
     setTimeout(()=>{const inf=this.info(n),nd=document.querySelector(`#imm .imn[data-arg="${n}"]`);
