@@ -501,26 +501,30 @@ h1,h2,h3,h4{font-weight:700}
 .q{font-size:clamp(44px,13vw,72px);font-weight:700;white-space:nowrap;line-height:1.2}
 .q.dh{white-space:normal;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(30px,9.5vw,50px);line-height:1.15}.q.dh .dbe{display:flex;align-items:center;gap:10px}
 #imm{position:fixed;inset:0;z-index:1500;display:flex;flex-direction:column;background:linear-gradient(#9be0ff,#4aa8ff 55%,#1f6fd1);overflow:hidden}
-.imtop{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:5;flex-wrap:wrap}
+.imtop{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.15);flex:none;position:relative;z-index:30}
 .imtop b{font-size:15px;flex:1;white-space:nowrap}.imtop em{font-style:normal;font-size:10px;background:#7C5CFF;color:#fff;border-radius:8px;padding:1px 6px;vertical-align:2px}
-.imx{border:0;background:#fff;border-radius:50%;width:32px;height:32px;font-size:15px;font-weight:800;box-shadow:0 2px 0 #0002}
-.imtabs{display:flex;gap:6px;width:100%}.imtabs button{flex:1;border:0;border-radius:12px;padding:6px;font-weight:700;font-size:13px;background:#E8ECF7;color:#555}.imtabs .on{background:#2F9BFF;color:#fff}
-.imsc{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.07) 38px 40px);background-size:80px 80px;animation:imwave 6s linear infinite}
+.imx{border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;font-weight:800;box-shadow:0 2px 0 #0002}
+.imsc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;z-index:0;isolation:isolate;-webkit-overflow-scrolling:touch;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.07) 38px 40px);background-size:80px 80px;animation:imwave 6s linear infinite}
 @keyframes imwave{to{background-position:80px 0}}
-.imw{position:relative;width:360px;margin:0 auto}
-.imn{position:absolute;width:64px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.imw{position:relative;width:360px;margin:0 auto;transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .5s}
+.imw.zin{transform:scale(4.5);opacity:0}.imw.zout{transform:scale(.35);opacity:0;transition:transform .3s,opacity .3s}
+.imw.imenter{animation:imenter .55s cubic-bezier(.2,.9,.3,1)}.imw.imback{animation:imback .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes imenter{from{transform:scale(.3);opacity:0}}@keyframes imback{from{transform:scale(3.5);opacity:0}}
+.imn,.imi{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}.imn{width:64px}.imi{width:96px}
 .imbl{animation:imbob 3.2s ease-in-out infinite;animation-delay:var(--dl);filter:drop-shadow(0 10px 6px rgba(0,40,90,.35));position:relative}
-.imn svg{display:block}.imn.lk .imbl{filter:grayscale(.3) drop-shadow(0 6px 4px rgba(0,40,90,.25));opacity:.9}
+.imn svg,.imi svg{display:block}.lk .imbl{filter:grayscale(.3) drop-shadow(0 6px 4px rgba(0,40,90,.25));opacity:.9}
 @keyframes imbob{50%{transform:translateY(-5px)}}
 .imnum{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:#fff;color:#333;border-radius:10px;font-size:11px;min-width:20px;text-align:center;padding:0 5px;box-shadow:0 2px 0 #0003}
-.imn.now .imnum{background:#FFD23F}.imn.now .imbl{animation:imbob 1.6s ease-in-out infinite}
-.imn:active .imbl{transform:scale(.94)}
+.imn.now .imnum{background:#FFD23F}.imn.now .imbl{animation-duration:1.6s}.imn:active .imbl,.imi:active .imbl{transform:scale(.94)}
+.imdc{position:absolute;right:-6px;top:6px;font-size:22px;animation:imbob 4s ease-in-out infinite;animation-delay:var(--dl)}
+.imlab{position:relative;z-index:3;margin:2px auto 0;width:max-content;max-width:132px;transform:translateX(-18px);background:#fff;border-radius:12px;padding:3px 10px 5px;text-align:center;box-shadow:0 3px 0 #0003}
+.imlab b{display:block;font-size:14px;line-height:1.15}.imlab small{display:block;font-size:11px;color:#667}.imlb{display:block;height:5px;border-radius:3px;background:#E6E9F4;margin-top:3px;overflow:hidden}.imlb i{display:block;height:100%;background:linear-gradient(90deg,#4CD964,#FFD23F)}
+.imi{width:96px;margin-left:0}.imi .imlab{left:0}
 .imstar{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:10px;white-space:nowrap;filter:drop-shadow(0 1px 1px #0005)}
 .imarr{position:absolute;left:50%;top:-40px;transform:translateX(-50%);font-size:18px;animation:imarr 1s ease-in-out infinite}
 @keyframes imarr{50%{transform:translate(-50%,6px)}}
 .imst{position:absolute;width:18px;height:10px;background:#E9F6FF;opacity:.75;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:imst 2s ease-in-out infinite;animation-delay:var(--dl)}
-.imst.d{background:#FFD23F;opacity:1}
-@keyframes imst{50%{transform:translateY(-2px);opacity:.5}}
+.imst.d{background:#FFD23F;opacity:1}@keyframes imst{50%{transform:translateY(-2px);opacity:.5}}
 .imdec{position:absolute;font-size:24px;animation:imbob 4s ease-in-out infinite;animation-delay:var(--dl);filter:drop-shadow(0 4px 3px #0003);pointer-events:none}
 .imcl{position:absolute;left:-60px;opacity:.55;animation:imcl var(--sp) linear infinite;animation-delay:var(--dl);pointer-events:none}
 @keyframes imcl{to{transform:translateX(480px)}}
@@ -528,8 +532,9 @@ h1,h2,h3,h4{font-weight:700}
 .imav.hop{animation:imhop .5s ease-out}.imavi{width:46px;height:46px;animation:imbob 1.6s ease-in-out infinite}.imavi svg{width:100%;height:100%;display:block}
 .imav i{display:block;width:26px;height:8px;margin:-4px auto 0;border-radius:50%;background:rgba(0,0,0,.28)}
 @keyframes imhop{40%{transform:translateY(-26px) scale(1.08)}}
-.imsh{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:22px 22px 0 0;padding:12px 14px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s}
-.imsh.on{transform:none}.imsc2{display:flex;align-items:center;gap:10px}.imsc2 div{flex:1}.imsc2 b{display:block;font-size:16px}.imsc2 small{color:#667;font-size:13px}.ime{font-size:34px}
+.imsh{display:none;flex:none;position:relative;z-index:30;background:#fff;border-radius:22px 22px 0 0;padding:12px 14px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.imsh.on{display:block;animation:imsl .25s ease-out}@keyframes imsl{from{transform:translateY(40px);opacity:0}}
+.imsc2{display:flex;align-items:center;gap:10px}.imsc2 div{flex:1}.imsc2 b{display:block;font-size:16px}.imsc2 small{color:#667;font-size:13px}.ime{font-size:34px}
 .imc{border:0;background:#EEF0F7;border-radius:50%;width:28px;height:28px}
 .imbar{height:10px;border-radius:6px;background:#E6E9F4;margin:8px 0 3px;overflow:hidden}.imbar i{display:block;height:100%;background:linear-gradient(90deg,#4CD964,#FFD23F)}.imp{display:block;margin-bottom:8px;color:#667}
 .slot{display:inline-block;min-width:1.25em;padding:0 .12em;border-radius:16px;background:var(--soft);color:var(--mut);border:4px dashed #D5D9EA;line-height:1.1;text-align:center}
@@ -3764,8 +3769,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.58';
+const VERSION='2.59';
 const VERSIONS=[
+ ['2.59','28/11/2026 18:40','Mode immersif : archipel de tous les jeux, zoom dans un jeu pour voir ses mondes, panneau du bas qui ne cache plus la carte'],
  ['2.58','28/11/2026 18:10','Bêta (compte Test) : mode immersif, carte isométrique des mondes avec personnage, étoiles, mondes verrouillés et animations'],
  ['2.57','28/11/2026 17:30','Doubles et moitiés : la question passe sur deux lignes, elle ne déborde plus de l’écran'],
  ['2.56','28/11/2026 17:10','Un enfant peut être placé à un monde depuis l’admin : l’appareil applique la consigne lui-même (avant, il écrasait la modification)'],
@@ -4786,57 +4792,79 @@ const Offre={after:null,
   }
 };
 
-// ---------- Mode immersif (bêta, compte Test) : carte isométrique des mondes ----------
-const Imm={k:'math',sel:0,
+// ---------- Mode immersif (bêta, compte Test) : archipel des jeux + carte isométrique des mondes ----------
+const Imm={k:null,sel:0,last:null,
   BIO:[['#7ED957','🌴'],['#F6D55C','🌵'],['#6EC6FF','🧊'],['#C792EA','🍄'],['#FF8FAB','🌸'],['#FFB347','🔥']],
   sh(h,f){const n=parseInt(h.slice(1),16),c=x=>Math.max(0,Math.min(255,Math.round(x*f)));return `rgb(${c(n>>16)},${c((n>>8)&255)},${c(n&255)})`;},
-  L(){return this.k==='fr'?FR_LEVELS:MATH_LEVELS;},
-  pos(){const N=this.L().length,P=[];let gx=0,gy=0;P.push([0,0]);
+  isl(){return [{id:'math',e:'🔢',n:'Maths',c:'#2F9BFF',t:'lv'},{id:'fr',e:'📖',n:'Lecture',c:'#FF6FAE',t:'lv'},{id:'def',e:'🎯',n:'Défis',c:'#F59E0B',t:'def'}]
+    .concat(Object.keys(THEMES).map(k=>({id:k,e:THEMES[k].e,n:THEMES[k].n,c:THEMES[k].c||'#7C5CFF',t:'lv'})),[{id:'amis',e:'👫',n:'Entre amis',c:'#10B981',t:'amis'}]);},
+  L(k){k=k||this.k;return k==='fr'?FR_LEVELS:k==='math'?MATH_LEVELS:(THEMES[k]&&THEMES[k].levels)||[];},
+  hubPos(i){return {x:i%2?262:98,y:80+i*104};},
+  open(){let el=document.getElementById('imm');if(!el){el=document.createElement('div');el.id='imm';document.body.appendChild(el);}this.k=null;this.sel=0;this.hub();},
+  close(){const el=document.getElementById('imm');if(el)el.remove();},
+  clouds(H){return [0,1,2,3,4,5].map(i=>`<span class="imcl" style="top:${40+i*(H/6.5)}px;--sp:${40+i*9}s;--dl:-${i*11}s;font-size:${30+i%3*12}px">☁️</span>`).join('');},
+  top(title,back){return `<div class="imtop"><button class="imx" data-act="${back?'immb':'immx'}">${back?'‹':'✕'}</button><b>${title} <em>BÊTA</em></b>${back?'<button class="imx" data-act="immx">✕</button>':''}</div>`;},
+  blk(c,t,w,h2){const k=w/64;return `<polygon points="4,20 32,34 32,${34+t} 4,${20+t}" fill="${this.sh(c,.78)}"/><polygon points="60,20 32,34 32,${34+t} 60,${20+t}" fill="${this.sh(c,.6)}"/><polygon points="32,6 60,20 32,34 4,20" fill="${c}"/><polygon points="32,6 60,20 32,34 4,20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;},
+  // ----- vue 1 : l'archipel -----
+  hub(anim){
+    const el=document.getElementById('imm');if(!el)return;const I=this.isl(),H=80+I.length*104+90;let st='',nd='';
+    I.forEach((o,i)=>{const p=this.hubPos(i);
+      if(i<I.length-1){const q=this.hubPos(i+1);for(let s=1;s<=3;s++){const f=s/4;st+=`<i class="imst" style="left:${p.x+(q.x-p.x)*f-9}px;top:${p.y+(q.y-p.y)*f+12}px;--dl:${(i+s)*.2}s"></i>`;}}
+      let sub='',lk=false,bar=0;
+      if(o.t==='lv'){const n=Limite.n(o.id),c=Limite.cur(o.id);sub=`Monde ${c}/${n}`;bar=Math.round((c-1)/Math.max(1,n-1)*100);try{if(THEMES[o.id]&&!thUnlocked(o.id))lk=true;}catch(e){}}
+      else if(o.t==='def')sub='3 défis';else sub='À deux';
+      const col=lk?'#B8BFCC':o.c;
+      nd+=`<div class="imi ${lk?'lk':''}" data-act="immi" data-arg="${o.id}" style="left:${p.x-48}px;top:${p.y-32}px;--dl:${(i%4)*.5}s;z-index:${10+i}">
+        <div class="imbl"><svg viewBox="0 0 64 70" width="96" height="105">${this.blk(col,20)}<text x="32" y="27" text-anchor="middle" font-size="20">${lk?'🔒':o.e}</text></svg>
+        <span class="imdc">${this.BIO[i%6][1]}</span></div>
+        <div class="imlab"><b>${esc(o.n)}</b><small>${sub}</small>${o.t==='lv'?`<span class="imlb"><i style="width:${bar}%"></i></span>`:''}</div></div>`;});
+    const av=this.hubPos(this.last!=null?Math.max(0,I.findIndex(x=>x.id===this.last)):0);
+    el.innerHTML=this.top('🗺️ Carte du monde',false)+`<div class="imsc" id="imsc"><div class="imw ${anim?'imback':''}" id="imw" style="height:${H}px;${anim&&this.org?`transform-origin:${this.org}`:''}">${this.clouds(H)}${st}${nd}<div class="imav" style="left:${av.x-23}px;top:${av.y-66}px"><div class="imavi">${avatarSVG(S.avatar)}</div><i></i></div></div></div><div class="imsh" id="imsh"></div>`;},
+  enter(id){const I=this.isl(),i=I.findIndex(x=>x.id===id),o=I[i];if(!o)return;this.last=id;
+    if(o.t==='amis'){this.close();return ACT.amis('',null);}
+    if(o.t==='def')return this.defis();
+    const p=this.hubPos(i),w=document.getElementById('imw');this.org=p.x+'px '+p.y+'px';
+    if(w){w.style.transformOrigin=this.org;w.classList.add('zin');}
+    try{SFX&&SFX.play&&SFX.play('tap');}catch(e){}
+    setTimeout(()=>{this.k=id;this.sel=0;this.map(true);},480);},
+  defis(){const s=document.getElementById('imsh');if(!s)return;s.className='imsh on';
+    s.innerHTML=`<div class="imsc2"><span class="ime">🎯</span><div><b>Défis</b><small>Choisis ton défi</small></div><button class="imc" data-act="immc">✕</button></div>
+      <button class="btn p block" data-act="immd" data-arg="startsprint">⚡ Défi éclair</button><button class="btn p block" data-act="immd" data-arg="startoubli" style="margin-top:6px">🎯 Défi des oublis</button><button class="btn p block" data-act="immd" data-arg="startdoubles" style="margin-top:6px">🪞 Doubles et moitiés</button>`;},
+  // ----- vue 2 : les mondes d'un jeu -----
+  pos(){const N=Limite.n(this.k),P=[];let gx=0,gy=0;P.push([0,0]);
     for(let i=1;i<N;i++){const dx=Math.floor((i-1)/2)%2===0;for(let s=0;s<3;s++){if(dx)gx++;else gy++;if(s<2)P.push([gx,gy,1]);}P.push([gx,gy]);}
     return P.map(([a,b,st])=>({x:(a-b)*28,y:-(a+b)*14,st:!!st}));},
-  open(){let el=document.getElementById('imm');if(!el){el=document.createElement('div');el.id='imm';document.body.appendChild(el);}this.sel=0;this.draw(true);},
-  close(){const el=document.getElementById('imm');if(el)el.remove();},
+  geo(){const P=this.pos(),W=360,pad=70,ys=P.map(p=>p.y),xs=P.map(p=>p.x),ox=W/2-(Math.min(...xs)+Math.max(...xs))/2,oy=pad-Math.min(...ys)+20;
+    return {P,H:Math.max(...ys)-Math.min(...ys)+pad*2+100,pt:p=>({x:p.x+ox,y:p.y+oy})};},
+  at(n){const g=this.geo();let w=0;for(let i=0;i<g.P.length;i++){if(g.P[i].st)continue;w++;if(w===n)return g.pt(g.P[i]);}return g.pt(g.P[0]);},
   info(n){const k=this.k,cur=Limite.cur(k),m=(()=>{try{return levelMastery(k,n);}catch(e){return 0;}})();
-    const done=n<cur||m>=.75,open=n<=Limite.max(k);return {n,cur,m,done,open,isCur:n===cur,stars:m>=.95?3:m>=.75?2:m>=.4?1:0};},
-  draw(first){
-    const el=document.getElementById('imm');if(!el)return;const L=this.L(),N=L.length,P=this.pos(),W=360,pad=70;
-    const idx=[];for(let i=0;i<P.length;i++)if(!P[i].st)idx.push(i);
-    const minY=Math.min(...P.map(p=>p.y)),maxY=Math.max(...P.map(p=>p.y)),minX=Math.min(...P.map(p=>p.x)),maxX=Math.max(...P.map(p=>p.x));
-    const ox=W/2-(minX+maxX)/2,oy=pad-minY+20,H=maxY-minY+pad*2+120;
-    const pt=p=>({x:p.x+ox,y:p.y+oy});
-    const cur=Limite.cur(this.k);let h='',dec='',path='',nodes=[],curPt=null;
-    for(let i=0;i<P.length;i++){const p=pt(P[i]);
-      if(P[i].st){const lv=Math.ceil((i+1)/3),done=lv<cur;path+=`<i class="imst ${done?'d':''}" style="left:${p.x-9}px;top:${p.y-5}px;--dl:${(i%7)*.15}s"></i>`;}}
-    let w=0;
-    for(let i=0;i<P.length;i++){if(P[i].st)continue;w++;const p=pt(P[i]),inf=this.info(w),b=this.BIO[Math.floor((w-1)/5)%this.BIO.length],c=inf.open?b[0]:'#B8BFCC',t=inf.done?22:inf.open?16:8;
-      if(inf.isCur)curPt=p;
-      nodes.push(`<div class="imn ${inf.isCur?'now':''} ${inf.open?'':'lk'} ${inf.done?'dn':''}" data-act="immn" data-arg="${w}" style="left:${p.x-32}px;top:${p.y-20}px;--dl:${(w%5)*.4}s;z-index:${1000-Math.round(p.y)}">
+    const done=n<cur||m>=.75;return {n,cur,m,done,open:n<=Limite.max(k),isCur:n===cur,stars:m>=.95?3:m>=.75?2:m>=.4?1:0};},
+  map(zoom){
+    const el=document.getElementById('imm');if(!el)return;const k=this.k,L=this.L(),g=this.geo(),cur=Limite.cur(k),o=this.isl().find(x=>x.id===k)||{n:'',c:'#7ED957'};
+    let nodes=[],dec='',path='',w=0;
+    for(let i=0;i<g.P.length;i++){const p=g.pt(g.P[i]);if(g.P[i].st)path+=`<i class="imst ${Math.ceil((i+1)/3)<cur?'d':''}" style="left:${p.x-9}px;top:${p.y-5}px;--dl:${(i%7)*.15}s"></i>`;}
+    for(let i=0;i<g.P.length;i++){if(g.P[i].st)continue;w++;const p=g.pt(g.P[i]),inf=this.info(w),b=this.BIO[Math.floor((w-1)/5)%6],base=(k==='math'||k==='fr')?b[0]:o.c,c=inf.open?base:'#B8BFCC',t=inf.done?22:inf.open?16:8;
+      nodes.push(`<div class="imn ${inf.isCur?'now':''} ${inf.open?'':'lk'}" data-act="immn" data-arg="${w}" style="left:${p.x-32}px;top:${p.y-20}px;--dl:${(w%5)*.4}s;z-index:${1000-Math.round(p.y)}">
         ${inf.stars?`<span class="imstar">${'⭐'.repeat(inf.stars)}</span>`:''}${inf.isCur?'<span class="imarr">⬇️</span>':''}
-        <div class="imbl"><svg viewBox="0 0 64 ${44+t}" width="64" height="${44+t}"><polygon points="4,20 32,34 32,${34+t} 4,${20+t}" fill="${this.sh(c,.78)}"/><polygon points="60,20 32,34 32,${34+t} 60,${20+t}" fill="${this.sh(c,.6)}"/><polygon points="32,6 60,20 32,34 4,20" fill="${c}"/><polygon points="32,6 60,20 32,34 4,20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
-          <text x="32" y="26" text-anchor="middle" font-size="19">${inf.open?esc(L[w-1].e||'⭐'):'🔒'}</text></svg><b class="imnum">${w}</b></div></div>`);
-      if(w%2===0||w===3){const s=(w*37)%50,side=w%4<2?-1:1,dx=side*(110+s%40),dy=(w*13)%50-25,dxp=Math.max(10,Math.min(W-30,p.x+dx));dec+=`<span class="imdec" style="left:${dxp}px;top:${p.y+dy}px;--dl:${(w%6)*.5}s">${b[1]}</span>`;}}
-    const clouds=[0,1,2,3,4,5].map(i=>`<span class="imcl" style="top:${60+i*(H/6.5)}px;--sp:${40+i*9}s;--dl:-${i*11}s;font-size:${30+i%3*12}px">☁️</span>`).join('');
-    const av=curPt||pt(P[0]);const sel=this.sel?this.pos2(this.sel,P,pt):av;
-    const tabs=`<div class="imtabs"><button class="${this.k==='math'?'on':''}" data-act="immk" data-arg="math">🔢 Maths</button><button class="${this.k==='fr'?'on':''}" data-act="immk" data-arg="fr">📖 Lecture</button></div>`;
-    const scrollY=first?Math.max(0,av.y-300):(document.getElementById('imsc')||{}).scrollTop||0;
-    el.innerHTML=`<div class="imtop"><button class="imx" data-act="immx">✕</button><b>🗺️ Carte des mondes <em>BÊTA</em></b>${tabs}</div>
-      <div class="imsc" id="imsc"><div class="imw" style="height:${H}px">${clouds}${path}${dec}${nodes.reverse().join('')}<div class="imav" id="imav" style="left:${sel.x-23}px;top:${sel.y-58}px"><div class="imavi">${avatarSVG(S.avatar)}</div><i></i></div></div></div><div class="imsh" id="imsh"></div>`;
-    const sc=document.getElementById('imsc');sc.scrollTop=scrollY;
-    if(first)setTimeout(()=>{try{sc.scrollTo({top:Math.max(0,av.y-300),behavior:'smooth'});}catch(e){}},60);
+        <div class="imbl"><svg viewBox="0 0 64 ${44+t}" width="64" height="${44+t}">${this.blk(c,t)}<text x="32" y="26" text-anchor="middle" font-size="19">${inf.open?esc((L[w-1]&&L[w-1].e)||'⭐'):'🔒'}</text></svg><b class="imnum">${w}</b></div></div>`);
+      if(w%2===0||w===3){const s=(w*37)%50,side=w%4<2?-1:1,dxp=Math.max(10,Math.min(330,p.x+side*(110+s%40)));dec+=`<span class="imdec" style="left:${dxp}px;top:${p.y+(w*13)%50-25}px;--dl:${(w%6)*.5}s">${b[1]}</span>`;}}
+    const av=this.sel?this.at(this.sel):this.at(cur);
+    el.innerHTML=this.top(`${o.e||''} ${esc(o.n)}`,true)+`<div class="imsc" id="imsc"><div class="imw ${zoom?'imenter':''}" style="height:${g.H}px">${this.clouds(g.H)}${path}${dec}${nodes.reverse().join('')}<div class="imav" id="imav" style="left:${av.x-23}px;top:${av.y-58}px"><div class="imavi">${avatarSVG(S.avatar)}</div><i></i></div></div></div><div class="imsh" id="imsh"></div>`;
+    const sc=document.getElementById('imsc'),a=this.at(cur);sc.scrollTop=Math.max(0,a.y-260);
     if(this.sel)this.sheet(this.sel);},
-  pos2(n,P,pt){let w=0;for(let i=0;i<P.length;i++){if(P[i].st)continue;w++;if(w===n)return pt(P[i]);}return pt(P[0]);},
-  pick(n){this.sel=n;const P=this.pos(),W=360,minY=Math.min(...P.map(p=>p.y)),maxY=Math.max(...P.map(p=>p.y)),minX=Math.min(...P.map(p=>p.x)),maxX=Math.max(...P.map(p=>p.x)),ox=W/2-(minX+maxX)/2,oy=70-minY+20;
-    const q=this.pos2(n,P,p=>({x:p.x+ox,y:p.y+oy})),a=document.getElementById('imav');
+  back(){if(!this.k)return this.close();const w=document.querySelector('#imm .imw');if(w)w.classList.add('zout');setTimeout(()=>{this.k=null;this.sel=0;this.hub(true);},300);},
+  pick(n){this.sel=n;const q=this.at(n),a=document.getElementById('imav');
     if(a){a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');a.style.left=(q.x-23)+'px';a.style.top=(q.y-58)+'px';}
     try{SFX&&SFX.play&&SFX.play('tap');}catch(e){}
-    setTimeout(()=>this.sheet(n),520);},
-  sheet(n){const s=document.getElementById('imsh');if(!s)return;const inf=this.info(n),x=this.L()[n-1],pc=Math.round(inf.m*100);
+    setTimeout(()=>{this.sheet(n);const sc=document.getElementById('imsc');if(sc)sc.scrollTo({top:Math.max(0,q.y-sc.clientHeight/2),behavior:'smooth'});},480);},
+  sheet(n){const s=document.getElementById('imsh');if(!s)return;const inf=this.info(n),x=this.L()[n-1]||{},pc=Math.round(inf.m*100);
     s.className='imsh on';
-    s.innerHTML=`<div class="imsc2"><span class="ime">${inf.open?esc(x.e||'⭐'):'🔒'}</span><div><b>Monde ${n}</b><small>${esc(x.n)}</small></div><button class="imc" data-act="immc">✕</button></div>
+    s.innerHTML=`<div class="imsc2"><span class="ime">${inf.open?esc(x.e||'⭐'):'🔒'}</span><div><b>Monde ${n}</b><small>${esc(x.n||'')}</small></div><button class="imc" data-act="immc">✕</button></div>
       <div class="imbar"><i style="width:${pc}%"></i></div><small class="imp">${inf.open?`${pc} % maîtrisé ${'⭐'.repeat(inf.stars)}`:'Monde pas encore débloqué'}</small>
       <button class="btn ${inf.open?'g':'o'} block" data-act="immgo" data-arg="${n}">${inf.open?'Jouer ce monde 🎮':'Jouer quand même (admin)'}</button>`;},
-  go(n){const k=this.k;this.close();ACT.adminlv((k==='fr'?'fr':'mtrain')+'|'+n);}};
-Object.assign(ACT,{immersif(){Imm.open();},immx(){Imm.close();},immk(a){Imm.k=a;Imm.sel=0;Imm.draw(true);},immn(a){Imm.pick(+a);},immc(){Imm.sel=0;const s=document.getElementById('imsh');if(s){s.className='imsh';s.innerHTML='';}},immgo(a){Imm.go(+a);}});
+  go(n){const k=this.k;this.close();if(k==='math')ACT.adminlv('mtrain|'+n);else if(k==='fr')ACT.adminlv('fr|'+n);else ACT.adminmonde(k+'|'+n);}};
+Object.assign(ACT,{immersif(){Imm.open();},immx(){Imm.close();},immb(){Imm.back();},immi(a){Imm.enter(a);},immn(a){Imm.pick(+a);},
+  immc(){Imm.sel=0;const s=document.getElementById('imsh');if(s){s.className='imsh';s.innerHTML='';}},immgo(a){Imm.go(+a);},immd(a){Imm.close();ACT[a]('',{classList:{contains:()=>false}});}});
 
 // ---------- Accueil des parents (première connexion) ----------
 const Onb={i:0,d:{},
