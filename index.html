@@ -2966,6 +2966,9 @@ const Confetti={cv:null,cx:null,p:[],on:false,
 function mq(mood,o,cd){try{if(S.settings.mascotte===false||!window.Mascotte)return;if(cd&&Mascotte.cooldown(cd))return;Mascotte.show(mood,o);}catch(e){}}
 (function(){const b=Confetti.burst;Confetti.burst=function(n){const r=b.apply(this,arguments);try{if((n||0)>=90&&window.Mascotte&&!Mascotte.busy)mq('fete',{confetti:false});}catch(e){}return r;};})();
 function floatText(txt,el){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='float';d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-6)+'px';$('#fx').appendChild(d);setTimeout(()=>d.remove(),950);}
+(function(){let lastHome=0,hid=Date.now();
+  window.mqHome=function(){try{if(Date.now()-lastHome<600000)return;lastHome=Date.now();setTimeout(()=>{if(SCR==='home'&&!document.hidden)mq('coucou',{text:'Salut '+(S.name||'Champion')+' !'});},900);}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return;}if(Date.now()-hid>1800000&&SCR==='home'){lastHome=0;mqHome();}});})();
 function praise(txt,cls){const p=$('#praise');if(!p)return;p.textContent=txt;p.className='praise '+(cls||'good');void p.offsetWidth;p.classList.add('show');}
 function restart(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 let toastT;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400);}
@@ -3198,6 +3201,7 @@ function endGame(){
   S.stats.bestCombo=Math.max(S.stats.bestCombo,G.bestCombo);S.xp+=G.xp;S.coins+=G.coins;G.sess=sess;
   TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else thLock=lv+1;thCal=!!p.calib;}}const thT=THEMES[G.sub];
   save();
+  if(G.mode!=='sprint'&&G.stars>=2){const st3=G.stars>=3;setTimeout(()=>{try{if(window.Mascotte&&!Mascotte.busy)mq('danse',{text:st3?'3 étoiles !':'Bien joué !'});}catch(e){}},1300);}
   const after=levelInfo(S.xp).level,badges=checkBadges(sess),gifts=checkGifts(),cofs=[];
   if(G.mode!=='sprint')cofs.push(Coffre.apresPartie(sess));
   if(after>before)cofs.push(Coffre.gagne(Math.floor(after/5)>Math.floor(before/5)?'epique':'or','niveau'));
@@ -3671,7 +3675,7 @@ function renderAmis(){
     ${L.length?Amis.listeCartes(L)+(L.length<3?`<button class="am-ajout" data-act="amisajout">＋ Ajouter un copain</button>`:''):Amis.vide()}</div>`;
 }
 
-function renderHome(){Dem.sync();try{Amis.maj();}catch(e){}
+function renderHome(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
   const sprintLocked=!t.math,frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,reached=S.gifts.filter(g=>g.reached&&!g.given),nb=Object.keys(S.badges).length,ready=chestAvailable();
   return `<div class="home"><div class="hcol"><div class="top"><button class="me" data-act="shop"><span class="avm">${avatarSVG(S.avatar)}</span><span class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="xpt">${li.into} / ${li.need} XP</span>${Acct.user&&Acct.list&&Acct.list.length>1&&Dev.partage()?'<span class="chgk" data-act="who" role="button" tabindex="0" aria-label="Changer d’enfant">🔄 Changer d’enfant</span>':''}</span></button><div class="pills">${Acct.user||Acct.restoring?'':'<button class="loginbtn" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}<button class="pill sndbtn" data-act="sndpanel" aria-label="Réglage du son" style="border:0;cursor:pointer;font-size:18px;padding:3px 12px">${sndIcon()}</button><span class="pill">🪙 ${fmtP(S.coins)}</span><span class="pill">🔥 ${curStreak()}</span></div></div>
@@ -3769,8 +3773,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.60';
+const VERSION='2.61';
 const VERSIONS=[
+ ['2.61','28/11/2026 20:15','La chouette dit coucou à l’accueil, danse après une belle partie (2 ou 3 étoiles) et son bec bouge quand la voix parle.'],
  ['2.60','28/11/2026 19:10','Classe de l’enfant : demandée une fois à l’enfant au prochain lancement, modifiable ensuite par les parents (Espace parents › Compte)'],
  ['2.59','28/11/2026 18:40','Mode immersif : archipel de tous les jeux, zoom dans un jeu pour voir ses mondes, panneau du bas qui ne cache plus la carte'],
  ['2.58','28/11/2026 18:10','Bêta (compte Test) : mode immersif, carte isométrique des mondes avec personnage, étoiles, mondes verrouillés et animations'],

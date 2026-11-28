@@ -5,7 +5,7 @@
  *    Mascotte.show('fete',  {text:'Niveau gagné !', confetti:false}) // gros événement (confetti:false = ne pas lancer de confettis)
  *    Mascotte.show('encourage', {text:'Presque !'}) // erreur : encouragement, jamais punitif
  *    Mascotte.talk(1800)                           // le bec bouge pendant que la voix parle
- *  Humeurs : bravo | serie | fete | encourage | coucou
+ *  Humeurs : bravo | serie | fete | encourage | coucou | danse
  */
 (function (global) {
   'use strict';
@@ -119,6 +119,13 @@
       burst(120); setTimeout(function () { burst(80); }, 600);
       return 2300;
     },
+    danse: function () {
+      an(q('owl'), [T('translateY(0) rotate(0)'), T('translateY(-34px) rotate(-12deg)'), T('translateY(0) rotate(0)'), T('translateY(-34px) rotate(12deg)'), T('translateY(0) rotate(0)'), T('translateY(-34px) rotate(-12deg)'), T('translateY(0) rotate(0)'), T('translateY(-34px) rotate(12deg)'), T('translateY(0) rotate(0)')], { duration: 2000, easing: 'ease-in-out' });
+      an(q('wingL'), [T('rotate(0)'), T('rotate(-45deg)'), T('rotate(0)')], { duration: 500, iterations: 4 }); an(q('wingR'), [T('rotate(0)'), T('rotate(45deg)'), T('rotate(0)')], { duration: 500, iterations: 4, delay: 250 });
+      an(q('earL'), [T('rotate(0)'), T('rotate(-10deg)'), T('rotate(0)')], { duration: 250, iterations: 8 }); an(q('earR'), [T('rotate(0)'), T('rotate(10deg)'), T('rotate(0)')], { duration: 250, iterations: 8 });
+      shadow(.7, 500, 4); starPop(1.4, 1000);
+      return 2100;
+    },
     encourage: function () {
       an(q('owl'), [T('rotate(0)'), T('rotate(-9deg) translateY(3px)'), T('rotate(6deg)'), T('rotate(0)')], { duration: 1300, easing: 'ease-in-out' });
       wings(14, -14, { duration: 1300 });
@@ -169,6 +176,8 @@
     },
     /** Bec qui bouge pendant que la voix parle (ms). */
     talk: function (ms) { if (!el || reduce) return; var n = Math.max(2, Math.round((ms || 1500) / 220)); an(q('beak'), [T('scaleY(1)'), T('scaleY(1.35)'), T('scaleY(1)')], { duration: 220, iterations: n }); },
+    /** Bec qui s'arrête (fin de la voix). */
+    shut: function () { if (!el) return; try { q('beak').getAnimations().forEach(function (a) { a.cancel(); }); } catch (e) {} },
     /** Évite le spam : true si la dernière réaction date de moins de `ms`. */
     get busy() { return Date.now() < busyUntil; },
     cooldown: function (ms) { return Date.now() - lastAt < ms; },
@@ -176,4 +185,22 @@
     svg: function () { return SVG; }
   };
   global.Mascotte = api;
+
+  // Le bec suit la voix : dès qu'une phrase est lue pendant que la chouette est à l'écran, il bouge jusqu'à la fin.
+  try {
+    var ss = global.speechSynthesis;
+    if (ss && !reduce && ss.speak && !ss.__mq) {
+      var sp = ss.speak.bind(ss); ss.__mq = 1;
+      ss.speak = function (u) {
+        try {
+          if (u && u.addEventListener && el && Date.now() < busyUntil + 600) {
+            u.addEventListener('start', function () { if (!el || !fig) return; an(q('beak'), [T('scaleY(1)'), T('scaleY(1.4)'), T('scaleY(.9)'), T('scaleY(1)')], { duration: 260, iterations: Infinity }); busyUntil = Math.max(busyUntil, Date.now() + 1800); });
+            var stop = function () { api.shut(); };
+            u.addEventListener('end', stop); u.addEventListener('error', stop);
+          }
+        } catch (e) {}
+        return sp(u);
+      };
+    }
+  } catch (e) {}
 })(window);
