@@ -1126,15 +1126,22 @@ const MATH_LEVELS=[
 function mSample(arr,n,seed){const r=rng(seed);return rShuf(r,arr).slice(0,n);}
 const _mf={};
 const mathFacts=l=>_mf[l]||(_mf[l]=MATH_LEVELS[l-1].gen());
+const dhFacts=lv=>{const r=[],t=lv<8?0:lv<20?1:2,dm=t===0?10:t===1?30:60,hm=t===0?20:t===1?60:200;
+  for(let a=1;a<=dm;a++)r.push({key:'D'+a,a,op:'D',b:2,ans:2*a});
+  for(let a=2;a<=hm;a+=2)r.push({key:'H'+a,a,op:'H',b:2,ans:a/2});
+  if(t>=1)[50,100].forEach(a=>{if(!r.some(f=>f.key==='D'+a))r.push({key:'D'+a,a,op:'D',b:2,ans:2*a});});
+  return r;};
 const OPS={'+':'+','-':'−','x':'×','/':'÷'},OPW={'+':'plus','-':'moins','x':'fois','/':'divisé par'};
-const fQ=(f,slot)=>f.op==='c'?`${f.a} + ${slot} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${slot}`;
-const fFull=f=>f.op==='c'?`${f.a} + ${f.ans} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${f.ans}`;
-const fSay=f=>f.op==='c'?`${f.a} plus combien égale 10 ?`:`${f.a} ${OPW[f.op]} ${f.b} ?`;
-const fSayFull=f=>f.op==='c'?`${f.a} plus ${f.ans} égale 10`:`${f.a} ${OPW[f.op]} ${f.b} égale ${f.ans}`;
-const fShort=f=>f.op==='c'?`${f.a}+?=10`:`${f.a}${OPS[f.op]}${f.b}`;
+const DH=f=>f.op==='D'||f.op==='H';
+const dhTxt=f=>f.op==='D'?`Le double de ${f.a}`:`La moitié de ${f.a}`;
+const fQ=(f,slot)=>DH(f)?`${dhTxt(f)} = ${slot}`:f.op==='c'?`${f.a} + ${slot} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${slot}`;
+const fFull=f=>DH(f)?`${dhTxt(f)} = ${f.ans}`:f.op==='c'?`${f.a} + ${f.ans} = 10`:`${f.a} ${OPS[f.op]} ${f.b} = ${f.ans}`;
+const fSay=f=>DH(f)?`${dhTxt(f).toLowerCase()} ?`:f.op==='c'?`${f.a} plus combien égale 10 ?`:`${f.a} ${OPW[f.op]} ${f.b} ?`;
+const fSayFull=f=>DH(f)?`${dhTxt(f).toLowerCase()} égale ${f.ans}`:f.op==='c'?`${f.a} plus ${f.ans} égale 10`:`${f.a} ${OPW[f.op]} ${f.b} égale ${f.ans}`;
+const fShort=f=>DH(f)?(f.op==='D'?`2×${f.a}`:`½ de ${f.a}`):f.op==='c'?`${f.a}+?=10`:`${f.a}${OPS[f.op]}${f.b}`;
 function mathChoices(f){
   const a=f.ans,set=new Set([a]);
-  const c=shuffle([a+1,a-1,a+2,a-2,a+10,a-10,f.op==='+'?Math.abs(f.a-f.b):a+3,f.op==='c'?f.a:a-3]);
+  const c=shuffle([a+1,a-1,a+2,a-2,a+10,a-10,f.op==='+'?Math.abs(f.a-f.b):a+3,f.op==='c'||DH(f)?f.a:a-3]);
   for(const v of c){if(set.size>=3)break;if(v>=0&&v!==a&&(a<20?Math.abs(v-a)<=3:true))set.add(v);}
   let k=1;while(set.size<3){set.add(a+k+2);k++;}
   return shuffle([...set]);
@@ -2978,10 +2985,10 @@ function startGame(sub,mode,opt){opt=opt||{};if(sub==='fr')frPreload();if(THEMES
   if(sub==='arabe'&&mode==='theme'){const AL=THEMES.arabe.levels[(S.settings.lv.arabe||1)-1];if(AL&&AL.lesson&&!(S.arLesson||{})[AL.lesson])return ArLesson.open(AL.lesson,()=>startGame(sub,mode));}
   stopGame();clearInterval(Amis.jT);const st=S.settings;S.objN=0;
   Sons.stop(.5);
-  G={oubli:!!opt.oubli,sub,mode,queue:[],idx:0,n:0,mainN:0,okFirst:0,combo:0,bestCombo:0,fast:0,times:[],xp:0,coins:0,wrong:0,score:0,t0:Date.now(),reviews:{},timers:[],cur:null,input:'',ended:false,defi:opt.defi||null,defiN:opt.n||0};
+  G={oubli:!!opt.oubli,doubles:!!opt.doubles,sub,mode,queue:[],idx:0,n:0,mainN:0,okFirst:0,combo:0,bestCombo:0,fast:0,times:[],xp:0,coins:0,wrong:0,score:0,t0:Date.now(),reviews:{},timers:[],cur:null,input:'',ended:false,defi:opt.defi||null,defiN:opt.n||0};
   try{G.equipe=mode==='sprint'?null:Amis.equipe(sub);}catch(e){G.equipe=null;}
   if(sub==='math'){
-    if(opt.oubli){const seen=new Map();for(let l=1;l<=st.mathLevel;l++)mathFacts(l).forEach(f=>{if(!seen.has(f.key))seen.set(f.key,f);});G.facts=[...seen.values()];}else G.facts=mathFacts(st.mathLevel);
+    if(opt.oubli){const seen=new Map();for(let l=1;l<=st.mathLevel;l++)mathFacts(l).forEach(f=>{if(!seen.has(f.key))seen.set(f.key,f);});G.facts=[...seen.values()];}else if(opt.doubles)G.facts=dhFacts(st.mathLevel);else G.facts=mathFacts(st.mathLevel);
     if(mode==='train')G.queue=buildQueue(G.facts.map(f=>({key:f.key,f})),G.defiN||st.nQ,k=>wOf(S.facts,k)).map(it=>({kind:'main',it}));
   }else{
     const lv=subLevel(sub),L=subLevels(sub)[lv-1];
@@ -3137,10 +3144,10 @@ function endGame(){
   const day=dayKey(),avgMs=G.times.length?Math.round(G.times.reduce((a,b)=>a+b,0)/G.times.length):0,dur=Math.round((Date.now()-G.t0)/1000);
   const before=levelInfo(S.xp).level;let sess;
   if(G.mode==='sprint'){
-    const lv=G.oubli?'oubli':S.settings.mathLevel,best=S.stats.sprintBest[lv]||0;G.prevBest=best;G.record=G.score>best;
+    const lv=G.oubli?'oubli':G.doubles?'doubles':S.settings.mathLevel,best=S.stats.sprintBest[lv]||0;G.prevBest=best;G.record=G.score>best;
     if(G.record){S.stats.sprintBest[lv]=G.score;G.coins+=cc(8);G.xp+=20;}
     if(G.oubli&&G.score>=15){S.days[day]=S.days[day]||{};S.days[day].defi=true;G.coins+=cc(15);}
-    sess={t:Date.now(),d:day,type:'sprint',oubli:!!G.oubli,lvl:G.oubli?0:lv,score:G.score,sec:S.settings.sprintSec,wrong:G.wrong,avgMs,xp:G.xp,coins:G.coins,dur:S.settings.sprintSec};
+    sess={t:Date.now(),d:day,type:'sprint',oubli:!!G.oubli,doubles:!!G.doubles,lvl:(G.oubli||G.doubles)?0:lv,score:G.score,sec:S.settings.sprintSec,wrong:G.wrong,avgMs,xp:G.xp,coins:G.coins,dur:S.settings.sprintSec};
   }else{
     const acc=G.mainN?G.okFirst/G.mainN:0;G.stars=acc>=.9?3:acc>=.7?2:1;
     G.xp+=20;G.coins+=cc([0,5,10,20][G.stars]);
@@ -3637,6 +3644,7 @@ function renderHome(){Dem.sync();try{Amis.maj();}catch(e){}
   <button class="play ${!t.math?'pulse':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span><span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span></span></button>
   ${Amis.tuile()}
   <button class="play ${sprintLocked?'locked':''}" style="--c:#14B8A6;--d:#0E8F81" data-act="startoubli"><span class="ico">🎯</span><span class="tx"><span class="t1">Défi des oublis</span><span class="t2">${today().defi?'✅ Fait aujourd’hui':'Les calculs qui te résistent · 15 bonnes réponses = bonus'}</span></span></button>
+  <button class="play ${sprintLocked?'locked':''}" style="--c:#F59E0B;--d:#B45309" data-act="startdoubles"><span class="ico">🪞</span><span class="tx"><span class="t1">Doubles et moitiés</span><span class="t2">Le double de 8, la moitié de 14… en 60 secondes</span></span></button>
   <button class="play ${sprintLocked?'locked':''}" style="--c:var(--o);--d:var(--od)" data-act="startsprint"><span class="ico">⚡</span><span class="tx"><span class="t1">Défi éclair</span><span class="t2">${sprintLocked?'Après ton entraînement de maths':best?`Record : ${best} calculs en ${st.sprintSec} s`:`Le plus de calculs en ${st.sprintSec} s !`}</span></span>${sprintLocked?'<span class="lock">🔒</span>':''}</button>
   ${frOnNow()?`<button class="play ${frLocked?'locked':''} ${!frLocked&&!t.fr?'pulse':''}" style="--c:var(--p);--d:var(--pd)" data-act="startfr"><span class="ico">📖</span><span class="tx"><span class="t1">Lecture</span><span class="t2">${frLocked?'Après ton entraînement de maths':`Monde ${st.frLevel} · ${fl.n}`}</span></span>${frLocked?'<span class="lock">🔒</span>':''}</button>`:''}
   </div><div class="hcol">${themesHTML()}
@@ -3722,8 +3730,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.54';
+const VERSION='2.55';
 const VERSIONS=[
+ ['2.55','28/11/2026 16:40','Nouveau défi « Doubles et moitiés » : 60 secondes, trois paliers de difficulté selon le monde'],
  ['2.54','28/11/2026 16:15','Choix libre des mondes et accès à tout : uniquement pour le profil « Test » (plus pour les comptes admin ni pour les autres enfants)'],
  ['2.53','28/11/2026 15:50','Accueil : « Changer d’enfant » déplacé sous le profil, à gauche, au lieu du coin droit'],
  ['2.52','28/11/2026 15:10','6 nouveaux mondes de maths pour CM1-CM2 : divisions, multiplications à 2 chiffres, additions et soustractions à 3 chiffres'],
@@ -4042,6 +4051,7 @@ const ACT={
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
   startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
   startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
+  startdoubles(a,el){if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{doubles:true});},
   startoubli(a,el){if(isTestU())return adminLvPick('moubli');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{oubli:true});},
   startfr(a,el){if(isTestU())return adminLvPick('fr');if(el.classList.contains('locked'))return lockedMsg();startGame('fr','train');},
   gofr(){startGame('fr','train');},
