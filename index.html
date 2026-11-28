@@ -3769,8 +3769,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.59';
+const VERSION='2.60';
 const VERSIONS=[
+ ['2.60','28/11/2026 19:10','Classe de l’enfant : demandée une fois à l’enfant au prochain lancement, modifiable ensuite par les parents (Espace parents › Compte)'],
  ['2.59','28/11/2026 18:40','Mode immersif : archipel de tous les jeux, zoom dans un jeu pour voir ses mondes, panneau du bas qui ne cache plus la carte'],
  ['2.58','28/11/2026 18:10','Bêta (compte Test) : mode immersif, carte isométrique des mondes avec personnage, étoiles, mondes verrouillés et animations'],
  ['2.57','28/11/2026 17:30','Doubles et moitiés : la question passe sur deux lignes, elle ne déborde plus de l’écran'],
@@ -4614,7 +4615,7 @@ function paneAccount0(){
   <section class="acard" id="famSec"><h3>👨‍👩‍👧 Espace famille</h3>${famCard()}</section>
   <section class="acard" id="amisSec"><h3>👫 Jouer entre amis</h3><p class="hint">Votre enfant joue en équipe avec un copain grâce à un code à 6 chiffres. Chacun voit le prénom et l’avatar de l’autre ; ils ne s’envoient que des encouragements tout faits (voix de synthèse), aucun message libre. Vous pouvez retirer un salon à tout moment.</p><div id="amisP"><p class="hint">Chargement…</p></div></section>${(setTimeout(()=>Amis.parents(),0),'')}
   <section class="acard"><h3>🧒 Profils enfants</h3><div class="seg" style="flex-wrap:wrap">${Acct.list.map(r=>`<button class="${r.id===Acct.pid?'on':''}" data-act="acctswitch" data-arg="${r.id}">${r.id===Acct.pid?'✅ ':''}${esc(r.id===Acct.pid?(S.name||r.nom):r.nom)}</button>`).join('')}</div>
-  <p class="hint" style="margin-top:10px">Profil actif : <b>${esc(S.name||'')}</b></p><div class="seg">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${(S.genre||'g')===c?'on':''}" data-act="setgenre" data-arg="${c}">${l}</button>`).join('')}</div>
+  <p class="hint" style="margin-top:10px">Profil actif : <b>${esc(S.name||'')}</b></p><p class="hint" style="margin:6px 0 4px">Classe : <b>${Classe.label()||'non renseignée'}</b></p><div class="seg" style="flex-wrap:wrap">${Classe.L.map(([c,l])=>`<button class="${S.classe===c?'on':''}" data-act="classepar" data-arg="${c}">${l}</button>`).join('')}</div><div class="seg">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${(S.genre||'g')===c?'on':''}" data-act="setgenre" data-arg="${c}">${l}</button>`).join('')}</div>
   <label class="fld" style="margin-top:10px">Ajouter un profil<input id="newprof" maxlength="20" placeholder="Prénom de l’enfant" autocomplete="off"></label><div class="seg" style="margin-top:6px">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${(Acct.newG||'g')===c?'on':''}" data-act="newgenre" data-arg="${c}">${l}</button>`).join('')}</div><button class="btn p sm" style="margin-top:8px" data-act="acctadd">➕ Ajouter</button></section>
   <section class="acard"><h3>📬 Rapports par e-mail</h3><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" id="rapOn" data-act="rapports" ${pi.rapports===false?'':'checked'} style="width:22px;height:22px;flex:none;margin-top:2px"><span>Recevoir les rapports de progression et les messages sur l’essai et l’abonnement.<br><span class="hint" style="display:block;margin-top:4px">Un message de temps en temps (jamais tous les jours) : félicitations, récap de la semaine, points à retravailler. Décochez pour tout arrêter.</span></span></label></section>
   <section class="acard"><h3>🔑 Mot de passe</h3><p class="hint">Facultatif : pour se connecter sans attendre un code par e-mail.</p><label class="fld"><input id="apw" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe (8 caractères min.)"></label><button class="btn p sm" style="margin-top:8px" data-act="acctsetpw" data-arg="apw">Enregistrer</button></section>
@@ -4680,6 +4681,7 @@ const Plan={info:null,
     try{const k='malino_src_sent_'+Acct.user.id;if(!localStorage.getItem(k))Acct.sb.rpc('maj_source',{p_source:localStorage.getItem('malino_src')||'direct'}).then(r=>{if(!r.error)localStorage.setItem(k,'1');});}catch(e){}
     Famille.afterRefresh();
     if(Onb.should()&&SCR!=='game')setTimeout(()=>{if(Onb.should())Onb.start();},500);
+    else setTimeout(()=>Classe.ask(),1800);
     try{const g=new URLSearchParams(location.search).get('go');if(g&&!Plan._go){Plan._go=1;setTimeout(()=>{if(SCR==='game'||Onb.should())return;if(g==='offre')ACT.parentPuis(()=>ACT.offre('mail'));else if(g==='inviter')ACT.parentPuis(()=>ACT.parrain());else if(g==='cadeaux'){adminTab='cadeaux';ACT.parent();}else if(g==='amis')Amis.depuisLien();else if(g==='progres'||g==='famille'||g==='jeux'||g==='reglages'){adminTab=g==='famille'?'compte':g;ACT.parent();}},1200);}}catch(e){}
     if(data.cadeaux>0&&!quiet)queueModal(`<div class="bigemoji sm">🎁</div><h2>Cadeau activé !</h2><p>Malino+ est débloqué jusqu’au <b>${fmtDate(data.plus_jusqua)}</b>.</p><button class="btn g block" data-act="mclose">Génial ! 🎉</button>`,()=>Confetti.burst(140));
     if(before!==this.kind()&&SCR!=='game')render();
@@ -4866,6 +4868,13 @@ const Imm={k:null,sel:0,last:null,
 Object.assign(ACT,{immersif(){Imm.open();},immx(){Imm.close();},immb(){Imm.back();},immi(a){Imm.enter(a);},immn(a){Imm.pick(+a);},
   immc(){Imm.sel=0;const s=document.getElementById('imsh');if(s){s.className='imsh';s.innerHTML='';}},immgo(a){Imm.go(+a);},immd(a){Imm.close();ACT[a]('',{classList:{contains:()=>false}});}});
 
+// ---------- Classe de l'enfant : demandée une fois à l'enfant, modifiable ensuite par les parents ----------
+const Classe={L:[['gs','Grande section'],['cp','CP'],['ce1','CE1'],['ce2','CE2'],['cm1','CM1'],['cm2','CM2'],['6e','6e']],
+  should(){return !!(Acct.user&&S&&S.name&&!S.classe&&!modalOpen&&!(typeof Onb!=='undefined'&&Onb.on)&&SCR==='home'&&!isTestU());},
+  ask(){if(!this.should())return;queueModal(`<div class="bigemoji sm">🎒</div><h2>Tu es en quelle classe ?</h2><p class="hint" style="margin:0 0 10px">Choisis bien : Malino adapte les jeux à ta classe. Seuls tes parents pourront le changer ensuite.</p><div class="ochips">${this.L.map(([c,l])=>`<button data-act="classeset" data-arg="${c}">${l}</button>`).join('')}</div>`);},
+  set(c){if(!this.L.some(x=>x[0]===c))return;S.classe=c;save();nextModal();toast('C’est noté ! 🎒');},
+  label(){const x=this.L.find(y=>y[0]===S.classe);return x?x[1]:'';}};
+Object.assign(ACT,{classeset(a){Classe.set(a);},classepar(a){if(!adminOk)return;Classe.set(a);keepScroll(render);}});
 // ---------- Accueil des parents (première connexion) ----------
 const Onb={i:0,d:{},
   PRIZES:[['🍦','Une glace'],['📚','Une histoire en plus'],['🎮','30 min de jeu'],['🎡','Une sortie au parc'],['🍕','Choisir le repas']],
@@ -4925,6 +4934,7 @@ const Onb={i:0,d:{},
       if(d.enfant){S.name=d.enfant;if(Acct.list.length&&Acct.pid){const r=Acct.list.find(x=>x.id===Acct.pid);if(r)r.nom=d.enfant;}}
       this.genre(d.genre);
       if(d.classe&&!S.sessions.length&&!S.xp){const L={gs:[1,1],cp:[1,3],ce1:[3,6],ce2:[16,13],cm1:[25,15],cm2:[28,17],'6e':[30,19]}[d.classe];S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);Limite.gagne('math',S.settings.mathLevel);Limite.gagne('fr',S.settings.frLevel);}
+      if(d.classe)S.classe=d.classe;
       S.welcomed=true;save();
     }
     if(this.i===0&&d.prenom){Offre.gp=Offre.gp||d.prenom;Offre.ip=Offre.ip||d.prenom;if(Acct.sb)Acct.sb.rpc('maj_parent',{p_prenom:d.prenom,p_onb:false}).then(()=>{});}
