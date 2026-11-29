@@ -3873,7 +3873,7 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
 const VERSION='2.70';
 const VERSIONS=[
- ['2.70','29/11/2026 17:10','Démarrage allégé pour les grosses affluences (sons partagés chargés plus tard), bulle d’aide, mesure anonyme des visites'],
+ ['2.70','29/11/2026 17:10','Démarrage allégé pour les grosses affluences, bulle d’aide, suivi du parcours et enregistrement des écrans (champs de saisie masqués)'],
  ['2.69','29/11/2026 13:20','Arabe : 50 voix réelles ajoutées aux mots de Prière/Coran et Ramadan ; deux pages Contribution pour enregistrer les mots encore muets'],
  ['2.68','29/11/2026 13:10','Arabe : deux nouveaux jeux réservés aux abonnés Malino+ (Prière et Coran, niveau 12 ; Ramadan et fêtes, niveau 16) ; à la souscription, un monde arabe offert au choix, débloqué tout de suite'],
  ['2.67','29/11/2026 12:40','Anglais : bouton 🌐 FR/EN sur l’accueil pour changer de langue en un geste, plus de 130 textes traduits (accueil, coffres, Espace parents, carte immersive, code secret, cartes cachées, grandes opérations), e-mail du code de connexion envoyé en anglais'],
@@ -5230,20 +5230,37 @@ if(window.I18N)I18N.hook();
   document.addEventListener('pointerdown',go,{once:true,passive:true});
 })();
 
-// ---------- Bulle d'aide (Tidio) + mesure anonyme des visites (PostHog), chargées après le démarrage ----------
+// ---------- Bulle d'aide (Tidio) + mesure des visites et du parcours (PostHog), chargées après le démarrage ----------
+window.PH=function(e,p){try{if(window.posthog&&posthog.capture)posthog.capture(e,p||{});else (window.__phq=window.__phq||[]).push([e,p||{}]);}catch(x){}};
 (function(){function go(){try{
   var t=document.createElement('script');t.src='https://code.tidio.co/jub5k7agyx478c0qfw044g3bepaackg7.js';t.async=true;document.body.appendChild(t);
 }catch(e){}
 try{
   var ph=document.createElement('script');ph.async=true;ph.src='https://us-assets.i.posthog.com/static/array.js';
   ph.onload=function(){try{if(!window.posthog||!posthog.init)return;
-    posthog.init('phc_m9pO96fyW0EAhF05dy88qTEiyMfYI693p7p8UHWF0wX',{api_host:'https://us.i.posthog.com',autocapture:false,disable_session_recording:true,capture_pageview:false,persistence:'localStorage',ip:false,person_profiles:'identified_only'});
+    posthog.init('phc_m9pO96fyW0EAhF05dy88qTEiyMfYI693p7p8UHWF0wX',{api_host:'https://us.i.posthog.com',autocapture:true,capture_pageview:false,capture_dead_clicks:true,capture_exceptions:true,persistence:'localStorage',ip:false,person_profiles:'identified_only',
+      disable_session_recording:false,session_recording:{maskAllInputs:true,maskTextSelector:'.ph-mask,#pr,.pin',recordCrossOriginIframes:false},enable_heatmaps:true,
+      loaded:function(h){try{h.register({app_v:VERSION,src:localStorage.getItem('malino_src')||'direct'});}catch(e){}}});
     var q=new URLSearchParams(location.search);
-    posthog.capture('malino_visite',{src:localStorage.getItem('malino_src')||'direct',code:q.get('code')||null,utm_source:q.get('utm_source')||null,utm_campaign:q.get('utm_campaign')||null,v:VERSION,$current_url:location.origin+location.pathname});
+    PH('malino_visite',{code:q.get('code')||null,utm_source:q.get('utm_source')||null,utm_campaign:q.get('utm_campaign')||null,standalone:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),$current_url:location.origin+location.pathname});
+    (window.__phq||[]).forEach(function(x){posthog.capture(x[0],x[1]);});window.__phq=[];
   }catch(e){}};
   document.body.appendChild(ph);
 }catch(e){}}
 if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('load',function(){setTimeout(go,2500);});})();
+// Évènements du parcours : visite > connexion > enfant ajouté > installation > notifications > 1re partie
+(function(){try{
+  var once=function(k,e,p){try{if(sessionStorage.getItem('ph_'+k))return;sessionStorage.setItem('ph_'+k,'1');}catch(x){}PH(e,p);};
+  addEventListener('appinstalled',function(){PH('app_installee');});
+  addEventListener('beforeinstallprompt',function(){once('bip','install_proposee');});
+  var w=function(o,n,f){try{var x=o[n];if(typeof x!=='function')return;o[n]=function(){var r=x.apply(this,arguments);try{f.apply(this,arguments);}catch(e){}return r;};}catch(e){}};
+  w(Acct,'signedIn',function(){try{if(Acct.user)posthog.identify&&window.posthog&&posthog.identify(Acct.user.id);}catch(e){}once('conn','connexion');});
+  var ap=Acct.addProfile0;if(typeof ap==='function')Acct.addProfile0=async function(){var n=(this.list||[]).length,r=await ap.apply(this,arguments);try{if((this.list||[]).length>n)PH('enfant_ajoute',{nb_enfants:this.list.length});}catch(e){}return r;};
+  w(Push,'enable',function(){setTimeout(function(){try{Push.check&&Push.check();}catch(e){}PH('push_demande');},0);});
+  var en=Push.enable;if(typeof en==='function')Push.enable=async function(){var r=await en.apply(this,arguments);try{var reg=await navigator.serviceWorker.ready,sb=await reg.pushManager.getSubscription();PH(sb?'push_active':'push_refuse');}catch(e){}return r;};
+  w(window,'startGame',function(sub,mode){once('game','premiere_partie',{theme:sub,mode:mode});PH('partie_lancee',{theme:sub,mode:mode});});
+  w(Offre,'open',function(w2){PH('offre_ouverte',{ou:w2||null});});
+}catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
 </body>
