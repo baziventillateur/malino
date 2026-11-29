@@ -132,6 +132,17 @@ input:focus,textarea:focus{border-color:var(--v)}
 @keyframes acShine{0%,55%{left:-90px}100%{left:120%}}
 @keyframes acPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
 @media (prefers-reduced-motion:reduce){.ac-hero *,.ac-main *,#go.big,.ac-hero:before{animation:none!important}.ac-rv{opacity:1;transform:none;transition:none}}
+
+.cs{border:2px solid #CFC4FF;border-radius:16px;padding:12px;margin:10px 0;background:linear-gradient(160deg,#fff,#F7F4FF);box-shadow:0 8px 18px rgba(90,59,224,.10);transition:border-color .2s,background .2s}
+.cs.on{border-color:#16A34A;background:linear-gradient(160deg,#fff,#EDFCF2)}
+.cs label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.4;color:var(--ink)}
+.cs input{flex:none;width:24px;height:24px;margin:1px 0 0;padding:0;accent-color:#16A34A}
+.cs .why{font-size:12.5px;color:var(--ink2);margin:8px 0 0 34px}
+.cs .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#DCFCE7;color:#16A34A;margin-left:34px;margin-top:6px}.cs .tag.no{background:#FFE4E6;color:#E03A45}
+.cfm{position:fixed;inset:0;z-index:50;background:rgba(20,12,60,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;animation:acUp .25s both}
+.cfm .bx{background:#fff;border-radius:22px;padding:20px 18px;max-width:420px;width:100%;box-shadow:0 30px 70px rgba(20,12,60,.5);text-align:center}
+.cfm h3{margin:6px 0 8px;font-size:19px}.cfm p{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.cfm button{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -332,12 +343,32 @@ function viewRecap(){
   app.innerHTML=`<div class="prog"><div class="lab"><span>Récapitulatif</span><span>${N-manque.length}/${N}</span></div><div class="track"><div class="fill" style="width:100%"></div><div class="knob" style="left:100%"></div></div></div>
   <div class="card"><h2>${manque.length?'Presque fini !':'Tout est prêt ✅'}</h2>
    <ul class="list">${DEM.items.map((x,k)=>`<li><span class="ck ${faits.has(x.id)?'y':'n'}">${faits.has(x.id)?'✓':'!'}</span><span class="w" ${isAr(x.texte)?'dir="rtl"':''}>${esc(x.texte)}</span><span class="s">${esc(x.sens||'')}</span>${faits.has(x.id)?'':`<button class="o" data-go="${k}">Faire</button>`}</li>`).join('')}</ul>
-   ${manque.length?`<p class="small mut">Il reste ${manque.length} élément${manque.length>1?'s':''} à faire.</p>`:`<p class="small mut">En envoyant, vous acceptez que ${DEM.items.some(x=>x.mode!=='texte')?'vos enregistrements soient utilisés':'vos réponses soient utilisées'} dans l’appli Malino.</p>`}
+   ${manque.length?`<p class="small mut">Il reste ${manque.length} élément${manque.length>1?'s':''} à faire.</p>`:''}
+   ${manque.length?'':`<div class="cs on" id="cs"><label><input type="checkbox" id="cons" checked><span><b>J’autorise Malino à utiliser ${DEM.items.some(x=>x.mode!=='texte')?'mon enregistrement':'mes réponses'}</b> pour l’éducation des enfants dans l’appli.</span></label>
+   <p class="why">Ce n’est pas que votre voix : elle sera parmi de nombreuses autres, et les enfants l’entendront seulement de temps en temps, tirée au hasard.</p></div>`}
    <button class="big" id="send" ${manque.length?'disabled':''}>📨 Envoyer</button><p class="msg" id="msg"></p>
    <div class="nav"><button class="ghost" id="back">← Revenir aux étapes</button></div></div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{I=+b.dataset.go;viewEtape();});
   $('#back').onclick=()=>{I=N-1;viewEtape();};
+  const CT='J’autorise Malino à utiliser mon enregistrement pour l’éducation des enfants dans l’appli Malino (voix tirée au sort parmi d’autres, de temps en temps).';
+  let consent=true;
+  const cons=$('#cons'),cs=$('#cs');
+  const paint=()=>{if(!cs)return;cs.className='cs'+(consent?' on':'');const t=cs.querySelector('.tag');if(t)t.remove();if(!consent)cs.insertAdjacentHTML('beforeend','<span class="tag no">Refus confirmé</span>');$('#send').textContent=consent?'📨 Envoyer':'📨 Envoyer sans autorisation';};
+  if(cons)cons.onchange=()=>{
+    if(cons.checked){consent=true;paint();return;}
+    cons.checked=true;
+    const m=document.createElement('div');m.className='cfm';m.innerHTML=`<div class="bx"><div style="font-size:40px">🥺</div><h3>Vous êtes sûr(e) ?</h3>
+      <p>Cette voix servira <b>uniquement à l’éducation des enfants</b>, pour les aider à apprendre.</p>
+      <p>Elle ne sera <b>pas seule</b> : il y en a plein d’autres, et les enfants l’entendront seulement <b>de temps en temps</b>, au hasard.</p>
+      <p>Votre geste compte vraiment. Garder votre autorisation, c’est aider tous les enfants. 💚</p>
+      <button class="big" id="cy">Je garde mon autorisation 💚</button><button class="ghost" id="cn">Non, je ne veux pas</button></div>`;
+    document.body.appendChild(m);
+    $('#cy').onclick=()=>{m.remove();};
+    $('#cn').onclick=()=>{m.remove();consent=false;cons.checked=false;paint();};
+  };
   $('#send').onclick=async()=>{const b=$('#send');b.disabled=true;b.textContent='Envoi…';
+    if(cs){const cr=await fetch(SB_URL+'/functions/v1/malino-contrib-consent',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({id:ST.id,jeton:ST.jeton,ok:consent,texte:consent?CT:'REFUS confirmé : '+CT})}).then(x=>x.json()).catch(()=>({}));
+      if(!cr.ok){b.disabled=false;paint();$('#msg').textContent='Connexion impossible, réessayez.';return;}}
     const r=await call({mode:'terminer',id:ST.id,jeton:ST.jeton,appareil:APP});
     if(r&&r.ok){ST.fini=true;ST.prog=r.progres||null;save();Rec.close();
       const m=MOI.get().email;if(m){b.textContent='Un instant…';const r2=await call({mode:'email',id:ST.id,jeton:ST.jeton,email:m});
