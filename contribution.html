@@ -161,6 +161,12 @@ input:focus,textarea:focus{border-color:var(--v)}
 .ct2 .rib{position:absolute;top:0;left:0;background:linear-gradient(90deg,#FFE27A,#FFB300);color:#5B3A00;font-size:11.5px;font-weight:800;padding:4px 12px 4px 14px;border-bottom-right-radius:12px}
 #rwh .rw{margin:2px 0 12px;box-shadow:0 8px 18px rgba(230,160,0,.18)}
 @media (prefers-reduced-motion:reduce){.ct2 .em span,.ct2 .go:after{animation:none!important}}
+
+/* thème selon la langue : arabe (violet, lettres arabes), français (bleu), anglais (turquoise) */
+.ac-fl.lt{font-family:inherit;font-weight:800;opacity:.08}
+.ac-hero.lg-fr{background:radial-gradient(120% 90% at 50% 0%,#6FA2FF 0%,#3D63E6 45%,#1C2F86 100%);box-shadow:0 18px 40px rgba(40,70,190,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.ac-hero.lg-en{background:radial-gradient(120% 90% at 50% 0%,#4FE0C8 0%,#13A39A 45%,#0B5562 100%);box-shadow:0 18px 40px rgba(10,110,110,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.ac-row.no .ex{font-weight:800;filter:blur(.6px);opacity:.75}
 </style>
 </head>
 <body>
@@ -261,22 +267,29 @@ function viewError(t,m,e){$('#hdr').textContent='';app.innerHTML=`<div class="ca
 function viewAccueil(){
   $('#hdr').textContent='Contribution';
   const N=DEM.items.length,voix=DEM.items.some(x=>x.mode!=='texte');
-  const ARW=['ص','ل','ا','ة','ر','م','ن','ع','س','ب'],fl=ARW.map((l,i)=>`<span class="ac-fl" style="left:${(i*37+8)%92}%;top:${(i*53+6)%70}%;font-size:${34+(i*13)%46}px;animation-delay:${-i*1.1}s;animation-duration:${8+i%4*2}s">${l}</span>`).join('');
+  // langue de la contribution : arabe (écriture arabe), anglais (titre ou clés en:), sinon français
+  const IT=DEM.items||[],nAr=IT.filter(x=>isAr(x.texte||'')).length,tt=(DEM.titre||'')+' '+(DEM.intro||'');
+  const LG=nAr*2>=IT.length&&nAr?'ar':(/anglais|english/i.test(tt)||IT.some(x=>/^en:/.test(x.cle||'')))?'en':'fr';
+  const ex1=(IT.find(x=>x.texte&&x.texte.length<=12)||{}).texte;
+  const TH={ar:{l:['ص','ل','ا','ة','ر','م','ن','ع','س','ب'],h:'à apprendre l’arabe',sub:'Chaque mot lu par une vraie voix, c’est un enfant qui apprend à bien prononcer.',ex:'كلمة'},
+    fr:{l:['A','b','é','ou','ch','m','ra','L','è','on'],h:'à apprendre à lire',sub:'Chaque son lu par une vraie voix, c’est un enfant qui apprend à bien lire.',ex:ex1||'ou'},
+    en:{l:['A','b','th','sh','R','w','k','ee','y','D'],h:'à parler anglais',sub:'Chaque mot dit par une vraie voix, c’est un enfant qui apprend le bon accent.',ex:ex1||'red'}}[LG];
+  const ARW=TH.l,fl=ARW.map((l,i)=>`<span class="ac-fl${LG==='ar'?'':' lt'}" style="left:${(i*37+8)%92}%;top:${(i*53+6)%70}%;font-size:${34+(i*13)%46}px;animation-delay:${-i*1.1}s;animation-duration:${8+i%4*2}s">${l}</span>`).join('');
   const eq=Array.from({length:17},(_,i)=>`<i style="animation-delay:${-(i*.11).toFixed(2)}s"></i>`).join('');
   const sp=Array.from({length:6},(_,i)=>`<i style="animation-delay:${-(i*.13).toFixed(2)}s"></i>`).join('');
   const mn=DEM.min||Math.max(1,Math.round(N*.35));
-  app.innerHTML=`<div class="ac-hero">${fl}
+  app.innerHTML=`<div class="ac-hero lg-${LG}">${fl}
     <span class="ac-chip">${esc(DEM.emoji||'🎙️')} ${esc(DEM.titre)}</span>
     <div class="ac-mic"><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="core">${voix?'🎙️':'✍️'}</div></div>
     <div class="ac-eq">${eq}</div>
-    <h1>Votre voix peut <em>aider nos enfants</em> à apprendre l’arabe</h1>
-    <p class="sub">Chaque mot lu par une vraie voix, c’est un enfant qui apprend à bien prononcer.</p>
+    <h1>${voix?'Votre voix peut':'Vous pouvez'} <em>aider nos enfants</em> ${TH.h}</h1>
+    <p class="sub">${TH.sub}</p>
     <svg class="ac-wave" viewBox="0 0 400 56" preserveAspectRatio="none"><path d="M0 30 Q60 0 130 24 T270 22 T400 14 V56 H0Z" fill="#F4F1FF"/></svg></div>
   <div class="card ac-main">
-   <div class="ac-need ac-rv"><div class="ac-row no"><span class="ic">🔇</span><div><b>Sans voix…</b>l’enfant voit <span class="ar">كلمة</span> mais ne l’entend pas.</div></div>
+   <div class="ac-need ac-rv"><div class="ac-row no"><span class="ic">🔇</span><div><b>Sans voix…</b>l’enfant voit ${LG==='ar'?'<span class="ar">كلمة</span>':`<span class="ex">« ${esc(TH.ex)} »</span>`} mais ne l’entend pas.</div></div>
    <div class="ac-row yes"><span class="ic">🔊</span><div><b>Avec votre voix <span class="sp">${sp}</span></b>il écoute, répète et retient pour de bon.</div></div></div>
    ${DEM.intro?`<p class="ac-rv" style="font-size:14px;color:var(--ink2)">${esc(DEM.intro)}</p>`:''}
-   <div class="ac-stats ac-rv"><div><b data-n="${N}">0</b><span>mots à lire</span></div><div><b data-n="${mn}">0</b><span>min environ</span></div><div><b data-n="3">0</b><span>pour 1 mois offert</span></div></div>
+   <div class="ac-stats ac-rv"><div><b data-n="${N}">0</b><span>${LG==='fr'&&IT.every(x=>(x.texte||'').length<=3)?'sons à lire':'mots à lire'}</span></div><div><b data-n="${mn}">0</b><span>min environ</span></div><div><b data-n="3">0</b><span>pour 1 mois offert</span></div></div>
    <div class="ac-steps ac-rv"><div><i>👀</i>Je lis</div><div><i>${voix?'🎙️':'✍️'}</i>${voix?'J’enregistre':'Je réponds'}</div><div><i>📨</i>J’envoie</div></div>
    ${voix?'<p class="small mut c ac-rv" style="margin:0 0 10px">🤫 Un endroit calme, téléphone à 20 cm de la bouche.</p>':''}
    <div class="ac-gift ac-rv"><span class="g">🎁</span><span>3 contributions terminées = 1 mois de Malino+ offert</span></div>
