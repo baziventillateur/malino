@@ -1054,6 +1054,47 @@ h1,h2,h3,h4{font-weight:700}
 .oapp{display:flex;flex-direction:column;gap:8px;margin:10px 0}.oapp>div{display:flex;align-items:center;gap:10px;background:#F6F3FF;border-radius:14px;padding:8px 10px}
 .oapp>div>span{flex:none;width:26px;height:26px;border-radius:50%;background:#7B5CFF;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .oapp>div>div{flex:1;min-width:0;text-align:left}.oapp b{display:block;font-size:14px}.oapp small{color:#6F679C;font-size:12px}.oapp em{font-style:normal;font-size:20px}.oapp>div.ok{background:#E7F9EE}.oapp>div.ok>span{background:#22C55E}
+
+/* Accueil v2.71 : en-tête compact, séance de maths en premier avec la main, frise de mission, jeux verrouillés regroupés */
+.hd2{align-items:flex-start;gap:10px;margin-bottom:10px}
+.av2{position:relative;flex:none!important;width:auto;padding:0;background:none;border:0}
+.av2 .avm{width:60px;height:60px}
+.avsw{position:absolute;right:-4px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.hd2 .mt{padding-top:2px}
+.hd2 .hello{font-size:20px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hd2 .lvlbadge{font-size:12px;padding:1px 8px}.hd2 .xpbar{height:10px}
+.hchips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.hc{background:#fff;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:800;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.hd2 .xpt{font-size:11px}
+.htools{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.lb2{padding:4px 9px;border-radius:12px;animation:none}.lb2 b{font-size:13px}.lb2 small{font-size:10px}
+.hflag{border:0;background:#fff;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.play.hero{padding:18px 16px 20px;margin-bottom:16px}
+.play .todo{display:inline-block;vertical-align:middle;margin-left:8px;font-style:normal;font-size:12px;font-weight:800;background:#FFD84D;color:#5B3A00;border-radius:999px;padding:2px 8px;letter-spacing:.2px}
+.play .t3.go{font-size:15px;font-weight:700;opacity:1;margin-top:8px}
+.hh{position:absolute;right:22px;bottom:-18px;font-size:40px;font-style:normal;line-height:1;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));animation:hhTap 1.3s ease-in-out infinite}
+.hh .hr{position:absolute;left:8px;top:-4px;width:22px;height:22px;border-radius:50%;border:3px solid #fff;opacity:0;animation:hhRip 1.3s ease-out infinite}
+@keyframes hhTap{0%,100%{transform:translate(0,0) rotate(-14deg)}45%{transform:translate(-8px,-12px) rotate(-14deg) scale(.92)}55%{transform:translate(-8px,-12px) rotate(-14deg) scale(.92)}}
+@keyframes hhRip{0%,40%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+.ms2{align-items:center;padding:10px 12px}
+.ms2 h3{margin:0 0 2px;font-size:15px}
+.ms2 .msub{margin:0 0 8px;font-size:13px;color:var(--ink2)}.ms2 .msub b{color:var(--v)}
+.mfr{display:flex;align-items:flex-start}
+.mst{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;background:none!important;padding:0!important;min-width:44px}
+.mst b{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:#fff;color:#A8A3C7;border:2px solid #E3DFF5}
+.mst small{font-size:11.5px;font-weight:700;color:#A8A3C7}
+.mst.cur b{background:var(--v);color:#fff;border-color:var(--v);box-shadow:0 0 0 4px rgba(123,92,255,.2);animation:msP 1.6s ease-in-out infinite}
+.mst.cur small{color:var(--ink)}
+.mst.ok b{background:#22C55E;color:#fff;border-color:#22C55E}.mst.ok small{color:#166534}
+.mln{flex:1;height:3px;margin-top:14px;background:#E3DFF5;border-radius:3px;min-width:6px}
+@keyframes msP{0%,100%{box-shadow:0 0 0 4px rgba(123,92,255,.2)}50%{box-shadow:0 0 0 7px rgba(123,92,255,.08)}}
+.ms2 .chest{font-size:42px}
+.lockt{display:block;width:100%;text-align:left;background:#F1EFF8;border:2px dashed #D9D4EE;border-radius:18px;padding:10px 12px;margin-bottom:14px;cursor:pointer;font:inherit;color:var(--ink2)}
+.lkh{display:block;font-size:14px;margin-bottom:6px}.lkh b{color:var(--ink)}
+.lkc{display:flex;flex-wrap:wrap;gap:6px}
+.lkc>span{position:relative;background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;color:#8E88B4}
+.lkc .dot{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#FF3B6B;color:#fff;font-size:11px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){.hh,.hh .hr,.mst.cur b{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3775,22 +3816,33 @@ function renderAmis(){
 
 function renderHome(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
-  const sprintLocked=!t.math,frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,reached=S.gifts.filter(g=>g.reached&&!g.given),nb=Object.keys(S.badges).length,ready=chestAvailable();
-  return `<div class="home"><div class="hcol"><div class="top"><button class="me" data-act="shop"><span class="avm">${avatarSVG(S.avatar)}</span><span class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="xpt">${li.into} / ${li.need} XP</span>${true?'<span class="chgk" data-act="who" role="button" tabindex="0" aria-label="Changer d’enfant">🔄 Changer d’enfant</span>':''}</span></button><div class="pills">${Acct.user||Acct.restoring?'':'<button class="loginbtn" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}<button class="pill" data-noi18n data-act="setlang" data-arg="${window.MLANG==='en'?'fr':'en'}" aria-label="Langue / Language" style="border:0;cursor:pointer;font-size:13px;font-weight:800;padding:3px 10px">${window.MLANG==='en'?'🇫🇷 FR':'🇬🇧 EN'}</button><button class="pill sndbtn" data-act="sndpanel" aria-label="Réglage du son" style="border:0;cursor:pointer;font-size:18px;padding:3px 12px">${sndIcon()}</button><span class="pill">🪙 ${fmtP(S.coins)}</span><span class="pill">🔥 ${curStreak()}</span></div></div>
-  ${Etapes.home()}<div class="week card">${weekHTML()}</div>${Plan.banner()}
-  
-  <div class="mission card"><div class="mtx"><h3>🎯 Mission du jour</h3><p class="msub">Termine les étapes pour gagner ton coffre du jour</p><div class="steps"><span class="step tap ${t.math?'ok':''}" data-act="mstep" data-arg="math">${t.math?'✅':'1️⃣'} Maths</span>${frOnNow()?`<span class="step tap ${t.fr?'ok':''}" data-act="mstep" data-arg="fr">${t.fr?'✅':'2️⃣'} Lecture</span>`:''}<span class="step tap ${t.defi?'ok':''}" data-act="mstep" data-arg="defi">${t.defi?'✅':'🎯'} Défi</span><span class="step tap ${t.chest?'ok':''}" data-act="mstep" data-arg="chest">${t.chest?'✅':'🎁'} Coffre</span></div></div><button class="chest ${ready?'ready':''} ${t.chest?'open':''}" data-act="chest" aria-label="Coffre du jour">${t.chest?'<span class="cdone">Ouvert ✅</span>':ready?'<span class="cdone">Ouvrir 🎁</span>':'<span class="cdone">🎁</span>'}</button></div>
-  ${Coffre.slotsHTML()}
-  <button class="play ${!t.math?'pulse':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span><span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span></span></button>
-  ${isTestU()?'<button class="play" style="--c:#7C5CFF;--d:#5B3FD6" data-act="immersif"><span class="ico">🗺️</span><span class="tx"><span class="t1">Mode immersif <small>BÊTA</small></span><span class="t2">La carte des mondes en 3D</span></span></button>':''}
-  ${Amis.tuile()}
-  <button class="play ${sprintLocked?'locked':''}" style="--c:#14B8A6;--d:#0E8F81" data-act="startoubli"><span class="ico">🎯</span><span class="tx"><span class="t1">Défi des oublis</span><span class="t2">${today().defi?'✅ Fait aujourd’hui':'Les calculs qui te résistent · 15 bonnes réponses = bonus'}</span></span></button>
-  <button class="play ${sprintLocked?'locked':''}" style="--c:#F59E0B;--d:#B45309" data-act="startdoubles"><span class="ico">🪞</span><span class="tx"><span class="t1">Doubles et moitiés</span><span class="t2">Le double de 8, la moitié de 14… en 60 secondes</span></span></button>
-  <button class="play ${sprintLocked?'locked':''}" style="--c:var(--o);--d:var(--od)" data-act="startsprint"><span class="ico">⚡</span><span class="tx"><span class="t1">Défi éclair</span><span class="t2">${sprintLocked?'Après ton entraînement de maths':best?`Record : ${best} calculs en ${st.sprintSec} s`:`Le plus de calculs en ${st.sprintSec} s !`}</span></span>${sprintLocked?'<span class="lock">🔒</span>':''}</button>
-  ${frOnNow()?`<button class="play ${frLocked?'locked':''} ${!frLocked&&!t.fr?'pulse':''}" style="--c:var(--p);--d:var(--pd)" data-act="startfr"><span class="ico">📖</span><span class="tx"><span class="t1">Lecture</span><span class="t2">${frLocked?'Après ton entraînement de maths':`Monde ${st.frLevel} · ${fl.n}`}</span></span>${frLocked?'<span class="lock">🔒</span>':''}</button>`:''}
+  const sprintLocked=!t.math,frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
+  // avant = séance de maths du jour pas encore faite ; neuf = n'a encore jamais joué
+  const avant=!t.math,neuf=!(S.sessions&&S.sessions.length),en=window.MLANG==='en',fr=frOnNow();
+  const head=`<div class="top hd2"><button class="me av2" data-act="${Acct.user?'who':'shop'}" aria-label="${Acct.user?'Changer d’enfant':'Mon personnage'}"><span class="avm">${avatarSVG(S.avatar)}</span>${Acct.user?'<i class="avsw" aria-hidden="true">🔄</i>':''}</button>
+    <div class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="hchips"><span class="hc">🪙 ${fmtP(S.coins)}</span><span class="hc">🔥 ${curStreak()}</span><span class="xpt">${li.into} / ${li.need} XP</span></span></div>
+    <div class="htools">${Acct.user||Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}<button class="hflag" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}" aria-label="Langue / Language">${en?'🇬🇧 EN':'🇫🇷 FR'}</button></div></div>`;
+  // mission du jour : une frise d'étapes, faite / à faire maintenant / plus tard
+  const ms=[['math','Maths'],fr?['fr','Lecture']:null,['defi','Défi'],['chest','Coffre']].filter(Boolean),cur=ms.findIndex(x=>!t[x[0]]);
+  const mission=`<div class="mission card ms2"><div class="mtx"><h3>🎯 Mission du jour</h3><p class="msub">${cur<0?'Mission terminée, bravo !':`<span>Prochaine étape</span> <b>${ms[cur][1]}</b>`}</p><div class="mfr">${ms.map((x,i)=>`<span class="mst step tap ${t[x[0]]?'ok':i===cur?'cur':''}" data-act="mstep" data-arg="${x[0]}"><b>${t[x[0]]?'✓':x[0]==='chest'?'🎁':i+1}</b><small>${x[1]}</small></span>`).join('<i class="mln"></i>')}</div></div>${ready?'<button class="chest ready" data-act="chest" aria-label="Coffre du jour"><span class="cdone">Ouvrir 🎁</span></button>':''}</div>`;
+  const maths=`<button class="play mathp ${avant?'pulse hero':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths${avant?'<em class="todo">À faire</em>':''}</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span>${avant&&neuf?'<span class="t3 go">👉 Touche ici pour commencer</span>':`<span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span>`}</span>${avant?'<i class="hh" aria-hidden="true"><i class="hr"></i>👆</i>':''}</button>`;
+  const immersif=isTestU()?'<button class="play" style="--c:#7C5CFF;--d:#5B3FD6" data-act="immersif"><span class="ico">🗺️</span><span class="tx"><span class="t1">Mode immersif <small>BÊTA</small></span><span class="t2">La carte des mondes en 3D</span></span></button>':'';
+  const lecture=fr?`<button class="play ${frLocked?'locked':''} ${!frLocked&&!t.fr?'pulse':''}" style="--c:var(--p);--d:var(--pd)" data-act="startfr"><span class="ico">📖</span><span class="tx"><span class="t1">Lecture${!frLocked&&!t.fr&&t.math?'<em class="todo">À faire</em>':''}</span><span class="t2">${frLocked?'Après ton entraînement de maths':`Monde ${st.frLevel} · ${fl.n}`}</span></span>${frLocked?'<span class="lock">🔒</span>':''}${!frLocked&&!t.fr&&t.math?'<i class="hh" aria-hidden="true"><i class="hr"></i>👆</i>':''}</button>`:'';
+  const jeux=`<button class="play" style="--c:#14B8A6;--d:#0E8F81" data-act="startoubli"><span class="ico">🎯</span><span class="tx"><span class="t1">Défi des oublis</span><span class="t2">${t.defi?'✅ Fait aujourd’hui':'Les calculs qui te résistent · 15 bonnes réponses = bonus'}</span></span></button>
+  <button class="play" style="--c:#F59E0B;--d:#B45309" data-act="startdoubles"><span class="ico">🪞</span><span class="tx"><span class="t1">Doubles et moitiés</span><span class="t2">Le double de 8, la moitié de 14… en 60 secondes</span></span></button>
+  <button class="play" style="--c:var(--o);--d:var(--od)" data-act="startsprint"><span class="ico">⚡</span><span class="tx"><span class="t1">Défi éclair</span><span class="t2">${best?`Record : ${best} calculs en ${st.sprintSec} s`:`Le plus de calculs en ${st.sprintSec} s !`}</span></span></button>`;
+  // avant la séance : les jeux qui se débloquent après, regroupés dans une seule carte grise
+  let na=0;try{na=Amis.nonLus();}catch(e){}
+  const apres=[['🎯','Défi des oublis'],['🪞','Doubles et moitiés'],['⚡','Défi éclair'],fr&&frLocked?['📖','Lecture']:null,['👫','Entre amis',na]].filter(Boolean);
+  const teaser=`<button class="lockt" data-act="lockinfo"><span class="lkh">🔒 <b>Après ta séance de maths</b></span><span class="lkc">${apres.map(x=>`<span>${x[0]} ${x[1]}${x[2]?`<i class="dot">${x[2]}</i>`:''}</span>`).join('')}</span></button>`;
+  const coffres=(avant&&!Coffre.list().length)?'':Coffre.slotsHTML(),week=neuf?'':`<div class="week card">${weekHTML()}</div>`,etapes=neuf?'':Etapes.home();
+  const col1=avant
+    ?`${head}${maths}${immersif}${mission}${coffres}${teaser}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
+    :`${head}${mission}${fr&&!t.fr?lecture:''}${etapes}${coffres}${Plan.banner()}${week}${maths}${immersif}${Amis.tuile()}${jeux}${fr&&t.fr?lecture:''}`;
+  return `<div class="home"><div class="hcol">${col1}
   </div><div class="hcol">${themesHTML()}
   <div class="minis"><button class="mini" data-act="shop"><span>🎨</span>Mon perso</button><button class="mini" data-act="badges"><span>🏆</span>Badges ${nb}/${BADGES.length}</button><button class="mini ${S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente())?'blink':''}" data-act="gifts"><span>🎁</span>Cadeaux${S.gifts.some(g=>g.reached&&!g.given)?`<i class="dot">${S.gifts.filter(g=>g.reached&&!g.given).length}</i>`:Dem.dispo()&&!Dem.attente()?'<i class="dot">🔑</i>':''}</button></div>
-  <div class="parentrow"><button class="parentbtn" data-act="parent">🔒 Espace parents</button><a class="parentbtn" href="aide.html" target="_blank" rel="noopener">💬 Aide</a>${Plan.pill()}<button class="parentbtn" data-act="offrir">🎁 Offrir</button></div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button></div></div>`;
+  <div class="parentrow"><button class="parentbtn" data-act="parent">🔒 Espace parents</button><button class="parentbtn" data-act="sndpanel" aria-label="Réglage du son"><span class="sndbtn">${sndIcon()}</span> Son</button><a class="parentbtn" href="aide.html" target="_blank" rel="noopener">💬 Aide</a>${Plan.pill()}<button class="parentbtn" data-act="offrir">🎁 Offrir</button></div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button></div></div>`;
 }
 function renderGame(){
   return `<div class="game${G.equipe?' eq':''}"><div class="gtop"><button class="xbtn" data-act="quit" aria-label="Arrêter">✕</button>${G.mode==='sprint'?`<div class="clock" id="clock">⏱ ${S.settings.sprintSec}</div>`:'<div class="gprog"><i id="gprog"></i></div>'}<div class="combo" id="combo"></div></div>${Amis.barre()}
@@ -3871,8 +3923,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.70';
+const VERSION='2.71';
 const VERSIONS=[
+ ['2.71','29/11/2026 18:40','Accueil repensé pour les nouveaux : la séance de maths en premier, visible sans défiler, avec une main qui montre où toucher ; en-tête plus compact (le prénom en entier, toucher le personnage pour changer d’enfant, drapeau de la langue actuelle) ; mission du jour en frise claire ; jeux verrouillés regroupés en une carte jusqu’à la séance de maths (Entre amis compris) ; bouton du son en bas'],
  ['2.70','29/11/2026 17:10','Démarrage allégé pour les grosses affluences, bulle d’aide, suivi du parcours et enregistrement des écrans (champs de saisie masqués)'],
  ['2.69','29/11/2026 13:20','Arabe : 50 voix réelles ajoutées aux mots de Prière/Coran et Ramadan ; deux pages Contribution pour enregistrer les mots encore muets'],
  ['2.68','29/11/2026 13:10','Arabe : deux nouveaux jeux réservés aux abonnés Malino+ (Prière et Coran, niveau 12 ; Ramadan et fêtes, niveau 16) ; à la souscription, un monde arabe offert au choix, débloqué tout de suite'],
@@ -4206,6 +4259,7 @@ const ACT={
   dide(a){const [id,k]=a.split('|'),st=Dem.P[id],x=Dem.idee(k);if(!st||!x)return;Dem.lireTextes(id);st.e=x[1];st.t=x[2];const t=document.getElementById('dt-'+id);if(t)t.value='';Dem.parentDessiner();},
   dok(a){Dem.repondre(a,true);},dno(a){Dem.repondre(a,false);},
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
+  lockinfo(){lockedMsg();},
   startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
   startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
   startdoubles(a,el){if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{doubles:true});},
@@ -5102,7 +5156,7 @@ const Tour={i:0,on:false,
   S:[{s:'.mission',e:'🎯',t:'Ta mission du jour',p:'Chaque jour : les maths, la lecture, puis le coffre 🎁. 10 minutes suffisent !'},
      {s:'[data-act=startmath]',e:'🔢',t:'Commence par ici',p:'Les calculs s’adaptent à toi : ce que tu rates revient, ce que tu sais revient moins.'},
      {s:'.cofs',e:'🗝️',t:'Tes coffres',p:`En jouant, tu gagnes des coffres. Ils s’ouvrent au bout de ${CFG.cofH} heures.`},
-     {s:'.top .me',e:'🎨',t:'Ton personnage',p:'Avec tes pièces 🪙, habille ton personnage. En montant de niveau, tu ouvres de nouveaux jeux.'},
+     {s:'.minis [data-act=shop]',e:'🎨',t:'Ton personnage',p:'Avec tes pièces 🪙, habille ton personnage. En montant de niveau, tu ouvres de nouveaux jeux.'},
      {s:'.minis [data-act=gifts]',e:'🎁',t:'De vrais cadeaux',p:`Joue ${CFG.keyDays} jours pour gagner une clé 🔑, ou trouve-la dans un coffre. Avec, tu demandes un cadeau à papa ou maman.`},
      {s:'.parentrow [data-act=parent]',e:'🔒',t:'Pour les parents',p:'Réglages, progrès et cadeaux, protégés par un code.'}],
   liste(){return this.S.filter(x=>document.querySelector(x.s));},
