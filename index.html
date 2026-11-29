@@ -2138,14 +2138,61 @@ Object.assign(THEMES,{
   {e:'💀',n:'Sept chiffres',t:9,items:digItems(80,7,16),q:qDig},
  ]},
 });
+// ---------- Arabe : thèmes pour les abonnés Malino+ (prière et Coran, Ramadan et fêtes) ----------
+const uniqAr=L=>L.filter((x,i)=>L.findIndex(y=>y.k===x.k)===i);
+const qArFr=L=>x=>({ans:x.k,inst:'Comment dit-on en arabe ?',say:x.fr,html:`<div class="bigtxt read">${x.v?`<span class="aremo">${x.v}</span> `:''}${esc(x.fr)}</div>`,opts:shuffle([x,...others(L,2,[x])]).map(i=>({v:i.k,h:`<span class="arrow"><span class="arw sm" lang="ar" dir="rtl">${i.ar}</span><small>${arR(i.r)}</small></span>`})),optCls:'col txt',fastMs:9000,afterSay:x.ar,afterLang:AR,
+  fixHTML:`${x.v?`<span class="emo">${x.v}</span>`:''}<div class="fixsub">${esc(x.fr)} = ${arEq(x)}</div>`,fixChain:[{say:x.fr},{say:'se dit',rate:.9},arSay(x)]});
+const qArMix=(L,emo)=>{const a=qArTxt(L),b=qArFr(L),c=emo?qAr(L,vEmo):null;return x=>{const r=Math.random();return c&&r<.34?c(x):r<.67?a(x):b(x);};};
+const qArReadL=L=>x=>Object.assign(qArRead(x),{opts:shuffle([x,...others(L,2,[x])]).map(i=>({v:i.k,h:i.v}))});
+const PR1=arL([['الله','Allah','Allah (Dieu)'],['بسم الله','bismillah','au nom d’Allah'],['الحمد لله','al-hamdu lillah','louange à Allah'],['سبحان الله','subhan Allah','gloire à Allah'],['الله أكبر','Allahu akbar','Allah est le plus grand'],['إن شاء الله','in sha Allah','si Allah le veut'],['ما شاء الله','ma sha Allah','ce qu’Allah a voulu'],['جزاك الله خيرا','jazaka Allahu khayran','qu’Allah te récompense'],['لا إله إلا الله','la ilaha illa Allah','il n’y a de dieu qu’Allah']]);
+const PR2=arL([['وضوء','wudu\'','les ablutions','💧'],['قبلة','qibla','la direction de La Mecque','🧭'],['صلاة','salat','la prière','🤲'],['سجود','sujud','se prosterner','🧎'],['ركوع','ruku\'','s’incliner','🙇'],['مسجد','masjid','la mosquée','🕌'],['أذان','adhan','l’appel à la prière','📢'],['سجادة','sajjada','le tapis de prière','🧶'],['إمام','imam','celui qui dirige la prière','👳'],['مصحف','mushaf','le livre du Coran','📖']]);
+const PR3=arL([['الفجر','al-fajr','l’aube (1re prière)'],['الظهر','adh-dhuhr','midi (2e prière)'],['العصر','al-\'asr','l’après-midi (3e prière)'],['المغرب','al-maghrib','le coucher du soleil (4e prière)'],['العشاء','al-\'isha\'','la nuit (5e prière)']]);
+const PR4=arL([['الشهادة','ash-shahada','la profession de foi'],['الصلاة','as-salat','la prière'],['الزكاة','az-zakat','l’aumône obligatoire'],['الصوم','as-sawm','le jeûne du Ramadan'],['الحج','al-hajj','le pèlerinage à La Mecque']]);
+const PR5=arL([['الرحمن','ar-Rahman','le Tout Miséricordieux'],['الرحيم','ar-Rahim','le Très Miséricordieux'],['الملك','al-Malik','le Roi'],['السلام','as-Salam','la Paix'],['الخالق','al-Khaliq','le Créateur'],['الغفور','al-Ghafur','celui qui pardonne'],['الكريم','al-Karim','le Généreux'],['الحكيم','al-Hakim','le Sage']]);
+const PR6=arL([['آدم','Adam','Adam, le premier homme'],['نوح','Nuh','Noé'],['إبراهيم','Ibrahim','Abraham'],['موسى','Musa','Moïse'],['عيسى','\'Isa','Jésus'],['يوسف','Yusuf','Joseph'],['سليمان','Sulayman','Salomon'],['محمد','Muhammad','Muhammad, le dernier prophète']]);
+const PR7=arL([['الحمد','al-hamd','la louange'],['لله','lillah','à Allah'],['رب','rabb','le Seigneur'],['العالمين','al-\'alamin','des mondes'],['مالك','malik','le Maître'],['يوم','yawm','le jour'],['الدين','ad-din','la rétribution'],['اهدنا','ihdina','guide-nous'],['الصراط','as-sirat','le chemin'],['المستقيم','al-mustaqim','droit']]);
+const PR8=arL([['قل','qul','dis'],['هو','huwa','Il est'],['أحد','ahad','Unique'],['الصمد','as-samad','le Seul qu’on implore'],['لم يلد','lam yalid','Il n’a pas engendré'],['ولم يولد','wa lam yulad','et n’a pas été engendré'],['كفوا','kufuwan','égal']]);
+const PR_ALL=uniqAr([...PR1,...PR2,...PR3,...PR4,...PR5,...PR6]);
+const RA1=arL([['رمضان','ramadan','le mois du jeûne','🌙'],['صيام','siyam','le jeûne','⏳'],['إفطار','iftar','le repas de la rupture du jeûne','🍽️'],['سحور','suhur','le repas avant l’aube','🌅'],['هلال','hilal','le croissant de lune','🌒'],['فانوس','fanus','la lanterne','🏮'],['تمر','tamr','les dattes','🌴'],['صدقة','sadaqa','le don aux pauvres','🤲'],['قرآن','qur\'an','le Coran','📖'],['تراويح','tarawih','la prière de nuit du Ramadan','🕌']]);
+const RA2=arL([['عيد','\'id','la fête','🎉'],['عيد الفطر','\'id al-fitr','la fête de la fin du Ramadan','🌙'],['عيد الأضحى','\'id al-adha','la fête du sacrifice','🐑'],['هدية','hadiya','le cadeau','🎁'],['حلوى','halwa','les bonbons','🍬'],['ثوب جديد','thawb jadid','un habit neuf','👗'],['زيارة','ziyara','la visite en famille','👨‍👩‍👧'],['عيدية','\'idiya','l’argent de la fête','💶'],['كعك','ka\'k','les gâteaux de l’Aïd','🍪']]);
+const RA3=arL([['رمضان كريم','ramadan karim','Ramadan généreux (bon Ramadan)'],['رمضان مبارك','ramadan mubarak','Ramadan béni'],['عيد مبارك','\'id mubarak','bonne fête'],['كل عام وأنتم بخير','kull \'am wa antum bi-khayr','bonne année, bonne santé à vous'],['تقبل الله','taqabbala Allah','qu’Allah accepte (nos prières)'],['بارك الله فيك','barak Allahu fik','qu’Allah te bénisse']]);
+const RA4=arL([['محرم','muharram','1er mois'],['صفر','safar','2e mois'],['ربيع الأول','rabi\' al-awwal','3e mois'],['ربيع الآخر','rabi\' ath-thani','4e mois'],['جمادى الأولى','jumada al-ula','5e mois'],['جمادى الآخرة','jumada al-akhira','6e mois'],['رجب','rajab','7e mois'],['شعبان','sha\'ban','8e mois'],['رمضان','ramadan','9e mois : le Ramadan'],['شوال','shawwal','10e mois'],['ذو القعدة','dhu al-qa\'da','11e mois'],['ذو الحجة','dhu al-hijja','12e mois : le pèlerinage']]);
+const RA5=arL([['أنا صائم','ana sa\'im','je jeûne'],['أنا جائع','ana ja\'i\'','j’ai faim'],['أنا عطشان','ana \'atshan','j’ai soif'],['بعد المغرب','ba\'da l-maghrib','après le coucher du soleil'],['قبل الفجر','qabla l-fajr','avant l’aube'],['كل يوم','kull yawm','chaque jour'],['ثلاثون يوما','thalathun yawman','trente jours'],['الصبر','as-sabr','la patience']]);
+const RA_ALL=uniqAr([...RA1,...RA2]);
+Object.assign(THEMES,{
+ priere:{n:'Prière et Coran',e:'🕌',c:'#0F766E',d:'#0B5B55',unlock:12,pay:true,desc:'Les mots d’Allah, la prière, les piliers, les prophètes et les mots des sourates · pour les abonnés Malino+',levels:[
+  {e:'🕌',n:'Les mots d’Allah',t:1,items:PR1,q:qArMix(PR1)},
+  {e:'🤲',n:'La prière : gestes et lieux',t:2,items:PR2,q:qArMix(PR2,true)},
+  {e:'🌅',n:'Les cinq prières',t:2,items:PR3,q:qArMix(PR3)},
+  {e:'🕋',n:'Les cinq piliers',t:3,items:PR4,q:qArMix(PR4)},
+  {e:'✨',n:'Les noms d’Allah',t:4,items:PR5,q:qArMix(PR5)},
+  {e:'🌟',n:'Les prophètes',t:5,items:PR6,q:qArMix(PR6)},
+  {e:'📖',n:'Sourate Al-Fatiha : les mots',t:6,items:PR7,q:qArMix(PR7)},
+  {e:'💎',n:'Sourate Al-Ikhlas : les mots',t:7,items:PR8,q:qArMix(PR8)},
+  {e:'🏆',n:'Révision de la prière',t:8,items:PR_ALL,q:qArMix(PR_ALL)},
+ ]},
+ ramadan:{n:'Ramadan et fêtes',e:'🌙',c:'#7C3AED',d:'#5B21B6',unlock:16,pay:true,desc:'Le mois du jeûne, les fêtes, les vœux, les mois de l’année musulmane · pour les abonnés Malino+',levels:[
+  {e:'🌙',n:'Le Ramadan',t:1,items:RA1,q:qArMix(RA1,true)},
+  {e:'🎉',n:'Les fêtes de l’Aïd',t:2,items:RA2,q:qArMix(RA2,true)},
+  {e:'💌',n:'Les vœux et les souhaits',t:3,items:RA3,q:qArMix(RA3)},
+  {e:'🍽️',n:'Le jeûne en petites phrases',t:4,items:RA5,q:qArMix(RA5)},
+  {e:'📅',n:'Les mois de l’année musulmane',t:5,items:RA4,q:qArTxt(RA4)},
+  {e:'🏆',n:'Ramadan : je lis sans aide',t:6,items:RA_ALL,q:qArReadL(RA_ALL)},
+ ]},
+});
+const AR_SUBS=['arabe','priere','ramadan'];
 // jeux propres au français (ou pas encore traduits) : retirés quand l'appli est dans une autre langue
-const LANG_OFF={en:['anglais','ortho','monde','probl','drapeaux','espace','arabe']};
+const LANG_OFF={en:['anglais','ortho','monde','probl','drapeaux','espace','arabe','priere','ramadan']};
 (LANG_OFF[window.MLANG]||[]).forEach(k=>{delete THEMES[k];});
 // déblocage avec le niveau du joueur
 function cfgApply(){Object.keys(THEMES).forEach(k=>{const u=CFG['u_'+k];if(u!=null&&THEMES[k].unlock)THEMES[k].unlock=Math.max(1,u|0);});}
 cfgApply();
-const thUnlocked=k=>{const T=THEMES[k];return !T||!T.unlock||levelInfo(S.xp).level>=T.unlock||!!(S.thUnl&&S.thUnl[k]);};
-function unlockCheck(){S.thUnl=S.thUnl||{};const lv=levelInfo(S.xp).level,neu=Object.keys(THEMES).filter(k=>THEMES[k].unlock&&lv>=THEMES[k].unlock&&!S.thUnl[k]);if(!neu.length)return;neu.forEach(k=>S.thUnl[k]=Date.now());save();
+const thPaye=()=>{try{return Plan.paye();}catch(e){return false;}};
+const thUnlocked=k=>{const T=THEMES[k];if(!T)return true;if(T.pay&&!thPaye()&&!isTestU())return false;if(S.giftTh===k)return true;return !T.unlock||levelInfo(S.xp).level>=T.unlock||!!(S.thUnl&&S.thUnl[k]);};
+// Cadeau à la souscription : un monde arabe offert (au choix), débloqué tout de suite sans attendre le niveau
+function giftCheck(){if(S.giftAr||isTestU()||!thPaye()||modalOpen||SCR!=='home')return false;const ks=Object.keys(THEMES).filter(k=>THEMES[k].pay);if(!ks.length)return false;
+  queueModal(`<div class="unlkfx" style="--c:#0F766E"><i class="unlkray"></i><div class="unlk"><span class="unlkg" style="--c:#0F766E;--d:0s">🎁</span></div></div><h2 class="unlkh">Cadeau pour ton abonnement !</h2><p>Merci ! Choisis un monde arabe offert, il est débloqué tout de suite :</p>${ks.map(k=>`<button class="btn y block" style="margin-top:8px" data-act="giftth" data-arg="${k}">${THEMES[k].e} ${THEMES[k].n}</button>`).join('')}<p class="hint">L’autre se débloquera avec le niveau du joueur.</p>`,()=>{Sound.play('epic');Confetti.burst(120);});return true;}
+function unlockCheck(){S.thUnl=S.thUnl||{};try{if(giftCheck())return;}catch(e){}const lv=levelInfo(S.xp).level,neu=Object.keys(THEMES).filter(k=>THEMES[k].unlock&&lv>=THEMES[k].unlock&&!S.thUnl[k]&&(!THEMES[k].pay||thPaye()));if(!neu.length)return;neu.forEach(k=>S.thUnl[k]=Date.now());save();
   queueModal(`<div class="unlkfx" style="--c:${THEMES[neu[0]].c}"><i class="unlkray"></i><div class="unlk">${neu.map((k,i)=>`<span class="unlkg" style="--c:${THEMES[k].c};--d:${i*0.15}s">${THEMES[k].e}</span>`).join('')}</div></div><h2 class="unlkh">${neu.length>1?`${neu.length} nouveaux jeux débloqués !`:'Nouveau jeu débloqué !'}</h2><p>${neu.map(k=>`<b>${THEMES[k].n}</b>`).join(' · ')}</p><p class="hint">${neu.length>1?'Ils t’attendent':'Il t’attend'} dans « Autres jeux » 🎮</p><button class="btn y block" data-act="mclose">Trop bien ! 🚀</button>`,()=>{Sound.play('epic');Confetti.burst(160);setTimeout(()=>Confetti.burst(120),450);setTimeout(()=>Sound.play('level'),300);if(S.settings.voice)Voice.say(neu.length>1?'Nouveaux jeux débloqués : '+neu.map(k=>THEMES[k].n).join(', '):'Nouveau jeu débloqué : '+THEMES[neu[0]].n+' !');});}
 
 const subLevels=sub=>sub==='fr'?FR_LEVELS:THEMES[sub].levels;
@@ -2154,14 +2201,14 @@ const keyOf=(sub,lv,x)=>(sub==='fr'?'f':sub)+lv+':'+itemKey(x);
 const makeQ=(sub,lv,x)=>sub==='fr'?frQ(lv,x):Object.assign({key:keyOf(sub,lv,x),type:'gen',lv,fastMs:7000},THEMES[sub].levels[lv-1].q(x));
 const dayDone=d=>!!d&&Object.keys(d).some(k=>k!=='chest'&&d[k]);
 function themesHTML(){const st=S.settings,ids=Object.keys(THEMES).filter(k=>st.thOn[k]!==false);if(!ids.length)return '';const lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;
-  return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(k=>{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span></small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}).join('')}</div>`;}
+  return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(k=>{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>${T.pay&&!thPaye()?`👑 Malino+<span class="ttl">pour les abonnés</span>`:`🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span>`}</small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}).join('')}</div>`;}
 // Liste courte : seulement le monde en cours ; tous les autres derrière « Voir tous les mondes »
 const LVOPEN={};
 function lvlList(id,levels,cur,row){const c=Math.min(Math.max(cur||1,1),levels.length),open=LVOPEN[id];
   return `<div class="lvls">${levels.map((L,i)=>open||i===c-1?row(L,i):'').join('')}</div>${levels.length>1?`<button class="lvmore" data-act="lvmore" data-arg="${id}">${open?'▲ Réduire':`▼ Voir tous les mondes (${levels.length})`}</button>`:''}`;}
 function paneThemes(){const st=S.settings;
   return `<section class="acard"><h3>🎲 Autres jeux</h3><p class="hint">Des jeux en plus des maths et de la lecture. Même principe : répétition, correction immédiate, pièces et badges. Certains se débloquent avec le niveau du joueur. Ils ne comptent pas dans la mission du jour.</p><div class="thjump">${Object.entries(THEMES).map(([k,T])=>`<button data-act="thgo" data-arg="${k}" class="${st.thOn[k]===false?'off':''}">${T.e} ${T.n}</button>`).join('')}</div>${tog('thAfterMath','Débloqués après les maths du jour')}${tog('thAuto','Monde suivant automatique','Plus vite si tu réussis très bien, plus lent si tu as du mal')}<div class="row"><span>Questions par partie</span>${seg('thNQ',[[5,'5'],[8,'8'],[10,'10'],[15,'15']])}</div></section>`
-  +Object.entries(THEMES).map(([k,T])=>`<section class="acard" id="th-${k}"><div class="tog" style="border:none;padding-top:0"><span>${T.e} ${T.n}<small>${T.desc}${thUnlocked(k)?'':` · 🔒 se débloque au niveau ${T.unlock} (${esc(nm())} est niveau ${levelInfo(S.xp).level})`}</small></span><button class="sw ${st.thOn[k]!==false?'on':''}" data-act="togth" data-arg="${k}" aria-label="${T.n}"><i></i></button></div>${Limite.note(k)}${lvlList(k,T.levels,st.lv[k],(L,i)=>{const n=i+1,mm=levelMastery(k,n);return `<button class="lvl ${n===st.lv[k]?'on':''} ${n>Limite.max(k)?'lk':''}" data-act="setth" data-arg="${k}|${n}"><span class="le">${n>Limite.max(k)?'🔒':L.e}</span><span class="ln"><b>${n}. ${L.n}</b><small>${diffTxt(i,T.levels)} · ${L.items.length} éléments · ${pct(mm)} maîtrisés</small><span class="mbar2"><i style="width:${mm*100}%"></i></span></span>${n===st.lv[k]?'<span class="cur">Actuel</span>':n>Plan.thMax(k)?`<span class="cur lk">${Plan.offert()?'👑 Abonnés':'👑 Malino+'}</span>`:''}</button>`;})}</section>`).join('');}
+  +Object.entries(THEMES).map(([k,T])=>`<section class="acard" id="th-${k}"><div class="tog" style="border:none;padding-top:0"><span>${T.e} ${T.n}<small>${T.desc}${thUnlocked(k)?'':T.pay&&!thPaye()?' · 👑 réservé aux abonnés Malino+':` · 🔒 se débloque au niveau ${T.unlock} (${esc(nm())} est niveau ${levelInfo(S.xp).level})`}</small></span><button class="sw ${st.thOn[k]!==false?'on':''}" data-act="togth" data-arg="${k}" aria-label="${T.n}"><i></i></button></div>${Limite.note(k)}${lvlList(k,T.levels,st.lv[k],(L,i)=>{const n=i+1,mm=levelMastery(k,n);return `<button class="lvl ${n===st.lv[k]?'on':''} ${n>Limite.max(k)?'lk':''}" data-act="setth" data-arg="${k}|${n}"><span class="le">${n>Limite.max(k)?'🔒':L.e}</span><span class="ln"><b>${n}. ${L.n}</b><small>${diffTxt(i,T.levels)} · ${L.items.length} éléments · ${pct(mm)} maîtrisés</small><span class="mbar2"><i style="width:${mm*100}%"></i></span></span>${n===st.lv[k]?'<span class="cur">Actuel</span>':n>Plan.thMax(k)?`<span class="cur lk">${Plan.offert()?'👑 Abonnés':'👑 Malino+'}</span>`:''}</button>`;})}</section>`).join('');}
 function themeSummary(){return `<table class="hist">${Object.entries(THEMES).map(([k,T])=>{const ss=S.sessions.filter(s=>s.type===k),n=ss.reduce((a,s)=>a+(s.n||0),0),ok=ss.reduce((a,s)=>a+(s.ok||0),0),lv=S.settings.lv[k];return `<tr><td>${T.e} ${T.n}</td><td>monde ${lv}/${T.levels.length} · ${diffTxt(lv-1,T.levels)}</td><td>${ss.length} partie${ss.length>1?'s':''}</td><td>${n?pct(ok/n)+' justes':'–'}</td></tr>`;}).join('')}</table>`;}
 
 // ---------- Avatar : catalogue (raretés Bois → Plasma) ----------
@@ -3112,7 +3159,7 @@ const keypadHTML=(act)=>`<div class="keypad">${[1,2,3,4,5,6,7,8,9].map(d=>`<butt
 function drawQ(){
   const {q,qi}=G.cur,card=$('#qcard'),ans=$('#answers');if(!card)return;
   VoixC.preload([q.afterSay?VoixC.key(q.afterSay,q.afterLang):'',...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&c.say).map(c=>VoixC.key(c.say,c.lang)),...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&c.rec).map(c=>'son:'+c.rec)]);
-  if(G.sub==='arabe')ArAudio.preload([q.afterLang?q.afterSay:'',...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&/^ar/.test(c.lang||'')).map(c=>c.say)]);
+  if(AR_SUBS.includes(G.sub))ArAudio.preload([q.afterLang?q.afterSay:'',...(q.chain||[]).concat(q.fixChain||[]).filter(c=>c&&/^ar/.test(c.lang||'')).map(c=>c.say)]);
   let h=qi.kind==='retry'?'<div class="retry">À toi ! 💪</div>':qi.kind==='review'?'<div class="retry rev">On revoit 🔁</div>':'';
   if(q.type==='math'){h+=`<div class="q${DH(q.f)?' dh':''}">${fQ(q.f,'<span class="slot" id="slot">?</span>')}</div>`;if(G.mode!=='sprint')h+='<div class="tbar"><i id="tbar"></i></div>';}
   else{
@@ -3824,8 +3871,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.67';
+const VERSION='2.68';
 const VERSIONS=[
+ ['2.68','29/11/2026 13:10','Arabe : deux nouveaux jeux réservés aux abonnés Malino+ (Prière et Coran, niveau 12 ; Ramadan et fêtes, niveau 16) ; à la souscription, un monde arabe offert au choix, débloqué tout de suite'],
  ['2.67','29/11/2026 12:40','Anglais : bouton 🌐 FR/EN sur l’accueil pour changer de langue en un geste, plus de 130 textes traduits (accueil, coffres, Espace parents, carte immersive, code secret, cartes cachées, grandes opérations), e-mail du code de connexion envoyé en anglais'],
  ['2.66','28/11/2026 22:20','Entre amis : grosse notification plein écran avec fanfare, confettis et voix quand un copain rejoint la partie ; rappel « il est connecté, va jouer avec lui » quand un copain est en ligne'],
  ['2.65','28/11/2026 21:50','Entre amis et « Changer d’enfant » toujours affichés (plus de bouton qui apparaît en retard ou pas du tout, plus de verrou après la séance de maths)'],
@@ -4171,7 +4219,8 @@ const ACT={
   adminlv(a){const [kind,n]=a.split('|'),k=+n;nextModal();if(kind==='fr'){S.settings.frLevel=k;save();startGame('fr','train',{adm:true});return;}S.settings.mathLevel=k;save();if(kind==='mtrain')startGame('math','train',{adm:true});else if(kind==='msprint')startGame('math','sprint',{adm:true});else startGame('math','sprint',{oubli:true,adm:true});},
   adminmonde(a){const [k,n]=a.split('|');S.settings.lv[k]=+n;save();nextModal();startGame(k,'train',{adm:true});},
   starttheme(a,el){if(!THEMES[a])return;if(isTestU())return thPick(a);if(!thUnlocked(a))return ACT.thlocked(a);if(el.classList.contains('locked'))return lockedMsg();startGame(a,'train');},
-  thlocked(k){const T=THEMES[k],n=T.unlock-levelInfo(S.xp).level;Sound.play('tap');toast(`🔒 ${T.n} se débloque au niveau ${T.unlock} : encore ${n} niveau${n>1?'x':''} !`);if(S.settings.voice)Voice.say(`${T.n} se débloque au niveau ${T.unlock}. Encore ${n} niveau${n>1?'x':''} !`);},
+  giftth(k){if(!THEMES[k]||!THEMES[k].pay||!thPaye())return;S.giftTh=k;S.giftAr=Date.now();S.thUnl=S.thUnl||{};S.thUnl[k]=Date.now();save();nextModal();Confetti.burst(160);Sound.play('level');toast(`🎁 ${THEMES[k].n} est débloqué !`);if(SCR==='home')render();},
+  thlocked(k){const T=THEMES[k];if(T.pay&&!thPaye()&&!isTestU()){Sound.play('tap');return queueModal(`<div class="bigemoji sm">${T.e}</div><h2>${T.n}</h2><p>Ce jeu est réservé aux abonnés <b>Malino+</b> 👑</p><p class="hint">Il se débloque aussi avec le niveau ${T.unlock}.</p><button class="btn y block" data-act="offre" data-arg="theme">Je suis un parent</button><button class="alink" data-act="mclose">Plus tard</button>`);}const n=T.unlock-levelInfo(S.xp).level;Sound.play('tap');toast(`🔒 ${T.n} se débloque au niveau ${T.unlock} : encore ${n} niveau${n>1?'x':''} !`);if(S.settings.voice)Voice.say(`${T.n} se débloque au niveau ${T.unlock}. Encore ${n} niveau${n>1?'x':''} !`);},
   setth(a){const [k,n]=a.split('|');if(+n>Plan.thMax(k))return Offre.open('theme');if(!Limite.ok(k,+n))return;S.settings.lv[k]=+n;save();toast(`${THEMES[k].n} : monde ${n}`);keepScroll(render);},
   cofopen(id){Coffre.open(id);},
   cofpop(id){Coffre.pop(id);},dmpop(id){Coffre.dmPop(id);},
@@ -4756,7 +4805,7 @@ const Plan={info:null,
   paye(){const i=this.info||{};return this.plus()&&(!!i.paye||!!i.admin);},
   offert(){return this.plus()&&!this.paye();},
   jours(){const i=this.info;if(!i||!i.essai_fin)return 14;return Math.max(0,Math.ceil((Date.parse(i.essai_fin)-Date.now())/864e5));},
-  thMax(k){if(FREE_TH.includes(k)||this.paye()||isTestU())return 99;if(this.plus())return Math.max(1,Math.round(+CFG.plusOff||8));return this.kind()==='gratuit'?1:3;},
+  thMax(k){if(THEMES[k]&&THEMES[k].pay&&!this.paye()&&!isTestU())return 0;if(FREE_TH.includes(k)||this.paye()||isTestU())return 99;if(this.plus())return Math.max(1,Math.round(+CFG.plusOff||8));return this.kind()==='gratuit'?1:3;},
   // compte admin : jusqu'à 8 profils (plafond de la base)
   maxProfils(){if(this.info&&this.info.admin)return 8;return this.plus()?4:this.kind()==='gratuit'?1:2;},
   pill(){const k=this.kind();
