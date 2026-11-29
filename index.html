@@ -2867,7 +2867,7 @@ const Pack={key:'supercerveau_pack',list:[],
 const Sound={ctx:null,buf:{},loaded:false,last:{},
   dec(k,b64){if(!this.ctx||!b64)return;try{const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);this.ctx.decodeAudioData(u8.buffer,b=>{this.buf[k]=b;},()=>{});}catch(e){}},
   unlock(){try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC();}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();this.load();}catch(e){}},
-  load(){if(this.loaded||!this.ctx)return;this.loaded=true;Object.entries(SFX_DATA).forEach(([k,b64])=>this.dec(k,b64));Pack.list.forEach(p=>this.dec('u:'+p.id,String(p.d).split(',')[1]));this.loadShared();},
+  load(){if(this.loaded||!this.ctx)return;this.loaded=true;Object.entries(SFX_DATA).forEach(([k,b64])=>this.dec(k,b64));Pack.list.forEach(p=>this.dec('u:'+p.id,String(p.d).split(',')[1]));setTimeout(()=>this.loadShared(),9000);},
   sample(k,when,vol,max){const b=this.buf[k];if(!b)return false;try{const s=this.ctx.createBufferSource(),g=this.ctx.createGain();g.gain.value=vol||.7;s.buffer=b;s.connect(g);g.connect(this.ctx.destination);const t=this.ctx.currentTime+(when||0);s.start(t);if(max&&b.duration>max){g.gain.setValueAtTime(vol||.7,t+max-.2);g.gain.linearRampToValueAtTime(0.0001,t+max);s.stop(t+max+.02);}return true;}catch(e){return false;}},
   // bonne réponse : petit carillon doux (sinus, volume bas), avec une variante joyeuse de temps en temps
   soft(n){const T=(...a)=>this.tone(...a),v=S.settings.sndMode!=='classic'&&(++this.gn)%5===0;
@@ -3871,8 +3871,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.69';
+const VERSION='2.70';
 const VERSIONS=[
+ ['2.70','29/11/2026 17:10','Démarrage allégé pour les grosses affluences (sons partagés chargés plus tard), bulle d’aide, mesure anonyme des visites'],
  ['2.69','29/11/2026 13:20','Arabe : 50 voix réelles ajoutées aux mots de Prière/Coran et Ramadan ; deux pages Contribution pour enregistrer les mots encore muets'],
  ['2.68','29/11/2026 13:10','Arabe : deux nouveaux jeux réservés aux abonnés Malino+ (Prière et Coran, niveau 12 ; Ramadan et fêtes, niveau 16) ; à la souscription, un monde arabe offert au choix, débloqué tout de suite'],
  ['2.67','29/11/2026 12:40','Anglais : bouton 🌐 FR/EN sur l’accueil pour changer de langue en un geste, plus de 130 textes traduits (accueil, coffres, Espace parents, carte immersive, code secret, cartes cachées, grandes opérations), e-mail du code de connexion envoyé en anglais'],
@@ -5228,6 +5229,21 @@ if(window.I18N)I18N.hook();
   }
   document.addEventListener('pointerdown',go,{once:true,passive:true});
 })();
+
+// ---------- Bulle d'aide (Tidio) + mesure anonyme des visites (PostHog), chargées après le démarrage ----------
+(function(){function go(){try{
+  var t=document.createElement('script');t.src='https://code.tidio.co/jub5k7agyx478c0qfw044g3bepaackg7.js';t.async=true;document.body.appendChild(t);
+}catch(e){}
+try{
+  var ph=document.createElement('script');ph.async=true;ph.src='https://us-assets.i.posthog.com/static/array.js';
+  ph.onload=function(){try{if(!window.posthog||!posthog.init)return;
+    posthog.init('phc_m9pO96fyW0EAhF05dy88qTEiyMfYI693p7p8UHWF0wX',{api_host:'https://us.i.posthog.com',autocapture:false,disable_session_recording:true,capture_pageview:false,persistence:'localStorage',ip:false,person_profiles:'identified_only'});
+    var q=new URLSearchParams(location.search);
+    posthog.capture('malino_visite',{src:localStorage.getItem('malino_src')||'direct',code:q.get('code')||null,utm_source:q.get('utm_source')||null,utm_campaign:q.get('utm_campaign')||null,v:VERSION,$current_url:location.origin+location.pathname});
+  }catch(e){}};
+  document.body.appendChild(ph);
+}catch(e){}}
+if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('load',function(){setTimeout(go,2500);});})();
 </script>
 <script src="mascotte.js"></script>
 </body>
