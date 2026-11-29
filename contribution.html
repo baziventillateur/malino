@@ -81,6 +81,57 @@ input:focus,textarea:focus{border-color:var(--v)}
 .rw .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.rw .row2 a,.rw .row2 button{padding:9px 14px;font-size:14px;border-radius:11px}
 .rwl{background:#FFF8E6;color:#6A5300;border-radius:10px;padding:6px 10px;font-size:13px;margin:0 0 10px}
 .abtn{display:block;text-align:center;text-decoration:none;background:var(--v);color:#fff;border-radius:12px;font-weight:700}
+/* ===== accueil pro : profondeur + animations ===== */
+.ac-hero{position:relative;overflow:hidden;border-radius:24px;padding:26px 18px 78px;color:#fff;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#8D6BFF 0%,#5A3BE0 45%,#2A1B7A 100%);box-shadow:0 18px 40px rgba(60,30,160,.35),inset 0 1px 0 rgba(255,255,255,.25);margin-bottom:0}
+.ac-hero:before{content:"";position:absolute;left:50%;top:70px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.0),rgba(255,255,255,.14),rgba(255,255,255,0) 30%);animation:acSpin 9s linear infinite}
+.ac-fl{position:absolute;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif;font-weight:700;color:#fff;opacity:.12;animation:acFloat 9s ease-in-out infinite;pointer-events:none}
+.ac-chip{position:relative;display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;animation:acDrop .7s .1s both cubic-bezier(.2,.9,.3,1.3)}
+.ac-mic{position:relative;width:132px;height:132px;margin:20px auto 8px;animation:acPop .9s .2s both cubic-bezier(.2,1.4,.4,1)}
+.ac-mic .rg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:acRing 2.6s ease-out infinite}
+.ac-mic .rg:nth-child(2){animation-delay:.87s}.ac-mic .rg:nth-child(3){animation-delay:1.74s}
+.ac-mic .core{position:absolute;inset:22px;border-radius:50%;background:linear-gradient(160deg,#FFE27A,#FFB300);box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 -6px 12px rgba(180,100,0,.35),inset 0 4px 8px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:44px;animation:acBob 3s ease-in-out infinite}
+.ac-eq{position:relative;display:flex;justify-content:center;align-items:center;gap:5px;height:40px;margin:2px 0 10px}
+.ac-eq i{display:block;width:6px;height:10px;border-radius:4px;background:linear-gradient(#fff,#FFD86B);animation:acEq 1s ease-in-out infinite}
+.ac-hero h1{position:relative;color:#fff;font-size:25px;line-height:1.18;margin:4px 0 8px;letter-spacing:-.4px;animation:acUp .8s .35s both}
+.ac-hero h1 em{font-style:normal;color:#FFD86B}
+.ac-hero p.sub{position:relative;color:rgba(255,255,255,.88);font-size:14.5px;margin:0 auto;max-width:360px;animation:acUp .8s .5s both}
+.ac-wave{position:absolute;left:0;right:0;bottom:-1px;height:56px;pointer-events:none}
+.ac-main{position:relative;margin-top:-46px;padding:16px;border-radius:22px;box-shadow:0 20px 44px rgba(60,30,160,.18),0 2px 6px rgba(60,30,160,.08)}
+.ac-rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.ac-rv.on{opacity:1;transform:none}
+.ac-need{display:grid;gap:8px;margin:2px 0 14px}
+.ac-row{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.3}
+.ac-row b{display:block;font-size:14px}
+.ac-row.no{background:#F3F1F8;color:#7C7F97}.ac-row.yes{background:linear-gradient(135deg,#E9FFF1,#D4F8E2);color:#0E5A2B;box-shadow:0 6px 16px rgba(22,163,74,.14)}
+.ac-row .ic{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.ac-row.no .ar{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-size:19px;filter:blur(.6px);opacity:.7}
+.ac-row.yes .sp{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-left:6px;vertical-align:middle}.ac-row.yes .sp i{width:3px;border-radius:2px;background:var(--g);animation:acEq .8s ease-in-out infinite}
+.ac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.ac-stats div{background:linear-gradient(160deg,#FBFAFF,#EEE9FF);border-radius:16px;padding:12px 4px 10px;text-align:center;box-shadow:0 8px 18px rgba(90,59,224,.12),inset 0 1px 0 #fff}
+.ac-stats b{display:block;font-size:26px;line-height:1;color:var(--vd);font-variant-numeric:tabular-nums}.ac-stats span{font-size:11.5px;color:var(--ink2);font-weight:600}
+.ac-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.ac-steps:before{content:"";position:absolute;left:16%;right:16%;top:27px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#CFC4FF 0 6px,transparent 6px 12px)}
+.ac-steps div{position:relative;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ac-steps i{display:flex;margin:0 auto 6px;width:54px;height:54px;border-radius:18px;align-items:center;justify-content:center;font-style:normal;font-size:25px;background:linear-gradient(160deg,#fff,#EEE9FF);box-shadow:0 10px 18px rgba(90,59,224,.22),inset 0 -3px 0 rgba(90,59,224,.12);animation:acBob 3.2s ease-in-out infinite}
+.ac-steps div:nth-child(2) i{animation-delay:.4s}.ac-steps div:nth-child(3) i{animation-delay:.8s}
+.ac-gift{position:relative;overflow:hidden;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#FFF6D6,#FFE9A8);color:#6A4A00;font-weight:700;font-size:13.5px;box-shadow:0 8px 18px rgba(230,160,0,.2);margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.ac-gift span.g{font-size:28px;animation:acWig 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.ac-gift:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:acShine 3.6s ease-in-out infinite}
+.ac-quote{text-align:center;font-weight:800;color:var(--vd);font-size:14px;margin:0 0 12px}
+#go.big{position:relative;overflow:hidden;padding:15px 14px;font-size:16.5px;border-radius:16px;background:linear-gradient(180deg,#8D6BFF,#5A3BE0);box-shadow:0 10px 0 #3F26B0,0 18px 30px rgba(90,59,224,.4);animation:acPulse 2.4s ease-in-out infinite;transition:transform .1s,box-shadow .1s}
+#go.big:active{transform:translateY(6px);box-shadow:0 4px 0 #3F26B0,0 8px 16px rgba(90,59,224,.4)}
+#go.big:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:acShine 3s ease-in-out infinite}
+@keyframes acSpin{to{transform:rotate(360deg)}}
+@keyframes acFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes acDrop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes acPop{from{opacity:0;transform:scale(.3) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes acRing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes acBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes acEq{0%,100%{height:8px}50%{height:36px}}
+@keyframes acUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes acWig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}}
+@keyframes acShine{0%,55%{left:-90px}100%{left:120%}}
+@keyframes acPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){.ac-hero *,.ac-main *,#go.big,.ac-hero:before{animation:none!important}.ac-rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -181,16 +232,33 @@ function viewError(t,m,e){$('#hdr').textContent='';app.innerHTML=`<div class="ca
 function viewAccueil(){
   $('#hdr').textContent='Contribution';
   const N=DEM.items.length,voix=DEM.items.some(x=>x.mode!=='texte');
-  app.innerHTML=`<a class="top" href="${HUB}">← Toutes les contributions</a><div class="card"><div class="hero">👋</div><h1 class="c">Bonjour, et merci pour votre contribution !</h1>
-   <p class="c mut small" style="margin-bottom:12px">${esc(DEM.titre)}</p>
-   ${DEM.intro?`<p>${esc(DEM.intro)}</p>`:''}
-   <div class="how"><div><i>👀</i>Je lis</div><div><i>${voix?'🎙️':'✍️'}</i>${voix?'J’enregistre':'Je réponds'}</div><div><i>📨</i>J’envoie</div></div>
-   <p class="small mut">${N} étape${N>1?'s':''} · environ ${DEM.min||1} min${voix?' · un endroit calme, téléphone à 20 cm de la bouche':''}.</p>
-   <p class="rwl">🎁 3 contributions terminées = 1 mois de Malino+ offert</p>
+  const ARW=['ص','ل','ا','ة','ر','م','ن','ع','س','ب'],fl=ARW.map((l,i)=>`<span class="ac-fl" style="left:${(i*37+8)%92}%;top:${(i*53+6)%70}%;font-size:${34+(i*13)%46}px;animation-delay:${-i*1.1}s;animation-duration:${8+i%4*2}s">${l}</span>`).join('');
+  const eq=Array.from({length:17},(_,i)=>`<i style="animation-delay:${-(i*.11).toFixed(2)}s"></i>`).join('');
+  const sp=Array.from({length:6},(_,i)=>`<i style="animation-delay:${-(i*.13).toFixed(2)}s"></i>`).join('');
+  const mn=DEM.min||Math.max(1,Math.round(N*.35));
+  app.innerHTML=`<div class="ac-hero">${fl}
+    <span class="ac-chip">${esc(DEM.emoji||'🎙️')} ${esc(DEM.titre)}</span>
+    <div class="ac-mic"><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="core">${voix?'🎙️':'✍️'}</div></div>
+    <div class="ac-eq">${eq}</div>
+    <h1>Votre voix peut <em>aider nos enfants</em> à apprendre l’arabe</h1>
+    <p class="sub">Chaque mot lu par une vraie voix, c’est un enfant qui apprend à bien prononcer.</p>
+    <svg class="ac-wave" viewBox="0 0 400 56" preserveAspectRatio="none"><path d="M0 30 Q60 0 130 24 T270 22 T400 14 V56 H0Z" fill="#F4F1FF"/></svg></div>
+  <div class="card ac-main">
+   <div class="ac-need ac-rv"><div class="ac-row no"><span class="ic">🔇</span><div><b>Sans voix…</b>l’enfant voit <span class="ar">كلمة</span> mais ne l’entend pas.</div></div>
+   <div class="ac-row yes"><span class="ic">🔊</span><div><b>Avec votre voix <span class="sp">${sp}</span></b>il écoute, répète et retient pour de bon.</div></div></div>
+   ${DEM.intro?`<p class="ac-rv" style="font-size:14px;color:var(--ink2)">${esc(DEM.intro)}</p>`:''}
+   <div class="ac-stats ac-rv"><div><b data-n="${N}">0</b><span>mots à lire</span></div><div><b data-n="${mn}">0</b><span>min environ</span></div><div><b data-n="3">0</b><span>pour 1 mois offert</span></div></div>
+   <div class="ac-steps ac-rv"><div><i>👀</i>Je lis</div><div><i>${voix?'🎙️':'✍️'}</i>${voix?'J’enregistre':'Je réponds'}</div><div><i>📨</i>J’envoie</div></div>
+   ${voix?'<p class="small mut c ac-rv" style="margin:0 0 10px">🤫 Un endroit calme, téléphone à 20 cm de la bouche.</p>':''}
+   <div class="ac-gift ac-rv"><span class="g">🎁</span><span>3 contributions terminées = 1 mois de Malino+ offert</span></div>
+   <p class="ac-quote ac-rv">C’est notre devoir à tous. Ensemble, on est plus fort 💚</p>
    <label class="small" for="pr" style="font-weight:700;display:block;margin:4px 0 6px">Votre prénom</label>
    <input id="pr" autocomplete="given-name" maxlength="40" placeholder="Ex. Samira" value="${esc(ST&&ST.prenom||MOI.get().prenom||'')}">
-   <button class="big" id="go" style="margin-top:10px">Commencer</button><p class="msg" id="msg"></p>
-   <p class="small mut c" style="margin:8px 0 0">Seul votre prénom est demandé pour commencer.${voix?' Vos enregistrements servent uniquement à l’appli Malino.':''}</p></div>`;
+   <button class="big" id="go" style="margin-top:12px">🎙️ Je prête ma voix</button><p class="msg" id="msg"></p>
+   <p class="small mut c" style="margin:8px 0 0">Seul votre prénom est demandé pour commencer.${voix?' Vos enregistrements servent uniquement à l’appli Malino.':''}</p></div>
+  <div class="foot"><a class="top" href="${HUB}">← Toutes les contributions</a></div>`;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('[data-n]').forEach(c=>{const to=+c.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);});io.unobserve(e.target);}}),{threshold:.15});
+  app.querySelectorAll('.ac-rv').forEach((e,i)=>{e.style.transitionDelay=(i*.07)+'s';io.observe(e);});
   const go=async()=>{const p=$('#pr').value.trim();if(!p){$('#msg').textContent='Indiquez votre prénom pour commencer';$('#pr').focus();return;}
     $('#go').disabled=true;$('#go').textContent='Un instant…';
     MOI.set({prenom:p});const r=await call({mode:'commencer',d:D,prenom:p,appareil:APP});
