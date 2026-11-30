@@ -214,6 +214,8 @@ async function viewCadeau(){
   reveal();PH('fetes_cadeau_vu',{valide:!!r.valide});
 }
 
+// clic venu d'un mail de la campagne : on le note pour ne pas relancer cette personne
+if(Q.get('r'))fetch(SB+'/functions/v1/malino-fetes-campagne',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({mode:'clic',r:Q.get('r').slice(0,20)})}).catch(()=>{});
 if(C)viewCadeau();else if(O)viewSuivi(O);else if(LS.get('malino-fetes-o',''))viewSuivi(LS.get('malino-fetes-o',''));else viewOffrir();
 </script>
 </body>
