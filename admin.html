@@ -742,7 +742,7 @@ function draw(){
     <div class="kpi"><b>${F.length}</b><small>familles inscrites</small></div>
     <div class="kpi"><b>${enfants}</b><small>enfants</small></div>
     <div class="kpi"><b>${D.parrainages.inscrits}/${D.parrainages.envoyes}</b><small>parrainages réussis</small></div>
-  </div><div class="card" id="phbox" style="margin-top:8px"><b>Parcours des visiteurs</b> <span id="phj"></span><div id="phb" style="margin-top:6px;font-size:13px;color:var(--ink2)">Chargement…</div></div>`,
+  </div><div class="card" id="fetbox" style="margin-top:8px"><b>🎁 Cadeau des fêtes</b><div id="fetb" style="margin-top:6px;font-size:13px;color:var(--ink2)">Chargement…</div></div><div class="card" id="phbox" style="margin-top:8px"><b>Parcours des visiteurs</b> <span id="phj"></span><div id="phb" style="margin-top:6px;font-size:13px;color:var(--ink2)">Chargement…</div></div>`,
   alertes:()=>`<div class="card" data-plier="5" data-plk="alertes" data-plrow=":scope > .alert"><h2>🚨 À traiter <span class="tag ${alerts.length?'t-echec':'t-paye'}">${alerts.length}</span></h2>${alerts.length?alerts.slice(0,15).map(a=>`<div class="alert"><span class="mut small" style="min-width:76px">${dh(a.cree_le)}</span><span><b>${alertTypes[a.type]}</b> ${esc(a.email||'')}<br><span class="small mut">${esc(a.detail||'')}</span></span></div>`).join(''):'<p class="mut small" style="margin:0">Rien à signaler sur les 30 derniers jours ✅</p>'}</div>`,
   journal:()=>`<div class="card"><details ${OUV.journal?'open':''} data-ouv="journal"><summary>📜 Journal complet <span class="mut small">${D.journal.length}</span></summary><div class="lst" data-plier="8" data-plk="journal" data-plrow=":scope > .li">${D.journal.map(j=>`<div class="li"><div class="l1"><span class="nm">${esc(JTYPE[j.type]||j.type)}</span><span class="small mut nw">${dh(j.cree_le)}</span></div><div class="l3">${esc(j.email||'')}${j.detail?' · '+esc(j.detail):''}</div></div>`).join('')}</div></details></div>`,
   codes:()=>`<div class="card"><h2>🎟️ Codes promo <span class="mut small">${D.codes.length} · ${D.codes.filter(k=>k.actif).length} actifs · ${D.codes.reduce((a,k)=>a+k.utilisations,0)} utilisations</span></h2>
@@ -859,6 +859,15 @@ const PHS={j:7,busy:0,async maj(){const b=document.getElementById('phb');if(!b||
   }catch(e){b.textContent='Indisponible';}finally{this.busy=0;}}};
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-phj]');if(x){PHS.j=+x.dataset.phj;PHS.maj();}});
 new MutationObserver(()=>{const b=document.getElementById('phb');if(b&&b.textContent==='Chargement…')PHS.maj();}).observe(document.body,{childList:true,subtree:true});
+
+// ---------- Cadeau des fêtes : chiffres (fonction fetes_admin_stats, réservée aux admins) ----------
+const FET={busy:0,tout:0,d:null,async maj(){const b=document.getElementById('fetb');if(!b||this.busy)return;this.busy=1;
+  try{const {data,error}=await sb.rpc('fetes_admin_stats');if(error)throw error;this.d=data;this.rend();}catch(e){b.textContent='Indisponible';}finally{this.busy=0;}},
+  rend(){const b=document.getElementById('fetb'),d=this.d;if(!b||!d)return;const T=d.top||[],L=this.tout?T:T.slice(0,5);
+    b.innerHTML=`<div class="kpis now"><div class="kpi"><b>${d.offreurs}</b><small>personnes qui offrent</small></div><div class="kpi"><b>${d.cadeaux}</b><small>proches invités</small></div><div class="kpi"><b>${d.attente}</b><small>partent le 25/12</small></div><div class="kpi"><b>${d.envoyes}</b><small>envoyés</small></div><div class="kpi"><b>${d.activations}</b><small>cadeaux ouverts</small></div><div class="kpi"><b>${d.recompenses}</b><small>mois gagnés</small></div></div>`+
+    (T.length?`<div style="margin-top:6px">${L.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #eee"><span>${esc(x.prenom)} <span style="color:#999">${esc(x.email)}</span></span><b>${x.n} invités · ${x.act} ouverts</b></div>`).join('')}${T.length>5?`<button class="o small" data-fett style="margin-top:6px">${this.tout?'Réduire':'Tout voir ('+T.length+')'}</button>`:''}</div>`:'<div style="margin-top:6px">Personne n’a encore offert. Page : <a href="fetes.html" target="_blank">fetes.html</a></div>');}};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-fett]')){FET.tout=!FET.tout;FET.rend();}});
+new MutationObserver(()=>{const b=document.getElementById('fetb');if(b&&b.textContent==='Chargement…')FET.maj();}).observe(document.body,{childList:true,subtree:true});
 </script>
 </body>
 </html>

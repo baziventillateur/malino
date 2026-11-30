@@ -1095,6 +1095,16 @@ h1,h2,h3,h4{font-weight:700}
 .lkc>span{position:relative;background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;color:#8E88B4}
 .lkc .dot{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#FF3B6B;color:#fff;font-size:11px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){.hh,.hh .hr,.mst.cur b{animation:none!important}}
+
+/* bandeau Cadeau des fêtes */
+.fetesb{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:#fff;border-radius:18px;padding:10px 14px;margin-bottom:14px;background:radial-gradient(120% 140% at 0% 0%,#8D6BFF 0%,#5A3BE0 50%,#2A1B7A 100%);box-shadow:0 6px 0 #2A1B7A,0 12px 22px rgba(60,30,160,.3)}
+.fetesb:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:fbShine 3.4s ease-in-out infinite}
+.fetesb .fg{font-size:30px;animation:fbWig 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.fetesb .ft{flex:1;display:flex;flex-direction:column;line-height:1.2}.fetesb b{font-size:15px;color:#FFD86B}.fetesb small{font-size:12.5px;opacity:.92}
+.fetesb .fa{font-size:20px;font-weight:800}
+@keyframes fbShine{0%,55%{left:-80px}100%{left:120%}}
+@keyframes fbWig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.fetesb:after,.fetesb .fg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3835,10 +3845,11 @@ function renderHome(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   let na=0;try{na=Amis.nonLus();}catch(e){}
   const apres=[['🎯','Défi des oublis'],['🪞','Doubles et moitiés'],['⚡','Défi éclair'],fr&&frLocked?['📖','Lecture']:null,['👫','Entre amis',na]].filter(Boolean);
   const teaser=`<button class="lockt" data-act="lockinfo"><span class="lkh">🔒 <b>Après ta séance de maths</b></span><span class="lkc">${apres.map(x=>`<span>${x[0]} ${x[1]}${x[2]?`<i class="dot">${x[2]}</i>`:''}</span>`).join('')}</span></button>`;
+  const fetes=Date.now()<Date.parse('2027-01-01T00:00:00+01:00')?'<button class="fetesb" data-act="fetes"><span class="fg">🎁</span><span class="ft"><b>Cadeau des fêtes</b><small>Offre 1 mois de Malino à tes proches</small></span><span class="fa">→</span></button>':'';
   const coffres=(avant&&!Coffre.list().length)?'':Coffre.slotsHTML(),week=neuf?'':`<div class="week card">${weekHTML()}</div>`,etapes=neuf?'':Etapes.home();
   const col1=avant
-    ?`${head}${maths}${immersif}${mission}${coffres}${teaser}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
-    :`${head}${mission}${fr&&!t.fr?lecture:''}${etapes}${coffres}${Plan.banner()}${week}${maths}${immersif}${Amis.tuile()}${jeux}${fr&&t.fr?lecture:''}`;
+    ?`${head}${maths}${immersif}${mission}${coffres}${teaser}${fetes}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
+    :`${head}${mission}${fr&&!t.fr?lecture:''}${fetes}${etapes}${coffres}${Plan.banner()}${week}${maths}${immersif}${Amis.tuile()}${jeux}${fr&&t.fr?lecture:''}`;
   return `<div class="home"><div class="hcol">${col1}
   </div><div class="hcol">${themesHTML()}
   <div class="minis"><button class="mini" data-act="shop"><span>🎨</span>Mon perso</button><button class="mini" data-act="badges"><span>🏆</span>Badges ${nb}/${BADGES.length}</button><button class="mini ${S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente())?'blink':''}" data-act="gifts"><span>🎁</span>Cadeaux${S.gifts.some(g=>g.reached&&!g.given)?`<i class="dot">${S.gifts.filter(g=>g.reached&&!g.given).length}</i>`:Dem.dispo()&&!Dem.attente()?'<i class="dot">🔑</i>':''}</button></div>
@@ -3923,8 +3934,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.71';
+const VERSION='2.72';
 const VERSIONS=[
+ ['2.72','30/11/2026 12:30','Cadeau des fêtes : un bandeau sur l’accueil pour offrir 1 mois de Malino à ses proches (envoi le 25 décembre)'],
  ['2.71','29/11/2026 18:40','Accueil repensé pour les nouveaux : la séance de maths en premier, visible sans défiler, avec une main qui montre où toucher ; en-tête plus compact (le prénom en entier, toucher le personnage pour changer d’enfant, drapeau de la langue actuelle) ; mission du jour en frise claire ; jeux verrouillés regroupés en une carte jusqu’à la séance de maths (Entre amis compris) ; bouton du son en bas'],
  ['2.70','29/11/2026 17:10','Démarrage allégé pour les grosses affluences, bulle d’aide, suivi du parcours et enregistrement des écrans (champs de saisie masqués)'],
  ['2.69','29/11/2026 13:20','Arabe : 50 voix réelles ajoutées aux mots de Prière/Coran et Ramadan ; deux pages Contribution pour enregistrer les mots encore muets'],
@@ -4260,6 +4272,7 @@ const ACT={
   dok(a){Dem.repondre(a,true);},dno(a){Dem.repondre(a,false);},
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
   lockinfo(){lockedMsg();},
+  fetes(){try{const k='malino-fetes-moi',m=JSON.parse(localStorage.getItem(k)||'{}');if(!m.email&&Acct.user&&Acct.user.email)m.email=Acct.user.email;localStorage.setItem(k,JSON.stringify(m));}catch(e){}try{PH('fetes_banniere');}catch(e){}location.href='fetes.html?utm_source=appli&utm_campaign=fetes';},
   startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
   startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
   startdoubles(a,el){if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{doubles:true});},

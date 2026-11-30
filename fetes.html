@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B25A8">
+<title>Malino · Cadeau des fêtes 🎁</title>
+<meta name="description" content="Pour les fêtes, offre 1 mois de Malino à tes proches : maths, lecture, arabe, anglais… C’est gratuit.">
+<meta property="og:title" content="🎁 Un cadeau Malino pour les fêtes">
+<meta property="og:description" content="1 mois de Malino+ offert pour les enfants : maths, lecture, arabe, anglais… Sans carte bancaire.">
+<meta property="og:image" content="https://malino.paceapp.fr/og.jpg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--v:#7B5CFF;--vd:#5A3BE0;--vl:#EEE9FF;--ink:#24263A;--ink2:#5B5E78;--mut:#9094AE;--bg:#F4F1FF;--g:#16A34A;--gl:#DCFCE7;--r:#E03A45;--or:#FFB300}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px;max-width:520px;margin:0 auto}
+header img{width:30px;height:30px;border-radius:9px}header b{font-size:15px}header a{color:var(--vd);font-size:13px;margin-left:auto;font-weight:700;text-decoration:none}
+main{max-width:520px;margin:0 auto;padding:0 12px 28px}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 2px 10px rgba(60,30,160,.07);margin-bottom:12px}
+h1,h2,h3{margin:0}p{margin:0 0 10px}.mut{color:var(--mut)}.small{font-size:13px}.c{text-align:center}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:11px 14px;font-weight:800;background:var(--v);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+button:disabled{opacity:.5;cursor:default}
+input{font:inherit;width:100%;border:1.5px solid #D9D3F3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--v);box-shadow:0 0 0 4px rgba(123,92,255,.12)}
+label.l{display:block;font-weight:800;font-size:13.5px;margin:12px 0 5px}
+.msg{min-height:18px;font-size:13px;font-weight:700;color:var(--r);margin:8px 0 0}.msg.ok{color:var(--g)}
+.foot{text-align:center;padding:14px 8px 4px;font-size:12.5px;color:var(--mut)}.foot a{color:var(--vd);font-weight:700}
+
+/* ===== bandeau festif ===== */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:24px 18px 80px;color:#fff;text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%,#8D6BFF 0%,#5A3BE0 42%,#22165E 100%);box-shadow:0 18px 40px rgba(60,30,160,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.hero:before{content:"";position:absolute;left:50%;top:120px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,216,107,0),rgba(255,216,107,.16),rgba(255,216,107,0) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.1),rgba(255,255,255,0) 75%);animation:spin 12s linear infinite}
+.flk{position:absolute;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.6)}
+.chip{position:relative;display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:99px;padding:5px 13px;font-size:12.5px;font-weight:800;animation:drop .7s .1s both cubic-bezier(.2,.9,.3,1.3)}
+.hero h1{position:relative;font-size:26px;line-height:1.16;letter-spacing:-.4px;margin:6px 0 8px;animation:up .8s .35s both}
+.hero h1 em{font-style:normal;color:#FFD86B}
+.hero .sub{position:relative;color:rgba(255,255,255,.9);font-size:14.5px;max-width:380px;margin:0 auto;animation:up .8s .5s both}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:56px;pointer-events:none}
+
+/* le cadeau animé */
+.gift{position:relative;width:150px;height:150px;margin:16px auto 10px;animation:pop .9s .15s both cubic-bezier(.2,1.4,.4,1)}
+.gift .rg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,216,107,.6);animation:ring 2.8s ease-out infinite}
+.gift .rg:nth-child(2){animation-delay:.93s}.gift .rg:nth-child(3){animation-delay:1.86s}
+.gift .halo{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,107,.55),rgba(255,216,107,0) 70%);animation:glow 2.4s ease-in-out infinite}
+.box{position:absolute;left:37px;top:58px;width:76px;height:62px;border-radius:10px;background:linear-gradient(160deg,#FF6B8B,#E0245E);box-shadow:0 14px 24px rgba(0,0,0,.35),inset 0 -6px 0 rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.35);animation:bob 3s ease-in-out infinite}
+.box:before{content:"";position:absolute;left:31px;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#FFE27A,#FFB300)}
+.lid{position:absolute;left:-6px;top:-20px;width:88px;height:22px;border-radius:8px;background:linear-gradient(160deg,#FF8AA5,#E8326A);box-shadow:0 4px 8px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.4);transform-origin:12% 100%;animation:lid 3s ease-in-out infinite}
+.lid:before{content:"";position:absolute;left:37px;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#FFE27A,#FFB300)}
+.bow{position:absolute;left:22px;top:-34px;font-size:40px;font-style:normal;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.spk{position:absolute;color:#FFD86B;font-size:16px;animation:twk 2s ease-in-out infinite}
+.gift.open .lid{animation:fly .9s forwards cubic-bezier(.3,.7,.4,1)}
+
+/* carte principale */
+.main{position:relative;margin-top:-48px;padding:18px 16px;border-radius:24px;box-shadow:0 20px 44px rgba(60,30,160,.18),0 2px 6px rgba(60,30,160,.08)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 14px}
+.steps:before{content:"";position:absolute;left:16%;right:16%;top:27px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#CFC4FF 0 6px,transparent 6px 12px)}
+.steps div{position:relative;text-align:center;font-size:12.3px;font-weight:700;color:var(--ink2);line-height:1.3}
+.steps i{display:flex;margin:0 auto 6px;width:54px;height:54px;border-radius:18px;align-items:center;justify-content:center;font-style:normal;font-size:25px;background:linear-gradient(160deg,#fff,#EEE9FF);box-shadow:0 10px 18px rgba(90,59,224,.22),inset 0 -3px 0 rgba(90,59,224,.12);animation:bob 3.2s ease-in-out infinite}
+.steps div:nth-child(2) i{animation-delay:.4s}.steps div:nth-child(3) i{animation-delay:.8s}
+.gold{position:relative;overflow:hidden;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#FFF6D6,#FFE9A8);color:#5A4300;font-weight:700;font-size:13.5px;box-shadow:0 8px 18px rgba(230,160,0,.2);margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.gold .g{font-size:28px;animation:wig 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.gold:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 3.6s ease-in-out infinite}
+.dl{display:grid;gap:7px}
+.dl .r{display:flex;gap:6px;align-items:center}.dl .r span{flex:none;width:30px;height:30px;border-radius:10px;background:#FFF1C9;display:flex;align-items:center;justify-content:center;font-size:15px}
+.add{background:none;color:var(--vd);padding:8px 4px;font-weight:800;font-size:14px}
+.go{position:relative;overflow:hidden;width:100%;padding:15px 14px;font-size:17px;border-radius:16px;margin-top:14px;background:linear-gradient(180deg,#8D6BFF,#5A3BE0);box-shadow:0 8px 0 #3F26B0,0 16px 28px rgba(90,59,224,.38);transition:transform .1s,box-shadow .1s}
+.go:active{transform:translateY(6px);box-shadow:0 2px 0 #3F26B0,0 6px 14px rgba(90,59,224,.38)}
+.go:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3s ease-in-out infinite}
+.go.or{background:linear-gradient(180deg,#FFE27A,#FFB300);color:#4A2C00;box-shadow:0 8px 0 #C98500,0 16px 28px rgba(230,160,0,.35)}
+.or2{display:flex;align-items:center;gap:10px;margin:18px 0 6px;color:var(--mut);font-size:12.5px;font-weight:700}.or2:before,.or2:after{content:"";flex:1;height:1px;background:#E4DEFA}
+.wa{width:100%;background:linear-gradient(180deg,#34D872,#1FAF55);box-shadow:0 6px 0 #168A42,0 12px 22px rgba(31,175,85,.3);padding:13px;font-size:15.5px;border-radius:15px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.share button{background:var(--vl);color:var(--vd);font-size:14px;padding:11px 8px}
+.lk{margin-top:10px;background:#F6F3FF;border-radius:12px;padding:9px 12px;font-size:13px;color:var(--ink2);word-break:break-all;text-align:center}
+.pr3{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0 4px}
+.pr3 i{width:36px;height:36px;border-radius:50%;background:#fff;color:#B08A2E;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #F3D88A}
+.pr3 i.y{background:var(--g);border-color:var(--g);color:#fff}.pr3 i.gg{border:0;background:none;font-size:28px;width:auto}
+.dests{display:grid;gap:5px;margin:8px 0 2px}.dests div{display:flex;justify-content:space-between;gap:8px;background:#F8F6FF;border-radius:10px;padding:7px 10px;font-size:13.5px}.dests b{font-size:12px;color:var(--mut);font-weight:700;white-space:nowrap}
+.jeux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.jeux div{display:flex;gap:8px;align-items:center;background:linear-gradient(160deg,#FBFAFF,#EEE9FF);border-radius:14px;padding:9px 10px;font-size:13px;font-weight:700;box-shadow:0 6px 14px rgba(90,59,224,.1)}
+.jeux span{font-size:20px}
+.tag{display:inline-block;background:#FFE27A;color:#5B3A00;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;margin-bottom:8px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(560px) rotate(260deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes ring{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes glow{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lid{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-14deg) translateY(-6px)}74%{transform:rotate(0)}80%{transform:rotate(-8deg) translateY(-3px)}86%{transform:rotate(0)}}
+@keyframes fly{to{transform:translate(-40px,-120px) rotate(-60deg);opacity:0}}
+@keyframes twk{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}}
+@keyframes shine{0%,55%{left:-90px}100%{left:120%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header><img src="logo.svg" alt=""><b>Malino</b><a href="index.html">Ouvrir Malino →</a></header>
+<main id="app"><div class="card c mut">Chargement…</div></main>
+<canvas id="cf"></canvas>
+<script>
+'use strict';
+const SB='https://fcfkfuqzgsmckkxqfwuo.supabase.co',KEY='sb_publishable_a3SNrQOSCH20T5sKsJxuAA_s7H4yCSR',FN=SB+'/functions/v1/malino-fetes';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=new URLSearchParams(location.search),C=(Q.get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,24),O=(Q.get('o')||'').replace(/[^A-Z0-9]/g,'').slice(0,16);
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let APP=LS.get('malino-fetes-app','');if(!APP){APP='f'+Math.random().toString(36).slice(2,12);LS.set('malino-fetes-app',APP);}
+const ENVOI=Date.parse('2026-12-25T07:00:00Z');
+async function call(b){try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(b)});return await r.json();}catch(e){return {error:'reseau'};}}
+// mesure (PostHog), chargée après l'affichage
+window.PH=(e,p)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,p||{});else(window.__q=window.__q||[]).push([e,p||{}]);}catch(x){}};
+addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=1;s.src='https://us-assets.i.posthog.com/static/array.js';s.onload=()=>{try{posthog.init('phc_m9pO96fyW0EAhF05dy88qTEiyMfYI693p7p8UHWF0wX',{api_host:'https://us.i.posthog.com',autocapture:true,capture_pageview:true,persistence:'localStorage',ip:false,person_profiles:'identified_only',session_recording:{maskAllInputs:true}});(window.__q||[]).forEach(x=>posthog.capture(x[0],x[1]));}catch(e){}};document.body.appendChild(s);},1500));
+
+// ----- décor -----
+const flocons=n=>Array.from({length:n},(_,i)=>`<span class="flk" style="left:${(i*53+7)%96}%;font-size:${8+(i*7)%12}px;animation-duration:${7+(i*3)%7}s;animation-delay:${-(i*1.3)%9}s">${['❄','✦','•','✧'][i%4]}</span>`).join('');
+const cadeau=()=>`<div class="gift" id="gift"><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="halo"></i><div class="box"><div class="lid"><i class="bow">🎀</i></div></div>
+  <span class="spk" style="left:8px;top:30px">✦</span><span class="spk" style="right:6px;top:52px;animation-delay:.6s">✧</span><span class="spk" style="left:24px;bottom:12px;animation-delay:1.2s">✦</span></div>`;
+const vague='<svg class="wave" viewBox="0 0 400 56" preserveAspectRatio="none"><path d="M0 30 Q60 0 130 24 T270 22 T400 14 V56 H0Z" fill="#F4F1FF"/></svg>';
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.1});
+  app.querySelectorAll('.rv:not(.on)').forEach((e,i)=>{e.style.transitionDelay=(i*.07)+'s';io.observe(e);});}
+function confetti(){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:4+Math.random()*5,c:['#FFD86B','#FF6B8B','#7B5CFF','#34D872','#4FC3F7'][Math.random()*5|0],a:Math.random()*6}));let t=0;
+  (function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore();});if(++t<120)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();}
+const pr3=n=>`<div class="pr3">${[1,2,3].map(i=>`<i class="${n>=i?'y':''}">${n>=i?'✓':i}</i>`).join('')}<i class="gg">👑</i></div>`;
+const waTxt=l=>`🎁 Je t’offre 1 mois de Malino pour tes enfants (maths, lecture, arabe, anglais…). Ouvre ton cadeau ici : ${l}`;
+const quand=()=>Date.now()<ENVOI?'le 25 décembre à 8 h':'dans quelques minutes';
+
+// ----- 1. offrir -----
+function viewOffrir(){
+  const moi=LS.get('malino-fetes-moi',{});
+  app.innerHTML=`<div class="hero">${flocons(14)}<span class="chip">🎁 Cadeau des fêtes</span>${cadeau()}
+    <h1>Offre <em>1 mois de Malino</em> à tes proches</h1><p class="sub">Pour les fêtes, fais découvrir Malino aux enfants de ta famille et de tes amis. C’est gratuit, pour toi comme pour eux.</p>${vague}</div>
+  <div class="card main">
+    <div class="steps rv"><div><i>🎁</i>Tu offres</div><div><i>📬</i>Ils le reçoivent le 25 décembre</div><div><i>👑</i>3 l’ouvrent = 1 mois pour toi</div></div>
+    <div class="gold rv"><span class="g">🎁</span><span>Chaque proche reçoit <b>1 mois de Malino+</b> : tous les jeux, jusqu’à 4 enfants. Sans carte bancaire.</span></div>
+    <div class="rv"><label class="l" for="pp">Ton prénom</label><input id="pp" maxlength="30" autocomplete="given-name" placeholder="Ex. Samira" value="${esc(moi.prenom||'')}">
+    <label class="l" for="pe">Ton e-mail <span class="mut small" style="font-weight:600">(pour ta récompense)</span></label><input id="pe" type="email" autocomplete="email" inputmode="email" placeholder="toi@exemple.fr" value="${esc(moi.email||'')}">
+    <label class="l">Les e-mails de tes proches</label><div class="dl" id="dl"></div><button class="add" id="add">＋ Ajouter un proche</button>
+    <button class="go" id="go">🎁 Offrir mes cadeaux</button><p class="msg" id="msg"></p>
+    <p class="small mut" style="margin:4px 0 0">Tes proches verront ton prénom et ton e-mail. Leur adresse sert seulement à ce cadeau.</p></div>
+    <div class="or2 rv">ou sans leurs e-mails</div>
+    <div class="rv"><button class="wa" id="lien">📲 Obtenir mon lien à partager sur WhatsApp</button></div>
+  </div>
+  <div class="foot">Offre possible jusqu’au 31 décembre · cadeaux à ouvrir avant le 31 janvier<br><a href="index.html">Découvrir Malino</a></div>`;
+  const dl=$('#dl');let n=0;
+  const ajoute=(v='')=>{if(n>=10)return;n++;const d=document.createElement('div');d.className='r';d.innerHTML=`<span>🎁</span><input type="email" inputmode="email" autocomplete="off" placeholder="proche${n}@exemple.fr" value="${esc(v)}">`;dl.appendChild(d);if(n>=10)$('#add').style.display='none';};
+  ajoute();ajoute();ajoute();
+  $('#add').onclick=()=>{ajoute();dl.lastChild.querySelector('input').focus();};
+  const lire=()=>{const p=$('#pp').value.trim(),e=$('#pe').value.trim().toLowerCase();
+    if(!p){$('#msg').textContent='Indique ton prénom';$('#pp').focus();return null;}
+    if(!/^\S+@\S+\.\S+$/.test(e)){$('#msg').textContent='Indique ton e-mail';$('#pe').focus();return null;}
+    LS.set('malino-fetes-moi',{prenom:p,email:e});return {p,e};};
+  const envoie=async(dests,b,lab)=>{const m=lire();if(!m)return;b.disabled=true;const t=b.textContent;b.textContent='Un instant…';$('#msg').textContent='';
+    const r=await call({mode:'offrir',prenom:m.p,email:m.e,dests,appareil:APP});b.disabled=false;b.textContent=t;
+    if(!r.ok){$('#msg').textContent=r.error==='trop'?'Trop d’essais, réessaie dans une heure.':r.error==='fini'?'L’offre des fêtes est terminée, merci !':r.error==='reseau'?'Pas de connexion, réessaie.':'Impossible pour le moment, réessaie.';return;}
+    LS.set('malino-fetes-o',r.o);PH(lab,{n:r.ajoutes,total:r.total});viewSuivi(r.o,r);confetti();};
+  $('#go').onclick=()=>{const ds=[...dl.querySelectorAll('input')].map(i=>i.value.trim().toLowerCase()).filter(Boolean),bad=ds.filter(d=>!/^\S+@\S+\.\S+$/.test(d));
+    if(!ds.length){$('#msg').textContent='Ajoute au moins un e-mail, ou partage ton lien sur WhatsApp';return;}
+    if(bad.length){$('#msg').textContent='Vérifie cette adresse : '+bad[0];return;}envoie(ds,$('#go'),'fetes_offert');};
+  $('#lien').onclick=()=>envoie([],$('#lien'),'fetes_lien');
+  reveal();PH('fetes_vue',{page:'offrir'});
+}
+
+// ----- 2. suivi de celui qui offre -----
+async function viewSuivi(o,frais){
+  if(!frais)app.innerHTML='<div class="card c mut">Chargement…</div>';
+  const s=await call({mode:'etat',o});
+  if(s.error){LS.set('malino-fetes-o','');return viewOffrir();}
+  LS.set('malino-fetes-o',o);
+  const att=s.dests.filter(d=>d.s==='attente').length;
+  app.innerHTML=`<div class="hero">${flocons(12)}<span class="chip">🎁 Mes cadeaux des fêtes</span>${cadeau()}
+    <h1>${frais?'C’est prêt, ':'Merci '}<em>${esc(s.prenom)}</em> !</h1><p class="sub">${s.dests.length?(att?`Tes ${att} cadeau${att>1?'x':''} partir${att>1?'ont':'a'} ${quand()}.`:'Tes cadeaux sont partis.'):'Ton lien cadeau est prêt : partage-le à tes proches.'}</p>${vague}</div>
+  <div class="card main">
+    <div class="rv c"><span class="tag">👑 Ta récompense</span>${pr3(Math.max(0,Math.min(3,s.act-s.recompenses*3)))}
+      <p class="small" style="margin:6px 0 0;color:var(--ink2)">${s.act?`<b>${s.act}</b> proche${s.act>1?'s ont':' a'} ouvert ton cadeau. `:''}3 proches qui l’ouvrent = <b>1 mois de Malino+ pour toi</b>${s.recompenses?` · déjà gagné : ${s.recompenses} mois 🎉`:''}.</p></div>
+    <div class="rv" style="margin-top:14px"><button class="wa" id="wa">📲 Partager mon cadeau sur WhatsApp</button>
+      <div class="share"><button id="sh">↗️ Autre appli</button><button id="cp">🔗 Copier le lien</button></div><div class="lk">${esc(s.lien)}</div></div>
+    ${s.dests.length?`<div class="rv" style="margin-top:16px"><b>Tes proches (${s.dests.length}/10)</b><div class="dests">${s.dests.map(d=>`<div><span>🎁 ${esc(d.e)}</span><b>${d.s==='envoye'?'✓ envoyé':d.s==='doublon'?'déjà gâté':'le 25/12'}</b></div>`).join('')}</div></div>`:''}
+    ${s.dests.length<10?'<button class="go or rv" id="plus">＋ Offrir à d’autres proches</button>':''}
+  </div>
+  <div class="foot">Un e-mail de confirmation t’a été envoyé.<br><a href="index.html">Ouvrir Malino</a></div>`;
+  const share=async c=>{PH('fetes_partage',{canal:c});};
+  $('#wa').onclick=()=>{share('whatsapp');location.href='https://wa.me/?text='+encodeURIComponent(waTxt(s.lien));};
+  $('#sh').onclick=async()=>{share('natif');if(navigator.share){try{await navigator.share({title:'Un cadeau Malino pour toi 🎁',text:waTxt(s.lien).replace(/ : https.*$/,''),url:s.lien});}catch(e){}}else{$('#cp').click();}};
+  $('#cp').onclick=async()=>{share('copie');try{await navigator.clipboard.writeText(s.lien);$('#cp').textContent='✓ Copié';}catch(e){$('#cp').textContent='Copie impossible';}};
+  const pl=$('#plus');if(pl)pl.onclick=()=>viewOffrir();
+  reveal();PH('fetes_vue',{page:'suivi'});
+}
+
+// ----- 3. arrivée d'un cadeau -----
+async function viewCadeau(){
+  const r=await call({mode:'voir',c:C});
+  if(r.error){app.innerHTML=`<div class="card c"><div style="font-size:46px">🙈</div><h2 style="margin:6px 0">${r.error==='reseau'?'Pas de connexion':'Cadeau introuvable'}</h2><p class="mut">${r.error==='reseau'?'Vérifie ta connexion puis recharge la page.':'Ce lien n’existe pas ou n’est plus actif.'}</p><a class="btn" href="index.html">Découvrir Malino</a></div>`;return;}
+  app.innerHTML=`<div class="hero">${flocons(14)}<span class="chip">🎁 Un cadeau pour toi</span>${cadeau()}
+    <h1>${esc(r.prenom)} t’offre <em>1 mois de Malino</em></h1><p class="sub">${r.valide?'Pour les fêtes : tous les jeux de Malino pour tes enfants, pendant 1 mois. Sans carte bancaire.':'Ce cadeau a déjà été ouvert ou n’est plus valable.'}</p>${vague}</div>
+  <div class="card main">
+    <div class="jeux rv"><div><span>🔢</span>Calcul mental</div><div><span>📖</span>Lecture</div><div><span>ع</span>Arabe</div><div><span>🇬🇧</span>Anglais</div><div><span>🧩</span>Logique</div><div><span>💶</span>Monnaie</div></div>
+    <div class="gold rv"><span class="g">👨‍👩‍👧</span><span>Jusqu’à 4 enfants, chacun avec son parcours. 5 à 10 minutes par jour suffisent.</span></div>
+    ${r.valide?`<button class="go rv" id="open">🎁 Ouvrir mon cadeau</button><p class="small mut c rv" style="margin:10px 0 0">Tu crées ton compte en 30 secondes, et le mois offert s’active tout de suite.</p>`:'<a class="btn go rv" href="index.html">Découvrir Malino</a>'}
+    <div class="or2 rv">et toi ?</div>
+    <a class="btn rv" href="fetes.html" style="width:100%;background:var(--vl);color:var(--vd)">🎁 Offre Malino à ton tour</a>
+  </div>
+  <div class="foot">Malino · l’appli qui fait apprendre les enfants en jouant</div>`;
+  const b=$('#open');if(b)b.onclick=()=>{PH('fetes_cadeau_ouvrir',{});$('#gift').classList.add('open');confetti();setTimeout(()=>{location.href='index.html?code='+encodeURIComponent(C)+'&utm_source=fetes&utm_campaign=cadeau';},900);};
+  reveal();PH('fetes_cadeau_vu',{valide:!!r.valide});
+}
+
+if(C)viewCadeau();else if(O)viewSuivi(O);else if(LS.get('malino-fetes-o',''))viewSuivi(LS.get('malino-fetes-o',''));else viewOffrir();
+</script>
+</body>
+</html>
