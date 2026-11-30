@@ -720,7 +720,7 @@ const RANKS={actif:['🔥 Plus actives',f=>f._r.jours,f=>`${f._r.jours} j de jeu
   vu:['🕐 Vues récemment',f=>Date.parse(f.derniere_activite)||0,f=>quand(f.derniere_activite),f=>!!f.derniere_activite],
   inscrit:['🆕 Inscrites récemment',f=>Date.parse(f.cree_le)||0,f=>quand(f.cree_le),()=>true],
   paye:['💳 Payantes',f=>f.total||0,f=>f.total?eur(f.total):'abonnée',f=>(f.total||0)>0||(f.abo_statut&&['active','trialing','past_due'].includes(f.abo_statut))]};
-function rangHTML(F){const lab=(PERS.find(x=>x[0]===PER)||PERS[0])[1];F.forEach(f=>f._r=f._r||{sec:0,jours:0});
+function rangHTML(F){const now=Date.now();periode(F,now-PER*DAY,now,1);F.forEach(f=>f._r=f._r||{sec:0,jours:0});
   const [,val,txt,keep]=RANKS[RANK]||RANKS.actif,L=F.filter(keep).sort((x,y)=>val(y)-val(x));
   return `<div class="card" data-plier="8" data-plk="classement" data-plrow=":scope > .rk"><h2>🏆 Classement des familles</h2><div class="chips">${Object.entries(RANKS).map(([k,[l]])=>`<button class="chip ${RANK===k?'on':''}" data-rank="${k}">${l}</button>`).join('')}</div>
     ${RANK==='actif'||RANK==='temps'?`<div class="chips per"><span class="small mut">Sur</span>${PERS.map(([n,l])=>`<button class="chip ${PER===n?'on':''}" data-per="${n}">${l}</button>`).join('')}</div>`:''}
