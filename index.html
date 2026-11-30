@@ -1105,6 +1105,138 @@ h1,h2,h3,h4{font-weight:700}
 @keyframes fbShine{0%,55%{left:-80px}100%{left:120%}}
 @keyframes fbWig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.fetesb:after,.fetesb .fg{animation:none!important}}
+/* ===== Illustrations animées (présentation, accueil parent, mur) ===== */
+#confetti{z-index:80}
+.anw{display:flex;justify-content:center;width:100%;overflow:visible;pointer-events:none}
+.an{position:relative;flex:none;width:320px;transform:scale(var(--k));transform-origin:top center}
+.anbg{border-radius:20px;margin:0 0 10px;padding:8px 0;overflow:hidden;background:radial-gradient(120% 95% at 50% 25%,#8D6BFF,#4A36E0)}.anbg.g{background:radial-gradient(120% 95% at 50% 25%,#20C997,#0B7A5C)}
+@keyframes anSpin{to{transform:rotate(360deg)}}
+@keyframes anBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes anPulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes anTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.an-sp{position:absolute;font-style:normal;color:#FFF3B0;font-size:18px;line-height:1;animation:anTw 2.2s ease-in-out infinite;text-shadow:0 0 10px rgba(255,240,170,.9)}
+/* orbite des matières */
+.an-orb{position:absolute;inset:0}
+.an-glow{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 66%);animation:anPulse 3s ease-in-out infinite}
+.an-rg{position:absolute;left:50%;top:50%;width:216px;height:216px;margin:-108px 0 0 -108px;border-radius:50%;border:2px dashed rgba(255,255,255,.38)}.an-rg.r2{width:150px;height:150px;margin:-75px 0 0 -75px;border:2px solid rgba(255,255,255,.16)}
+.an-logo{position:absolute;left:112px;top:82px;width:96px;height:96px;border-radius:26px;box-shadow:0 18px 34px rgba(20,8,90,.45);animation:anBob 3s ease-in-out infinite}
+.an-ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:anSpin 20s linear infinite}
+.an-ring>span{position:absolute;left:0;top:0;transform:rotate(var(--a)) translate(108px) rotate(calc(-1 * var(--a)))}
+.an-ring>span>i{position:absolute;left:0;top:0;width:0;height:0;animation:anSpin 20s linear infinite reverse}
+.an-ring em{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;font-style:normal;white-space:nowrap;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:4px 10px 4px 4px;border-radius:99px;box-shadow:0 8px 18px rgba(20,8,90,.25)}
+.an-ring em b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F1EDFF;font-size:14px}.an-ring em b.ar{font-family:'Noto Naskh Arabic','Geeza Pro',serif;color:#0E9F6E;font-size:16px}
+/* mission du jour */
+.an-mis{position:absolute;inset:0}
+.an-timer{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:800;font-size:14px;padding:5px 13px;border-radius:99px}
+.an-line{position:absolute;left:44px;right:44px;top:116px;height:4px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 8px,transparent 8px 16px)}
+.an-mis .t{position:absolute;top:66px;width:88px;height:100px;border-radius:22px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:13px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 14px 26px rgba(0,0,0,.18)}
+.an-mis .t b{font-size:34px;line-height:1}.an-mis .t1{left:6px}.an-mis .t2{left:116px}.an-mis .t3{left:226px}
+.an-mis .t em{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#22C55E;color:#fff;font-style:normal;font-size:14px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25);transform:scale(0)}
+.an-mis .t1{animation:misT1 6s infinite}.an-mis .t2{animation:misT2 6s infinite}.an-mis .t3{animation:misT3 6s infinite}
+.an-mis .t1 em{animation:misC1 6s infinite}.an-mis .t2 em{animation:misC2 6s infinite}.an-mis .t3 em{animation:misC3 6s infinite}
+.an-mis .t3 b{animation:misCof 6s infinite}
+@keyframes misT1{0%,7%,92%,100%{transform:scale(1)}11%{transform:scale(1.13)}15%,88%{transform:scale(1);box-shadow:0 0 0 4px #22C55E,0 14px 26px rgba(0,0,0,.18)}}
+@keyframes misT2{0%,27%,92%,100%{transform:scale(1)}31%{transform:scale(1.13)}35%,88%{transform:scale(1);box-shadow:0 0 0 4px #22C55E,0 14px 26px rgba(0,0,0,.18)}}
+@keyframes misT3{0%,47%,92%,100%{transform:scale(1)}51%{transform:scale(1.13)}55%,88%{transform:scale(1);box-shadow:0 0 0 4px #FFD23F,0 14px 26px rgba(0,0,0,.18)}}
+@keyframes misC1{0%,10%,94%,100%{transform:scale(0)}14%{transform:scale(1.3)}17%,90%{transform:scale(1)}}
+@keyframes misC2{0%,30%,94%,100%{transform:scale(0)}34%{transform:scale(1.3)}37%,90%{transform:scale(1)}}
+@keyframes misC3{0%,56%,94%,100%{transform:scale(0)}60%{transform:scale(1.3)}63%,90%{transform:scale(1)}}
+@keyframes misCof{0%,40%,58%,100%{transform:rotate(0)}43%{transform:rotate(-14deg)}46%{transform:rotate(12deg)}49%{transform:rotate(-10deg)}52%{transform:rotate(8deg) scale(1.15)}55%{transform:scale(1.3)}}
+.an-mis .cn{position:absolute;left:256px;top:84px;font-size:22px;opacity:0;animation:misCn 6s infinite}
+.an-mis .c2{animation-name:misCn2}.an-mis .c3{animation-name:misCn3}.an-mis .c4{animation-name:misCn4}
+@keyframes misCn{0%,54%{opacity:0;transform:translate(0,0) scale(.5)}58%{opacity:1}80%{opacity:1;transform:translate(-46px,-70px) scale(1)}88%,100%{opacity:0;transform:translate(-52px,-80px)}}
+@keyframes misCn2{0%,55%{opacity:0;transform:translate(0,0) scale(.5)}59%{opacity:1}81%{opacity:1;transform:translate(6px,-84px) scale(1.1)}89%,100%{opacity:0;transform:translate(6px,-94px)}}
+@keyframes misCn3{0%,56%{opacity:0;transform:translate(0,0) scale(.5)}60%{opacity:1}82%{opacity:1;transform:translate(40px,-60px) scale(1)}90%,100%{opacity:0;transform:translate(44px,-70px)}}
+@keyframes misCn4{0%,57%{opacity:0;transform:translate(0,0) scale(.5)}61%{opacity:1}83%{opacity:1;transform:translate(-14px,-48px) scale(1.2)}91%,100%{opacity:0;transform:translate(-16px,-56px)}}
+.an-mis .mp{position:absolute;left:40px;right:40px;top:196px;height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}.an-mis .mp i{display:block;height:100%;width:0;border-radius:6px;background:#FFD23F;animation:misP 6s infinite}
+@keyframes misP{0%,8%{width:0}14%{width:33%}34%{width:66%}54%,90%{width:100%}96%,100%{width:0}}
+/* une question, à son rythme */
+.an-qz{position:absolute;inset:0}
+.an-qz .qc{position:absolute;left:30px;right:30px;top:18px;height:200px;background:#fff;border-radius:24px;box-shadow:0 8px 0 rgba(0,0,0,.08),0 20px 40px rgba(0,0,0,.22);color:var(--ink)}
+.an-qz .qv{position:absolute;left:14px;top:12px;font-size:20px;line-height:1}.an-qz .qv i{position:absolute;left:-4px;top:-5px;width:30px;height:30px;border:2px solid #7B5CFF;border-radius:50%;opacity:0;animation:qW 1.6s ease-out infinite}.an-qz .qv i+i{animation-delay:.55s}
+@keyframes qW{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.an-qz .qq{position:absolute;left:0;right:0;top:40px;text-align:center;font-size:42px;font-weight:800}
+.an-qz .qo{position:absolute;left:14px;right:14px;top:116px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.an-qz .qo span{height:58px;border-radius:16px;background:#F1EDFF;display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 4px 0 #DCD3FF}
+.an-qz .qo .ok{animation:qOk 6s infinite}
+@keyframes qOk{0%,37%,93%,100%{background:#F1EDFF;color:var(--ink);transform:scale(1);box-shadow:0 4px 0 #DCD3FF}41%{transform:scale(.9)}46%,89%{background:#22C55E;color:#fff;box-shadow:0 4px 0 #15803D;transform:scale(1.06)}}
+.an-qz .qf{position:absolute;left:152px;top:160px;font-size:34px;line-height:1;animation:qF 6s infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+@keyframes qF{0%,10%{transform:translate(110px,90px);opacity:0}18%{opacity:1}34%{transform:translate(0,0) scale(1)}39%{transform:translate(0,0) scale(.82)}44%{transform:translate(0,0) scale(1)}58%{opacity:1;transform:translate(0,0)}68%,100%{opacity:0;transform:translate(34px,44px)}}
+.an-qz .qplus{position:absolute;left:186px;top:112px;font-weight:800;color:#FFD23F;font-size:21px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.3);opacity:0;animation:qPl 6s infinite}
+@keyframes qPl{0%,43%{opacity:0;transform:translateY(10px) scale(.6)}49%{opacity:1;transform:translateY(0) scale(1.1)}70%{opacity:1;transform:translateY(-44px) scale(1)}78%,100%{opacity:0;transform:translateY(-54px)}}
+.an-qz .qbar{position:absolute;left:50px;right:50px;top:236px;height:12px;border-radius:7px;background:rgba(255,255,255,.3);overflow:hidden}.an-qz .qbar i{display:block;height:100%;width:55%;border-radius:7px;background:#FFD23F;animation:qBar 6s infinite}
+@keyframes qBar{0%,44%{width:55%}56%,88%{width:100%}94%,100%{width:55%}}
+.an-qz .qlv{position:absolute;left:104px;top:224px;width:112px;text-align:center;background:#FFD23F;color:#4A2C00;font-weight:800;font-size:15px;padding:6px 0;border-radius:99px;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:scale(0);animation:qLv 6s infinite}
+@keyframes qLv{0%,56%,94%,100%{transform:scale(0)}62%{transform:scale(1.18)}67%,88%{transform:scale(1)}}
+.an-qz .qb{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;animation:anBob 3s ease-in-out infinite}
+.an-qz .b1{left:0;top:0;font-family:'Noto Naskh Arabic','Geeza Pro',serif;font-size:22px}.an-qz .b2{right:-4px;top:54px;animation-delay:.6s}.an-qz .b3{left:-6px;top:150px;animation-delay:1.2s}
+/* espace parents */
+.an-par{position:absolute;inset:0}
+.an-par .pc{position:absolute;left:22px;right:22px;top:6px;background:#fff;border-radius:22px;padding:12px 14px 10px;color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.08),0 20px 40px rgba(0,0,0,.22)}
+.an-par .ph{display:flex;justify-content:space-between;font-weight:800;font-size:14px}.an-par .ph b{color:var(--v)}
+.an-par .pb{display:flex;align-items:flex-end;gap:12px;height:86px;margin:8px 6px 6px}
+.an-par .pb span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:11px;color:var(--mut);font-weight:700}
+.an-par .pb i{display:block;width:100%;height:0;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#9B7BFF,#5A3BE0);animation:pBar .9s cubic-bezier(.2,1.25,.4,1) forwards}
+@keyframes pBar{to{height:var(--h)}}
+.an-par .pk{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.an-par .pk span{font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;opacity:0;animation:pIn .5s ease forwards}
+.an-par .pk .ok{background:#DCFCE7;color:#166534}.an-par .pk .ko{background:#FFE4E6;color:#B4232E}
+.an-par .pk span:nth-child(1){animation-delay:.9s}.an-par .pk span:nth-child(2){animation-delay:1.15s,2s}.an-par .pk span:nth-child(3){animation-delay:1.4s}
+.an-par .pk .ko{animation:pIn .5s ease 1.15s forwards,pKo 1.6s ease-in-out 2s infinite}
+@keyframes pIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pKo{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.an-par .pg{position:absolute;left:34px;right:34px;top:206px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.45);border-radius:16px;padding:7px 12px 9px;color:#fff;font-weight:700;font-size:13px;text-align:left;opacity:0;animation:pIn .5s ease 1.7s forwards}
+.an-par .pg b{float:right;font-size:17px;line-height:1}.an-par .pg i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:6px;overflow:hidden}.an-par .pg u{display:block;height:100%;width:0;border-radius:5px;background:#FFD23F;animation:pG 1.2s ease 2.1s forwards}
+@keyframes pG{to{width:66%}}
+/* trophée (quand le compte devient nécessaire) */
+.an-tro{position:absolute;inset:0}
+.an-tro .tr-rays{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:repeating-conic-gradient(rgba(255,196,40,.42) 0 9deg,rgba(255,196,40,0) 9deg 28deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);animation:anSpin 14s linear infinite}
+.an-tro>b{position:absolute;left:118px;top:38px;font-size:84px;line-height:1;animation:trPop .8s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 12px 14px rgba(180,120,0,.35))}
+@keyframes trPop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.an-tro .st{position:absolute;font-size:26px;line-height:1;animation:anTw 2s ease-in-out infinite}.an-tro .s1{left:74px;top:30px}.an-tro .s2{right:72px;top:50px;animation-delay:.5s}.an-tro .s3{left:96px;top:120px;animation-delay:1s}.an-tro .s4{right:92px;top:126px;animation-delay:1.4s}
+/* l'enfant */
+.an-kid{position:absolute;inset:0}
+.an-kid .kg{position:absolute;left:70px;top:-6px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.28),rgba(123,92,255,0) 66%);animation:anPulse 3s ease-in-out infinite}
+.an-kid .kd-av{position:absolute;left:105px;top:14px;width:110px;height:110px;border-radius:50%;background:linear-gradient(160deg,#EDE7FF,#D8CCFF);overflow:hidden;box-shadow:0 12px 26px rgba(90,59,224,.3);animation:anBob 3s ease-in-out infinite}.an-kid .kd-av svg{width:100%;height:100%}
+.an-kid .kd-c{position:absolute;background:#fff;border:2px solid #E6DEFF;color:var(--vd);font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px;box-shadow:0 6px 14px rgba(90,59,224,.18);animation:anBob 2.6s ease-in-out infinite}
+.an-kid .c1{left:34px;top:30px}.an-kid .c2{right:30px;top:24px;animation-delay:.4s}.an-kid .c3{left:46px;top:104px;animation-delay:.8s}.an-kid .c4{right:40px;top:100px;animation-delay:1.2s}
+/* l'appli sur le téléphone */
+.an-app{position:absolute;inset:0}
+.an-app .ap-ph{position:absolute;left:100px;top:4px;width:120px;height:172px;border-radius:24px;background:linear-gradient(160deg,#2B3444,#0B0F19);box-shadow:0 16px 30px rgba(0,0,0,.3)}
+.an-app .ap-ph:before{content:"";position:absolute;inset:7px;border-radius:18px;background:linear-gradient(170deg,#BFE6FF,#E3DAFF 55%,#FFE3F1)}
+.an-app .ap-grid{position:absolute;left:18px;right:18px;top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.an-app .ap-grid i{height:17px;border-radius:5px;background:rgba(255,255,255,.8)}
+.an-app .ap-grid img{width:17px;height:17px;border-radius:5px;animation:apDrop 4.5s infinite}
+@keyframes apDrop{0%{transform:translate(-30px,-70px) scale(2.2);opacity:0}12%{opacity:1}28%,100%{transform:none;opacity:1}}
+.an-app .ap-n{position:absolute;left:62px;right:62px;top:14px;display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:6px 8px;box-shadow:0 10px 22px rgba(0,0,0,.25);font-size:11px;color:var(--ink);text-align:left;line-height:1.25;opacity:0;animation:apN 4.5s infinite}
+.an-app .ap-n img{width:22px;height:22px;border-radius:6px}.an-app .ap-n b{display:block;font-size:11px}
+@keyframes apN{0%,36%{opacity:0;transform:translateY(-14px)}44%,86%{opacity:1;transform:translateY(0)}94%,100%{opacity:0;transform:translateY(-8px)}}
+.an-app .ap-bell{position:absolute;right:56px;top:96px;font-size:32px;line-height:1;transform-origin:50% 8%;animation:apB 4.5s infinite}
+@keyframes apB{0%,38%,62%,100%{transform:rotate(0)}42%{transform:rotate(18deg)}46%{transform:rotate(-16deg)}50%{transform:rotate(12deg)}54%{transform:rotate(-8deg)}58%{transform:rotate(4deg)}}
+.an-app .ap-ar{position:absolute;left:48px;top:120px;font-size:26px;animation:anBob 1.6s ease-in-out infinite}
+/* ===== Présentation animée à l'arrivée (façon stories) ===== */
+.itr{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 75% at 50% 22%,var(--c1),var(--c2));transition:background .6s;color:#fff;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.itr>*{width:100%;max-width:460px}
+.itr:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 18%,rgba(255,255,255,.16),transparent 28%),radial-gradient(circle at 88% 40%,rgba(255,255,255,.12),transparent 24%),radial-gradient(circle at 30% 62%,rgba(255,255,255,.08),transparent 22%);pointer-events:none}
+.itr-top{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+.itr-bars{flex:1;display:flex;gap:5px}.itr-bars i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.itr-bars i b{display:block;height:100%;width:0;background:#fff;border-radius:3px}.itr-bars i.ok b{width:100%}.itr-bars i.on b{animation:itrFill linear forwards}.itr.pause .itr-bars i.on b{animation-play-state:paused}
+@keyframes itrFill{to{width:100%}}
+.itr-skip{background:rgba(255,255,255,.2);border:0;color:#fff;font:inherit;font-weight:700;font-size:13px;border-radius:99px;padding:5px 12px;cursor:pointer}
+.itr-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.itr-stage .anw{animation:itrIn .65s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes itrIn{from{opacity:0;transform:scale(.86) translateY(16px)}to{opacity:1;transform:none}}
+.itr-z{position:absolute;top:0;bottom:0;width:38%;background:none;border:0;padding:0;cursor:pointer}.itr-z.l{left:0}.itr-z.r{right:0}
+.itr-card{position:relative;background:#fff;color:var(--ink);border-radius:26px 26px 0 0;padding:18px 18px 12px;text-align:center;box-shadow:0 -12px 30px rgba(0,0,0,.18)}
+.itr-card h2{font-size:23px;line-height:1.15;margin:0 0 6px;animation:itrUp .45s ease both}.itr-card>p{font-size:15px;line-height:1.4;color:var(--ink2);margin:0 0 12px;animation:itrUp .45s .06s ease both}
+@keyframes itrUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.itr-card .itr-fine{font-size:12px;color:var(--mut);margin:6px 0 0;animation:none}
+.itr-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-top:6px;font-size:13px;color:var(--mut)}
+.itr-links button,.pc-l{background:none;border:0;font:inherit;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:2px;padding:4px;cursor:pointer}
+.pc-b{display:flex;gap:6px;max-width:300px;margin:6px auto 0}.pc-b input{flex:1;min-width:0;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:1px;text-align:center;border:2px solid var(--line);border-radius:12px;padding:7px 8px;background:var(--soft);color:var(--ink)}.pc-b .btn{flex:none}
+.pc-m{font-size:13px!important;line-height:1.35!important;margin:6px 0 0!important}.pc-m:empty{display:none}.pc-m.ok{color:#15803D!important;font-weight:700}.pc-m.ko{color:#C0262D!important;font-weight:700}
+.pc-ok{font-size:13px;color:#15803D;font-weight:700}
+.anote.okm{background:#DCFCE7;color:#166534}
+body:has(.itr) #mq,body:has(#auth:not(.hidden)) #mq,body:has(#onb:not(.hidden)) #mq{display:none!important}
+@media (max-height:640px){.itr-card{padding-top:14px}.itr-card h2{font-size:20px}.itr-card>p{font-size:14px;margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.an *,.itr-stage .anw{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -1190,7 +1322,7 @@ h1,h2,h3,h4{font-weight:700}
    ========================================================= */
 
 // ---------- Réglages du jeu (modifiables dans l'admin › Réglages du jeu) ----------
-const CFG0={xpK:425,xpE:2.15,coinLv:5,coinMul:100,cofDay:3,cofSlots:4,cofH:12,cof3:25,cof2:8,cofGame:1,cofWorld:40,keyDays:5,keyMin:180,keyChest:6,wall:2,objPartie:1,
+const CFG0={xpK:425,xpE:2.15,coinLv:5,coinMul:100,cofDay:3,cofSlots:4,cofH:12,cof3:25,cof2:8,cofGame:1,cofWorld:40,keyDays:5,keyMin:180,keyChest:6,wall:20,objPartie:1,
   u_heure:3,u_quoi:4,u_formes:5,u_chiffres:6,u_probl:7,u_drapeaux:8,u_espace:10,u_ortho:12,plusOff:8};
 const CFG=Object.assign({},CFG0);try{Object.assign(CFG,JSON.parse(localStorage.getItem('malino_cfg')||'{}'));}catch(e){}
 // ---------- Outils ----------
@@ -3934,7 +4066,7 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.73';
+const VERSION='2.74';
 const VERSIONS=[
  ['2.72','30/11/2026 12:30','Cadeau des fêtes : un bandeau sur l’accueil pour offrir 1 mois de Malino à ses proches (envoi le 25 décembre)'],
  ['2.71','29/11/2026 18:40','Accueil repensé pour les nouveaux : la séance de maths en premier, visible sans défiler, avec une main qui montre où toucher ; en-tête plus compact (le prénom en entier, toucher le personnage pour changer d’enfant, drapeau de la langue actuelle) ; mission du jour en frise claire ; jeux verrouillés regroupés en une carte jusqu’à la séance de maths (Entre amis compris) ; bouton du son en bas'],
@@ -4563,19 +4695,19 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
     }catch(e){}finally{this.restoring=false;if(SCR==='home'&&!this.user)render();}
   },
   // ----- écran de connexion -----
-  show(mode){this.mode=mode;this.view='choix';this.forgot=false;this.kp='';this.draw();},
+  show(mode){this.mode=mode;const w=mode==='wall'&&!this.user;this.view=w?'email':'choix';this.forgot=false;this.kp='';this.draw();if(w){PH('mur_vu',{parties:this.guestN()});setTimeout(()=>{try{Confetti.burst(110);}catch(e){}},250);}},
   hide(){clearInterval(this.tk);this.note='';const el=$('#auth');el.className='auth hidden';el.innerHTML='';},
   setMsg(t,ok){const m=$('#amsg');if(!m)return;m.textContent=t||'';m.className='amsg'+(ok?' ok':'');},
   draw(){
     const el=$('#auth'),w=this.mode==='wall'&&!this.user;el.className='auth';
     const pc=!this.user&&!w&&this.view!=='pair'&&typeof Offre!=='undefined'&&Offre.pc;
-    const head=pc?`<img class="alogo" src="logo.svg" alt=""><h2>🎁 Ton cadeau t’attend</h2><p>Code <b>${esc(Offre.pc)}</b> : crée ton compte parent (gratuit, 1 minute) et ton Malino+ offert est activé tout de suite. Sans carte bancaire.</p>`:`<img class="alogo" src="logo.svg" alt="">`+(w?`<h2>Bravo ! 🎉</h2><p>Pour continuer à jouer, <b>un parent</b> se connecte (gratuit, 1 minute) : <b>14 jours de Malino+ offerts</b>, sans carte bancaire.</p>`:(this.user?(this.view==='pour'?'':`<h2>Connexion</h2><p>Un parent se connecte pour retrouver la progression sur tous les appareils.</p>`):this.view==='pair'?'':`<h2>Garder les progrès 💾</h2><p>Les niveaux, les pièces et les cadeaux sont enregistrés, sur tous vos appareils. Gratuit : <b>14 jours de Malino+ offerts.</b></p>`));
+    const head=w?`${Anim.trophy(.85)}<h2>Bravo${S.name?' '+esc(S.name):''} ! 🎉</h2><p>Déjà <b>${this.guestN()} parties</b> ! Pour garder ses progrès et continuer, <b>un parent</b> crée son compte (gratuit, 1 minute) : <b>14 jours de Malino+ offerts</b>, sans carte bancaire.</p>${Offre.pc?`<p class="anote">🎟️ Ton code <b>${esc(Offre.pc)}</b> sera activé en plus.</p>`:''}`:pc?`<img class="alogo" src="logo.svg" alt=""><h2>🎁 Ton cadeau t’attend</h2><p>Code <b>${esc(Offre.pc)}</b> : crée ton compte parent (gratuit, 1 minute) et ton Malino+ offert est activé tout de suite. Sans carte bancaire.</p>`:`<img class="alogo" src="logo.svg" alt="">`+(w?'':(this.user?(this.view==='pour'?'':`<h2>Connexion</h2><p>Un parent se connecte pour retrouver la progression sur tous les appareils.</p>`):this.view==='pair'?'':`<h2>Garder les progrès 💾</h2><p>Les niveaux, les pièces et les cadeaux sont enregistrés, sur tous vos appareils. Gratuit : <b>14 jours de Malino+ offerts.</b></p>`));
     let body=this.note?`<p class="anote">${esc(this.note)}</p>`:'';const v=this.view;
     const back=`<button class="alink" data-act="authview" data-arg="choix">‹ Retour</button>`;
     if(v==='choix')body=`<button class="chx c1" data-act="authview" data-arg="pair"><i>🔢</i><span><b>J’ai un code</b><small>Le parent a déjà un compte : le code est sur son téléphone</small></span><span class="pkgo">›</span></button><button class="chx" data-act="authview" data-arg="email"><i>✉️</i><span><b>Je suis le parent</b><small>Connexion ou création du compte par e-mail</small></span><span class="pkgo">›</span></button>`;
     else if(v==='pair')body=`<h3 class="pkh">🔢 Tape le code</h3><p>Sur le téléphone du parent : Espace parents → <b>📱 Ajouter un appareil</b>.</p><div class="kp-d" id="pkD">${[0,1,2,3,4,5].map(i=>`<i class="${i<(this.kp||'').length?'on':''}">${(this.kp||'')[i]||''}</i>`).join('')}</div>
       <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="authkp" data-arg="${n}">${n}</button>`).join('')}<button class="kpx" data-act="authkp" data-arg="x" aria-label="Effacer">⌫</button><button data-act="authkp" data-arg="0">0</button><button class="kpok" data-act="authkp" data-arg="ok" aria-label="Valider">✓</button></div>${back}`;
-    else if(v==='email')body=`<label class="fld">E-mail du parent<input id="aEmail" type="email" inputmode="email" autocomplete="email" placeholder="parent@exemple.fr" value="${esc(this.email)}"></label><button class="btn p sm block" data-act="authsend">Recevoir mon code ✉️</button><button class="alink" data-act="authview" data-arg="pw">J’ai un mot de passe</button>${back}`;
+    else if(v==='email')body=`<label class="fld">E-mail du parent<input id="aEmail" type="email" inputmode="email" autocomplete="email" placeholder="parent@exemple.fr" value="${esc(this.email)}"></label><button class="btn p sm block" data-act="authsend">Recevoir mon code ✉️</button><button class="alink" data-act="authview" data-arg="pw">J’ai un mot de passe</button>${back}${this.user?'':`<div class="itr-links">${Promo.link()}</div>${Promo.box()}`}`;
     else if(v==='code')body=`<p>Un code a été envoyé à <b>${esc(this.email)}</b>.<br>Pense à regarder les courriers indésirables.</p><label class="fld">Code reçu par e-mail<input id="aCode" class="acode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="········"></label><button class="btn p sm block" data-act="authverify">Valider</button><button class="alink" id="aResend" data-act="authsend" data-arg="again" ${this.wait>0?'disabled':''}>${this.wait>0?`Renvoyer le code (${this.wait} s)`:'Renvoyer le code'}</button><button class="alink" data-act="authview" data-arg="email">Changer d’adresse</button>`;
     else if(v==='pw')body=`<label class="fld">E-mail<input id="aEmail" type="email" inputmode="email" autocomplete="email" value="${esc(this.email)}"></label><label class="fld">Mot de passe<input id="aPw" type="password" autocomplete="current-password"></label><button class="btn p sm block" data-act="authpw">Se connecter</button><button class="alink" data-act="authforgot">Mot de passe oublié ? Recevoir un code</button><button class="alink" data-act="authview" data-arg="email">Connexion par code e-mail</button>`;
     else if(v==='pour'){const loc=this.hasLocal(),same=loc&&this.list.find(r=>this.norm(r.nom)===this.norm(S.name||'')),nP=n=>`${n} partie${n>1?'s':''}`;
@@ -4931,8 +5063,15 @@ const Offre={after:null,
   },
   // ----- code promo (ex. groupes Facebook) -----
   code(pre){
-    if(!Acct.user){Offre.after=()=>Offre.code(pre);Offre.pc=pre||'';if(modalOpen)nextModal();Acct.note='🎟️ Crée ton compte (ou connecte-toi) pour utiliser ton code : il sera activé tout de suite.';Acct.show('login');if(pre){Acct.view='email';Acct.draw();}return;}
+    if(!Acct.user){Offre.after=()=>Offre.auto(pre);Offre.pc=pre||'';if(modalOpen)nextModal();Acct.note='🎟️ Crée ton compte (ou connecte-toi) pour utiliser ton code : il sera activé tout de suite.';Acct.show('login');if(pre){Acct.view='email';Acct.draw();}return;}
     queueModal(`<div class="bigemoji sm">🎟️</div><h2>J’ai un code</h2><p>Entre ton code pour recevoir du temps de Malino+ offert.</p><input id="pcIn" class="ginput" maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="MALINO-XXXXX" value="${esc(pre||'')}" style="text-align:center;letter-spacing:1px;margin:0 auto 12px;display:block;max-width:240px"><button class="btn g block" data-act="codego">Activer</button><button class="alink" data-act="mclose">Annuler</button>`);},
+  async apply(v){try{const {data,error}=await Acct.sb.rpc('utiliser_code',{p_code:v});if(error||!data)return {ok:false,msg:'Impossible pour le moment, réessaie'};
+    if(!data.ok){const M={invalide:'Code inconnu : vérifie l’orthographe',expire:'Ce code a expiré',epuise:'Ce code a atteint sa limite d’utilisations',deja:'Tu as déjà utilisé un code',abonne:'Tu es déjà abonné(e) à Malino+',trop:'Trop d’essais, réessaie dans une heure',connexion:'Connecte-toi d’abord'};return {ok:false,msg:M[data.error]||'Code refusé'};}
+    PH('code_active',{code:v});await Plan.refresh(true);return {ok:true,jours:data.jours,fin:data.fin,msg:`🎉 Code ${v} activé : ${data.jours} jours de Malino+ offerts, jusqu’au ${fmtDate(data.fin)}.`};}catch(e){return {ok:false,msg:'Pas de connexion internet'};}},
+  async auto(v){v=String(v||'').toUpperCase().slice(0,24);if(!v)return;const r=await this.apply(v);this.pc='';try{localStorage.removeItem('malino_code');}catch(e){}
+    if(!r.ok){toast(r.msg);return;}
+    if(Onb.on||Onb.should()){this.okMsg=r.msg;if(Onb.on)Onb.draw();return;}
+    queueModal(`<div class="bigemoji sm">🎉</div><h2>Malino+ activé !</h2><p><b>${r.jours} jours</b> offerts, jusqu’au <b>${fmtDate(r.fin)}</b>. Toutes les thématiques et tous les mondes sont débloqués.</p><button class="btn g block" data-act="mclose">C’est parti ! 🚀</button>`,()=>{Sound.play('epic');Confetti.burst(180);});render();},
   async codeGo(){
     const v=(($('#pcIn')||{}).value||'').trim();if(!v)return toast('Entre ton code');
     const {data,error}=await Acct.sb.rpc('utiliser_code',{p_code:v});
@@ -5078,6 +5217,77 @@ const Classe={L:[['gs','Grande section'],['cp','CP'],['ce1','CE1'],['ce2','CE2']
   set(c){if(!this.L.some(x=>x[0]===c))return;S.classe=c;save();nextModal();toast('C’est noté ! 🎒');},
   label(){const x=this.L.find(y=>y[0]===S.classe);return x?x[1]:'';}};
 Object.assign(ACT,{classeset(a){Classe.set(a);},classepar(a){if(!adminOk)return;Classe.set(a);keepScroll(render);}});
+// ---------- Illustrations animées : présentation, accueil parent, écran du compte ----------
+window.PH=window.PH||function(e,p){(window.__phq=window.__phq||[]).push([e,p||{}]);};
+const Anim={
+  wrap(k,h,inner){return `<div class="anw" style="height:${Math.round(h*k)}px"><div class="an" style="--k:${k};height:${h}px">${inner}</div></div>`;},
+  orbit(k=1){const it=[['🔢','Maths'],['📖','Lecture'],['ع','Arabe'],['🇬🇧','Anglais'],['🧩','Logique'],['🕐','L’heure']];
+    return this.wrap(k,260,`<div class="an-orb"><i class="an-glow"></i><i class="an-rg"></i><i class="an-rg r2"></i>
+      <div class="an-ring">${it.map(([e,t],j)=>`<span style="--a:${j*60-90}deg"><i><em><b class="${e==='ع'?'ar':''}">${e}</b>${t}</em></i></span>`).join('')}</div>
+      <img class="an-logo" src="icon-192.png" alt=""><i class="an-sp" style="left:34px;top:30px">✦</i><i class="an-sp" style="right:40px;top:58px;animation-delay:.7s">✧</i><i class="an-sp" style="left:62px;bottom:22px;animation-delay:1.3s">✦</i><i class="an-sp" style="right:70px;bottom:30px;animation-delay:1.8s">✧</i></div>`);},
+  mission(k=1){return this.wrap(k,220,`<div class="an-mis"><div class="an-timer">🎯 Mission du jour · 10 min</div><i class="an-line"></i>
+      <div class="t t1"><b>🔢</b>Maths<em>✓</em></div><div class="t t2"><b>📖</b>Lecture<em>✓</em></div><div class="t t3"><b>🎁</b>Coffre<em>✓</em></div>
+      <span class="cn">🪙</span><span class="cn c2">🪙</span><span class="cn c3">🪙</span><span class="cn c4">⭐</span><div class="mp"><i></i></div></div>`);},
+  quiz(k=1){return this.wrap(k,262,`<div class="an-qz"><span class="qb b1">ب</span><span class="qb b2">ou</span><span class="qb b3">ma</span>
+      <div class="qc"><div class="qv">🔊<i></i><i></i></div><div class="qq">3 + 4 = ?</div><div class="qo"><span>6</span><span class="ok">7</span><span>8</span></div></div>
+      <div class="qplus">+10 🪙</div><div class="qf">👆</div><div class="qbar"><i></i></div><div class="qlv">⭐ Niveau 2 !</div></div>`);},
+  parent(k=1){return this.wrap(k,256,`<div class="an-par"><div class="pc"><div class="ph">📊 Cette semaine <b>42 min</b></div>
+      <div class="pb">${[42,70,34,88,60].map((h,j)=>`<span><i style="--h:${h}%;animation-delay:${.15+j*.12}s"></i>${'LMMJV'[j]}</span>`).join('')}</div>
+      <div class="pk"><span class="ok">✅ 3 + 4 maîtrisé</span><span class="ko">❗ 7 + 5 à revoir</span><span class="ok">✅ « ou » lu</span></div></div>
+      <div class="pg">🎁 Objectif : 3 jours d’affilée <b>🍦</b><i><u></u></i></div></div>`);},
+  trophy(k=1){return this.wrap(k,160,`<div class="an-tro"><i class="tr-rays"></i><b>🏆</b><span class="st s1">⭐</span><span class="st s2">✨</span><span class="st s3">✨</span><span class="st s4">⭐</span></div>`);},
+  kid(k=1){return this.wrap(k,150,`<div class="an-kid"><i class="kg"></i><div class="kd-av">${avatarSVG(S.avatar)}</div><span class="kd-c c1">GS</span><span class="kd-c c2">CP</span><span class="kd-c c3">CE1</span><span class="kd-c c4">CE2</span></div>`);},
+  appli(k=1){return this.wrap(k,184,`<div class="an-app"><div class="ap-ph"><div class="ap-grid">${'<i></i>'.repeat(7)}<img src="icon-192.png" alt=""></div></div>
+      <div class="ap-n"><img src="icon-192.png" alt=""><span><b>Malino</b>🎁 Ton coffre est prêt !</span></div><b class="ap-bell">🔔</b><b class="ap-ar">📲</b></div>`);}
+};
+// ---------- Code promo, proposé discrètement (présentation, compte, accueil parent) ----------
+const Promo={
+  link(){return Offre.pc?`<span class="pc-ok">🎟️ Code ${esc(Offre.pc)} ✓</span>`:`<button class="pc-l" data-act="pcopen">🎟️ J’ai un code promo</button>`;},
+  box(){return `<div class="pc-b hidden" id="pcBox"><input id="pcV" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ton code" enterkeyhint="done"><button class="btn sm" data-act="pcok">OK</button></div><p class="pc-m" id="pcM"></p>`;},
+  open(){const b=$('#pcBox');if(!b)return;b.classList.remove('hidden');const i=$('#pcV');if(i){i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();Promo.ok();}};setTimeout(()=>{try{i.focus();}catch(e){}},30);}if(Intro.on)Intro.pause();},
+  async ok(){const i=$('#pcV'),m=$('#pcM'),v=((i&&i.value)||'').trim().toUpperCase().replace(/\s+/g,'').slice(0,24);if(!v){if(i)i.focus();return;}
+    PH('promo_saisi',{ou:Intro.on?'presentation':Onb.on?'accueil':'compte'});
+    if(!Acct.user){Offre.pc=v;try{localStorage.setItem('malino_code',v);}catch(e){}if(!Offre.after)Offre.after=()=>Offre.auto(v);
+      $('#pcBox').classList.add('hidden');if(m){m.className='pc-m ok';m.textContent=`✅ Code ${v} gardé : il sera activé dès que le compte parent est créé.`;}
+      document.querySelectorAll('.pc-l').forEach(b=>{b.outerHTML=`<span class="pc-ok">🎟️ Code ${esc(v)} ✓</span>`;});return;}
+    const b=document.querySelector('[data-act="pcok"]');if(b)b.disabled=true;const r=await Offre.apply(v);if(b)b.disabled=false;
+    if(m){m.className='pc-m '+(r.ok?'ok':'ko');m.textContent=r.msg;}if(r.ok){$('#pcBox').classList.add('hidden');Confetti.burst(90);}}
+};
+// ---------- Présentation animée pour les nouveaux visiteurs (façon stories) ----------
+const Intro={i:0,on:false,T:6500,el:null,tm:null,
+  S:[{c:['#8D6BFF','#4A36E0'],a:()=>Anim.orbit(),t:'Bienvenue sur Malino 🦉',p:'L’appli qui fait progresser les enfants de 4 à 8 ans <b>en jouant</b> : maths, lecture, arabe, anglais…'},
+     {c:['#20C997','#0B6E53'],a:()=>Anim.mission(),t:'10 minutes par jour',p:'Chaque jour, une mission : <b>les maths, la lecture, puis un coffre</b> plein de surprises à ouvrir.'},
+     {c:['#FF9A4D','#E0457B'],a:()=>Anim.quiz(),t:'Il apprend à son rythme',p:'Une voix lit les consignes : il joue seul. <b>Ce qu’il rate revient</b>, ce qu’il maîtrise le fait avancer.'},
+     {c:['#4C8DFF','#4A36E0'],a:()=>Anim.parent(),t:'Vous suivez ses progrès',p:'Ce qu’il maîtrise, ce qu’il doit revoir, et <b>des cadeaux à fixer ensemble</b> pour le motiver.'}],
+  should(){try{if(Acct.user||localStorage.getItem('malino_intro')||localStorage.getItem('malino_pid')||(S.sessions||[]).length||S.xp)return false;
+    if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))return false;
+    const q=new URLSearchParams(window.__Q0||location.search);return !['code','invite','cadeau','offrir','paye','salon','admin','go','famille'].some(k=>q.has(k));}catch(e){return false;}},
+  start(){if(this.on)return;this.on=true;this.i=0;const el=document.createElement('div');el.id='intro';el.className='itr';el.setAttribute('data-noi18n','');document.body.appendChild(el);this.el=el;
+    el.addEventListener('pointerdown',e=>{if(e.target.closest('.itr-stage'))this.pause();});
+    el.addEventListener('pointerup',e=>{if(e.target.closest('.itr-stage')&&!$('#pcBox:not(.hidden)'))this.resume();});
+    this.draw();PH('presentation_vue',{ecran:1});},
+  draw(){const s=this.S[this.i],n=this.S.length,last=this.i===n-1,el=this.el;if(!el)return;
+    el.style.setProperty('--c1',s.c[0]);el.style.setProperty('--c2',s.c[1]);el.classList.remove('pause');
+    el.innerHTML=`<div class="itr-top"><div class="itr-bars">${this.S.map((_,j)=>`<i class="${j<this.i||(last&&j===this.i)?'ok':j===this.i?'on':''}"><b style="animation-duration:${this.T}ms"></b></i>`).join('')}</div>${last?'':'<button class="itr-skip" data-act="itrskip">Passer</button>'}</div>
+      <div class="itr-stage">${s.a()}<button class="itr-z l" data-act="itrprev" aria-label="Précédent"></button><button class="itr-z r" data-act="itrnext" aria-label="Suivant"></button></div>
+      <div class="itr-card"><h2>${s.t}</h2><p>${s.p}</p>
+        ${last?`<button class="btn g block" data-act="itrgo">▶️ Essayer avec mon enfant</button><p class="itr-fine">Gratuit · sans compte pour commencer · sans carte bancaire</p>`:`<button class="btn block" data-act="itrnext">Continuer</button>`}
+        <div class="itr-links"><button data-act="itrlogin">J’ai déjà un compte</button><span>·</span>${Promo.link()}</div>${Promo.box()}</div>`;
+    this.t0=Date.now();this.left=this.T;clearTimeout(this.tm);if(!last)this.tm=setTimeout(()=>this.next(),this.T);},
+  pause(){if(!this.on||this.i>=this.S.length-1)return;clearTimeout(this.tm);if(this.el.classList.contains('pause'))return;this.left=Math.max(400,this.left-(Date.now()-this.t0));this.el.classList.add('pause');},
+  resume(){if(!this.on||!this.el.classList.contains('pause'))return;this.el.classList.remove('pause');this.t0=Date.now();clearTimeout(this.tm);this.tm=setTimeout(()=>this.next(),this.left);},
+  next(){if(!this.on)return;if(this.i<this.S.length-1){this.i++;this.draw();PH('presentation_vue',{ecran:this.i+1});}},
+  prev(){if(!this.on)return;if(this.i>0){this.i--;this.draw();}},
+  end(then){if(!this.on)return;this.on=false;clearTimeout(this.tm);try{localStorage.setItem('malino_intro','1');}catch(e){}
+    const el=this.el;this.el=null;if(el){el.style.transition='opacity .35s';el.style.opacity='0';setTimeout(()=>el.remove(),360);}
+    if(then)then();}
+};
+Object.assign(ACT,{
+  itrnext(){Intro.next();},itrprev(){Intro.prev();},itrskip(){Intro.i=Intro.S.length-2;Intro.next();},
+  itrgo(){PH('presentation_essayer',{ecran:Intro.i+1});Intro.end(()=>{if(!S.welcomed)kidWelcome();});},
+  itrlogin(){PH('presentation_compte');Intro.end(()=>Acct.show('login'));},
+  pcopen(){Promo.open();},pcok(){Promo.ok();}
+});
 // ---------- Accueil des parents (première connexion) ----------
 const Onb={i:0,d:{},
   PRIZES:[['🍦','Une glace'],['📚','Une histoire en plus'],['🎮','30 min de jeu'],['🎡','Une sortie au parc'],['🍕','Choisir le repas']],
@@ -5089,14 +5299,14 @@ const Onb={i:0,d:{},
   steps(){
     const d=this.d,k=Plan.kind(),pi=Plan.info||{},fin=pi.essai_fin?fmtDate(pi.essai_fin):'',kid=esc(d.enfant||'votre enfant');
     return [
-      ()=>`<div class="oico">👋</div><h2>Bienvenue dans Malino !</h2><p>L’appli qui fait progresser les enfants de 4 à 7 ans en <b>maths</b> et en <b>lecture</b>, en jouant 10 minutes par jour.</p>
+      ()=>`<div class="anbg">${Anim.orbit(.62)}</div><h2>Bienvenue dans Malino !</h2><p>L’appli qui fait progresser les enfants de 4 à 8 ans en <b>maths</b>, en <b>lecture</b>, en <b>arabe</b>… en jouant 10 minutes par jour.</p>
         <div class="ocards"><div><span>🎮</span><b>Il apprend en jouant</b><small>Des parties courtes, une voix qui lit, des pièces à gagner.</small></div><div><span>📊</span><b>Vous voyez où il bloque</b><small>L’appli repère ses difficultés et les fait retravailler.</small></div><div><span>🎁</span><b>Vous fixez ses récompenses</b><small>De vrais cadeaux, quand il atteint un objectif.</small></div></div>
-        <label class="fld">Votre prénom<input id="oPrenom" maxlength="40" autocomplete="given-name" placeholder="Ex. : Émilie" value="${esc(d.prenom)}"></label>`,
-      ()=>`<div class="oico">🧒</div><h2>Votre enfant</h2><label class="fld">Son prénom<input id="oEnfant" maxlength="20" autocomplete="off" placeholder="Ex. : Léo" value="${esc(d.enfant)}"></label>
+        <label class="fld">Votre prénom<input id="oPrenom" maxlength="40" autocomplete="given-name" placeholder="Ex. : Émilie" value="${esc(d.prenom)}"></label>${Offre.okMsg?'':`<div class="itr-links">${Promo.link()}</div>${Promo.box()}`}`,
+      ()=>`${Anim.kid(.8)}<h2>Votre enfant</h2><label class="fld">Son prénom<input id="oEnfant" maxlength="20" autocomplete="off" placeholder="Ex. : Léo" value="${esc(d.enfant)}"></label>
         <p class="olab">Garçon ou fille ?</p><div class="ochips">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${d.genre===c?'on':''}" data-act="onbset" data-arg="genre|${c}">${l}</button>`).join('')}</div>
         <p class="olab">Sa classe</p><div class="ochips">${[['gs','Grande section'],['cp','CP'],['ce1','CE1'],['ce2','CE2'],['cm1','CM1'],['cm2','CM2'],['6e','6e']].map(([c,l])=>`<button class="${d.classe===c?'on':''}" data-act="onbset" data-arg="classe|${c}">${l}</button>`).join('')}</div>
         <p class="otip">👨‍👩‍👧 Vous avez plusieurs enfants ? Ajoutez-les ensuite dans <b>Espace parents › Compte</b> : chacun a son profil, ses niveaux et ses récompenses${k==='plus'?' (jusqu’à 4 enfants)':' (2 pendant l’essai, jusqu’à 4 avec Malino+)'}.</p>`,
-      ()=>`<div class="oico">🎮</div><h2>Comment ça marche ?</h2>
+      ()=>`<div class="anbg g">${Anim.mission(.68)}</div><h2>Comment ça marche ?</h2>
         <div class="ocards"><div><span>🎯</span><b>Une mission par jour</b><small>Les maths, la lecture, puis le coffre. 10 minutes suffisent.</small></div><div><span>🪙</span><b>Des pièces et des niveaux</b><small>Chaque bonne réponse rapporte. Les niveaux ouvrent de nouveaux jeux.</small></div><div><span>🗝️</span><b>Des coffres</b><small>Gagnés en jouant, ils s’ouvrent au bout de ${CFG.cofH} h.</small></div><div><span>🔑</span><b>De vrais cadeaux</b><small>Une clé 🔑 après ${CFG.keyDays} jours de jeu (ou dans un coffre) pour demander un cadeau à ses parents.</small></div><div><span>🔒</span><b>L’espace parents</b><small>Réglages, progrès et cadeaux, protégé par un code.</small></div></div>
         <p class="otip">Juste après, une petite visite de l’écran d’accueil avec ${kid}.</p>`,
       ()=>`<div class="oico">🗓️</div><h2>Chaque jour, une mission</h2><div class="osteps"><div><b>1</b><span><b>Maths</b> · 5 min de calcul mental, du plus facile au plus dur.</span></div><div><b>2</b><span><b>Lecture</b> · les sons, les syllabes, puis les mots et les phrases.</span></div><div><b>3</b><span><b>Le coffre</b> · des pièces pour habiller son personnage.</span></div></div>
@@ -5114,7 +5324,7 @@ const Onb={i:0,d:{},
         <div class="ocmp"><div><b>Toujours gratuit</b><span>✅ Maths et lecture</span><span>✅ Monnaie et Logique</span><span>✅ Récompenses</span></div><div class="p"><b>👑 Malino+</b><span>🎲 Tous les jeux et tous les mondes</span><span>👨‍👩‍👧 Jusqu’à 4 enfants</span><span>📊 Suivi détaillé</span><span>💎 Objets Plasma</span></div></div>
         ${k!=='plus'?'<p class="otip">👥 Invitez 2 amis : <b>+7 jours</b> pour chaque ami inscrit. Ensuite : 2,50 €/mois avec l’offre annuelle.</p>':''}`
     ].slice(0,3).concat([()=>{const i=Etapes.inst(),p=Etapes.push(),ios=Install.ios();
-      return `<div class="oico">📲</div><h2>Dernière étape : l’appli</h2><p>Pour que ${kid} retrouve Malino en un geste, et pour être prévenu quand un coffre est prêt.</p>
+      return `${Anim.appli(.85)}<h2>Dernière étape : l’appli</h2><p>Pour que ${kid} retrouve Malino en un geste, et pour être prévenu quand un coffre est prêt.</p>
         <div class="oapp"><div class="${i?'ok':''}"><span>1</span><div><b>Installer Malino</b><small>Sur l’écran d’accueil, comme une vraie appli</small></div>${i?'<em>✅</em>':'<button class="btn sm g" data-act="installer">Installer</button>'}</div>
         <div class="${p?'ok':''}"><span>2</span><div><b>Activer les notifications</b><small>Un message quand un coffre est prêt, jamais la nuit</small></div>${p?'<em>✅</em>':Push.st==='denied'?'<button class="btn sm o" data-act="pushaide">Débloquer</button>':'<button class="btn sm g" data-act="pushon">Activer</button>'}</div></div>
         ${ios&&!i?'<p class="otip">📱 Sur iPhone et iPad : installez d’abord Malino (étape 1), ouvrez-le depuis l’écran d’accueil, puis activez les notifications.</p>':''}${i&&p?'':'<p class="fine">Vous pourrez aussi le faire plus tard : les boutons restent en haut de l’accueil.</p>'}`;}]);
@@ -5122,7 +5332,7 @@ const Onb={i:0,d:{},
   draw(){
     const st=this.steps(),n=st.length,i=this.i,el=$('#onb');
     el.className='auth onb';
-    el.innerHTML=`<div class="abox obox"><div class="odots">${st.map((_,j)=>`<i class="${j===i?'on':j<i?'ok':''}"></i>`).join('')}</div>${st[i]()}
+    el.innerHTML=`<div class="abox obox"><div class="odots">${st.map((_,j)=>`<i class="${j===i?'on':j<i?'ok':''}"></i>`).join('')}</div>${Offre.okMsg?`<p class="anote okm">${esc(Offre.okMsg)}</p>`:''}${st[i]()}
       <div class="onav">${i>0?'<button class="btn sm o" data-act="onbprev">← Retour</button>':'<span></span>'}<button class="btn sm ${i===n-1?'g':''}" data-act="onbnext">${i===4?'Créer ce cadeau 🎁':i===n-1?'C’est parti ! 🚀':'Continuer'}</button></div>
       ${i<n-1?`<button class="alink" data-act="onbskip">${i===4?'Plus tard':'Passer la présentation'}</button>`:k2()}</div>`;
     function k2(){return Plan.kind()==='plus'?'':'<button class="alink" data-act="onbinvite">👥 Inviter des amis maintenant</button>';}
@@ -5151,7 +5361,7 @@ const Onb={i:0,d:{},
   prev(){this.keep();if(this.i>0){this.i--;this.draw();}},
   skip(){this.keep();if(this.i===4)return this.next(true);this.done();},
   done(){
-    const d=this.d;this.on=false;const el=$('#onb');el.className='auth hidden';el.innerHTML='';
+    const d=this.d;this.on=false;Offre.okMsg='';const el=$('#onb');el.className='auth hidden';el.innerHTML='';
     if(d.genre){this.genre(d.genre);save();}
     if(Acct.user)localStorage.setItem('malino_onb_'+Acct.user.id,'1');
     if(Plan.info)Plan.info.onb=true;
@@ -5281,7 +5491,9 @@ const Maj={dispo:null,dernier:0,
 Maj.init();
 Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.fromUrl();cfgLoad();});
 if(S.refund){const r=S.refund;S.refund=0;save();queueModal(`<div class="bigemoji sm">🛍️</div><h2>Nouvelle boutique !</h2><p>Des objets en bois, cuivre, argent, or… jusqu’au <b>Plasma</b> !</p><p>Certains anciens objets sont partis : tu récupères <b>${fmtP(r)} 🪙</b>.</p><button class="btn y block" data-act="mclose">Super !</button>`);}
-if(!S.welcomed){S.welcomed=true;save();queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>Salut ${nm()} ! 👋</h2>${S.name?'':'<label class="fld" style="text-align:left">Comment tu t’appelles ?<input id="wname" maxlength="20" autocomplete="off" placeholder="Ton prénom"></label>'}<p>Chaque jour :<br><b>1.</b> Entraîne-toi en maths 🔢<br><b>2.</b> Fais ta lecture 📖<br><b>3.</b> Ouvre ton coffre 🎁</p><p>Gagne des pièces 🪙 pour habiller ton personnage et débloquer des surprises !</p><button class="btn g block" data-act="wstart">C’est parti ! 🚀</button>`);}
+function kidWelcome(){S.welcomed=true;save();queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>Salut ${nm()} ! 👋</h2>${S.name?'':'<label class="fld" style="text-align:left">Comment tu t’appelles ?<input id="wname" maxlength="20" autocomplete="off" placeholder="Ton prénom"></label>'}<p>Chaque jour :<br><b>1.</b> Entraîne-toi en maths 🔢<br><b>2.</b> Fais ta lecture 📖<br><b>3.</b> Ouvre ton coffre 🎁</p><p>Gagne des pièces 🪙 pour habiller ton personnage et débloquer des surprises !</p><button class="btn g block" data-act="wstart">C’est parti ! 🚀</button>`);}
+if(Intro.should())Intro.start();
+else if(!S.welcomed)kidWelcome();
 else checkGifts().forEach(giftModal);
 if(window.I18N)I18N.hook();
 </script>
