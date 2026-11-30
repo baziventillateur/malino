@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:640px;height:360px;overflow:hidden;background:#05392C;font-family:"Inter","Helvetica Neue",Arial,sans-serif}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 120% at 74% 40%,#16B07A 0%,#0C8159 30%,#07573E 62%,#04301F 100%)}
+#star{position:absolute;left:500px;top:186px;width:560px;height:560px;margin:-280px 0 0 -280px;opacity:.10}
+#glow{position:absolute;left:330px;top:-10px;width:360px;height:380px;background:radial-gradient(closest-side,rgba(255,236,150,.42),rgba(255,236,150,.12) 55%,rgba(255,236,150,0));}
+.fl{position:absolute;left:0;top:0;font-family:"Noto Naskh Arabic","Amiri","DejaVu Sans",serif;color:#fff;font-weight:700;line-height:1;will-change:transform}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 60% 45%,rgba(0,0,0,0) 55%,rgba(0,20,12,.45) 100%);pointer-events:none}
+/* colonne de gauche */
+.logo{position:absolute;left:30px;top:24px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.2px}
+.logo img{width:30px;height:30px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pill{position:absolute;left:30px;top:76px;background:#FFD23F;color:#3A2A00;font-weight:900;font-size:11px;letter-spacing:1.6px;padding:5px 11px;border-radius:99px;box-shadow:0 3px 0 #C99A00,0 8px 16px rgba(0,0,0,.25)}
+.t1,.t2{position:absolute;left:30px;font-weight:900;font-size:35px;line-height:40px;letter-spacing:-1px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.16),0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+.t1{top:104px}.t2{top:144px;color:#FFD23F}
+.sub{position:absolute;left:30px;top:194px;font-size:17px;font-weight:600;color:rgba(255,255,255,.9)}
+.offre{position:absolute;left:30px;top:268px;overflow:hidden;color:#fff;font-weight:800;font-size:15px;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 24px rgba(0,0,0,.22);white-space:nowrap}
+.offre i{position:absolute;top:-10px;bottom:-10px;width:40px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg)}
+/* téléphone */
+#ph{position:absolute;left:404px;top:30px;width:192px;height:372px;transform-origin:50% 40%;will-change:transform}
+.fr{position:absolute;inset:0;border-radius:32px;background:linear-gradient(145deg,#2B3444,#0B0F19 40%,#151B28);box-shadow:0 30px 50px rgba(0,0,0,.5),0 8px 16px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.scr{position:absolute;left:7px;top:7px;width:178px;height:356px;border-radius:26px;overflow:hidden;background:#EDE9FF}
+.sc{position:absolute;left:0;top:0;width:178px;height:356px;will-change:transform}
+.sc img{width:178px;height:356px;display:block}
+.notch{position:absolute;left:66px;top:13px;width:60px;height:14px;border-radius:9px;background:#0B0F19}
+.reflet{position:absolute;inset:7px;border-radius:26px;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%);pointer-events:none}
+.ring{position:absolute;border:2px solid #0E9F6E;border-radius:50%;opacity:0}
+#ok{position:absolute;left:6px;top:184px;width:52px;height:36px;border-radius:8px;background:#22C55E;box-shadow:0 3px 0 #15803D;color:#fff;font-family:"Noto Naskh Arabic","DejaVu Sans",sans-serif;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0}
+#ok b{position:absolute;right:-6px;top:-7px;width:17px;height:17px;border-radius:50%;background:#fff;color:#16A34A;font-family:Inter,Arial;font-size:11px;line-height:17px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+#coin{position:absolute;left:153px;top:40px;width:13px;height:16px;background:#fff;color:#24263A;font-weight:800;font-size:13px;line-height:16px;text-align:center;opacity:0}
+#fing{position:absolute;left:0;top:0;width:34px;height:34px;opacity:0}
+#fing .c{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+#fing .h{position:absolute;left:14px;top:12px;font-size:26px;transform:rotate(-12deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.fx{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.cf{position:absolute;left:0;top:0;width:6px;height:9px;border-radius:2px}
+#bravo{position:absolute;left:-74px;top:118px;font-weight:900;font-size:30px;color:#FFD23F;letter-spacing:-.5px;text-shadow:0 3px 0 #B7791F,0 10px 18px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transform-origin:70% 60%}
+.chip{position:absolute;background:#fff;color:#064E3B;font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.12),0 12px 22px rgba(0,0,0,.28);white-space:nowrap;will-change:transform}
+.spk{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 8px 2px rgba(255,240,170,.8)}
+</style></head><body><div id="st">
+<div id="glow"></div>
+<svg id="star" viewBox="-100 -100 200 200"><g fill="none" stroke="#fff" stroke-width="1"><rect x="-58" y="-58" width="116" height="116"/><rect x="-58" y="-58" width="116" height="116" transform="rotate(45)"/><circle r="62"/><circle r="38"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(22.5)"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(67.5)"/></g></svg>
+<div id="fls"></div>
+<div class="logo"><img src="../icon-192.png">Malino</div>
+<div class="pill">NOUVEAU</div>
+<div class="t1">Apprends l’arabe</div>
+<div class="t2">en jouant !</div>
+<div class="sub">Lettre par lettre, avec le son</div>
+<div class="offre" id="offre">🎁 1 mois de Malino+ offert<i id="shine"></i></div>
+<div id="ph">
+  <div class="fr"></div>
+  <div class="scr">
+    <div class="sc" id="sA"><img src="ecran-lecon.png"><div class="ring" id="r1"></div><div class="ring" id="r2"></div></div>
+    <div class="sc" id="sB"><img src="ecran-quiz.png"><div id="coin">1</div><div id="ok">ا<b>✓</b></div><div id="fing"><div class="c"></div><div class="h">👆</div></div></div>
+  </div>
+  <div class="reflet"></div>
+  <div class="fx" id="fx"><div id="bravo">Bravo !</div></div>
+</div>
+<div class="chip" id="c1">🔤 28 lettres</div>
+<div class="chip" id="c3">✨ Voyelles &amp; mots</div>
+<div id="spks"></div>
+<div class="vig"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),T=6,TAU=Math.PI*2;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const bk=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+// lettres flottantes sur 3 plans (profondeur) — mouvement périodique : boucle parfaite
+const L='عبتثجحخدذرزسشصضطظغفقكلمنهوي'.split('');const fls=[];
+[[7,110,170,.06,3.2],[9,52,80,.10,1.2],[8,26,40,.17,0]].forEach(([n,a,b,op,bl],z)=>{for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fl';d.textContent=L[Math.floor(rnd()*L.length)];
+  const o={d,z,x:z===0?rnd()*640:(rnd()<.55?rnd()*330:330+rnd()*310),y:rnd()*360,s:a+rnd()*(b-a),am:[10,16,24][z],ph:rnd()*TAU,k:1+Math.floor(rnd()*2),r:rnd()*30-15};
+  d.style.fontSize=o.s+'px';d.style.opacity=op;if(bl)d.style.filter=`blur(${bl}px)`;$('fls').appendChild(d);fls.push(o);}});
+// étincelles
+const spk=[];for(let i=0;i<9;i++){const d=document.createElement('div');d.className='spk';$('spks').appendChild(d);spk.push({d,x:340+rnd()*290,y:20+rnd()*320,ph:rnd()*TAU,k:1+Math.floor(rnd()*3)});}
+// confettis (repère du téléphone, partent du bouton « ا »)
+const cfc=['#FFD23F','#FF6FB5','#5CE1E6','#FFFFFF','#7CFF6B','#FF9F43'];const cfs=[];
+for(let i=0;i<34;i++){const d=document.createElement('div');d.className='cf';d.style.background=cfc[i%cfc.length];$('fx').appendChild(d);const a=-Math.PI/2+(rnd()-.5)*2.6;cfs.push({d,a,v:120+rnd()*170,r:rnd()*900-450});}
+const set=(e,tf,op)=>{e.style.transform=tf;if(op!=null)e.style.opacity=op;};
+window.draw=function(t){t=((t%T)+T)%T;const p=t/T;
+  $('star').style.transform='rotate(8deg)';
+  
+  fls.forEach(o=>{const m=o.z===2?1:0;set(o.d,`translate(${o.x+m*Math.sin(p*TAU*o.k+o.ph)*o.am*.6}px,${o.y+m*Math.cos(p*TAU+o.ph)*o.am*.5}px) rotate(${o.r+m*Math.sin(p*TAU+o.ph)*6}deg)`);});
+  spk.forEach(s=>{const v=Math.max(0,Math.sin(p*TAU*s.k+s.ph));set(s.d,`translate(${s.x}px,${s.y}px) scale(${.4+v})`,v*.9);});
+  // téléphone en 3D, léger balancement
+  set($('ph'),`perspective(900px) rotateY(-13deg) rotateX(3deg) rotateZ(2.5deg)`);
+  [['c1',0,346,56],['c3',3.1,330,300]].forEach(([id,ph,x,y],i)=>set($(id),`translate(${x}px,${y+Math.sin(p*TAU+ph)*5}px) rotate(${(i%2?3:-4)+Math.sin(p*TAU+ph)*1.5}deg)`));
+  // reflet qui balaie l'offre une fois par boucle
+  $('shine').style.left=(-60+seg(t,1.0,2.0)*320)+'px';
+  // écrans : leçon (A) → quiz (B) → leçon
+  const ab=eio(seg(t,2.6,3.0)),ba=eio(seg(t,5.6,6.0));
+  let xa,xb;if(t<3.0){xa=-178*ab;xb=178*(1-ab);}else{xb=-178*ba;xa=178*(1-ba);}
+  set($('sA'),`translateX(${xa}px)`);set($('sB'),`translateX(${xb}px)`);
+  // le son : ondes autour du haut-parleur
+  [['r1',.5],['r2',.85]].forEach(([id,s])=>{const k=seg(t,s,s+1.1),r=6+k*26;const e=$(id);e.style.width=e.style.height=2*r+'px';e.style.left=(100.4-r)+'px';e.style.top=(173.4-r)+'px';e.style.opacity=k>0&&k<1?(1-k)*.9:0;});
+  // le doigt touche la bonne lettre
+  const fa=eo(seg(t,3.25,3.85)),fp=Math.sin(Math.PI*seg(t,3.9,4.12)),fo=t>3.25?Math.min(1,(t-3.25)*4)*(1-seg(t,4.55,4.85)):0;
+  set($('fing'),`translate(${32-17+95*(1-fa)}px,${202-17+120*(1-fa)}px) scale(${1-.25*fp})`,fo);
+  const hit=t>=4.0&&t<6.0;set($('ok'),`scale(${hit?.9+.1*bk(seg(t,4.0,4.35)):1})`,hit?1:0);
+  const cn=t>=4.35&&t<6.0;set($('coin'),`scale(${cn?.6+.4*bk(seg(t,4.35,4.6)):1})`,cn?1:0);
+  const bv=seg(t,4.05,4.5);set($('bravo'),`translateY(${-Math.sin(p*TAU*2)*2}px) scale(${.3+.7*bk(bv)}) rotate(${-8+(1-eo(bv))*-10}deg)`,t>4.05?1-seg(t,5.15,5.45):0);
+  cfs.forEach(c=>{const k=Math.max(0,t-4.05);const x=39+Math.cos(c.a)*c.v*k,y=209+Math.sin(c.a)*c.v*k+260*k*k;set(c.d,`translate(${x}px,${y}px) rotate(${c.r*k}deg)`,k>0&&k<1.5?1-seg(t,5.0,5.5):0);});
+};
+draw(0);
+</script></body></html>
