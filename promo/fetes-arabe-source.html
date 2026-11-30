@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:"Inter","Helvetica Neue",Arial,sans-serif}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(110% 80% at 55% 45%,#17B07B 0%,#0C8159 32%,#075A40 62%,#03301F 100%)}
+.star{position:absolute;left:540px;top:720px;width:1500px;height:1500px;margin:-750px 0 0 -750px;opacity:.09}
+.fl{position:absolute;font-family:"Noto Naskh Arabic","DejaVu Sans",serif;color:#fff;font-weight:700;line-height:1}
+.bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,222,120,.9),rgba(255,200,80,.25) 55%,rgba(255,200,80,0) 72%)}
+.sn{position:absolute;color:#fff;line-height:1}
+.chip0{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);color:#fff;font-weight:900;font-size:30px;letter-spacing:3px;padding:12px 30px;border-radius:99px;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:112px;line-height:1;letter-spacing:-3px;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.18),0 24px 50px rgba(0,0,0,.3);white-space:nowrap}
+.t1{top:140px}.t2{top:262px;color:#FFD23F}
+.sub{position:absolute;left:0;right:0;top:400px;text-align:center;color:rgba(255,255,255,.93);font-size:37px;font-weight:700;line-height:1.25}
+.sub b{color:#fff}
+/* téléphone */
+.ph{position:absolute;width:420px;height:850px;border-radius:66px;background:linear-gradient(145deg,#2B3444,#0B0F19 40%,#151B28);padding:15px;box-shadow:0 50px 90px rgba(0,0,0,.5),0 16px 30px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.12)}
+.ph img{width:390px;height:780px;border-radius:52px;display:block;object-fit:cover;object-position:top}
+.ph:after{content:"";position:absolute;inset:15px;border-radius:52px;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 32%)}
+#p1{left:575px;top:500px;transform:rotate(7deg)}
+#p2{left:388px;top:575px;transform:rotate(-6deg) scale(.86);filter:brightness(.8) blur(1.2px);opacity:.95}
+/* cadeau */
+#glow{position:absolute;left:-120px;top:470px;width:820px;height:820px;background:radial-gradient(circle,rgba(255,226,130,.8),rgba(255,210,90,.3) 33%,rgba(255,210,90,0) 62%)}
+#rays{position:absolute;left:-10px;top:560px;width:620px;height:620px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,240,180,.25) 0 6deg,rgba(255,240,180,0) 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%)}
+.gift{position:absolute;left:92px;top:888px;width:400px;height:300px}
+.gift>div{position:absolute}
+.g-in{left:0;top:0;width:300px;height:44px;transform-origin:0 100%;transform:skewX(-58deg);background:linear-gradient(180deg,#3B0716,#7A0B30);box-shadow:inset 0 -12px 22px rgba(255,214,110,.85),inset 0 4px 10px rgba(0,0,0,.5);border-radius:6px}
+.g-fr{left:0;top:44px;width:300px;height:232px;border-radius:0 0 22px 22px;background:linear-gradient(165deg,#FF7A97 0%,#F0386A 45%,#C81850 100%);box-shadow:0 44px 70px rgba(0,0,0,.45),inset 0 -14px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.35)}
+.g-sd{left:300px;top:44px;width:72px;height:232px;transform-origin:0 0;transform:skewY(-31deg);background:linear-gradient(180deg,#B5134A,#860B34);border-radius:0 0 16px 0;box-shadow:inset 8px 0 12px rgba(0,0,0,.22)}
+.g-rv{left:124px;top:44px;width:52px;height:232px;background:linear-gradient(90deg,#FFE27A,#FFC21A 50%,#E9A400);box-shadow:inset -4px 0 6px rgba(0,0,0,.12)}
+.g-rs{left:322px;top:44px;width:26px;height:232px;transform-origin:0 0;transform:skewY(-31deg) translateY(-13px);background:linear-gradient(90deg,#E9A400,#C98500)}
+.g-lip{left:-6px;top:38px;width:312px;height:18px;border-radius:8px;background:linear-gradient(180deg,#FF93AD,#E8326A);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.lid{position:absolute;left:-20px;top:738px;width:330px;height:76px;border-radius:18px;background:linear-gradient(165deg,#FF8AA5,#E8326A 60%,#C81850);box-shadow:0 30px 44px rgba(0,0,0,.35),inset 0 5px 0 rgba(255,255,255,.4),inset 0 -8px 0 rgba(0,0,0,.12);transform:rotate(-31deg)}
+.lid:before{content:"";position:absolute;left:138px;top:0;bottom:0;width:54px;background:linear-gradient(90deg,#FFE27A,#FFC21A 50%,#E9A400)}
+.bow{position:absolute;left:92px;top:-112px;font-size:150px;line-height:1;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.beam{position:absolute;left:150px;top:560px;width:380px;height:360px;background:linear-gradient(0deg,rgba(255,232,150,.6),rgba(255,232,150,.12) 70%,rgba(255,232,150,0));clip-path:polygon(28% 100%,78% 100%,100% 0,0 0);filter:blur(10px)}
+.let{position:absolute;font-family:"Noto Naskh Arabic","DejaVu Sans",serif;font-weight:700;line-height:1;color:#FFF3C4;text-shadow:0 0 30px rgba(255,214,102,.95),0 0 60px rgba(255,200,80,.7),0 8px 0 rgba(150,90,0,.35)}
+.spk{position:absolute;color:#FFF1B0;line-height:1;text-shadow:0 0 20px rgba(255,230,140,.95)}
+/* pastilles */
+.chip{position:absolute;background:#fff;color:#064E3B;font-weight:900;font-size:34px;padding:16px 28px;border-radius:99px;box-shadow:0 9px 0 rgba(0,0,0,.14),0 24px 40px rgba(0,0,0,.3);white-space:nowrap}
+/* bas */
+.logo{position:absolute;left:62px;top:1182px;width:128px;height:128px;border-radius:32px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.cta{position:absolute;left:214px;top:1196px;width:806px;height:104px;border-radius:99px;background:linear-gradient(180deg,#FFE27A,#FFC21A);color:#3A2A00;font-weight:900;font-size:50px;letter-spacing:-1px;display:flex;align-items:center;justify-content:center;gap:16px;box-shadow:0 11px 0 #C99A00,0 30px 50px rgba(0,0,0,.4)}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,20,12,.5) 100%)}
+</style></head><body><div id="st">
+<svg class="star" viewBox="-100 -100 200 200"><g fill="none" stroke="#fff" stroke-width=".8"><rect x="-58" y="-58" width="116" height="116"/><rect x="-58" y="-58" width="116" height="116" transform="rotate(45)"/><circle r="62"/><circle r="38"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(22.5)"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(67.5)"/></g></svg>
+<div id="deco"></div>
+<div class="chip0">🎁 CADEAU DES FÊTES</div>
+<div class="t t1">Offre l’arabe</div>
+<div class="t t2">en cadeau !</div>
+<div class="sub"><b>1 mois de Malino offert</b> aux enfants de tes proches<br>Gratuit, pour toi comme pour eux</div>
+<div id="glow"></div><div id="rays"></div>
+<div class="ph" id="p1"><img src="ecran-lecon.png"></div>
+<div class="lid"><div class="bow">🎀</div></div>
+<div class="beam"></div><div class="let" style="left:290px;top:530px;font-size:150px;transform:rotate(-8deg)">ب</div>
+<div class="let" style="left:330px;top:735px;font-size:118px;transform:rotate(8deg)">ا</div>
+<div class="let" style="left:445px;top:660px;font-size:100px;transform:rotate(14deg)">ت</div>
+<div class="let" style="left:460px;top:480px;font-size:74px;transform:rotate(-14deg);opacity:.9">ث</div>
+<div class="spk" style="left:250px;top:520px;font-size:44px">✦</div><div class="spk" style="left:500px;top:640px;font-size:34px">✧</div><div class="spk" style="left:380px;top:860px;font-size:32px">✦</div><div class="spk" style="left:220px;top:690px;font-size:26px">✦</div><div class="spk" style="left:470px;top:860px;font-size:24px">✧</div>
+<div class="gift"><div class="g-in"></div><div class="g-sd"></div><div class="g-rs"></div><div class="g-fr"></div><div class="g-rv"></div></div>
+<div class="chip" style="left:690px;top:600px;transform:rotate(4deg)">🔊 Avec le son</div>
+<div class="chip" style="left:600px;top:1060px;transform:rotate(-3deg)">📬 Reçu le 25 décembre</div>
+<img class="logo" src="../icon-192.png">
+<div class="cta">👉 malino.paceapp.fr/fetes</div>
+<div class="vig"></div>
+</div>
+<script>
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const L='عبتثجحخدذرزسشصضطظغفقكلمنهوي'.split(''),D=document.getElementById('deco');
+for(let i=0;i<16;i++){const d=document.createElement('div');d.className='fl';d.textContent=L[Math.floor(rnd()*L.length)];const s=60+rnd()*170;
+ d.style.cssText=`left:${rnd()*1040-40}px;top:${380+rnd()*900}px;font-size:${s}px;opacity:${.05+rnd()*.07};transform:rotate(${rnd()*40-20}deg);filter:blur(${s>150?3:s>100?1.5:0}px)`;D.appendChild(d);}
+for(let i=0;i<22;i++){const d=document.createElement('div');d.className='bk';const s=14+rnd()*70;d.style.cssText=`left:${rnd()*1080}px;top:${rnd()*1350}px;width:${s}px;height:${s}px;opacity:${.18+rnd()*.35};filter:blur(${s>50?6:2}px)`;D.appendChild(d);}
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='sn';d.textContent=rnd()<.3?'❄':'•';const s=10+rnd()*22;d.style.cssText=`left:${rnd()*1080}px;top:${rnd()*1350}px;font-size:${s}px;opacity:${.25+rnd()*.45};filter:blur(${rnd()<.4?1.5:0}px)`;D.appendChild(d);}
+</script></body></html>

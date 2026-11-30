@@ -6,9 +6,11 @@
 <meta name="theme-color" content="#3B25A8">
 <title>Malino · Cadeau des fêtes 🎁</title>
 <meta name="description" content="Pour les fêtes, offre 1 mois de Malino à tes proches : maths, lecture, arabe, anglais… C’est gratuit.">
-<meta property="og:title" content="🎁 Un cadeau Malino pour les fêtes">
-<meta property="og:description" content="1 mois de Malino+ offert pour les enfants : maths, lecture, arabe, anglais… Sans carte bancaire.">
-<meta property="og:image" content="https://malino.paceapp.fr/og.jpg">
+<meta property="og:title" content="🎁 Offre l’arabe en cadeau : 1 mois de Malino offert">
+<meta property="og:description" content="Pour les fêtes, offre 1 mois de Malino aux enfants de tes proches : arabe, maths, lecture… Gratuit, sans carte bancaire.">
+<meta property="og:image" content="https://malino.paceapp.fr/promo/fetes-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -65,6 +67,8 @@ label.l{display:block;font-weight:800;font-size:13.5px;margin:12px 0 5px}
 .gold{position:relative;overflow:hidden;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#FFF6D6,#FFE9A8);color:#5A4300;font-weight:700;font-size:13.5px;box-shadow:0 8px 18px rgba(230,160,0,.2);margin:0 0 14px;display:flex;gap:10px;align-items:center}
 .gold .g{font-size:28px;animation:wig 2.4s ease-in-out infinite;transform-origin:50% 80%}
 .gold:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 3.6s ease-in-out infinite}
+.et{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;margin:2px 0 10px}.et b{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(160deg,#9B7BFF,#5A3BE0);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(90,59,224,.3)}
+.prets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.prets span{background:#FFF6D6;color:#5A4300;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dl{display:grid;gap:7px}
 .dl .r{display:flex;gap:6px;align-items:center}.dl .r span{flex:none;width:30px;height:30px;border-radius:10px;background:#FFF1C9;display:flex;align-items:center;justify-content:center;font-size:15px}
 .add{background:none;color:var(--vd);padding:8px 4px;font-weight:800;font-size:14px}
@@ -84,6 +88,7 @@ label.l{display:block;font-weight:800;font-size:13.5px;margin:12px 0 5px}
 .jeux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
 .jeux div{display:flex;gap:8px;align-items:center;background:linear-gradient(160deg,#FBFAFF,#EEE9FF);border-radius:14px;padding:9px 10px;font-size:13px;font-weight:700;box-shadow:0 6px 14px rgba(90,59,224,.1)}
 .jeux span{font-size:20px}
+.appli{display:grid;gap:4px;background:linear-gradient(160deg,#FFFFFF,#F1EDFF)}.ap1{display:flex;gap:12px;align-items:center}.ap1 img{width:52px;height:52px;border-radius:15px;box-shadow:0 8px 16px rgba(90,59,224,.25)}.ap1 b{display:block;font-size:16px}.ap1 span{font-size:13px;color:var(--ink2)}.appli .go{display:block;margin-top:10px;text-decoration:none;font-weight:800;color:#fff}
 .tag{display:inline-block;background:#FFE27A;color:#5B3A00;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;margin-bottom:8px}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:50}
 
@@ -136,38 +141,54 @@ const quand=()=>Date.now()<ENVOI?'le 25 décembre à 8 h':'dans quelques minutes
 
 // ----- 1. offrir -----
 function viewOffrir(){
-  const moi=LS.get('malino-fetes-moi',{});
+  const moi=LS.get('malino-fetes-moi',{});let dests=[],lien=false;
   app.innerHTML=`<div class="hero">${flocons(14)}<span class="chip">🎁 Cadeau des fêtes</span>${cadeau()}
     <h1>Offre <em>1 mois de Malino</em> à tes proches</h1><p class="sub">Pour les fêtes, fais découvrir Malino aux enfants de ta famille et de tes amis. C’est gratuit, pour toi comme pour eux.</p>${vague}</div>
   <div class="card main">
     <div class="steps rv"><div><i>🎁</i>Tu offres</div><div><i>📬</i>Ils le reçoivent le 25 décembre</div><div><i>👑</i>3 l’ouvrent = 1 mois pour toi</div></div>
-    <div class="gold rv"><span class="g">🎁</span><span>Chaque proche reçoit <b>1 mois de Malino+</b> : tous les jeux, jusqu’à 4 enfants. Sans carte bancaire.</span></div>
-    <div class="rv"><label class="l" for="pp">Ton prénom</label><input id="pp" maxlength="30" autocomplete="given-name" placeholder="Ex. Samira" value="${esc(moi.prenom||(Q.get('p')||'').slice(0,30))}">
-    <label class="l" for="pe">Ton e-mail <span class="mut small" style="font-weight:600">(pour ta récompense)</span></label><input id="pe" type="email" autocomplete="email" inputmode="email" placeholder="toi@exemple.fr" value="${esc(moi.email||'')}">
-    <label class="l">Les e-mails de tes proches</label><div class="dl" id="dl"></div><button class="add" id="add">＋ Ajouter un proche</button>
-    <button class="go" id="go">🎁 Offrir mes cadeaux</button><p class="msg" id="msg"></p>
-    <p class="small mut" style="margin:4px 0 0">Tes proches verront ton prénom et ton e-mail. Leur adresse sert seulement à ce cadeau.</p></div>
-    <div class="or2 rv">ou sans leurs e-mails</div>
-    <div class="rv"><button class="wa" id="lien">📲 Obtenir mon lien à partager sur WhatsApp</button></div>
+    <div class="gold rv"><span class="g">🎁</span><span>Chaque proche reçoit <b>1 mois de Malino+</b> : maths, lecture, arabe… jusqu’à 4 enfants. Sans carte bancaire.</span></div>
+    <div id="zone"></div>
   </div>
   <div class="foot">Offre possible jusqu’au 31 décembre · cadeaux à ouvrir avant le 31 janvier<br><a href="index.html">Découvrir Malino</a></div>`;
-  const dl=$('#dl');let n=0;
-  const ajoute=(v='')=>{if(n>=10)return;n++;const d=document.createElement('div');d.className='r';d.innerHTML=`<span>🎁</span><input type="email" inputmode="email" autocomplete="off" placeholder="proche${n}@exemple.fr" value="${esc(v)}">`;dl.appendChild(d);if(n>=10)$('#add').style.display='none';};
-  ajoute();ajoute();ajoute();
-  $('#add').onclick=()=>{ajoute();dl.lastChild.querySelector('input').focus();};
-  const lire=()=>{const p=$('#pp').value.trim(),e=$('#pe').value.trim().toLowerCase();
-    if(!p){$('#msg').textContent='Indique ton prénom';$('#pp').focus();return null;}
-    if(!/^\S+@\S+\.\S+$/.test(e)){$('#msg').textContent='Indique ton e-mail';$('#pe').focus();return null;}
-    LS.set('malino-fetes-moi',{prenom:p,email:e});return {p,e};};
-  const envoie=async(dests,b,lab)=>{const m=lire();if(!m)return;b.disabled=true;const t=b.textContent;b.textContent='Un instant…';$('#msg').textContent='';
-    const r=await call({mode:'offrir',prenom:m.p,email:m.e,dests,appareil:APP});b.disabled=false;b.textContent=t;
-    if(!r.ok){$('#msg').textContent=r.error==='trop'?'Trop d’essais, réessaie dans une heure.':r.error==='fini'?'L’offre des fêtes est terminée, merci !':r.error==='reseau'?'Pas de connexion, réessaie.':'Impossible pour le moment, réessaie.';return;}
-    LS.set('malino-fetes-o',r.o);PH(lab,{n:r.ajoutes,total:r.total});viewSuivi(r.o,r);confetti();};
-  $('#go').onclick=()=>{const ds=[...dl.querySelectorAll('input')].map(i=>i.value.trim().toLowerCase()).filter(Boolean),bad=ds.filter(d=>!/^\S+@\S+\.\S+$/.test(d));
-    if(!ds.length){$('#msg').textContent='Ajoute au moins un e-mail, ou partage ton lien sur WhatsApp';return;}
-    if(bad.length){$('#msg').textContent='Vérifie cette adresse : '+bad[0];return;}envoie(ds,$('#go'),'fetes_offert');};
-  $('#lien').onclick=()=>envoie([],$('#lien'),'fetes_lien');
-  reveal();PH('fetes_vue',{page:'offrir'});
+  const z=$('#zone');
+  // étape 1 : les e-mails des proches
+  const etape1=()=>{
+    z.innerHTML=`<div class="rv on"><div class="et"><b>1</b>À qui veux-tu offrir Malino ?</div>
+      <div class="dl" id="dl"></div><button class="add" id="add">＋ Ajouter un proche</button>
+      <button class="go" id="go">Continuer →</button><p class="msg" id="msg"></p>
+      <div class="or2">ou sans leurs e-mails</div>
+      <button class="wa" id="lien">📲 Obtenir mon lien à partager sur WhatsApp</button></div>`;
+    const dl=$('#dl');let n=0;
+    const ajoute=(v='')=>{if(n>=10)return;n++;const d=document.createElement('div');d.className='r';d.innerHTML=`<span>🎁</span><input type="email" inputmode="email" autocomplete="off" placeholder="proche${n}@exemple.fr" value="${esc(v)}">`;dl.appendChild(d);if(n>=10)$('#add').style.display='none';};
+    (dests.length?dests:[]).forEach(v=>ajoute(v));while(n<3)ajoute();
+    $('#add').onclick=()=>{ajoute();dl.lastChild.querySelector('input').focus();};
+    $('#go').onclick=()=>{const ds=[...new Set([...dl.querySelectorAll('input')].map(i=>i.value.trim().toLowerCase()).filter(Boolean))],bad=ds.filter(d=>!/^\S+@\S+\.\S+$/.test(d));
+      if(!ds.length){$('#msg').textContent='Ajoute au moins un e-mail, ou partage ton lien sur WhatsApp';dl.querySelector('input').focus();return;}
+      if(bad.length){$('#msg').textContent='Vérifie cette adresse : '+bad[0];return;}
+      dests=ds;lien=false;PH('fetes_etape',{n:ds.length});etape2();};
+    $('#lien').onclick=()=>{dests=[];lien=true;PH('fetes_etape',{n:0,lien:1});etape2();};
+  };
+  // étape 2 : son prénom et son e-mail, puis on offre
+  const etape2=()=>{
+    z.innerHTML=`<div class="rv on"><div class="et"><b>2</b>Dernière étape : et toi ?</div>
+      ${dests.length?`<div class="prets">${dests.map(d=>`<span>🎁 ${esc(d)}</span>`).join('')}</div>`:`<p class="small" style="color:var(--ink2);margin:0 0 4px">Tu recevras ton lien cadeau à partager sur WhatsApp ou dans tes groupes.</p>`}
+      <label class="l" for="pp">Ton prénom <span class="mut small" style="font-weight:600">(tes proches le verront)</span></label><input id="pp" maxlength="30" autocomplete="given-name" placeholder="Ex. Samira" value="${esc(moi.prenom||(Q.get('p')||'').slice(0,30))}">
+      <label class="l" for="pe">Ton e-mail <span class="mut small" style="font-weight:600">(pour ta récompense)</span></label><input id="pe" type="email" autocomplete="email" inputmode="email" placeholder="toi@exemple.fr" value="${esc(moi.email||'')}">
+      <button class="go" id="go">${lien?'📲 Obtenir mon lien cadeau':`🎁 Offrir ${dests.length>1?`mes ${dests.length} cadeaux`:'mon cadeau'}`}</button><p class="msg" id="msg"></p>
+      <button class="add" id="back">← ${lien?'Revenir':'Modifier les e-mails'}</button>
+      <p class="small mut" style="margin:4px 0 0">Tes proches verront ton prénom et ton e-mail. Leur adresse sert seulement à ce cadeau.</p></div>`;
+    $('#back').onclick=etape1;
+    const f=$('#pp').value?$('#pe'):$('#pp');setTimeout(()=>{try{f.focus({preventScroll:true});}catch(e){}},50);
+    $('#go').onclick=async()=>{const p=$('#pp').value.trim(),e=$('#pe').value.trim().toLowerCase(),b=$('#go');
+      if(!p){$('#msg').textContent='Indique ton prénom';$('#pp').focus();return;}
+      if(!/^\S+@\S+\.\S+$/.test(e)){$('#msg').textContent='Indique ton e-mail';$('#pe').focus();return;}
+      if(dests.includes(e)){$('#msg').textContent='Ton e-mail est dans la liste de tes proches : retire-le';return;}
+      LS.set('malino-fetes-moi',{prenom:p,email:e});b.disabled=true;const t=b.textContent;b.textContent='Un instant…';$('#msg').textContent='';
+      const r=await call({mode:'offrir',prenom:p,email:e,dests,appareil:APP});b.disabled=false;b.textContent=t;
+      if(!r.ok){$('#msg').textContent=r.error==='trop'?'Trop d’essais, réessaie dans une heure.':r.error==='fini'?'L’offre des fêtes est terminée, merci !':r.error==='reseau'?'Pas de connexion, réessaie.':'Impossible pour le moment, réessaie.';return;}
+      LS.set('malino-fetes-o',r.o);PH(lien?'fetes_lien':'fetes_offert',{n:r.ajoutes,total:r.total});viewSuivi(r.o,r);confetti();scrollTo(0,0);};
+  };
+  etape1();reveal();PH('fetes_vue',{page:'offrir'});
 }
 
 // ----- 2. suivi de celui qui offre -----
@@ -187,12 +208,15 @@ async function viewSuivi(o,frais){
     ${s.dests.length?`<div class="rv" style="margin-top:16px"><b>Tes proches (${s.dests.length}/10)</b><div class="dests">${s.dests.map(d=>`<div><span>🎁 ${esc(d.e)}</span><b>${d.s==='envoye'?'✓ envoyé':d.s==='doublon'?'déjà gâté':'le 25/12'}</b></div>`).join('')}</div></div>`:''}
     ${s.dests.length<10?'<button class="go or rv" id="plus">＋ Offrir à d’autres proches</button>':''}
   </div>
-  <div class="foot">Un e-mail de confirmation t’a été envoyé.<br><a href="index.html">Ouvrir Malino</a></div>`;
+  <div class="card appli rv"><div class="ap1"><img src="icon-192.png" alt=""><div><b>Et tes enfants à toi ?</b><span>Maths, lecture, arabe… en jouant quelques minutes par jour. Gratuit à tester.</span></div></div>
+    <a class="go" id="vers" href="index.html?utm_source=fetes&amp;utm_campaign=apres-offre">🦉 Découvrir Malino →</a></div>
+  <div class="foot">Un e-mail de confirmation t’a été envoyé.</div>`;
   const share=async c=>{PH('fetes_partage',{canal:c});};
   $('#wa').onclick=()=>{share('whatsapp');location.href='https://wa.me/?text='+encodeURIComponent(waTxt(s.lien));};
   $('#sh').onclick=async()=>{share('natif');if(navigator.share){try{await navigator.share({title:'Un cadeau Malino pour toi 🎁',text:waTxt(s.lien).replace(/ : https.*$/,''),url:s.lien});}catch(e){}}else{$('#cp').click();}};
   $('#cp').onclick=async()=>{share('copie');try{await navigator.clipboard.writeText(s.lien);$('#cp').textContent='✓ Copié';}catch(e){$('#cp').textContent='Copie impossible';}};
   const pl=$('#plus');if(pl)pl.onclick=()=>viewOffrir();
+  $('#vers').onclick=()=>PH('fetes_vers_appli');
   reveal();PH('fetes_vue',{page:'suivi'});
 }
 
