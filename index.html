@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Malino">
 <title>Malino · Maths & Lecture</title>
 <meta name="description" content="Malino : l'appli de jeux de maths et de lecture pour les 5-8 ans. Calcul mental, syllabes, badges et récompenses !">
-<script>
+<script>window.__Q0=location.search;
 // Langue de l'appli : ?lang=en ou ?lang=fr, sinon le choix enregistré, sinon la langue du navigateur sur un appareil neuf
 (function(){var K='malino_lang',l=null;try{var q=new URLSearchParams(location.search).get('lang');
   if(q==='fr'||q==='en'){l=q;localStorage.setItem(K,l);}else l=localStorage.getItem(K);
@@ -3934,7 +3934,7 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.72';
+const VERSION='2.73';
 const VERSIONS=[
  ['2.72','30/11/2026 12:30','Cadeau des fêtes : un bandeau sur l’accueil pour offrir 1 mois de Malino à ses proches (envoi le 25 décembre)'],
  ['2.71','29/11/2026 18:40','Accueil repensé pour les nouveaux : la séance de maths en premier, visible sans défiler, avec une main qui montre où toucher ; en-tête plus compact (le prénom en entier, toucher le personnage pour changer d’enfant, drapeau de la langue actuelle) ; mission du jour en frise claire ; jeux verrouillés regroupés en une carte jusqu’à la séance de maths (Entre amis compris) ; bouton du son en bas'],
@@ -4568,7 +4568,8 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
   setMsg(t,ok){const m=$('#amsg');if(!m)return;m.textContent=t||'';m.className='amsg'+(ok?' ok':'');},
   draw(){
     const el=$('#auth'),w=this.mode==='wall'&&!this.user;el.className='auth';
-    const head=`<img class="alogo" src="logo.svg" alt="">`+(w?`<h2>Bravo ! 🎉</h2><p>Pour continuer à jouer, <b>un parent</b> se connecte (gratuit, 1 minute) : <b>14 jours de Malino+ offerts</b>, sans carte bancaire.</p>`:(this.user?(this.view==='pour'?'':`<h2>Connexion</h2><p>Un parent se connecte pour retrouver la progression sur tous les appareils.</p>`):this.view==='pair'?'':`<h2>Garder les progrès 💾</h2><p>Les niveaux, les pièces et les cadeaux sont enregistrés, sur tous vos appareils. Gratuit : <b>14 jours de Malino+ offerts.</b></p>`));
+    const pc=!this.user&&!w&&this.view!=='pair'&&typeof Offre!=='undefined'&&Offre.pc;
+    const head=pc?`<img class="alogo" src="logo.svg" alt=""><h2>🎁 Ton cadeau t’attend</h2><p>Code <b>${esc(Offre.pc)}</b> : crée ton compte parent (gratuit, 1 minute) et ton Malino+ offert est activé tout de suite. Sans carte bancaire.</p>`:`<img class="alogo" src="logo.svg" alt="">`+(w?`<h2>Bravo ! 🎉</h2><p>Pour continuer à jouer, <b>un parent</b> se connecte (gratuit, 1 minute) : <b>14 jours de Malino+ offerts</b>, sans carte bancaire.</p>`:(this.user?(this.view==='pour'?'':`<h2>Connexion</h2><p>Un parent se connecte pour retrouver la progression sur tous les appareils.</p>`):this.view==='pair'?'':`<h2>Garder les progrès 💾</h2><p>Les niveaux, les pièces et les cadeaux sont enregistrés, sur tous vos appareils. Gratuit : <b>14 jours de Malino+ offerts.</b></p>`));
     let body=this.note?`<p class="anote">${esc(this.note)}</p>`:'';const v=this.view;
     const back=`<button class="alink" data-act="authview" data-arg="choix">‹ Retour</button>`;
     if(v==='choix')body=`<button class="chx c1" data-act="authview" data-arg="pair"><i>🔢</i><span><b>J’ai un code</b><small>Le parent a déjà un compte : le code est sur son téléphone</small></span><span class="pkgo">›</span></button><button class="chx" data-act="authview" data-arg="email"><i>✉️</i><span><b>Je suis le parent</b><small>Connexion ou création du compte par e-mail</small></span><span class="pkgo">›</span></button>`;
@@ -4930,7 +4931,7 @@ const Offre={after:null,
   },
   // ----- code promo (ex. groupes Facebook) -----
   code(pre){
-    if(!Acct.user){Offre.after=()=>Offre.code(pre);Offre.pc=pre||'';if(modalOpen)nextModal();Acct.note='🎟️ Crée ton compte (ou connecte-toi) pour utiliser ton code : il sera activé tout de suite.';Acct.show('login');return;}
+    if(!Acct.user){Offre.after=()=>Offre.code(pre);Offre.pc=pre||'';if(modalOpen)nextModal();Acct.note='🎟️ Crée ton compte (ou connecte-toi) pour utiliser ton code : il sera activé tout de suite.';Acct.show('login');if(pre){Acct.view='email';Acct.draw();}return;}
     queueModal(`<div class="bigemoji sm">🎟️</div><h2>J’ai un code</h2><p>Entre ton code pour recevoir du temps de Malino+ offert.</p><input id="pcIn" class="ginput" maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="MALINO-XXXXX" value="${esc(pre||'')}" style="text-align:center;letter-spacing:1px;margin:0 auto 12px;display:block;max-width:240px"><button class="btn g block" data-act="codego">Activer</button><button class="alink" data-act="mclose">Annuler</button>`);},
   async codeGo(){
     const v=(($('#pcIn')||{}).value||'').trim();if(!v)return toast('Entre ton code');
@@ -5308,7 +5309,8 @@ try{
     posthog.init('phc_m9pO96fyW0EAhF05dy88qTEiyMfYI693p7p8UHWF0wX',{api_host:'https://us.i.posthog.com',autocapture:true,capture_pageview:false,capture_dead_clicks:true,capture_exceptions:true,persistence:'localStorage',ip:false,person_profiles:'identified_only',
       disable_session_recording:false,session_recording:{maskAllInputs:true,maskTextSelector:'.ph-mask,#pr,.pin',recordCrossOriginIframes:false},enable_heatmaps:true,
       loaded:function(h){try{h.register({app_v:VERSION,src:localStorage.getItem('malino_src')||'direct'});}catch(e){}}});
-    var q=new URLSearchParams(location.search);
+    var q=new URLSearchParams(window.__Q0||location.search);
+    try{var u={};['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))u[k]=q.get(k);});if(q.get('code'))u.code_lien=q.get('code').toUpperCase().slice(0,24);if(Object.keys(u).length)posthog.register_once(u);}catch(e){}
     PH('malino_visite',{code:q.get('code')||null,utm_source:q.get('utm_source')||null,utm_campaign:q.get('utm_campaign')||null,standalone:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),$current_url:location.origin+location.pathname});
     (window.__phq||[]).forEach(function(x){posthog.capture(x[0],x[1]);});window.__phq=[];
   }catch(e){}};
