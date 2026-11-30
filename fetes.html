@@ -142,7 +142,7 @@ function viewOffrir(){
   <div class="card main">
     <div class="steps rv"><div><i>🎁</i>Tu offres</div><div><i>📬</i>Ils le reçoivent le 25 décembre</div><div><i>👑</i>3 l’ouvrent = 1 mois pour toi</div></div>
     <div class="gold rv"><span class="g">🎁</span><span>Chaque proche reçoit <b>1 mois de Malino+</b> : tous les jeux, jusqu’à 4 enfants. Sans carte bancaire.</span></div>
-    <div class="rv"><label class="l" for="pp">Ton prénom</label><input id="pp" maxlength="30" autocomplete="given-name" placeholder="Ex. Samira" value="${esc(moi.prenom||'')}">
+    <div class="rv"><label class="l" for="pp">Ton prénom</label><input id="pp" maxlength="30" autocomplete="given-name" placeholder="Ex. Samira" value="${esc(moi.prenom||(Q.get('p')||'').slice(0,30))}">
     <label class="l" for="pe">Ton e-mail <span class="mut small" style="font-weight:600">(pour ta récompense)</span></label><input id="pe" type="email" autocomplete="email" inputmode="email" placeholder="toi@exemple.fr" value="${esc(moi.email||'')}">
     <label class="l">Les e-mails de tes proches</label><div class="dl" id="dl"></div><button class="add" id="add">＋ Ajouter un proche</button>
     <button class="go" id="go">🎁 Offrir mes cadeaux</button><p class="msg" id="msg"></p>
