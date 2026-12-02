@@ -27,6 +27,11 @@ td{padding:6px;border-bottom:1px solid #F3F1FA;vertical-align:top}tr:last-child 
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row input[type=email]{flex:1;min-width:180px}
 .mut{color:var(--mut)}.small{font-size:12px}.scroll{overflow-x:auto}
 .alert{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F1FA;font-size:13px}.alert:last-child{border-bottom:0}
+.alert[data-notif]{cursor:pointer}.alert.hl{background:#F6F2FF;border-radius:8px;padding:6px;margin:0 -6px;border-bottom:0}
+.nd-h{display:flex;gap:10px;align-items:flex-start}.nd-h .ic{font-size:26px;line-height:30px}.nd-h b{font-size:15.5px;display:block}.nd-p{margin:8px 0 0;font-size:14px;line-height:1.45}
+.nd-out{margin:8px 0 0;font-size:13px;padding:6px 9px;border-radius:9px;background:#F3F1FA}.nd-out.ok{background:#DCFCE7;color:#14532D}.nd-out.ko{background:#FFF3C9;color:#7A5200}
+.nd-who{cursor:pointer}.nd-who:active{background:#FAF8FF}.nd-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}.nd-kv dt{color:var(--mut)}.nd-kv dd{margin:0;font-weight:600;word-break:break-word}
+.nd-day{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 2px}
 .fam{padding:8px 0;border-bottom:1px solid #F3F1FA}.fam:last-child{border-bottom:0}
 .kids{display:flex;flex-wrap:wrap;gap:4px}.kid{background:#F4F1FF;border-radius:8px;padding:1px 6px;font-size:12px}
 #login{max-width:360px;margin:40px auto;text-align:center}#login input{width:100%;margin:8px 0;padding:10px;font-size:16px}#login button{width:100%;padding:10px}
@@ -241,10 +246,11 @@ async function load(){
   if(error){app.innerHTML=`<div class="card"><h2>Accès refusé</h2><p>Le compte <b>${esc(session.user.email)}</b> n’est pas administrateur.</p><button id="out" class="o">Changer de compte</button></div>`;$('#out').onclick=async()=>{await sb.auth.signOut({scope:'local'});loginView('mail');};return;}
   D=data;D.series=ser&&ser.data||null;$('#tabs').classList.remove('hidden');render();loadDev();bellCount();LIVE.maj();DEV.maj();PushA.fn({mode:'prefs'}).then(j=>{if(j&&Array.isArray(j.perso))NSONS_P=j.perso;});if(!load.t)load.t=setInterval(bellCount,60000);
   if(location.hash==='#notifs'&&!load.nb){load.nb=1;openBell();}
+  {const h=/^#notif=(\d+)$/.exec(location.hash);if(h&&!load.nd){load.nd=1;openNotif(h[1]);}}
 }
 
 // ---------- Cloche : notifications importantes (journal) et push sur le téléphone ----------
-const NTYPE={inscription:['👋','Nouveau compte'],en_ligne:['🟢','Famille en ligne'],contrib_debut:['🎙️','Contribution commencée'],contrib_fin:['✅','Contribution terminée'],contrib_recompense:['🎁','Mois offert gagné (contributions)'],code_utilise:['🎟️','Code promo utilisé'],code_refuse:['🚫','Code promo refusé'],cadeau_achete:['🎁','Cadeau Malino+ acheté'],cadeau_sans_formulaire:['🎁','Cadeau payé sans destinataire'],nouvel_abonne:['🎉','Nouvel abonné Malino+'],paiement_recu:['💶','Paiement reçu'],paiement_echoue:['⚠️','Paiement échoué'],paiement_abandonne:['🛒','Paiement commencé puis abandonné'],resiliation:['👋','Résiliation'],resiliation_prevue:['👋','Résiliation programmée'],remboursement:['↩️','Remboursement'],abonne_sans_compte:['⚠️','Abonné sans compte reconnu'],webhook_erreur:['🚨','Erreur Stripe'],envoi_code_echec:['🚨','Code de connexion non envoyé'],envoi_cadeau_echec:['🚨','Cadeau non envoyé']};
+const NTYPE={inscription:['👋','Nouveau compte'],en_ligne:['🟢','Famille en ligne'],contrib_debut:['🎙️','Contribution commencée'],contrib_fin:['✅','Contribution terminée'],contrib_recompense:['🎁','Mois offert gagné (contributions)'],code_utilise:['🎟️','Code promo utilisé'],code_refuse:['🚫','Code promo refusé'],cadeau_achete:['🎁','Cadeau Malino+ acheté'],cadeau_sans_formulaire:['🎁','Cadeau payé sans destinataire'],nouvel_abonne:['🎉','Nouvel abonné Malino+'],paiement_recu:['💶','Paiement reçu'],paiement_echoue:['⚠️','Paiement échoué'],paiement_abandonne:['🛒','Paiement commencé puis abandonné'],paiement_clic:['💳','Clic sur « payer »'],offre_vue:['👑','Offre Malino+ ouverte'],resiliation:['👋','Résiliation'],resiliation_prevue:['👋','Résiliation programmée'],remboursement:['↩️','Remboursement'],abonne_sans_compte:['⚠️','Abonné sans compte reconnu'],webhook_erreur:['🚨','Erreur Stripe'],envoi_code_echec:['🚨','Code de connexion non envoyé'],envoi_cadeau_echec:['🚨','Cadeau non envoyé']};
 const NGROUPES=[['comptes','👋','Nouveaux comptes'],['en_ligne','🟢','Familles en ligne'],['contrib_debut','🎙️','Contributions commencées'],['contrib_fin','✅','Contributions terminées et mois offerts'],['paiements','💶','Paiements et abonnements'],['codes','🎟️','Codes promo et cadeaux'],['departs','👋','Résiliations et remboursements'],['erreurs','🚨','Erreurs techniques']];
 const PLOPEN={};
 function plierEl(el){const n=+el.dataset.plier||5,k=el.dataset.plk||'',open=!!PLOPEN[k];
@@ -324,8 +330,8 @@ async function openBell(){if($('#bellov'))return;const ov=document.createElement
   const nNL=data.non_lus||0;
   m.innerHTML=(nNL?`<div class="row" id="nLuR" style="justify-content:space-between;margin:0 2px 8px"><span class="small"><b>${nNL}</b> nouvelle${nNL>1?'s':''}</span><button class="o small" id="nLu">✓ Tout marquer comme lu</button></div>`:'')
     +`<div id="nlist" data-plier="8" data-plk="bell" data-plrow=".nit">`+(L.length?L.map(n=>{const [ic,ti]=NTYPE[n.type]||['🔔',n.type],d=new Date(n.cree_le),dj=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),h=dj!==jour?`<div class="nday">${dj===new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})?'Aujourd’hui':dj}</div>`:'';jour=dj;
-    const sub=n.type.startsWith('contrib_')?esc(n.detail||''):[n.email,n.detail].filter(Boolean).map(esc).join(' · ');
-    return h+`<div class="nit${Date.parse(n.cree_le)>vu?' new':''}" data-nt="${esc(n.type)}" data-ne="${esc(n.email||'')}"><span class="ic">${ic}</span><span class="tx"><b>${esc(ti)}</b>${sub?`<span>${sub}</span>`:''}</span><small>${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small></div>`;}).join(''):'<p class="mut small">Aucune notification pour le moment.</p>')+`</div>`
+    const pn=(n.prenom||'').trim(),sub=n.type.startsWith('contrib_')?esc(n.detail||''):[pn&&!String(n.detail||'').startsWith(pn)?`<b style="display:inline;font-size:12.5px">${esc(pn)}</b>`:'',esc(n.email||''),esc(n.detail||'')].filter(Boolean).join(' · ');
+    return h+`<div class="nit${Date.parse(n.cree_le)>vu?' new':''}" data-nt="${esc(n.type)}" data-ne="${esc(n.email||'')}" data-ni="${n.id}"><span class="ic">${ic}</span><span class="tx"><b>${esc(ti)}</b>${sub?`<span>${sub}</span>`:''}</span><small>${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small></div>`;}).join(''):'<p class="mut small">Aucune notification pour le moment.</p>')+`</div>`
     +'<div class="card row" id="pushc" style="justify-content:space-between;margin-top:12px"></div><div class="card" id="nprefs"></div>';
   const lu=$('#nLu');if(lu)lu.onclick=async()=>{lu.disabled=true;await sb.rpc('admin_notifs_vu');m.querySelectorAll('.nit.new').forEach(x=>x.classList.remove('new'));const r=$('#nLuR');if(r)r.remove();bellCount();};
   pc();
@@ -359,9 +365,80 @@ async function openBell(){if($('#bellov'))return;const ov=document.createElement
         else{go.disabled=false;go.textContent='Enregistrer';msg.textContent='⚠️ '+({format:'Format non pris en charge (MP3, M4A, WAV, OGG).',taille:'Fichier trop lourd : 1 Mo maximum.',nom:'Donne un nom au son.',trop:'40 sons maximum : supprimes-en un.'}[r&&r.error]||'Envoi impossible, réessaie.');}};};
     draw();};
   np();
-  m.querySelectorAll('[data-nt]').forEach(el=>el.onclick=()=>{const t=el.dataset.nt,e=el.dataset.ne;
+  m.querySelectorAll('[data-nt]').forEach(el=>el.onclick=()=>{const t=el.dataset.nt;
     if(t.startsWith('contrib_')){close();setView('contrib');return;}
-    const f=e&&D&&D.familles.find(x=>(x.email||'').toLowerCase()===e.toLowerCase());if(f){close();openFiche(f.user_id);}});
+    if(el.dataset.ni)openNotif(el.dataset.ni);});
+}
+// ---------- Détail d'une notification : qui, quand, quoi, ce que la famille faisait autour ----------
+const FORMULES={mensuel:'Malino+ mensuel',annuel:'Malino+ annuel',cadeau3:'Cadeau Malino+ 3 mois',cadeau6:'Cadeau Malino+ 6 mois'};
+const SRCOFF={theme:'un monde verrouillé',plasma:'un objet Plasma de la boutique',profils:'l’ajout d’un enfant de plus',suivi:'le suivi détaillé (espace parents)',temps:'la limite de temps de jeu'};
+const JEMO={en_ligne:'🟢',enfant_ajoute:'🧒',enfant_renomme:'✏️',enfant_genre:'🧒',enfant_supprime:'🗑️',inscription:'👋',code_utilise:'🎟️',paiement_recu:'💶',nouvel_abonne:'👑',cadeau_admin:'🎁',cadeau_achete:'🎁',paiement_clic:'💳',offre_vue:'👑',paiement_abandonne:'🛒',paiement_echoue:'⚠️',resiliation:'👋',resiliation_prevue:'👋',remboursement:'↩️'};
+const dhl=x=>{const t=new Date(x);return t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});};
+const hhm=x=>new Date(x).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+async function openNotif(id){
+  const ov=document.createElement('div');ov.id='fiche';ov.innerHTML='<div class="fbar row"><button class="o" data-x>← Retour</button><b style="flex:1">Détail de la notification</b></div><main><p class="mut">Chargement…</p></main>';
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const close=()=>{ov.remove();if(!document.querySelector('#fiche,#kfiche'))document.body.style.overflow='';if(/^#notif=/.test(location.hash))try{history.replaceState(null,'',location.pathname);}catch(e){}};
+  ov.querySelector('[data-x]').onclick=close;
+  const {data:X,error}=await sb.rpc('admin_notif_detail',{p_id:+id}),m=ov.querySelector('main');
+  if(error||!X){m.innerHTML='<p class="msg">Notification introuvable.</p>';return;}
+  const n=X.notif,c=X.compte,o=n.donnees||{},kids=X.enfants||[],[ic,ti]=NTYPE[n.type]||['🔔',n.type.replace(/_/g,' ')];
+  const qui=c&&c.prenom?esc(c.prenom):esc(n.email||'Quelqu’un'),form=FORMULES[o.formule]||(o.formule?'Malino+ '+o.formule:''),prix=o.prix||(o.montant?eur(o.montant):''),src=o.src?(SRCOFF[o.src]||o.src):'';
+  const pivot=o.commence_le||n.cree_le;
+  // la phrase qui raconte
+  let phrase=esc(n.detail||'');
+  if(n.type==='paiement_abandonne')phrase=`<b>${qui}</b> a ouvert la page de paiement <b>${esc(form)}${prix?` (${esc(prix)})`:''}</b> le ${dhl(pivot)}, sans aller jusqu’au bout. Stripe l’a refermée 24 h plus tard.`;
+  else if(n.type==='paiement_clic')phrase=`<b>${qui}</b> a touché « payer » pour <b>${esc(form)}${prix?` (${esc(prix)})`:''}</b>${src?` depuis ${esc(src)}`:''}${o.promo?`, avec la réduction <b>${esc(o.promo)}</b>`:''}, puis a ouvert la page de paiement Stripe.`;
+  else if(n.type==='offre_vue')phrase=`<b>${qui}</b> a ouvert l’offre Malino+${src?` depuis ${esc(src)}`:''}.`;
+  else if(n.type==='nouvel_abonne'||n.type==='paiement_recu')phrase=`<b>${qui}</b> · ${esc(n.detail||'')}`;
+  // et la suite ?
+  const apres=X.apres||[],paye=apres.find(j=>j.type==='nouvel_abonne'||j.type==='paiement_recu'),aband=apres.find(j=>j.type==='paiement_abandonne'),echec=apres.find(j=>j.type==='paiement_echoue');
+  let suite='';
+  if(/^paiement_(clic|abandonne)$|^offre_vue$/.test(n.type)){
+    if(paye)suite=`<p class="nd-out ok">✅ Payé ensuite : ${esc(JTYPE[paye.type]||paye.type)} le ${dhl(paye.cree_le)}.</p>`;
+    else if(n.type==='paiement_clic'&&aband)suite=`<p class="nd-out ko">🛒 Paiement pas terminé (Stripe l’a refermé le ${dhl(aband.cree_le)}).</p>`;
+    else if(echec)suite=`<p class="nd-out ko">⚠️ Paiement échoué le ${dhl(echec.cree_le)}.</p>`;
+    else if(n.type==='paiement_clic'&&Date.now()-Date.parse(n.cree_le)<864e5)suite=`<p class="nd-out">⏳ Pas encore payé. Si rien n’arrive, une alerte « paiement abandonné » tombera 24 h après le clic.</p>`;
+    else suite=`<p class="nd-out ko">💤 Pas d’abonnement depuis. ${c&&c.essai_fin&&Date.parse(c.essai_fin)>Date.now()?`Son essai finit le ${d(c.essai_fin)} (dans ${jours(c.essai_fin)} j) : c’est le bon moment pour un petit mot.`:''}</p>`;}
+  // la personne
+  const plan=!c?'':c.abo_statut?['t-plus','👑 Abonné '+(c.abo_formule||'')]:c.plus_jusqua&&Date.parse(c.plus_jusqua)>Date.now()?['t-plus','👑 Offert jusqu’au '+d(c.plus_jusqua)]:c.essai_fin&&Date.parse(c.essai_fin)>Date.now()?['t-essai',`Essai · fin le ${d(c.essai_fin)} (${jours(c.essai_fin)} j)`]:['t-gratuit','Gratuit'];
+  const pers=c?`<div class="card nd-who" data-uid="${c.user_id}"><div class="row" style="justify-content:space-between;gap:8px"><b style="font-size:15px">👤 ${esc(c.prenom||'Sans prénom')}</b><span class="row" style="gap:6px"><span class="tag ${plan[0]}">${plan[1]}</span><span class="go">›</span></span></div>
+      <div style="word-break:break-all;font-size:13.5px;margin-top:2px">${esc(c.email)}</div>
+      <div class="small mut" style="margin-top:4px">${kids.length?kids.map(k=>`🧒 ${esc(k.nom||'—')} · ${k.seances} partie${k.seances>1?'s':''}`).join(' · ')+' · ':''}inscrit le ${d(c.cree_le)}${c.source&&c.source!=='direct'?' via '+esc(c.source):''} · activité il y a ${ago(c.derniere_activite)}${c.offre_pct?` · 💎 offre −${c.offre_pct} % en cours`:''}${c.push_etat==='refuse'?' · 🔕 notifications refusées':c.push_etat==='actif'?' · 📲 notifications actives':''}${c.installe_le?' · 📱 appli installée':''}</div>
+      <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="small" data-fam>Ouvrir sa fiche famille</button><button class="o small" data-mail>✉️ Écrire</button><button class="o small" data-copy>Copier l’e-mail</button></div></div>`
+    :`<div class="card"><b>👤 ${esc(n.email||'Personne inconnue')}</b><p class="small mut" style="margin:4px 0 0">Aucun compte Malino ne correspond à cette adresse.</p></div>`;
+  // ce qui s'est passé, en détail
+  const kv=[];const add=(k,v)=>{if(v!=null&&v!=='')kv.push(`<dt>${k}</dt><dd>${v}</dd>`);};
+  add('Formule',esc(form));add('Montant',esc(prix));
+  if(o.promo)add('Réduction',esc(o.promo));else if(o.remise)add('Réduction','−'+eur(o.remise));
+  add('Depuis',src?esc(src):'');
+  if(o.commence_le)add('Page ouverte le',dhl(o.commence_le));
+  if(o.expire_le)add('Refermée le',dhl(o.expire_le));
+  if(o.plan)add('À ce moment',o.plan==='essai'?`en essai${o.essai_jours!=null?` (encore ${o.essai_jours} j)`:''}`:o.plan==='gratuit'?'essai terminé (gratuit)':esc(o.plan));
+  if(Array.isArray(o.enfants)&&o.enfants.length)add('Enfants',o.enfants.map(esc).join(', '));
+  if(o.parties)add('Parties jouées',o.parties);
+  if(o.email_saisi)add('E-mail tapé chez Stripe','oui');
+  // autour de ce moment : parties regroupées + journal + moment clé
+  const P=(X.parties||[]).slice().sort((a,b)=>a.t-b.t),blocs=[];
+  P.forEach(p=>{const b=blocs[blocs.length-1];if(b&&b.enfant===p.enfant&&p.t-b.fin<20*6e4){b.L.push(p);b.fin=p.t;}else blocs.push({enfant:p.enfant,deb:p.t,fin:p.t,L:[p]});});
+  const ev=blocs.map(b=>{const cpt={};b.L.forEach(p=>{cpt[p.type]=(cpt[p.type]||0)+1;});const q=b.L.reduce((a,p)=>a+(+p.n||0),0),ok=b.L.reduce((a,p)=>a+(+p.ok||0),0),dur=b.L.reduce((a,p)=>a+(+p.dur||0),0);
+      return {t:new Date(b.deb).toISOString(),h:b.L.length>1?`${hhm(b.deb)}–${hhm(b.fin)}`:hhm(b.deb),e:'🎮',x:`<b>${esc(b.enfant||'')}</b> joue · ${b.L.length} partie${b.L.length>1?'s':''} : ${Object.entries(cpt).map(([k,v])=>esc(JEUX[k]||k)+(v>1?' ×'+v:'')).join(', ')} <span class="mut">· ${dur>=60?Math.round(dur/60)+' min':dur+' s'}${q?` · ${Math.round(100*ok/q)} % juste`:''}</span>`};})
+    .concat((X.avant||[]).filter(j=>Date.parse(j.cree_le)>Date.parse(pivot)-12*36e5).concat(apres).map(j=>{const lb=j.type==='paiement_abandonne'?'Stripe referme une page de paiement non payée':(JTYPE[j.type]||j.type.replace(/_/g,' '));
+      return {t:j.cree_le,id:j.id,e:j.type==='paiement_abandonne'?'⌛':/^\p{Extended_Pictographic}/u.test(lb)?'':(JEMO[j.type]||'✉️'),x:esc(lb)+(j.detail?` <span class="mut">· ${esc(j.detail)}</span>`:'')};}))
+    .concat(n.type==='paiement_abandonne'?[{t:pivot,e:'🛒',x:`<b>Ouvre la page de paiement ${esc(form)}${prix?` (${esc(prix)})`:''}</b>`,hl:1},{t:n.cree_le,e:'⌛',x:'Stripe referme la page : jamais payé',hl:1}]:[{t:n.cree_le,e:ic,x:`<b>${esc(ti)}</b>${n.detail?` <span class="mut">· ${esc(n.detail)}</span>`:''}`,hl:1}])
+    .sort((a,b)=>Date.parse(a.t)-Date.parse(b.t));
+  let jr='';const tlH=ev.map(x=>{const dj=new Date(x.t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),hd=dj!==jr?`<div class="nd-day">${dj}</div>`:'';jr=dj;
+    return hd+`<div class="alert${x.hl?' hl':''}"${x.id?` data-notif="${x.id}"`:''}><span class="mut small" style="min-width:${x.h&&x.h.length>5?84:40}px">${x.h||hhm(x.t)}</span><span>${x.e} ${x.x}</span></div>`;}).join('');
+  m.innerHTML=`<div class="card"><div class="nd-h"><span class="ic">${ic}</span><div style="flex:1;min-width:0"><b>${esc(ti)}</b><span class="small mut">🕐 ${dhl(n.cree_le)}</span></div></div><p class="nd-p">${phrase}</p>${suite}</div>
+    ${pers}
+    ${kv.length?`<div class="card"><h2 style="margin-bottom:6px">🧾 Ce qui s’est passé</h2><dl class="nd-kv">${kv.join('')}</dl></div>`:''}
+    <div class="card"><h2 style="margin-bottom:2px">🕑 Ce que la famille faisait</h2><p class="small mut" style="margin:0 0 4px">Parties et évènements autour de ce moment, le moment clé surligné. Tout l’historique est dans sa fiche famille.</p>${ev.length>1?tlH:'<p class="small mut">Rien d’autre autour de ce moment.</p>'}</div>
+    ${(X.paiements||[]).length?`<div class="card"><h2 style="margin-bottom:4px">💳 Ses paiements</h2>${X.paiements.map(p=>`<div class="alert"><span class="mut small" style="min-width:76px">${dh(p.cree_le)}</span><span>${eur(p.montant)} · ${p.type==='cadeau'?'cadeau':'abonnement'} · ${esc(p.statut)}</span></div>`).join('')}</div>`:''}`;
+  const w=m.querySelector('.nd-who');
+  if(w){const fam=()=>openFiche(c.user_id);w.onclick=e=>{if(e.target.closest('[data-mail],[data-copy]'))return;fam();};
+    m.querySelector('[data-mail]').onclick=e=>{e.stopPropagation();location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent('Malino');};
+    m.querySelector('[data-copy]').onclick=async e=>{e.stopPropagation();const b=e.currentTarget;try{await navigator.clipboard.writeText(c.email);b.textContent='Copié ✅';}catch(x){uiCopy(c.email,'E-mail');}};}
+  m.querySelectorAll('[data-notif]').forEach(r=>r.onclick=()=>{if(+r.dataset.notif!==+n.id)openNotif(r.dataset.notif);});
 }
 // ---------- Contributions : pages publiques où des personnes aident (voix, réponses), et ce qu'elles envoient ----------
 const FNC=SB_URL+'/functions/v1/malino-contrib',HUBURL=location.origin+'/contribution.html',CURL=id=>HUBURL+'?d='+encodeURIComponent(id);
@@ -537,7 +614,7 @@ function editDem(dm){const ov=document.createElement('div');ov.id='fiche';const 
 const DAY=864e5,dk=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
 const JEUX={math:'🔢 Maths',fr:'📖 Lecture',sprint:'⚡ Défi éclair',money:'💶 Monnaie',logic:'🧩 Logique',code:'🤖 Robot',monde:'🌍 Découverte',anglais:'🇬🇧 Anglais',heure:'🕐 L’heure',formes:'📐 Formes',probl:'🧮 Problèmes',drapeaux:'🚩 Drapeaux',espace:'🪐 Sciences',ortho:'✍️ Orthographe',quoi:'🔦 Qui a changé ?',chiffres:'💡 Chiffres éclair',arabe:'ع Arabe'};
 let FLT='tous';
-const JTYPE={parcours:'📨 Mail du parcours d’accueil',en_ligne:'En ligne',enfant_ajoute:'Enfant ajouté',enfant_renomme:'Prénom de l’enfant modifié',enfant_genre:'Garçon / fille choisi',enfant_supprime:'Profil enfant supprimé',inscription:'Nouveau compte',contrib_debut:'Contribution commencée',contrib_fin:'Contribution terminée',contrib_recompense:'Mois offert gagné (contributions)',contrib_invitation:'Invitation à contribuer',paiement_recu:'Paiement reçu',relance_j1:'Relance J+1',rapport_niveau:'Rapport : nouveau niveau',rapport_hebdo:'Récap de la semaine',rapport_inactif:'Relance d’inactivité',rapport_fin_essai:'Rappel : essai fini demain',rapport_essai_termine:'Essai terminé',rapport_prolongation:'Offre de prolongation',rapport_merci:'Merci (abonné)',rapport_astuces:'Astuces (abonné)',rapport_auto_chaud:'🔥 Relance « prêt à convertir »',rapport_auto_demarrer:'🧊 Aide au démarrage',rapport_auto_decroche:'😴 Relance « décroche »',rapport_auto_offre:'💎 Offre −30 %',rapport_auto_offre_rappel:'💎 Rappel : dernier jour de l’offre',rapport_auto_impaye:'💳 Paiement en échec',paiement_abandonne:'Paiement commencé, pas terminé',nouvel_abonne:'Nouvel abonné',code_utilise:'Code promo utilisé',cadeau_admin:'Mois offert',cadeau_achete:'Cadeau acheté',paiement_echoue:'Paiement échoué',resiliation:'Résiliation',resiliation_prevue:'Résiliation prévue',remboursement:'Remboursement'};
+const JTYPE={parcours:'📨 Mail du parcours d’accueil',en_ligne:'En ligne',enfant_ajoute:'Enfant ajouté',enfant_renomme:'Prénom de l’enfant modifié',enfant_genre:'Garçon / fille choisi',enfant_supprime:'Profil enfant supprimé',inscription:'Nouveau compte',contrib_debut:'Contribution commencée',contrib_fin:'Contribution terminée',contrib_recompense:'Mois offert gagné (contributions)',contrib_invitation:'Invitation à contribuer',paiement_recu:'Paiement reçu',relance_j1:'Relance J+1',rapport_niveau:'Rapport : nouveau niveau',rapport_hebdo:'Récap de la semaine',rapport_inactif:'Relance d’inactivité',rapport_fin_essai:'Rappel : essai fini demain',rapport_essai_termine:'Essai terminé',rapport_prolongation:'Offre de prolongation',rapport_merci:'Merci (abonné)',rapport_astuces:'Astuces (abonné)',rapport_auto_chaud:'🔥 Relance « prêt à convertir »',rapport_auto_demarrer:'🧊 Aide au démarrage',rapport_auto_decroche:'😴 Relance « décroche »',rapport_auto_offre:'💎 Offre −30 %',rapport_auto_offre_rappel:'💎 Rappel : dernier jour de l’offre',rapport_auto_impaye:'💳 Paiement en échec',paiement_abandonne:'Page de paiement ouverte, jamais terminée',paiement_clic:'A cliqué sur « payer »',offre_vue:'A ouvert l’offre Malino+',nouvel_abonne:'Nouvel abonné',code_utilise:'Code promo utilisé',cadeau_admin:'Mois offert',cadeau_achete:'Cadeau acheté',paiement_echoue:'Paiement échoué',resiliation:'Résiliation',resiliation_prevue:'Résiliation prévue',remboursement:'Remboursement'};
 // jours de jeu de toute la famille (un jour compte à partir d'1 minute)
 function actOf(kids){const J={};(kids||[]).forEach(k=>Object.entries(k.jours||{}).forEach(([d,s])=>J[d]=(J[d]||0)+s));
   const days=Object.keys(J).filter(d=>J[d]>=60).sort(),s7=dk(Date.now()-6*DAY),last=days[days.length-1]||null;
@@ -635,7 +712,7 @@ async function openFiche(uid){const ov=document.createElement('div');ov.id='fich
   if(error||!F){m.innerHTML='<p class="msg">Impossible de charger la fiche.</p>';return;}
   const c=F.compte,kids=F.enfants||[],fam=D.familles.find(x=>x.user_id===uid)||{},P=predict(Object.assign({},c,{proprio:F.proprio,checkout:c.checkout}),kids.map(k=>Object.assign({},k,{seances:null}))),a=P.a;
   const plan=c.plan==='plus'?(c.abo_statut?`👑 Abonné ${c.abo_formule||''}`:`👑 Offert jusqu’au ${d(c.plus_jusqua)}`):c.plan==='essai'?`Essai · fin le ${d(c.essai_fin)} (${jours(c.essai_fin)} j)`:'Gratuit';
-  const tl=[{t:c.cree_le,e:'🐣',x:'Inscription'+(c.source&&c.source!=='direct'?' · source '+esc(c.source):'')}].concat(F.code?[{t:F.code.le,e:'🎟️',x:`Code ${esc(F.code.code)} (${esc(F.code.libelle||'')})`}]:[],(F.journal||[]).map(j=>({t:j.cree_le,e:({en_ligne:'🟢',enfant_ajoute:'🧒',enfant_renomme:'✏️',enfant_genre:'🧒',enfant_supprime:'🗑️',inscription:'👋',code_utilise:'🎟️',paiement_recu:'💶',nouvel_abonne:'👑',cadeau_admin:'🎁',cadeau_achete:'🎁'})[j.type]||'✉️',x:esc(JTYPE[j.type]||j.type.replace(/_/g,' '))+(j.detail?` <span class="mut">· ${esc(j.detail)}</span>`:'')})),(F.paiements||[]).map(p=>({t:p.cree_le,e:'💳',x:`${eur(p.montant)} · ${p.type==='cadeau'?'cadeau':'abonnement'} · ${p.statut}`}))).sort((x,y)=>Date.parse(y.t)-Date.parse(x.t));
+  const tl=[{t:c.cree_le,e:'🐣',x:'Inscription'+(c.source&&c.source!=='direct'?' · source '+esc(c.source):'')}].concat(F.code?[{t:F.code.le,e:'🎟️',x:`Code ${esc(F.code.code)} (${esc(F.code.libelle||'')})`}]:[],(F.journal||[]).map(j=>({t:(j.type==='paiement_abandonne'&&j.donnees&&j.donnees.commence_le)||j.cree_le,id:j.id,hl:/^(paiement_|nouvel_abonne|offre_vue)/.test(j.type),e:/^\p{Extended_Pictographic}/u.test(JTYPE[j.type]||'')?'':(JEMO[j.type]||'✉️'),x:(/^paiement_(clic|abandonne)$/.test(j.type)?'<b>'+esc(JTYPE[j.type])+'</b>':esc(JTYPE[j.type]||j.type.replace(/_/g,' ')))+(j.detail?` <span class="mut">· ${esc(j.detail)}</span>`:'')})),(F.paiements||[]).map(p=>({t:p.cree_le,e:'💳',x:`${eur(p.montant)} · ${p.type==='cadeau'?'cadeau':'abonnement'} · ${p.statut}`}))).sort((x,y)=>Date.parse(y.t)-Date.parse(x.t));
   m.innerHTML=`<div class="card"><h2 style="justify-content:space-between"><span><span class="live" data-live="${uid}" title="Hors ligne"></span>${esc(c.prenom||'—')}</span><span class="tag ${c.plan==='plus'?'t-plus':c.plan==='essai'?'t-essai':'t-gratuit'}">${plan}</span></h2>
     <div class="row"><b style="word-break:break-all;flex:1">${esc(c.email)}</b><button class="o small" id="fCopy">Copier</button></div>
     <div class="lieu" data-lieu="${uid}"></div><div class="devs" data-devf="${uid}"></div><div class="small mut" style="margin-top:4px">Inscrit le ${d(c.cree_le)} · dernière connexion ${c.connexion?'il y a '+ago(c.connexion):'—'} · activité il y a ${ago(c.derniere_activite)}${F.proprio?` · 👥 co-parent de ${esc(F.proprio)}`:''}${F.coparent?` · 👥 avec ${esc(F.coparent)}`:''}${F.parrainages&&F.parrainages.envoyes?` · parrainages ${F.parrainages.inscrits}/${F.parrainages.envoyes}`:''}${c.rapports===false?' · 🔕 rapports coupés':''}</div></div>
@@ -648,9 +725,10 @@ async function openFiche(uid){const ov=document.createElement('div');ov.id='fich
    <div class="kpis k6"><div class="kpi"><b>${a.days.length}</b><small>jours de jeu</small></div><div class="kpi"><b>${a.j7}/7</b><small>jours cette semaine</small></div><div class="kpi"><b>${a.min7} min</b><small>cette semaine</small></div><div class="kpi"><b>${a.minTot} min</b><small>au total</small></div><div class="kpi"><b>${kids.reduce((s,k)=>s+(k.sessions||[]).length,0)}${kids.some(k=>(k.sessions||[]).length>=40)?'+':''}</b><small>parties récentes</small></div><div class="kpi"><b>${a.last?(a.idle?a.idle+' j':'auj.'):'—'}</b><small>dernière partie</small></div></div>
    <div class="card"><h2>📈 Minutes de jeu par jour (4 semaines)</h2>${barsHTML(a.J,c)}</div>
    ${kids.map((k,i)=>kidCard(k,i)).join('')||'<div class="card"><p class="small mut" style="margin:0">Aucun enfant</p></div>'}
-   <div class="card" data-plier="8" data-plk="histo" data-plrow=":scope > .alert"><h2>🕓 Historique</h2>${tl.slice(0,30).map(x=>`<div class="alert"><span class="mut small" style="min-width:76px">${dh(x.t)}</span><span>${x.e} ${x.x}</span></div>`).join('')}</div>`;
+   <div class="card" data-plier="8" data-plk="histo" data-plrow=":scope > .alert"><h2>🕓 Historique</h2>${tl.slice(0,30).map(x=>`<div class="alert${x.hl?' hl':''}"${x.id?` data-notif="${x.id}"`:''}><span class="mut small" style="min-width:76px">${dh(x.t)}</span><span>${x.e} ${x.x}</span></div>`).join('')}</div>`;
   const oi=$('#oInfo');if(oi)oi.onclick=()=>$('#oExp').classList.toggle('hidden');
   m.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>openKid(kids[+b.dataset.kid],c.prenom||c.email));
+  m.querySelectorAll('[data-notif]').forEach(r=>r.onclick=()=>openNotif(r.dataset.notif));
   $('#fCopy').onclick=async()=>{try{await navigator.clipboard.writeText(c.email);$('#fCopy').textContent='Copié ✅';}catch(e){uiCopy(c.email,'E-mail');}};
   const pr=$('#fPromo');if(pr)pr.onclick=async()=>{if(!await uiConfirm(`Destinataire : ${c.email}\nOffre : −30 % pendant 3 mois, valable 7 jours.`,{icon:'🏷️',title:'Envoyer l’offre −30 % ?',ok:'Envoyer'}))return;pr.disabled=true;const j=await fnRapports({force:'auto_offre',only:c.email}),r=$('#fRes');
     if(j&&j.envoyes){r.className='msg ok';r.textContent='✅ Offre envoyée, valable 7 jours';load();}else{r.className='msg';r.textContent='Non envoyé'+(j&&j.raison?' : '+j.raison:'');pr.disabled=false;}};
@@ -857,7 +935,7 @@ async function offrir(mail,mois,message){
 }
 $('#refresh').onclick=load;
 $('#bell').onclick=()=>openBell();
-window.addEventListener('hashchange',()=>{if(location.hash==='#notifs'&&D)openBell();if(/^#(contrib|dev)$/.test(location.hash)&&VIEW!=='contrib')setView('contrib');else if(VUESOK.includes(location.hash.slice(1))&&location.hash.slice(1)!==VIEW)setView(location.hash.slice(1));});
+window.addEventListener('hashchange',()=>{if(location.hash==='#notifs'&&D)openBell();{const h=/^#notif=(\d+)$/.exec(location.hash);if(h&&D)openNotif(h[1]);}if(/^#(contrib|dev)$/.test(location.hash)&&VIEW!=='contrib')setView('contrib');else if(VUESOK.includes(location.hash.slice(1))&&location.hash.slice(1)!==VIEW)setView(location.hash.slice(1));});
 document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('on',b.dataset.view===VIEW);b.onclick=()=>setView(b.dataset.view);});
 load();
 

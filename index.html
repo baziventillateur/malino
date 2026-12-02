@@ -4066,8 +4066,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.74';
+const VERSION='2.75';
 const VERSIONS=[
+ ['2.75','02/12/2026 21:00','Suivi des paiements : l’ouverture de l’offre Malino+ et le clic sur « payer » sont notés pour mieux vous accompagner'],
  ['2.72','30/11/2026 12:30','Cadeau des fêtes : un bandeau sur l’accueil pour offrir 1 mois de Malino à ses proches (envoi le 25 décembre)'],
  ['2.71','29/11/2026 18:40','Accueil repensé pour les nouveaux : la séance de maths en premier, visible sans défiler, avec une main qui montre où toucher ; en-tête plus compact (le prénom en entier, toucher le personnage pour changer d’enfant, drapeau de la langue actuelle) ; mission du jour en frise claire ; jeux verrouillés regroupés en une carte jusqu’à la séance de maths (Entre amis compris) ; bouton du son en bas'],
  ['2.70','29/11/2026 17:10','Démarrage allégé pour les grosses affluences, bulle d’aide, suivi du parcours et enregistrement des écrans (champs de saisie masqués)'],
@@ -5021,13 +5022,21 @@ const Plan={info:null,
     if(k==='gratuit')return `<button class="planban g" data-act="offre"><b>👑 Débloque tous les jeux</b><small>Malino+ dès 2,50 € par mois</small></button>`;
     return '';}
 };
-const Offre={after:null,
+// ---------- Traces pour l'admin (parent connecté seulement) : offre Malino+ ouverte, clic sur « payer » ----------
+const SRC_L={theme:'un monde verrouillé',plasma:'un objet Plasma de la boutique',profils:'l’ajout d’un enfant de plus',suivi:'le suivi détaillé (espace parents)',temps:'la limite de temps de jeu'};
+const Trace={
+  go(type,detail,d){if(!Acct.user||!Acct.sb)return Promise.resolve();return Promise.race([Promise.resolve(Acct.sb.rpc('malino_trace',{p_type:type,p_detail:detail,p_donnees:d||{}})).catch(()=>{}),new Promise(r=>setTimeout(r,900))]).catch(()=>{});},
+  ctx(){const L=Acct.list||[];return {plan:Plan.kind(),essai_jours:Plan.kind()==='essai'?Plan.jours():null,enfants:L.map(r=>r.id===Acct.pid?(S.name||r.nom):r.nom).filter(Boolean).slice(0,4),parties:L.reduce((a,r)=>a+((r.data&&Array.isArray(r.data.sessions))?r.data.sessions.length:0),0)||(S.sessions||[]).length};},
+  src(s){return s?(SRC_L[s]||s):'le bouton Malino+';}
+};
+const Offre={after:null,src:'',
   // un enfant ne voit jamais l'écran de paiement sans passer la question pour les parents
   gate(next){if((Offre.okUntil||0)>Date.now())return next();const a=rand(6,9),b=rand(6,9);gateAns=a*b;Offre.next=next;queueModal(`<div class="bigemoji sm">👨‍👩‍👧</div><h2>Question pour les parents</h2><p>Combien font <b>${a} × ${b}</b> ?</p><input id="pgIn" class="ginput" inputmode="numeric" style="text-align:center;max-width:140px;margin:0 auto 12px;display:block" autocomplete="off"><button class="btn block" data-act="pgateok">Valider</button><button class="alink" data-act="mclose">Annuler</button>`);setTimeout(()=>{const e=$('#pgIn');if(e)e.focus();},80);},
   gateOk(){const v=parseInt(($('#pgIn')||{}).value,10);if(v!==gateAns)return toast('Ce n’est pas la bonne réponse');Offre.okUntil=Date.now()+6e5;nextModal();const n=Offre.next;Offre.next=null;if(n)setTimeout(n,60);},
   ask(src){if(SCR==='admin')return Offre.open(src);Offre.gate(()=>Offre.open(src));},
   lock(name,n){queueModal(`<div class="bigemoji sm">🔒</div><h2>${esc(name)} : monde ${n}</h2>${Plan.offert()?`<p>Bravo, tu as atteint le palier ! 🏆 Les mondes suivants sont réservés aux <b>abonnés Malino+</b> 👑</p>`:`<p>Bravo, tu as fini les mondes gratuits ! La suite est réservée à <b>Malino+</b> 👑</p>`}<p>Demande à un parent de la débloquer.</p><button class="btn y block" data-act="offre" data-arg="theme">Je suis un parent</button><button class="alink" data-act="mclose">Plus tard</button>`);},
   open(src){
+    Offre.src=src||'';if(Plan.kind()!=='plus')Trace.go('offre_vue','depuis '+Trace.src(src),{src:src||null,...Trace.ctx()});
     const k=Plan.kind(),i=Plan.info||{};
     let status='';
     if(k==='plus'&&Plan.offert())status=`<p class="okline">🎁 Malino+ offert${i.plus_jusqua?` jusqu’au ${fmtDate(i.plus_jusqua)}`:''}</p><p class="promo" style="text-align:left">🔒 Avec un accès offert (code, cadeau de l’équipe), chaque jeu s’arrête au <b>monde ${Math.round(+CFG.plusOff||8)}</b>. L’abonnement débloque <b>tous les mondes</b>, sans limite.</p>`;
@@ -5040,8 +5049,9 @@ const Offre={after:null,
   },
   pay(f){
     if(!Acct.user){Offre.after=()=>Offre.pay(f);nextModal();Acct.note='Connecte-toi d’abord : l’abonnement sera rattaché à ton compte.';Acct.show('login');return;}
-    const of=Offre.promo();
-    location.href=`${PAY[f]}?client_reference_id=${Acct.user.id}&prefilled_email=${encodeURIComponent(Acct.user.email||'')}${of&&of.code?'&prefilled_promo_code='+encodeURIComponent(of.code):''}`;
+    const of=Offre.promo(),prix=f==='annuel'?(of?'20,99 €':'29,99 €'):'3,99 €';
+    const url=`${PAY[f]}?client_reference_id=${Acct.user.id}&prefilled_email=${encodeURIComponent(Acct.user.email||'')}${of&&of.code?'&prefilled_promo_code='+encodeURIComponent(of.code):''}`;
+    Trace.go('paiement_clic',`Malino+ ${f} (${prix}) · depuis ${Trace.src(Offre.src)}`,{formule:f,prix,promo:of?(of.code||('−'+of.pct+' %')):null,src:Offre.src||null,...Trace.ctx()}).then(()=>{location.href=url;});
   },
   // réduction personnelle en cours (envoyée par e-mail), tant qu'elle n'a pas expiré
   promo(){const o=Plan.info&&Plan.info.offre;return o&&Date.parse(o.jusqua)>Date.now()&&Plan.kind()!=='plus'?o:null;},
