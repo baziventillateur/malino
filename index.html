@@ -3873,8 +3873,8 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
     if(data.erreur){toast({code:'Ce code n’existe pas. Vérifie-le !',deja:'Tu es déjà dans ce salon',complet:'Ce salon est déjà complet',trop:'3 copains au maximum',trop_essais:'Trop d’essais : réessaie dans une heure'}[data.erreur]||'Impossible de rejoindre');this.kp='';this.kpMaj(true);try{Sound.play('bad');}catch(e){}return;}
     closeAllModals();await this.charger();render();this.bravo(data.id);},
   // invitation reçue par lien (mail, message) : l'enfant visé rejoint l'équipe sans taper le code
-  depuisLien(){const q=new URLSearchParams(location.search),pp=q.get('p'),sc=(q.get('salon')||'').replace(/\D/g,'').slice(0,6);
-    try{if(q.has('salon')){q.delete('salon');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));}}catch(e){}
+  depuisLien(o){const q=new URLSearchParams(location.search);o=o||InvAmis.lire()||{};InvAmis.vider();const pp=o.p||q.get('p'),sc=String(o.s||q.get('salon')||'').replace(/\D/g,'').slice(0,6);
+    try{if(q.has('salon')||q.has('go')){['salon','go','p','de','a'].forEach(k=>q.delete(k));history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));}}catch(e){}
     const mien=!!pp&&Acct.list.some(r=>r.id===pp);this._lien=sc.length===6&&mien;const suite=()=>{ACT.amis();if(this._lien)setTimeout(()=>this.lien(sc),700);};
     if(mien&&pp!==Acct.pid)Famille.transition(pp,suite);else suite();
     if(pp&&!mien&&sc)toast('Cette invitation est pour un autre compte Malino');},
@@ -4066,8 +4066,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.75';
+const VERSION='2.76';
 const VERSIONS=[
+ ['2.76','05/12/2026 12:00','Entre amis : le lien d’invitation reçu par mail marche même si le parent n’est pas connecté sur ce téléphone (connexion puis équipe rejointe toute seule, même après l’accueil des nouveaux parents)'],
  ['2.75','02/12/2026 21:00','Suivi des paiements : l’ouverture de l’offre Malino+ et le clic sur « payer » sont notés pour mieux vous accompagner'],
  ['2.72','30/11/2026 12:30','Cadeau des fêtes : un bandeau sur l’accueil pour offrir 1 mois de Malino à ses proches (envoi le 25 décembre)'],
  ['2.71','29/11/2026 18:40','Accueil repensé pour les nouveaux : la séance de maths en premier, visible sans défiler, avec une main qui montre où toucher ; en-tête plus compact (le prénom en entier, toucher le personnage pour changer d’enfant, drapeau de la langue actuelle) ; mission du jour en frise claire ; jeux verrouillés regroupés en une carte jusqu’à la séance de maths (Entre amis compris) ; bouton du son en bas'],
@@ -4994,10 +4995,10 @@ const Plan={info:null,
     const before=this.kind();this.set(data);Presence.ping(true);PinFam.charger();
     if(data.prenom){Offre.gp=Offre.gp||data.prenom;Offre.ip=Offre.ip||data.prenom;}
     try{const k='malino_src_sent_'+Acct.user.id;if(!localStorage.getItem(k))Acct.sb.rpc('maj_source',{p_source:localStorage.getItem('malino_src')||'direct'}).then(r=>{if(!r.error)localStorage.setItem(k,'1');});}catch(e){}
-    Famille.afterRefresh();
+    Famille.afterRefresh();InvAmis.apres();
     if(Onb.should()&&SCR!=='game')setTimeout(()=>{if(Onb.should())Onb.start();},500);
     else setTimeout(()=>Classe.ask(),1800);
-    try{const g=new URLSearchParams(location.search).get('go');if(g&&!Plan._go){Plan._go=1;setTimeout(()=>{if(SCR==='game'||Onb.should())return;if(g==='offre')ACT.parentPuis(()=>ACT.offre('mail'));else if(g==='inviter')ACT.parentPuis(()=>ACT.parrain());else if(g==='cadeaux'){adminTab='cadeaux';ACT.parent();}else if(g==='amis')Amis.depuisLien();else if(g==='progres'||g==='famille'||g==='jeux'||g==='reglages'){adminTab=g==='famille'?'compte':g;ACT.parent();}},1200);}}catch(e){}
+    try{const g=new URLSearchParams(location.search).get('go');if(g&&!Plan._go){Plan._go=1;setTimeout(()=>{if(SCR==='game'||Onb.should())return;if(g==='offre')ACT.parentPuis(()=>ACT.offre('mail'));else if(g==='inviter')ACT.parentPuis(()=>ACT.parrain());else if(g==='cadeaux'){adminTab='cadeaux';ACT.parent();}else if(g==='amis')InvAmis.apres();else if(g==='progres'||g==='famille'||g==='jeux'||g==='reglages'){adminTab=g==='famille'?'compte':g;ACT.parent();}},1200);}}catch(e){}
     if(data.cadeaux>0&&!quiet)queueModal(`<div class="bigemoji sm">🎁</div><h2>Cadeau activé !</h2><p>Malino+ est débloqué jusqu’au <b>${fmtDate(data.plus_jusqua)}</b>.</p><button class="btn g block" data-act="mclose">Génial ! 🎉</button>`,()=>Confetti.burst(140));
     if(before!==this.kind()&&SCR!=='game')render();
     return data;
@@ -5377,7 +5378,7 @@ const Onb={i:0,d:{},
     if(Plan.info)Plan.info.onb=true;
     if(Acct.sb)Acct.sb.rpc('maj_parent',{p_prenom:d.prenom||'',p_onb:true}).then(()=>{});
     if(Acct.push)Acct.push();
-    go('home');
+    go('home');setTimeout(()=>InvAmis.apres(),900);
     setTimeout(()=>Tour.start(),450);
   }
 };
@@ -5475,6 +5476,23 @@ const Famille={
   }
 };
 try{const q=new URLSearchParams(location.search).get('invite');if(q){localStorage.setItem('malino_invite',q);history.replaceState(null,'',location.pathname);}}catch(e){}
+// ---------- Invitation « Entre amis » reçue par lien (mail) : gardée jusqu'à la connexion et à la fin de l'onboarding ----------
+const InvAmis={k:'malino_salon',
+  lire(){try{const o=JSON.parse(localStorage.getItem(this.k)||'null');return o&&o.s&&Date.now()-o.t<14*864e5?o:null;}catch(e){return null;}},
+  vider(){try{localStorage.removeItem(this.k);}catch(e){}},
+  init(){try{const q=new URLSearchParams(location.search),sc=(q.get('salon')||'').replace(/\D/g,'').slice(0,6);
+    if(sc.length===6)localStorage.setItem(this.k,JSON.stringify({p:(q.get('p')||'').slice(0,40),s:sc,de:(q.get('de')||'').slice(0,24),a:(q.get('a')||'').slice(0,24),t:Date.now()}));}catch(e){}},
+  // connecté, profils chargés, pas d'onboarding ni de partie en cours : on rejoint l'équipe
+  apres(){const o=this.lire();if(!o||!Acct.user||!(Acct.list||[]).length||Onb.should()||Onb.on||SCR==='game'||this._go)return;
+    this._go=1;setTimeout(()=>{this._go=0;if(SCR==='game'||!this.lire())return;closeAllModals();Amis.depuisLien(o);},700);},
+  // pas connecté sur cet appareil : on explique et on propose la connexion (l'équipe est rejointe juste après)
+  accueil(){const o=this.lire();if(!o||Acct.user)return;
+    const de=o.de?esc(o.de):'Ton copain',a=o.a?esc(o.a):'';
+    queueModal(`<div class="bigemoji">🎮</div><h2>${de} attend ${a||'son coéquipier'} !</h2><p>${de} a créé une <b>équipe</b> sur Malino : chacun joue à son niveau, chaque bonne réponse remplit la jauge commune, et à 100 points ils gagnent ensemble un <b>coffre en diamant</b> 💎.</p><p class="hint">Connectez-vous avec l’e-mail du compte ${a?'d’'+a:'de votre enfant'} : ${a||'il'} rejoindra l’équipe automatiquement.</p><button class="btn g block" id="iaLog">Se connecter et rejoindre</button><button class="btn w block sm" id="iaNon" style="margin-top:6px">Plus tard</button>`,
+      ()=>{const b=$('#iaLog');if(b)b.onclick=()=>{closeAllModals();ACT.openlogin();};const n=$('#iaNon');if(n)n.onclick=()=>closeAllModals();});}
+};
+InvAmis.init();
+setTimeout(()=>{if(InvAmis.lire()&&!Acct.user&&typeof ACT!=='undefined')InvAmis.accueil();},1600);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Famille.hiddenAt=Date.now();else{const w=Famille.hiddenAt&&Date.now()-Famille.hiddenAt>30000;Famille.hiddenAt=0;Acct.refresh(w).then(()=>{},()=>{});}});
 setInterval(()=>{if(document.visibilityState==='visible')Acct.refresh();},60000);
 setTimeout(()=>{if(localStorage.getItem('malino_invite')&&!Acct.user&&typeof ACT!=='undefined')ACT.openlogin();},1500);
@@ -5503,6 +5521,7 @@ Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();Plan.lo
 if(S.refund){const r=S.refund;S.refund=0;save();queueModal(`<div class="bigemoji sm">🛍️</div><h2>Nouvelle boutique !</h2><p>Des objets en bois, cuivre, argent, or… jusqu’au <b>Plasma</b> !</p><p>Certains anciens objets sont partis : tu récupères <b>${fmtP(r)} 🪙</b>.</p><button class="btn y block" data-act="mclose">Super !</button>`);}
 function kidWelcome(){S.welcomed=true;save();queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>Salut ${nm()} ! 👋</h2>${S.name?'':'<label class="fld" style="text-align:left">Comment tu t’appelles ?<input id="wname" maxlength="20" autocomplete="off" placeholder="Ton prénom"></label>'}<p>Chaque jour :<br><b>1.</b> Entraîne-toi en maths 🔢<br><b>2.</b> Fais ta lecture 📖<br><b>3.</b> Ouvre ton coffre 🎁</p><p>Gagne des pièces 🪙 pour habiller ton personnage et débloquer des surprises !</p><button class="btn g block" data-act="wstart">C’est parti ! 🚀</button>`);}
 if(Intro.should())Intro.start();
+else if(InvAmis.lire()&&!localStorage.getItem('malino_pid')){/* invitation d'un copain : on propose d'abord la connexion (InvAmis.accueil) */}
 else if(!S.welcomed)kidWelcome();
 else checkGifts().forEach(giftModal);
 if(window.I18N)I18N.hook();
