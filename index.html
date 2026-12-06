@@ -3886,9 +3886,9 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
     if(d.erreur)return toast({code:'Cette invitation n’existe plus',complet:'Cette équipe est déjà complète',trop:'3 copains au maximum',trop_essais:'Trop d’essais : réessaie dans une heure'}[d.erreur]||'Impossible de rejoindre');
     closeAllModals();await this.charger();if(SCR==='amis')render();this.bravo(d.id);},
   // présentation d'Entre amis : la première fois (ou avec le bouton ❓), 4 petites étapes animées, lues à voix haute
-  presente(force){if(!force&&S.amisOnb)return;S.amisOnb=1;save();
-    const d=this.frais(),x=d&&(d.salons||[]).find(z=>z.copain),c=x&&x.copain,qui=c?esc(this.nom(c)):'ton copain',moi=this.av(this.moi(),'lg'),lui=this.av(c,'lg');
-    const E=[['👫','Joue en équipe !',`Avec ${qui}, vous formez une équipe. Chacun joue chez lui, quand il veut.`,`<div class="ao-duo"><span class="ao-a">${moi}</span><span class="ao-hs">🤝</span><span class="ao-a a2">${lui}</span></div>`],
+  presente(force,sx){if(!force&&S.amisOnb)return;S.amisOnb=1;save();
+    const d=this.frais(),x=sx||(d&&(d.salons||[]).find(z=>z.copain)),c=x&&x.copain,qui=c?esc(this.nom(c)):'ton copain',moi=this.av(this.moi(),'lg'),lui=this.av(c,'lg');
+    const E=[sx?['👫',`Bienvenue dans l’équipe de ${qui} !`,`${qui} t’attend pour jouer avec toi. Chacun joue chez lui, quand il veut.`,`<div class="ao-duo"><span class="ao-a">${moi}</span><span class="ao-hs">🤝</span><span class="ao-a a2">${lui}</span></div>`]:['👫','Joue en équipe !',`Avec ${qui}, vous formez une équipe. Chacun joue chez lui, quand il veut.`,`<div class="ao-duo"><span class="ao-a">${moi}</span><span class="ao-hs">🤝</span><span class="ao-a a2">${lui}</span></div>`],
       ['🎯','Chacun à son niveau',`Tu fais tes calculs, ${qui} fait les siens. Personne n’est devant, personne n’est derrière.`,`<div class="ao-duo"><span class="ao-a">${moi}<i class="ao-ok">✓</i></span><span class="ao-gap"></span><span class="ao-a a2">${lui}<i class="ao-ok o2">✓</i></span></div>`],
       ['⭐','1 bonne réponse = 1 point',`Chaque bonne réponse, la tienne ou celle de ${qui}, ajoute 1 point à la jauge de l’équipe.`,`<div class="ao-pts"><i class="ao-st">+1</i><i class="ao-st s2">+1</i><div class="ao-g"><i></i></div></div>`],
       ['💎','Le coffre, ensemble !','Jauge pleine : vous gagnez chacun un coffre en diamant. On joue ensemble, pas l’un contre l’autre !',`<div class="ao-ch">${diamantSVG(false)}</div>`]];
@@ -3900,6 +3900,9 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
       const pb=$('#aoP');if(pb)pb.onclick=()=>{i--;draw();};
       if(S.settings.voice)try{Voice.say(t+'. '+p.replace(/<[^>]+>/g,''));}catch(e){}};
     queueModal('<div class="ao"></div>',draw);},
+  // ajouté dans une équipe (par exemple par l'admin) : la présentation, avec le nom du copain, une seule fois
+  accueil(){const d=this.frais();if(!d||this._acc)return;const x=(d.salons||[]).find(z=>z.accueil===false&&z.copain);if(!x)return;
+    this._acc=1;x.accueil=true;this.presente(true,x);try{Acct.sb.rpc('amis_accueil_vu',{p_profil:Acct.pid,p_salon:x.id}).then(()=>{},()=>{});}catch(e){}setTimeout(()=>{this._acc=0;},4000);},
   bravo(id){const x=(this.frais()||{salons:[]}).salons.find(s=>s.id===id),c=x&&x.copain;
     queueModal(`<div class="hero-duo">${this.av(this.moi(),'lg')}<span class="hx">+</span>${c?this.av(c,'lg'):'<span class="amav lg q">?</span>'}</div><h2>Tu es dans l’équipe${c?` de ${esc(this.nom(c))}`:''} ! 🎉</h2><p>Vos bonnes réponses vont s’additionner. À toi de jouer !</p><button class="btn g block am-go" data-act="mclose">C’est parti !${this.main()}</button>`,()=>{try{Confetti.burst(90);Amis.son('badge');}catch(e){}});},
   motModal(id){this.sid=id;const d=this.frais(),x=d&&d.salons.find(s=>s.id===id),c=x&&x.copain;
@@ -4069,6 +4072,7 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
 const VERSION='2.77';
 const VERSIONS=[
+ ['2.77','06/12/2026 19:30','Entre amis : un enfant ajouté dans l’équipe d’un copain voit une présentation « Bienvenue dans l’équipe de … » à sa première visite'],
  ['2.77','06/12/2026 09:00','Sons : correction d’une erreur qui pouvait couper un bruitage ou une voix (sans effet visible pour les enfants)'],
  ['2.76','05/12/2026 12:00','Entre amis : le lien d’invitation reçu par mail marche même si le parent n’est pas connecté sur ce téléphone (connexion puis équipe rejointe toute seule, même après l’accueil des nouveaux parents)'],
  ['2.75','02/12/2026 21:00','Suivi des paiements : l’ouverture de l’offre Malino+ et le clic sur « payer » sont notés pour mieux vous accompagner'],
@@ -4378,7 +4382,7 @@ function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSO
 const lockedMsg=()=>{toast('Fais d’abord ton entraînement de maths ! 🔢');if(S.settings.voice)Voice.say('Fais d’abord ton entraînement de maths !');};
 const ACT={
   amis(a,el){if(el&&el.classList&&el.classList.contains('locked')){toast('🔒 Fais d’abord ta séance de maths : Entre amis se débloque juste après !');if(S.settings.voice)try{Voice.say('Fais d’abord ta séance de maths, et Entre amis se débloque !');}catch(e){}return setTimeout(()=>startGame('math','train'),900);}
-    Amis.t=0;Amis.d=Amis.frais();go('amis');if(!S.amisOnb&&!Amis._lien&&Acct.user)setTimeout(()=>{if(SCR==='amis')Amis.presente();},600);if(Amis.ok()){Amis.charger('salon').then(()=>{if(SCR!=='amis')return;Amis.nouveaux();render();});Amis.vivre();}},
+    Amis.t=0;Amis.d=Amis.frais();go('amis');if(!S.amisOnb&&!Amis._lien&&Acct.user)setTimeout(()=>{if(SCR==='amis')Amis.presente();},600);if(Amis.ok()){Amis.charger('salon').then(()=>{if(SCR!=='amis')return;Amis.accueil();Amis.nouveaux();render();});Amis.vivre();}},
   amispartage(c){Amis.partage(c);},amisajout(){Amis.ajout();},amkp(k){Amis.kpTape(k);},amisparent(){closeAllModals();Amis.goSec=1;adminTab='compte';ACT.parent();},
   amiscreer(){Amis.creer();},amisvoircode(id){Amis.codeModal(id);},amisjeu(id){Amis.jeu(id);},amisjeuok(a){Amis.jeuOk(a);},amisquitk(id){Amis.quitter(id);},amisth(k){Amis.th=k;Amis.sel('amisth',k);},amisobj(n){Amis.obj=+n;Amis.sel('amisobj',n);},
   amisplus(g,el){document.querySelectorAll('#modal .'+g+' .xtra').forEach(b=>b.classList.remove('xtra'));if(el)el.remove();},amiscreer2(){Amis.creer2();},
@@ -5480,10 +5484,10 @@ const Famille={
 try{const q=new URLSearchParams(location.search).get('invite');if(q){localStorage.setItem('malino_invite',q);history.replaceState(null,'',location.pathname);}}catch(e){}
 // ---------- Invitation « Entre amis » reçue par lien (mail) : gardée jusqu'à la connexion et à la fin de l'onboarding ----------
 const InvAmis={k:'malino_salon',
-  lire(){try{const o=JSON.parse(localStorage.getItem(this.k)||'null');return o&&o.s&&Date.now()-o.t<14*864e5?o:null;}catch(e){return null;}},
+  lire(){try{const o=JSON.parse(localStorage.getItem(this.k)||'null');return o&&(o.s||o.p)&&Date.now()-o.t<14*864e5?o:null;}catch(e){return null;}},
   vider(){try{localStorage.removeItem(this.k);}catch(e){}},
   init(){try{const q=new URLSearchParams(location.search),sc=(q.get('salon')||'').replace(/\D/g,'').slice(0,6);
-    if(sc.length===6)localStorage.setItem(this.k,JSON.stringify({p:(q.get('p')||'').slice(0,40),s:sc,de:(q.get('de')||'').slice(0,24),a:(q.get('a')||'').slice(0,24),t:Date.now()}));}catch(e){}},
+    if(sc.length===6||(q.get('go')==='amis'&&q.get('p')))localStorage.setItem(this.k,JSON.stringify({p:(q.get('p')||'').slice(0,40),s:sc,de:(q.get('de')||'').slice(0,24),a:(q.get('a')||'').slice(0,24),t:Date.now()}));}catch(e){}},
   // connecté, profils chargés, pas d'onboarding ni de partie en cours : on rejoint l'équipe
   apres(){const o=this.lire();if(!o||!Acct.user||!(Acct.list||[]).length||Onb.should()||Onb.on||SCR==='game'||this._go)return;
     this._go=1;setTimeout(()=>{this._go=0;if(SCR==='game'||!this.lire())return;closeAllModals();Amis.depuisLien(o);},700);},
