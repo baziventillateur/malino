@@ -246,6 +246,44 @@ h1,h2,h3,h4{font-weight:700}
 .voc-t{font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
 .voc-fx{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 10px}.voc-fx button{padding:7px 10px;border-radius:14px;border:2px solid #ECEAF7;background:#fff;font-weight:800;font-size:13px}.voc-fx button.on{border-color:#EF4444;background:#FFF1F1;color:#B91C1C}
 .voc-ok{font-size:64px;animation:lgp .6s ease-in-out 2}
+/* fil des messages vocaux */
+.vfil{margin:2px 0 10px;padding:8px 10px 6px;border-radius:18px;background:linear-gradient(180deg,#F7F4FF,#EFEAFF);box-shadow:inset 0 0 0 1px #E6DFFC}
+.vf-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#5B4BA8;margin:0 2px 2px}
+.vf-plus{border:0;background:#fff;color:#5B3FE0;font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:99px;box-shadow:0 2px 0 #DDD5FA}
+.vf{display:flex;align-items:flex-end;gap:6px;margin:6px 0}.vf.moi{flex-direction:row-reverse}.vf .amav.xs{margin-bottom:18px}
+.vf-c{display:flex;flex-direction:column;align-items:flex-start;max-width:82%}.vf.moi .vf-c{align-items:flex-end}
+.vf-b{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border:0;border-radius:18px 18px 18px 6px;background:#fff;color:#5B3FE0;box-shadow:0 3px 0 #DDD5FA,0 6px 12px rgba(80,60,180,.08)}
+.vf.moi .vf-b{border-radius:18px 18px 6px 18px;background:linear-gradient(180deg,#8E73FF,#6A4DF0);color:#fff;box-shadow:0 3px 0 #4A31C4,0 6px 12px rgba(80,60,180,.2)}
+.vf-p{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;background:radial-gradient(circle at 35% 30%,#FF8A8A,#F03D3D 50%,#C81E1E);box-shadow:0 2px 0 #A31414}
+.vf.moi .vf-p{background:#fff;color:#6A4DF0;box-shadow:0 2px 0 #4A31C4}
+.vf-w{display:flex;align-items:center;gap:2px;height:22px}.vf-w i{display:block;width:3px;border-radius:2px;background:currentColor;opacity:.6;transform-origin:center}
+.vf-b small{font-weight:800;font-size:11.5px;opacity:.85;min-width:28px}
+.vf.joue .vf-w i{opacity:1;animation:vfw .45s ease-in-out infinite alternate;animation-delay:var(--d)}.vf.charge .vf-p{animation:slPulse .6s infinite}
+@keyframes vfw{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+.vf-st{font-size:11px;font-weight:700;color:#8A86A8;margin:3px 4px 0;white-space:nowrap}
+.vf-st.part{color:#6A4DF0}.vf-st.part>i{display:inline-block;font-style:normal;margin-right:3px;animation:vfAvion 1.8s ease-in-out infinite}.vf-st .dots{font-weight:900}
+@keyframes vfAvion{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(4px,-3px) rotate(-8deg)}60%{transform:translate(8px,0) rotate(4deg)}100%{transform:translate(0,0) rotate(0)}}
+.vf.part .vf-b{position:relative;overflow:hidden}.vf.part .vf-b:after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:vfBrille 2.4s ease-in-out infinite}
+@keyframes vfBrille{0%{left:-40%}60%,100%{left:120%}}
+.vf-st.lu{color:#0B7A56;background:#DDF7EA;border-radius:99px;padding:2px 9px;box-shadow:0 2px 0 #B5EBD0}
+.vf-st.lu.pop{animation:vfPop .8s cubic-bezier(.3,1.7,.5,1) 2}
+@keyframes vfPop{0%{transform:scale(.6)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+.vf-st.nv{color:#fff;background:#EF4444;border-radius:99px;padding:2px 9px;box-shadow:0 2px 0 #B91C1C;animation:slPulse 1.2s ease-in-out infinite}
+.vf.nv .vf-b{box-shadow:0 0 0 3px rgba(239,68,68,.3),0 3px 0 #F3C9C9}
+.vf.arrive{animation:vfIn .7s cubic-bezier(.3,1.5,.5,1)}@keyframes vfIn{from{opacity:0;transform:translate(30px,10px) scale(.7)}to{opacity:1;transform:none}}
+/* envoi : la bulle s'envole vers le copain */
+.voc-envol{position:relative;height:120px;margin:4px auto 6px;max-width:260px}
+.ve-bulle{position:absolute;left:8px;top:48px;display:flex;align-items:center;gap:3px;padding:6px 12px 6px 6px;border-radius:16px 16px 6px 16px;background:linear-gradient(180deg,#8E73FF,#6A4DF0);box-shadow:0 3px 0 #4A31C4;animation:veVol 1.5s cubic-bezier(.55,0,.4,1) .15s forwards}
+.ve-bulle i{width:22px;height:22px;border-radius:50%;background:#fff;color:#6A4DF0;display:grid;place-items:center;font-style:normal;font-size:9px;margin-right:3px}
+.ve-bulle b{display:block;width:3px;height:14px;border-radius:2px;background:#fff;opacity:.8}.ve-bulle b:nth-child(odd){height:8px}
+.ve-avion{position:absolute;left:0;top:30px;font-size:30px;opacity:0;animation:veAvion 1.5s ease-in .1s forwards}
+.ve-trace{position:absolute;left:30px;right:40px;top:42px;height:3px;border-top:3px dashed #C9BEF8;transform:rotate(-12deg);opacity:0;animation:veTrace 1.2s ease .3s forwards}
+.ve-dest{position:absolute;right:4px;top:10px;animation:veDest 1.6s ease forwards}
+.ve-ok{position:absolute;right:-6px;top:2px;width:24px;height:24px;border-radius:50%;background:#22B573;color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 0 #148A55;transform:scale(0);animation:vfPop .6s cubic-bezier(.3,1.7,.5,1) 1.45s forwards}
+@keyframes veVol{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:translate(170px,-42px) scale(.25);opacity:0}}
+@keyframes veAvion{0%{opacity:0;transform:translate(0,10px) rotate(10deg)}20%{opacity:1}100%{opacity:0;transform:translate(200px,-30px) rotate(-10deg)}}
+@keyframes veTrace{to{opacity:1}}
+@keyframes veDest{0%,80%{transform:scale(1)}90%{transform:scale(1.2)}100%{transform:scale(1)}}
 .voc-aide{font-size:14px;line-height:1.45;text-align:left;background:#FFF7E6;border:1px solid #FDE2A7;border-radius:12px;padding:9px 11px;margin:4px 0 10px}.voc-det{display:block;margin-top:8px;font-size:11px;color:var(--mut)}
 .am-voc{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:10px 0 0;padding:9px 10px;border-radius:16px 16px 16px 4px;background:#FFF1F1;border:2px solid #FECACA;font-size:14px;color:var(--ink);animation:vocB 1.6s ease-in-out infinite}
 .am-voc i{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#EF4444;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;box-shadow:0 3px 0 #B91C1C}
@@ -3834,8 +3872,8 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
   tuile(){const d=this.frais(),n=this.nonLus(),act=d?d.salons.filter(x=>this.actif(x)):[],a=act[0],T=a&&amisTh()[a.theme];
     const df=act.find(x=>x.defi&&!x.defi.lanceur&&x.defi.moi==null&&!x.defi.expire);
     const nv=act.map(x=>[x,this.nouvDuCopain(x)[0]]).find(z=>z[1]),rec=act.find(x=>this.gagne(x)&&!x.recompense_prise),inv=act.find(x=>this.invite(x)),fin=act.find(x=>this.gagne(x));
-    const vc=act.find(x=>(x.vocaux||[]).length);
-    const sub=vc?`🎙️ ${esc(this.nom(vc.copain))} t’a envoyé un message vocal !`:inv?`🎮 ${esc(this.nom(inv.copain))} t’attend pour jouer !`:rec?'💎 Ton coffre en diamant t’attend !':df?`⚔️ ${esc(this.nom(df.copain))} te défie !`:nv?this.evTxt(nv[1],nv[0].copain).join(' ').replace(/<[^>]+>/g,''):fin?`🔁 Relance une partie avec ${esc(this.nom(fin.copain))}`:a?`${a.moi+a.lui} / ${a.objectif} avec ${esc(this.nom(a.copain))}${T?' · '+T.e:''}`:d&&d.salons.length?'Ton salon se prépare…':'Joue en équipe avec un copain';
+    const vc=act.find(x=>(x.vocaux||[]).length),ec=act.find(x=>this.nouvEcoute(x).length);
+    const sub=vc?`🎙️ ${esc(this.nom(vc.copain))} t’a envoyé un message vocal !`:ec?`👂 ${esc(this.nom(ec.copain))} a écouté ton message !`:inv?`🎮 ${esc(this.nom(inv.copain))} t’attend pour jouer !`:rec?'💎 Ton coffre en diamant t’attend !':df?`⚔️ ${esc(this.nom(df.copain))} te défie !`:nv?this.evTxt(nv[1],nv[0].copain).join(' ').replace(/<[^>]+>/g,''):fin?`🔁 Relance une partie avec ${esc(this.nom(fin.copain))}`:a?`${a.moi+a.lui} / ${a.objectif} avec ${esc(this.nom(a.copain))}${T?' · '+T.e:''}`:d&&d.salons.length?'Ton salon se prépare…':'Joue en équipe avec un copain';
     const ico=a?`<span class="ico amisico ${a.copain.en_ligne?'on':''}">${avatarSVG(a.copain.avatar)}</span>`:'<span class="ico am-ic">👫</span>';
     const lk=false,hors=!Acct.user;
     return `<button class="play amisb ${lk?'locked':n?'pulse':''}" style="--c:#12B886;--d:#0B8A61" data-act="amis">${ico}<span class="tx"><span class="t1">Entre amis</span><span class="t2">${hors?'Connecte-toi pour jouer avec tes amis':sub}</span></span>${lk?'<span class="lock">🔒</span>':''}${n?`<i class="dot">${n}</i>`:''}</button>`;},
@@ -3881,13 +3919,15 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
   // équipes : une seule ouverte, les autres repliées en lignes (tout tient sur un écran) ; on ouvre d'office celle qui attend une action
   maxEq(){return Plan.plus()?10:3;},
   pleines(){const d=this.frais();return ((d&&d.salons)||[]).length>=this.maxEq();},
-  focus(A){const p=x=>this.invite(x)?6:(this.defiAFaire(x)||(this.gagne(x)&&!x.recompense_prise))?5:((x.vocaux||[]).length||this.nouvDuCopain(x).length)?4:(x.copain&&x.copain.en_ligne)?3:2;
+  focus(A){const p=x=>this.invite(x)?6:(this.defiAFaire(x)||(this.gagne(x)&&!x.recompense_prise))?5:((x.vocaux||[]).length||this.nouvDuCopain(x).length||this.nouvEcoute(x).length)?4:(x.copain&&x.copain.en_ligne)?3:2;
     let b=null,bp=-1;A.forEach(x=>{const v=p(x);if(v>bp){bp=v;b=x;}});return b&&b.id;},
   ligne(x){const T=amisTh()[x.theme]||{n:x.theme,e:'🎲'},c=x.copain,qui=esc(this.nom(c)),et=this.etat(x),D=x.defi,o=x.objectif||100,tot=x.moi+x.lui,pct=Math.min(100,Math.round(tot/o*100));
     const n=(x.vocaux||[]).length+this.nouvDuCopain(x).length+(this.gagne(x)&&!x.recompense_prise?1:0)+(this.invite(x)?1:0)+(this.defiAFaire(x)?1:0);
     let st,ch=0;
     if(this.invite(x)){st=`🎮 <b>${qui} t’attend !</b>`;ch=1;}
     else if(D&&!D.expire&&!D.fini&&D.moi==null){st=`⚔️ <b>${qui} te défie !</b>`;ch=1;}
+    else if((x.vocaux||[]).length){st=`🎙️ <b>${qui} t’a envoyé un message vocal !</b>`;ch=1;}
+    else if(this.nouvEcoute(x).length){st=`👂 <b>${qui} a écouté ton message !</b>`;ch=1;}
     else if(et==='gagne'){st=x.recompense_prise?'🏆 Partie gagnée':'🏆 <b>Gagné ! Ouvre le coffre</b>';ch=!x.recompense_prise;}
     else if(et==='attente')st=`⏳ On attend ${qui}`;
     else st=`${T.e} ${esc(T.n)} · <b>${tot}</b> / ${o}`;
@@ -3920,7 +3960,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     const sec=(jouerBas?`<button class="smb" data-act="amisjouer" data-arg="${x.theme}"><span class="am-ic">▶️</span>Jouer</button>`:'')
       +`<button class="smb voc-smb" data-act="amisvocal" data-arg="${x.id}"><span class="am-ic">🎙️</span>Vocal</button><button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button>`;
     return `<div class="card sal act" style="${this.cols(x.createur)}">${this.scene(x,T)}
-      ${this.fil(x)}${this.vocBulles(x)}${mots}${info}${prim}<div class="sal-mini">${sec}</div><button class="tm-quit" data-act="amisquitk" data-arg="${x.id}">Quitter l’équipe</button></div>`;},
+      ${this.fil(x)}${this.vocFil(x)}${mots}${info}${prim}<div class="sal-mini">${sec}</div><button class="tm-quit" data-act="amisquitk" data-arg="${x.id}">Quitter l’équipe</button></div>`;},
   // l'équipe, comme dans le mail d'invitation : deux avatars « à son niveau », un coffre en diamant, une jauge commune ;
   // quand des points arrivent, « ✓ bonne réponse » au-dessus de celui qui a marqué et un « +N » qui vole jusqu'à la jauge
   scene(x,T){const c=x.copain,tot=x.moi+x.lui,o=x.objectif||100,pct=Math.min(100,tot/o*100),V=this.vus||(this.vus={}),pv=V[x.id];V[x.id]={moi:x.moi,lui:x.lui};
@@ -3964,7 +4004,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
       <div class="tm-row tm-wrow"><div class="tm-k"><span class="tm-av">${this.av(this.moi())}</span><b>Toi</b></div><span class="tm-plus">+</span><div class="tm-k"><span class="tm-av">${this.av(c)}</span><b>${qui}</b></div></div>
       <div class="tm-win">🤝 Objectif atteint ensemble</div>
       <p class="win-n">${'🏆'.repeat(Math.min(5,g))}${g>5?' ×'+g:''} <span>${g} partie${g>1?'s':''} gagnée${g>1?'s':''} ensemble</span></p>
-      ${this.vocBulles(x)}${prim}<button class="btn r block am-go" style="margin-top:10px" data-act="amisvocal" data-arg="${x.id}"><span class="am-ic">🎙️</span> Dis bravo à ${qui} !</button><div class="sal-mini"><button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button><button class="smb" data-act="amisnouv" data-arg="${x.id}"><span class="am-ic">🔁</span>Nouvelle partie</button></div></div>`;},
+      ${this.vocFil(x)}${prim}<button class="btn r block am-go" style="margin-top:10px" data-act="amisvocal" data-arg="${x.id}"><span class="am-ic">🎙️</span> Dis bravo à ${qui} !</button><div class="sal-mini"><button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button><button class="smb" data-act="amisnouv" data-arg="${x.id}"><span class="am-ic">🔁</span>Nouvelle partie</button></div></div>`;},
   // salle d'attente : j'ai lancé la partie, j'attends le copain
   salle(x,T){const c=x.copain,qui=esc(this.nom(c)),on=!!(c&&c.en_ligne);
     return `<div class="card sal lobby" style="${this.cols(x.createur)}"><div class="lob-duo"><div class="lob-p ok">${this.av(this.moi(),'lg')}<span class="lob-t">✅ Prêt</span></div>
@@ -4121,8 +4161,8 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
       if(!r||r.error||!dd||dd.erreur){V.etat='pret2';g.disabled=false;g.textContent=`Envoyer à ${qui} 🚀`;
         const E={trop:'Assez de messages vocaux pour aujourd’hui 😉',vite:'Attends un peu avant d’en renvoyer un 😉',off_lui:`Les parents de ${qui} ont coupé les messages vocaux`,off_moi:'Les messages vocaux sont coupés dans l’Espace parents',salon:'Cette équipe n’est plus active',duree:'Message trop long',fichier:'Message trop long'};
         return toast((dd&&E[dd.erreur])||'Pas envoyé : vérifie la connexion et réessaie');}
-      fin();$v('vocBox').innerHTML=`<div class="voc-ok">✅</div><h2>Envoyé à ${esc(qui)} !</h2><p class="hint">Il l’entendra en ouvrant Malino.</p>`;
-      try{Amis.son('badge');Confetti.burst(90);}catch(e){}setTimeout(()=>{if($v('vocBox'))closeAllModals();},1700);this.t=0;this.charger('salon').then(()=>{if(SCR==='amis'&&!modalOpen)render();});};
+      fin();this.vfNouveau=dd.id;$v('vocBox').innerHTML=`<div class="voc-envol" aria-hidden="true"><span class="ve-trace"></span><span class="ve-bulle"><i>▶</i><b></b><b></b><b></b><b></b><b></b></span><span class="ve-avion">✈️</span><span class="ve-dest">${this.av(x.copain,'sm')}</span><span class="ve-ok">✓</span></div><h2>C’est parti ! 🚀</h2><p class="hint">Ton message vole vers ${esc(qui)}. Tu verras <b>👂</b> quand il l’aura écouté.</p>`;
+      try{Amis.son('badge');setTimeout(()=>Confetti.burst(70),900);}catch(e){}setTimeout(()=>{if($v('vocBox'))closeAllModals();},2600);const w2=setInterval(()=>{if(!$v('vocBox')){clearInterval(w2);if(SCR==='amis'&&!modalOpen)render();}},300);this.t=0;this.charger('salon').then(()=>{if(SCR==='amis'&&!modalOpen)render();});};
     // première fois (ou autorisation inconnue) : on explique avant que le téléphone affiche sa fenêtre
     if(perm==='denied'){erreur({name:'NotAllowedError'});}
     else if(perm!=='granted'){V.etat='auto';vue('vocAuto');msg('Ton téléphone va demander le micro 🎙️',`Pour enregistrer ta voix, touche « Autoriser le micro », puis <b>Autoriser</b> dans la fenêtre du téléphone.`);}
@@ -4140,9 +4180,34 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
         Vocal.joue(r.url,e=>{if($v('vjBox'))pause(e==='bloque'?'Touche ▶ pour écouter':'Touche ▶ pour réécouter');});if(!r.moi)this.vocLu(sid,vid);};
       P.onclick=()=>{if(Vocal.au){Vocal.arret();pause('Touche ▶ pour réécouter');}else jouer();};
       const R=$v('vjR');if(R)R.onclick=()=>{Vocal.arret();this.vocal(sid);};
-      try{this.son('badge');}catch(e){}setTimeout(jouer,450);const w=setInterval(()=>{if(!$v('vjBox')){clearInterval(w);Vocal.arret();}},400);});},
-  vocLu(sid,vid){try{Acct.sb.rpc('salon_vocal_ecoute',{p_id:+vid,p_profil:Acct.pid}).then(()=>{},()=>{});}catch(e){}const d=this.frais(),x=d&&d.salons.find(s=>s.id===sid);if(x&&x.vocaux)x.vocaux=x.vocaux.filter(v=>String(v.id)!==String(vid));},
+      try{this.son('badge');}catch(e){}setTimeout(jouer,450);const w=setInterval(()=>{if(!$v('vjBox')){clearInterval(w);Vocal.arret();if(SCR==='amis'&&!modalOpen)render();}},400);});},
+  vocLu(sid,vid){try{Acct.sb.rpc('salon_vocal_ecoute',{p_id:+vid,p_profil:Acct.pid}).then(()=>{},()=>{});}catch(e){}const d=this.frais(),x=d&&d.salons.find(s=>s.id===sid);if(x&&x.vocaux)x.vocaux=x.vocaux.filter(v=>String(v.id)!==String(vid));const f=x&&(x.fil||[]).find(v=>String(v.id)===String(vid));if(f&&!f.ecoute)f.ecoute=new Date().toISOString();},
   vocBulles(x){const c=x.copain,qui=esc(this.nom(c));return (x.vocaux||[]).slice(0,2).map(v=>`<button class="am-voc" data-act="amisvocjoue" data-arg="${x.id}|${v.id}">${this.av(c,'xs')}<span><b>${qui}</b> t’a envoyé un message vocal · ${Math.max(1,Math.round(v.duree/1000))} s</span><i>▶</i></button>`).join('');},
+  // ----- fil des messages vocaux : les 5 derniers (3 affichés, « + plus anciens » pour le reste) -----
+  // envoyé : à droite, « ✈️ Envoyé » en boucle tant que le copain n'a pas écouté, puis « 👂 Écouté ! » ; reçu : à gauche, « Nouveau ! » tant qu'il n'est pas écouté
+  ecVus(){return this.lsGet('amis-ecv-')||{};},
+  nouvEcoute(x){const V=this.ecVus();return (x.fil||[]).filter(v=>v.moi&&v.ecoute&&!V[v.id]&&Date.now()-new Date(v.ecoute)<2592e5);},
+  vfBarres(id){let h=(+id||1)*9301+49297;return Array.from({length:14},(_,i)=>{h=(h*233+71)%997;return `<i style="height:${6+h%15}px;--d:${(i%5)*.09}s"></i>`;}).join('');},
+  vocFil(x){const T=(x.fil||[]).slice().reverse();if(!T.length)return '';const c=x.copain,qui=esc(this.nom(c)),ouv=(this.filOuv||{})[x.id],cache=ouv?0:Math.max(0,T.length-3),L=T.slice(cache),pop=this.vocPop||{};
+    const b=v=>{const s=Math.max(1,Math.round((v.duree||0)/1000)),nv=!v.moi&&!v.ecoute,part=v.moi&&!v.ecoute,j=String(this.vfEnCours)===String(v.id)&&Vocal.au;
+      const st=v.moi?(v.ecoute?`<span class="vf-st lu${pop[v.id]?' pop':''}">👂 ${qui} a écouté !</span>`:`<span class="vf-st part"><i>✈️</i> Envoyé<b class="dots"><i>.</i><i>.</i><i>.</i></b></span>`)
+        :nv?`<span class="vf-st nv">Nouveau !</span>`:`<span class="vf-st">${this.ilya(v.le)}</span>`;
+      return `<div class="vf ${v.moi?'moi':'lui'}${nv?' nv':''}${part?' part':''}${j?' joue':''}${String(this.vfNouveau)===String(v.id)?' arrive':''}" id="vf-${v.id}">${v.moi?'':this.av(c,'xs')}<div class="vf-c"><button class="vf-b" data-act="amisvfjoue" data-arg="${esc(String(x.id))}|${v.id}|${nv?1:0}" aria-label="${v.moi?'Réécouter mon message':'Écouter le message de '+qui}"><i class="vf-p">${j?'⏸':'▶'}</i><span class="vf-w">${this.vfBarres(v.id)}</span><small>0:${String(Math.min(59,s)).padStart(2,'0')}</small></button>${st}</div></div>`;};
+    this.vfNouveau=null;
+    return `<div class="vfil"><div class="vf-h"><span>🎙️ Messages vocaux</span>${T.length>3?`<button class="vf-plus" data-act="amisvfplus" data-arg="${esc(String(x.id))}">${ouv?'▴ Moins':`＋ ${cache} plus ancien${cache>1?'s':''}`}</button>`:''}</div>${L.map(b).join('')}</div>`;},
+  async vfJoue(a){const [sid,vid,nv]=String(a).split('|');if(nv==='1')return this.vocalJoue(sid,+vid);
+    const etat=(id,on)=>{const e=document.getElementById('vf-'+id);if(!e)return;e.classList.toggle('joue',on);e.classList.remove('charge');const p=e.querySelector('.vf-p');if(p)p.textContent=on?'⏸':'▶';};
+    if(String(this.vfEnCours)===vid&&Vocal.au){Vocal.arret();this.vfEnCours=null;return etat(vid,false);}
+    if(this.vfEnCours)etat(this.vfEnCours,false);Vocal.arret();this.vfEnCours=vid;
+    const e=document.getElementById('vf-'+vid);if(e)e.classList.add('charge');try{Sound.play('tap');}catch(z){}
+    const r=await Vocal.charge(vid);if(this.vfEnCours!==vid)return;
+    if(r.err){this.vfEnCours=null;etat(vid,false);return toast(r.err==='expire'?'Ce message n’est plus disponible':'Impossible de l’écouter : réessaie');}
+    etat(vid,true);Vocal.joue(r.url,()=>{if(this.vfEnCours===vid)this.vfEnCours=null;etat(vid,false);});},
+  // « écouté » vu pour la première fois : l'étiquette saute, petit son, la chouette le dit (une seule fois par message)
+  vocCel(){if(SCR!=='amis'||modalOpen)return;const d=this.frais();if(!d)return;const V=this.ecVus();let fete=null;
+    d.salons.forEach(x=>this.nouvEcoute(x).forEach(v=>{const e=document.querySelector('#vf-'+v.id+' .vf-st');if(!e)return;V[v.id]=1;e.classList.add('pop');(this.vocPop||(this.vocPop={}))[v.id]=1;fete=fete||x;}));
+    if(!fete)return;this.lsSet('amis-ecv-',V);const qui=this.nom(fete.copain);
+    try{this.son('badge');}catch(e){}this.direTexte(`${qui} a écouté ton message !`);setTimeout(()=>{this.vocPop={};},4000);},
   motModal(id){this.sid=id;const d=this.frais(),x=d&&d.salons.find(s=>s.id===id),c=x&&x.copain;
     queueModal(`${c?`<div class="hero-duo">${this.av(c,'lg')}</div>`:'<div class="bigemoji sm">💬</div>'}<h2>Encourager ${c?esc(this.nom(c)):''}</h2>${x&&this.actif(x)?`<button class="btn r block am-go" data-act="amisvocal" data-arg="${id}"><span class="am-ic">🎙️</span> Enregistrer ma voix</button><p class="voc-sep">ou un petit mot tout prêt :</p>`:''}<div class="amis-mots gm">${this.court(Object.entries(AMIS_MOTS),this.mot,4,'gm',(k,[e,t],x)=>`<button class="${this.mot===k?'on':''} ${x}" data-act="amismotc" data-arg="${k}"><span>${e}</span>${esc(t)}</button>`)}</div>
       <button class="btn g block" style="margin-top:12px" data-act="amisenvoi">Envoyer 🚀</button><button class="alink" data-act="mclose">Annuler</button>`);},
@@ -4193,7 +4258,7 @@ function renderAmis(){
   if(!d){if(!Amis.load)Amis.load=Amis.charger().finally(()=>{Amis.load=null;if(SCR==='amis')render();});return `<div class="amis">${top}<p class="hint" style="text-align:center">Chargement…</p></div>`;}
   if((d.salons||[]).some(x=>(x.mots||[]).length))setTimeout(()=>Amis.lus(),1500);
   const L=d.salons||[],A=L.filter(x=>Amis.actif(x));if(Amis.ouv==null&&A.length>1)Amis.ouv=Amis.focus(A);
-  Amis.ouvert();setTimeout(()=>Amis.fetes(),0);const mx=Amis.maxEq(),pl=L.length>=mx;
+  Amis.ouvert();setTimeout(()=>Amis.fetes(),0);setTimeout(()=>Amis.vocCel(),500);const mx=Amis.maxEq(),pl=L.length>=mx;
   return `<div class="amis">${top}${Amis.coach()}
     ${L.length?Amis.listeCartes(L)+`<button class="am-ajout${pl?' plein':''}" data-act="amisajout">${pl?'🔒':'＋'} Ajouter un copain <small>${L.length}/${mx} équipes</small></button>`:Amis.vide()}</div>`;
 }
@@ -4308,8 +4373,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.82';
+const VERSION='2.83';
 const VERSIONS=[
+ ['2.83','06/12/2026 21:10','Messages vocaux : un fil dans chaque équipe avec les derniers messages envoyés et reçus. Le message s’envole à l’envoi, reste « Envoyé » tant que le copain ne l’a pas écouté, puis « 👂 Écouté ! ». On peut réécouter ses propres messages.'],
  ['2.82','06/12/2026 20:50','Entre amis : les équipes se replient (une seule ouverte, les autres en lignes), tout tient sur un écran. Un code ne sert qu’une fois. 3 équipes en gratuit, 10 avec Malino+, avec un message clair quand c’est plein.'],
  ['2.81','06/12/2026 20:25','Messages vocaux : le micro démarre enfin sur iPhone (le réglage du son de l’appli bloquait l’enregistrement).'],
  ['2.80','06/12/2026 20:40','Entre amis : plus simple pour les enfants, une seule voix (la normale) pour les petits mots et les messages vocaux. Sons : plus jamais deux sons longs en même temps, le plus important passe et les autres se taisent'],
@@ -4628,7 +4694,7 @@ const ACT={
   amis(a,el){if(el&&el.classList&&el.classList.contains('locked')){toast('🔒 Fais d’abord ta séance de maths : Entre amis se débloque juste après !');if(S.settings.voice)try{Voice.say('Fais d’abord ta séance de maths, et Entre amis se débloque !');}catch(e){}return setTimeout(()=>startGame('math','train'),900);}
     Amis.t=0;Amis.d=Amis.frais();go('amis');if(!S.amisOnb&&!Amis._lien&&Acct.user)setTimeout(()=>{if(SCR==='amis')Amis.presente();},600);if(Amis.ok()){Amis.charger('salon').then(()=>{if(SCR!=='amis')return;Amis.accueil();Amis.nouveaux();render();});Amis.vivre();}},
   amispartage(c){Amis.partage(c);},amisajout(){Amis.ajout();},amkp(k){Amis.kpTape(k);},amisparent(){closeAllModals();Amis.goSec=1;adminTab='compte';ACT.parent();},
-  amiscreer(){Amis.creer();},amisvoircode(id){Amis.codeModal(id);},amisouv(id){try{Sound.play('tap');}catch(e){}Amis.ouv=id;render();setTimeout(()=>{const el=document.querySelector('.sal-ouv');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});},40);},amisrep(){try{Sound.play('tap');}catch(e){}Amis.ouv='aucun';render();},amisjeu(id){Amis.jeu(id);},amisjeuok(a){Amis.jeuOk(a);},amisquitk(id){Amis.quitter(id);},amisth(k){Amis.th=k;Amis.sel('amisth',k);},amisobj(n){Amis.obj=+n;Amis.sel('amisobj',n);},
+  amiscreer(){Amis.creer();},amisvoircode(id){Amis.codeModal(id);},amisouv(id){try{Sound.play('tap');}catch(e){}Amis.ouv=id;render();setTimeout(()=>{const el=document.querySelector('.sal-ouv');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});},40);},amisvfjoue(a){Amis.vfJoue(a);},amisvfplus(id){const o=Amis.filOuv||(Amis.filOuv={});o[id]=!o[id];render();},amisrep(){try{Sound.play('tap');}catch(e){}Amis.ouv='aucun';render();},amisjeu(id){Amis.jeu(id);},amisjeuok(a){Amis.jeuOk(a);},amisquitk(id){Amis.quitter(id);},amisth(k){Amis.th=k;Amis.sel('amisth',k);},amisobj(n){Amis.obj=+n;Amis.sel('amisobj',n);},
   amisplus(g,el){document.querySelectorAll('#modal .'+g+' .xtra').forEach(b=>b.classList.remove('xtra'));if(el)el.remove();},amiscreer2(){Amis.creer2();},
   amisgo(){closeAllModals();ACT.amis('',null);},
   amiscode(){Amis.code();},amiscode2(){Amis.code2();},
