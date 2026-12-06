@@ -230,6 +230,30 @@ h1,h2,h3,h4{font-weight:700}
 .goal{margin:2px 0 0}.goal-t{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14.5px;margin-bottom:5px}.goal-t b{font-size:18px}.goal small{display:block;text-align:center;font-size:12.5px;color:var(--ink2);margin-top:5px}
 .sal-mini{display:flex;gap:10px;justify-content:center;margin-top:22px}
 .smb{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:80px;padding:7px 10px 6px;border-radius:16px;background:#fff;border:2px solid #ECEAF7;box-shadow:0 3px 0 #E3DFF3;font-weight:800;font-size:12.5px;color:var(--ink)}.smb .am-ic{font-size:24px}.smb:nth-child(2) .am-ic{animation-delay:.5s}.smb:nth-child(3) .am-ic{animation-delay:1s}
+.btn.r{--c:#EF4444;--d:#B91C1C}
+/* Messages vocaux Entre amis */
+.voc{text-align:center}.voc [hidden]{display:none!important}.voc h2{margin:6px 0 2px}.voc .hint{margin:0 0 6px}
+.voc-zone{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 10px}
+.voc-rec{position:relative;width:112px;height:112px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#FF7A7A,#EF4444 55%,#B91C1C);box-shadow:0 7px 0 #8E1414,0 14px 26px rgba(239,68,68,.45);color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.voc-rec:active{transform:translateY(4px);box-shadow:0 3px 0 #8E1414,0 8px 16px rgba(239,68,68,.4)}
+.voc-rec::before,.voc-rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(239,68,68,.5);animation:vocP 1.8s ease-out infinite}.voc-rec::after{animation-delay:.9s}
+@keyframes vocP{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.voc-rec.on{background:radial-gradient(circle at 35% 30%,#FF8A8A,#DC2626 60%,#991B1B)}.voc-rec.on::before,.voc-rec.on::after{display:none}
+.voc-rec .voc-ring{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#FFD23F calc(var(--p,0)*1%),rgba(255,255,255,.25) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));opacity:0}
+.voc-rec.on .voc-ring{opacity:1}
+.voc-rec .voc-sq{display:none;width:34px;height:34px;border-radius:8px;background:#fff}.voc-rec.on .voc-ic{display:none}.voc-rec.on .voc-sq{display:block}
+.voc-lv{display:flex;align-items:center;gap:4px;height:30px}.voc-lv i{width:6px;height:6px;border-radius:3px;background:#EF4444;transition:height .08s}
+.voc-t{font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.voc-fx{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 10px}.voc-fx button{padding:7px 10px;border-radius:14px;border:2px solid #ECEAF7;background:#fff;font-weight:800;font-size:13px}.voc-fx button.on{border-color:#EF4444;background:#FFF1F1;color:#B91C1C}
+.voc-ok{font-size:64px;animation:lgp .6s ease-in-out 2}
+.am-voc{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:10px 0 0;padding:9px 10px;border-radius:16px 16px 16px 4px;background:#FFF1F1;border:2px solid #FECACA;font-size:14px;color:var(--ink);animation:vocB 1.6s ease-in-out infinite}
+.am-voc i{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#EF4444;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;box-shadow:0 3px 0 #B91C1C}
+@keyframes vocB{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.35)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+.smb.voc-smb{border-color:#FECACA;color:#B91C1C;box-shadow:0 3px 0 #FCA5A5}
+.voc-in .voc-av{position:relative;display:inline-block;margin:4px auto 6px}.voc-in .voc-av.parle::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #EF4444;animation:vocP 1s ease-out infinite}
+.voc-play{width:86px;height:86px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#FF7A7A,#EF4444 55%,#B91C1C);color:#fff;font-size:34px;box-shadow:0 6px 0 #8E1414,0 12px 22px rgba(239,68,68,.4);margin:6px auto 4px;display:flex;align-items:center;justify-content:center}
+.voc-sep{margin:12px 0 6px;font-size:13px;color:var(--mut);font-weight:700}
+.vocl{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #F1EFF8;font-size:13.5px}.vocl:last-child{border-bottom:0}.vocl small{color:var(--mut)}.vocl button{margin-left:auto;padding:5px 10px;border-radius:12px;border:2px solid #ECEAF7;background:#fff;font-weight:800;font-size:12.5px}
 .am-bulle{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:10px 0 0;padding:8px 10px;border-radius:16px 16px 16px 4px;background:#F3F0FF;border:1px solid #E2DAFF;font-size:14px;color:var(--ink)}.am-bulle>span:not(.amav){flex:1;min-width:0}.am-bulle .am-ic{font-style:normal;font-size:20px}
 .am-info{display:block;width:100%;text-align:left;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:#F4F5F8;font-size:13.5px;color:var(--ink2)}.am-info u{margin-left:6px;color:var(--vd);font-weight:800}
 .am-ajout{display:block;margin:4px auto 16px;background:none;border:0;color:var(--ink2);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;opacity:.75}
@@ -3554,6 +3578,59 @@ function weekHTML(){const now=new Date(),dow=(now.getDay()+6)%7,mon=addDays(now,
 // Salon privé par code, accepté par les deux parents. On voit le prénom et le badge du copain (avatar, niveau, série, badges) pour se comparer.
 const AMIS_MOTS={bravo:['👏','Bien joué !'],atoi:['🎮','À toi de jouer !'],presque:['💪','On y est presque !'],fort:['🏆','Trop fort !'],courage:['🔥','Allez, encore un effort !'],merci:['🤝','Merci coéquipier !'],reussi:['🎉','On a réussi !'],chance:['🍀','Bonne chance !']};
 const AMIS_VOIX={normale:['🙂','Normale',1,1],robot:['🤖','Robot',.2,.85],souris:['🐭','Souris',2,1.35],geant:['👹','Géant',.01,.72],rigolo:['🤪','Rigolo',1.7,1.6]};
+// ---------- Messages vocaux Entre amis : micro → PCM → effet → MP3 (lamejs, LGPL, fichier séparé lib/lame.min.js) ----------
+// Même chaîne d'enregistrement que contribution.html (ScriptProcessor, marche sur iPhone et Android) ; MP3 = lisible partout.
+const Vocal={MAX:15,R:22050,ctx:null,stream:null,src:null,proc:null,mute:null,chunks:[],rate:44100,on:false,au:null,
+  ok(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext));},
+  lame(){if(window.lamejs)return Promise.resolve(true);if(this._lp)return this._lp;
+    this._lp=new Promise(ok=>{const s=document.createElement('script');s.src='lib/lame.min.js';s.async=true;s.onload=()=>ok(!!window.lamejs);s.onerror=()=>{this._lp=null;ok(false);};document.head.appendChild(s);});return this._lp;},
+  async start(onLvl){const AC=window.AudioContext||window.webkitAudioContext;if(!this.ctx||this.ctx.state==='closed')this.ctx=new AC();
+    if(this.ctx.state==='suspended')try{await this.ctx.resume();}catch(e){}
+    if(!this.stream||!this.stream.getAudioTracks().some(t=>t.readyState==='live'))
+      this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+    const c=this.ctx;this.rate=c.sampleRate;this.chunks=[];
+    this.src=c.createMediaStreamSource(this.stream);this.proc=c.createScriptProcessor(4096,1,1);this.mute=c.createGain();this.mute.gain.value=0;
+    this.proc.onaudioprocess=e=>{if(!this.on)return;const d=e.inputBuffer.getChannelData(0);this.chunks.push(new Float32Array(d));let m=0;for(let i=0;i<d.length;i+=8){const a=Math.abs(d[i]);if(a>m)m=a;}onLvl&&onLvl(m);};
+    this.src.connect(this.proc);this.proc.connect(this.mute);this.mute.connect(c.destination);this.on=true;this.lame();},
+  stop(){this.on=false;try{this.src.disconnect();this.proc.disconnect();this.mute.disconnect();}catch(e){}if(this.proc)this.proc.onaudioprocess=null;
+    const n=this.chunks.reduce((a,b)=>a+b.length,0),out=new Float32Array(n);let o=0;for(const ch of this.chunks){out.set(ch,o);o+=ch.length;}this.chunks=[];
+    if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null;}return {data:out,rate:this.rate};},
+  close(){if(this.on)this.stop();if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null;}try{if(this.ctx)this.ctx.close();}catch(e){}this.ctx=null;this.arret();},
+  // silences coupés, 22 kHz, volume remis à niveau
+  async prep({data,rate}){let peak=0;for(let i=0;i<data.length;i++){const a=Math.abs(data[i]);if(a>peak)peak=a;}
+    if(peak<0.02)return {err:'silence'};
+    const thr=Math.max(0.012,peak*0.07);let a=0,b=data.length-1;while(a<data.length&&Math.abs(data[a])<thr)a++;while(b>a&&Math.abs(data[b])<thr)b--;
+    a=Math.max(0,a-Math.round(rate*.15));b=Math.min(data.length,b+Math.round(rate*.3));const seg=data.subarray(a,b);if(seg.length<rate*.5)return {err:'court'};
+    const OR=this.R,len=Math.max(1,Math.round(seg.length*OR/rate)),OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let pcm;
+    try{const oc=new OAC(1,len,OR),buf=oc.createBuffer(1,seg.length,rate);buf.getChannelData(0).set(seg);const s=oc.createBufferSource();s.buffer=buf;s.connect(oc.destination);s.start(0);
+      const res=await new Promise((ok,ko)=>{oc.oncomplete=e=>ok(e.renderedBuffer);const p=oc.startRendering();if(p&&p.then)p.then(ok,ko);});pcm=new Float32Array(res.getChannelData(0));}
+    catch(e){pcm=new Float32Array(len);for(let i=0;i<len;i++)pcm[i]=seg[Math.min(seg.length-1,Math.floor(i*rate/OR))];}
+    let pk=0;for(let i=0;i<pcm.length;i++){const v=Math.abs(pcm[i]);if(v>pk)pk=v;}const g=pk>0?Math.min(6,.9/pk):1,f=Math.round(OR*.015);
+    for(let i=0;i<pcm.length;i++){let v=pcm[i]*g;if(i<f)v*=i/f;else if(i>pcm.length-f)v*=(pcm.length-i)/f;pcm[i]=Math.max(-1,Math.min(1,v));}
+    return {pcm,dur:pcm.length/OR};},
+  // voix rigolotes appliquées à la vraie voix (souris : plus aigu, géant : plus grave, robot : voix métallique)
+  effet(p,k){if(k==='souris')return this.vitesse(p,1.38);if(k==='geant')return this.vitesse(p,.76);
+    if(k==='robot'){const o=new Float32Array(p.length),R=this.R;for(let i=0;i<p.length;i++){const v=p[i]*Math.sin(2*Math.PI*62*i/R)*1.7;o[i]=Math.max(-1,Math.min(1,Math.round(v*24)/24));}return o;}return p;},
+  vitesse(p,f){const n=Math.floor(p.length/f),o=new Float32Array(n);for(let i=0;i<n;i++){const x=i*f,j=Math.floor(x),t=x-j;o[i]=(p[j]||0)*(1-t)+(p[j+1]||0)*t;}return o;},
+  i16(p){const s=new Int16Array(p.length);for(let i=0;i<p.length;i++){const v=Math.max(-1,Math.min(1,p[i]));s[i]=v<0?v*0x8000:v*0x7fff;}return s;},
+  wav(p,R){R=R||this.R;if(R!==this.R)p=this.vitesse(p,this.R/R);const s=this.i16(p),buf=new ArrayBuffer(44+s.length*2),dv=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i));};
+    w(0,'RIFF');dv.setUint32(4,36+s.length*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,R,true);dv.setUint32(28,R*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,s.length*2,true);
+    for(let i=0;i<s.length;i++)dv.setInt16(44+i*2,s[i],true);return new Blob([buf],{type:'audio/wav'});},
+  async mp3(p){if(await this.lame())try{const enc=new lamejs.Mp3Encoder(1,this.R,48),s=this.i16(p),out=[];
+      for(let i=0;i<s.length;i+=1152){const b=enc.encodeBuffer(s.subarray(i,i+1152));if(b.length)out.push(new Uint8Array(b.buffer,b.byteOffset,b.length).slice());}
+      const e=enc.flush();if(e.length)out.push(new Uint8Array(e.buffer,e.byteOffset,e.length).slice());const bl=new Blob(out,{type:'audio/mpeg'});if(bl.size>800)return bl;}catch(e){}
+    return this.wav(p,11025);},
+  b64(blob){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(blob);});},
+  blob(b64,mime){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime||'audio/mpeg'});},
+  // lecture : une seule à la fois ; on coupe la voix de la tablette avant
+  joue(url,fin){this.arret();try{Voice.hush&&Voice.hush();}catch(e){}const a=new Audio(url);this.au=a;a.onended=a.onerror=()=>{if(this.au===a)this.au=null;fin&&fin();};
+    const p=a.play();if(p&&p.catch)p.catch(()=>{if(this.au===a)this.au=null;fin&&fin('bloque');});return a;},
+  arret(){if(this.au){try{this.au.pause();}catch(e){}this.au=null;}},
+  // cache des vocaux reçus (pour réécouter sans retélécharger)
+  cache:{},
+  async charge(id){if(this.cache[id])return this.cache[id];const {data,error}=await Acct.sb.rpc('salon_vocal_lire',{p_id:+id,p_profil:Acct.pid});
+    if(error||!data||data.erreur)return {err:(data&&data.erreur)||'reseau'};const r={url:URL.createObjectURL(this.blob(data.audio,data.mime)),duree:data.duree,moi:data.moi};this.cache[id]=r;return r;}
+};
 const amisTh=()=>Object.assign({math:{n:'Maths',e:'🔢',c:'#3B82F6'},fr:{n:'Lecture',e:'📖',c:'#EC4899'}},Object.fromEntries(Object.entries(THEMES).map(([k,T])=>[k,{n:T.n,e:T.e,c:T.c}])));
 const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:'math',obj:100,kp:'',
   ok(){return !!(Acct.user&&Acct.pid&&Acct.sb);},
@@ -3580,7 +3657,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
   evTxt(e,c){const n=esc(this.nom(c)),M=AMIS_MOTS[e.detail];
     return ({cree:['🏠',e.moi?'Tu as créé le salon':`${n} a créé le salon`],rejoint:['🎉',e.moi?'Tu as rejoint le salon':`${n} a rejoint ton salon !`],
       partie:['✅',`${e.moi?'Tu as':n+' a'} fini une partie : <b>${e.valeur} bonne${e.valeur>1?'s':''} réponse${e.valeur>1?'s':''}</b>`],defi:['⚔️',e.moi?'Tu as lancé un défi':`${n} te lance un défi !`],
-      defi_joue:['🏁',`${e.moi?'Tu as':n+' a'} joué le défi`],mot:['💬',e.moi?`Tu as envoyé « ${M?M[1]:''} »`:`${n} : « ${M?M[1]:''} »`],objectif:['🏆','Partie gagnée !'],nouvelle:['🎮',e.moi?'Tu as lancé une nouvelle partie':`${n} t’attend pour une nouvelle partie !`],theme:['🎮',(T=>`${e.moi?'Tu as':n+' a'} changé de jeu : <b>${T?T.e+' '+esc(T.n):esc(e.detail||'')}</b>`)(amisTh()[e.detail])],go:['🚀','La partie commence !']})[e.type]||['•',''];},
+      defi_joue:['🏁',`${e.moi?'Tu as':n+' a'} joué le défi`],mot:['💬',e.moi?`Tu as envoyé « ${M?M[1]:''} »`:`${n} : « ${M?M[1]:''} »`],vocal:['🎙️',e.moi?'Tu as envoyé un message vocal':`${n} t’a envoyé un message vocal !`],objectif:['🏆','Partie gagnée !'],nouvelle:['🎮',e.moi?'Tu as lancé une nouvelle partie':`${n} t’attend pour une nouvelle partie !`],theme:['🎮',(T=>`${e.moi?'Tu as':n+' a'} changé de jeu : <b>${T?T.e+' '+esc(T.n):esc(e.detail||'')}</b>`)(amisTh()[e.detail])],go:['🚀','La partie commence !']})[e.type]||['•',''];},
   // nouveautés du copain depuis la dernière fois : bannière animée, son et voix
   nouveaux(){const d=this.frais();if(!d)return;let vu=this.lsGet('amis-vu-');const premier=!vu;vu=vu||{};const q=[];
     d.salons.forEach(x=>{const last=vu[x.id]||0;(x.evts||[]).slice().sort((a,b)=>a.id-b.id).forEach(e=>{if(e.id>last&&(!e.moi||e.type==='objectif')&&e.type!=='cree'&&(!premier||Date.now()-new Date(e.le)<864e5))q.push([x,e]);});vu[x.id]=Math.max(last,this.maxEv(x));});
@@ -3601,10 +3678,11 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
   nq:[],
   nSuite(){const it=this.nq.shift();if(!it){this.nOn=0;return;}this.nOn=1;const [x,e]=it,[ic,t]=this.evTxt(e,x.copain);
     if(e.type==='rejoint'&&SCR!=='game'){this.grosse(x,'rejoint');setTimeout(()=>this.nSuite(),60);return;}
+    if(e.type==='vocal'&&!e.moi&&SCR!=='game'&&(x.vocaux||[]).some(v=>String(v.id)===String(e.detail))){this.vocalJoue(x.id,e.detail);setTimeout(()=>this.nSuite(),60);return;}
     let b=document.getElementById('amnot');if(!b){b=document.createElement('div');b.id='amnot';b.className='amnot';document.body.appendChild(b);b.onclick=()=>{b.classList.remove('on');if(SCR!=='amis'&&SCR!=='game')ACT.amis();};}
     b.innerHTML=`${e.type==='objectif'?'<span class="amnic">🏆</span>':this.av(x.copain,'sm')}<p>${t}</p><span class="amnic am-ic">${ic}</span>`;
     b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
-    try{const snd={rejoint:'badge',partie:'coin',defi:'epic',defi_joue:'tick',objectif:'level',mot:'coin',nouvelle:'epic',go:'go'}[e.type];if(snd)Amis.son(snd);}catch(z){}
+    try{const snd={rejoint:'badge',partie:'coin',defi:'epic',defi_joue:'tick',objectif:'level',mot:'coin',vocal:'epic',nouvelle:'epic',go:'go'}[e.type];if(snd)Amis.son(snd);}catch(z){}
     if(e.type==='mot'){const m=(x.mots||[]).find(w=>w.mot===e.detail);setTimeout(()=>this.dire(e.detail,m?m.voix:'robot'),350);}
     else{const n=this.nom(x.copain),dit={rejoint:`${n} est là !`,partie:`Bravo ${n} !`,defi:`${n} te défie !`,defi_joue:`${n} a joué le défi !`,objectif:'Partie gagnée !',nouvelle:`${n} t’attend !`,go:'C’est parti !'}[e.type];if(dit)setTimeout(()=>this.direTexte(dit),350);}
     if(e.type==='objectif'||e.type==='rejoint')try{Confetti.burst(90);}catch(z){}
@@ -3691,11 +3769,12 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
   invite(x){return this.actif(x)&&this.etat(x)==='attente'&&!x.pret;},
   defiAFaire(x){const D=x.defi;return !!(this.actif(x)&&D&&(D.fini||D.expire||D.moi==null));},
   defiOuvert(x){const D=x.defi;return !!(D&&!D.fini&&!D.expire);},
-  nonLus(){const d=this.frais();return d?d.salons.reduce((a,x)=>a+(this.gagne(x)&&!x.recompense_prise?1:0)+(this.invite(x)?1:0)+this.nouvDuCopain(x).length+(this.defiAFaire(x)&&!(x.defi&&!x.defi.lanceur&&x.defi.moi==null)?1:0),0):0;},
+  nonLus(){const d=this.frais();return d?d.salons.reduce((a,x)=>a+(x.vocaux||[]).length+(this.gagne(x)&&!x.recompense_prise?1:0)+(this.invite(x)?1:0)+this.nouvDuCopain(x).length+(this.defiAFaire(x)&&!(x.defi&&!x.defi.lanceur&&x.defi.moi==null)?1:0),0):0;},
   tuile(){const d=this.frais(),n=this.nonLus(),act=d?d.salons.filter(x=>this.actif(x)):[],a=act[0],T=a&&amisTh()[a.theme];
     const df=act.find(x=>x.defi&&!x.defi.lanceur&&x.defi.moi==null&&!x.defi.expire);
     const nv=act.map(x=>[x,this.nouvDuCopain(x)[0]]).find(z=>z[1]),rec=act.find(x=>this.gagne(x)&&!x.recompense_prise),inv=act.find(x=>this.invite(x)),fin=act.find(x=>this.gagne(x));
-    const sub=inv?`🎮 ${esc(this.nom(inv.copain))} t’attend pour jouer !`:rec?'💎 Ton coffre en diamant t’attend !':df?`⚔️ ${esc(this.nom(df.copain))} te défie !`:nv?this.evTxt(nv[1],nv[0].copain).join(' ').replace(/<[^>]+>/g,''):fin?`🔁 Relance une partie avec ${esc(this.nom(fin.copain))}`:a?`${a.moi+a.lui} / ${a.objectif} avec ${esc(this.nom(a.copain))}${T?' · '+T.e:''}`:d&&d.salons.length?'Ton salon se prépare…':'Joue en équipe avec un copain';
+    const vc=act.find(x=>(x.vocaux||[]).length);
+    const sub=vc?`🎙️ ${esc(this.nom(vc.copain))} t’a envoyé un message vocal !`:inv?`🎮 ${esc(this.nom(inv.copain))} t’attend pour jouer !`:rec?'💎 Ton coffre en diamant t’attend !':df?`⚔️ ${esc(this.nom(df.copain))} te défie !`:nv?this.evTxt(nv[1],nv[0].copain).join(' ').replace(/<[^>]+>/g,''):fin?`🔁 Relance une partie avec ${esc(this.nom(fin.copain))}`:a?`${a.moi+a.lui} / ${a.objectif} avec ${esc(this.nom(a.copain))}${T?' · '+T.e:''}`:d&&d.salons.length?'Ton salon se prépare…':'Joue en équipe avec un copain';
     const ico=a?`<span class="ico amisico ${a.copain.en_ligne?'on':''}">${avatarSVG(a.copain.avatar)}</span>`:'<span class="ico am-ic">👫</span>';
     const lk=false,hors=!Acct.user;
     return `<button class="play amisb ${lk?'locked':n?'pulse':''}" style="--c:#12B886;--d:#0B8A61" data-act="amis">${ico}<span class="tx"><span class="t1">Entre amis</span><span class="t2">${hors?'Connecte-toi pour jouer avec tes amis':sub}</span></span>${lk?'<span class="lock">🔒</span>':''}${n?`<i class="dot">${n}</i>`:''}</button>`;},
@@ -3710,7 +3789,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
     const pal=[25,50,75,100].map(f=>Math.round(o*f/100)).find(v=>v>tot),etape=tot>=o?'🏆 <b>Partie gagnée !</b> Ton 💎 coffre en diamant t’attend.':`Prochaine étape : <b>${pal===o?'💎':'⭐'} ${pal}</b> · encore <b>${pal-tot}</b>`;
     const bas=tot<o&&this.deseq(e.moi,e.lui)?`<div class="trec-pause">✋ <b>Pause !</b> Tu as ${e.moi} points, ${qui} ${e.lui}. Laisse-le te rattraper.</div>
         <button class="btn o block am-go" data-act="amisrelance" data-arg="${e.id}"><span class="am-ic">📣</span> Dire à ${qui} de jouer${h}</button><button class="alink" data-act="amisrejouer">Rejouer quand même</button>`
-      :tot>=o?`<button class="btn y block am-go" data-act="amis"><span class="am-ic">💎</span> Ouvrir le coffre${h}</button>`
+      :tot>=o?`<button class="btn y block am-go" data-act="amis"><span class="am-ic">💎</span> Ouvrir le coffre${h}</button><button class="btn r block am-go" style="margin-top:10px" data-act="amisvocal" data-arg="${e.id}"><span class="am-ic">🎙️</span> Dis bravo à ${qui} !</button>`
       :`<button class="btn g block am-go" data-act="amisrejouer"><span class="am-ic">▶</span> Rejouer${h}</button>`;
     return `<div class="trec" style="${this.cols(e.cre)}">
       <div class="trec-duo"><div class="trec-p pm">${this.av(this.moi(),'sm')}<b>Toi</b><span class="trec-g">+${gMoi}</span></div>
@@ -3756,9 +3835,9 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
     const info=D&&D.expire?`<button class="am-info" data-act="defires" data-arg="${D.id}">⌛ Le défi a expiré <u>OK</u></button>`:D&&!D.fini&&D.moi!=null?`<div class="am-info">⏳ Défi envoyé : tu as <b>${D.moi} / ${D.n}</b>. À ${qui} de jouer !</div>`:'';
     const mots=(x.mots||[]).slice(0,3).map(m=>`<button class="am-bulle" data-act="amisdire" data-arg="${m.mot}|${m.voix}">${this.av(c,'xs')}<span><b>${qui} :</b> ${esc((AMIS_MOTS[m.mot]||['',''])[1])}</span><i class="am-ic">🔊</i></button>`).join('');
     const sec=(jouerBas?`<button class="smb" data-act="amisjouer" data-arg="${x.theme}"><span class="am-ic">▶️</span>Jouer</button>`:'')
-      +`<button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button>`;
+      +`<button class="smb voc-smb" data-act="amisvocal" data-arg="${x.id}"><span class="am-ic">🎙️</span>Vocal</button><button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button>`;
     return `<div class="card sal act" style="${this.cols(x.createur)}">${this.scene(x,T)}
-      ${this.fil(x)}${mots}${info}${prim}<div class="sal-mini">${sec}</div><button class="tm-quit" data-act="amisquitk" data-arg="${x.id}">Quitter l’équipe</button></div>`;},
+      ${this.fil(x)}${this.vocBulles(x)}${mots}${info}${prim}<div class="sal-mini">${sec}</div><button class="tm-quit" data-act="amisquitk" data-arg="${x.id}">Quitter l’équipe</button></div>`;},
   // l'équipe, comme dans le mail d'invitation : deux avatars « à son niveau », un coffre en diamant, une jauge commune ;
   // quand des points arrivent, « ✓ bonne réponse » au-dessus de celui qui a marqué et un « +N » qui vole jusqu'à la jauge
   scene(x,T){const c=x.copain,tot=x.moi+x.lui,o=x.objectif||100,pct=Math.min(100,tot/o*100),V=this.vus||(this.vus={}),pv=V[x.id];V[x.id]={moi:x.moi,lui:x.lui};
@@ -3802,7 +3881,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
       <div class="tm-row tm-wrow"><div class="tm-k"><span class="tm-av">${this.av(this.moi())}</span><b>Toi</b></div><span class="tm-plus">+</span><div class="tm-k"><span class="tm-av">${this.av(c)}</span><b>${qui}</b></div></div>
       <div class="tm-win">🤝 Objectif atteint ensemble</div>
       <p class="win-n">${'🏆'.repeat(Math.min(5,g))}${g>5?' ×'+g:''} <span>${g} partie${g>1?'s':''} gagnée${g>1?'s':''} ensemble</span></p>
-      ${prim}<div class="sal-mini"><button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button><button class="smb" data-act="amisnouv" data-arg="${x.id}"><span class="am-ic">🔁</span>Nouvelle partie</button></div></div>`;},
+      ${this.vocBulles(x)}${prim}<button class="btn r block am-go" style="margin-top:10px" data-act="amisvocal" data-arg="${x.id}"><span class="am-ic">🎙️</span> Dis bravo à ${qui} !</button><div class="sal-mini"><button class="smb" data-act="amismot" data-arg="${x.id}"><span class="am-ic">💬</span>Message</button><button class="smb" data-act="amisnouv" data-arg="${x.id}"><span class="am-ic">🔁</span>Nouvelle partie</button></div></div>`;},
   // salle d'attente : j'ai lancé la partie, j'attends le copain
   salle(x,T){const c=x.copain,qui=esc(this.nom(c)),on=!!(c&&c.en_ligne);
     return `<div class="card sal lobby" style="${this.cols(x.createur)}"><div class="lob-duo"><div class="lob-p ok">${this.av(this.moi(),'lg')}<span class="lob-t">✅ Prêt</span></div>
@@ -3837,7 +3916,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
   fetes(){const d=this.frais();if(!d||SCR!=='amis')return;const vu=this.lsGet('amis-win-')||{};let n=0;
     d.salons.forEach(x=>{if(!this.gagne(x))return;const k=x.id+'|'+x.manche;if(vu[k])return;vu[k]=1;n++;});
     if(n){this.lsSet('amis-win-',vu);setTimeout(()=>{try{Confetti.burst(160);}catch(z){}this.son('level');this.direTexte('Partie gagnée ! Bravo à vous deux !');},400);}},
-  fil(x){const L=(x.evts||[]).filter(e=>e.type!=='cree'&&e.type!=='mot').slice(0,3);if(!L.length)return '';const N=this.nouv||new Set();
+  fil(x){const L=(x.evts||[]).filter(e=>e.type!=='cree'&&e.type!=='mot'&&e.type!=='vocal').slice(0,3);if(!L.length)return '';const N=this.nouv||new Set();
     return `<ul class="fil">${L.map(e=>{const [ic,t]=this.evTxt(e,x.copain);return `<li class="${N.has(e.id)?'nv':''}"><span>${ic}</span><p>${t}</p><small>${this.ilya(e.le)}</small></li>`;}).join('')}</ul>`;},
   // salon pas encore prêt : ce qui reste à faire, une étape à la fois
   prep(x,T){return `<div class="card sal prep"><div class="radar"><span class="rd"></span><span class="rd r2"></span><span class="rd r3"></span>${this.av(this.moi(),'lg')}</div>
@@ -3905,8 +3984,67 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'robot',th:
     this._acc=1;x.accueil=true;this.presente(true,x);try{Acct.sb.rpc('amis_accueil_vu',{p_profil:Acct.pid,p_salon:x.id}).then(()=>{},()=>{});}catch(e){}setTimeout(()=>{this._acc=0;},4000);},
   bravo(id){const x=(this.frais()||{salons:[]}).salons.find(s=>s.id===id),c=x&&x.copain;
     queueModal(`<div class="hero-duo">${this.av(this.moi(),'lg')}<span class="hx">+</span>${c?this.av(c,'lg'):'<span class="amav lg q">?</span>'}</div><h2>Tu es dans l’équipe${c?` de ${esc(this.nom(c))}`:''} ! 🎉</h2><p>Vos bonnes réponses vont s’additionner. À toi de jouer !</p><button class="btn g block am-go" data-act="mclose">C’est parti !${this.main()}</button>`,()=>{try{Confetti.burst(90);Amis.son('badge');}catch(e){}});},
+  // ----- message vocal : gros bouton rouge, 15 s max, écoute, voix rigolote, envoi -----
+  vocal(id){const d=this.frais(),x=d&&d.salons.find(s=>s.id===id);if(!x||!x.copain)return;const qui=esc(this.nom(x.copain));
+    if(!Vocal.ok()){toast('Le micro ne marche pas sur ce navigateur');return this.motModal(id);}
+    closeAllModals();this.vs={id,etat:'pret',fx:'normale',pcm:null,url:null,t0:0,m:0};
+    queueModal(`<div class="voc" id="vocBox" style="${this.cols(x.createur)}"><div class="hero-duo">${this.av(this.moi(),'lg')}<span class="hx">🎙️</span>${this.av(x.copain,'lg')}</div>
+      <h2 id="vocH">Un message pour ${qui} !</h2><p class="hint" id="vocP">Appuie sur le bouton rouge et parle. Appuie encore pour arrêter.</p>
+      <div class="voc-zone" id="vocZ"><button class="voc-rec" id="vocRec" aria-label="Enregistrer"><i class="voc-ring"></i><span class="voc-ic">🎙️</span><span class="voc-sq"></span></button>
+        <div class="voc-lv" id="vocLv">${'<i></i>'.repeat(9)}</div><b class="voc-t" id="vocT">${Vocal.MAX} secondes maximum</b></div>
+      <div id="vocA" hidden><button class="btn w block" id="vocEc">▶️ Écouter mon message</button><p class="voc-sep">Change ta voix :</p>
+        <div class="voc-fx" id="vocFx">${[['normale','🙂','Ma voix'],['souris','🐭','Souris'],['geant','👹','Géant'],['robot','🤖','Robot']].map(([k,e,n])=>`<button data-fx="${k}" class="${k==='normale'?'on':''}">${e} ${n}</button>`).join('')}</div>
+        <button class="btn g block am-go" id="vocGo">Envoyer à ${qui} 🚀</button><button class="alink" id="vocRe">🔁 Recommencer</button></div>
+      <button class="alink" id="vocNon">Annuler</button></div>`,()=>this.vocLier(x));},
+  vocLier(x){const V=this.vs,$v=k=>document.getElementById(k),qui=this.nom(x.copain),rec=$v('vocRec'),lv=[...document.querySelectorAll('#vocLv i')];if(!rec)return;
+    const fin=()=>{clearInterval(V.wd);clearInterval(V.tk);Vocal.close();if(V.url)try{URL.revokeObjectURL(V.url);}catch(e){}};
+    V.wd=setInterval(()=>{if(!$v('vocBox'))fin();},400);// fenêtre fermée, quelle que soit la façon : le micro est coupé
+    const msg=(h,p)=>{if(h!=null&&$v('vocH'))$v('vocH').innerHTML=h;if(p!=null&&$v('vocP'))$v('vocP').innerHTML=p;};
+    const repos=()=>{rec.classList.remove('on');rec.style.setProperty('--p','0');lv.forEach(b=>b.style.height='6px');$v('vocT').textContent=`${Vocal.MAX} secondes maximum`;};
+    const ecoute=()=>{if(!V.pcm)return;if(V.url)try{URL.revokeObjectURL(V.url);}catch(e){}V.url=URL.createObjectURL(Vocal.wav(Vocal.effet(V.pcm,V.fx)));const b=$v('vocEc');if(b)b.textContent='🔊 Écoute…';
+      Vocal.joue(V.url,()=>{const e=$v('vocEc');if(e)e.textContent='▶️ Écouter mon message';});};
+    const arrete=async()=>{if(V.etat!=='rec')return;V.etat='calcul';clearInterval(V.tk);repos();$v('vocT').textContent='…';
+      const r=await Vocal.prep(Vocal.stop());if(!$v('vocBox'))return;
+      if(r.err){V.etat='pret';repos();msg(r.err==='silence'?'On n’a rien entendu 🙉':'Trop court !',r.err==='silence'?'Parle plus fort, tout près du téléphone, puis réessaie.':`Dis une petite phrase à ${esc(qui)}, puis réessaie.`);return;}
+      V.pcm=r.pcm;V.etat='pret2';$v('vocZ').hidden=true;$v('vocA').hidden=false;msg('Super ! 🎉',`Ton message dure ${Math.max(1,Math.round(r.dur))} s. Écoute-le, change ta voix si tu veux, puis envoie-le.`);ecoute();};
+    rec.onclick=async()=>{if(V.etat==='rec')return arrete();if(V.etat!=='pret')return;V.etat='demande';Vocal.arret();
+      try{await Vocal.start(m=>{V.m=m;});}catch(e){V.etat='pret';const refus=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');
+        msg(refus?'Le micro est bloqué 🎙️':'Micro introuvable 🎙️',(refus?'Demande à un parent d’autoriser le micro pour Malino (réglages du téléphone ou du navigateur).':'Essaie sur un autre appareil.')+'<br><button class="btn w sm" id="vocMot" style="margin-top:8px">💬 Envoyer un petit mot à la place</button>');
+        const b=$v('vocMot');if(b)b.onclick=()=>{fin();closeAllModals();this.motModal(x.id);};return;}
+      if(!$v('vocBox')){Vocal.close();return;}
+      V.etat='rec';V.t0=performance.now();rec.classList.add('on');msg('Je t’écoute… 👂',`Parle à ${esc(qui)} ! Appuie sur le carré pour arrêter.`);try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}
+      V.tk=setInterval(()=>{const t=(performance.now()-V.t0)/1000,r=Math.max(0,Vocal.MAX-t);rec.style.setProperty('--p',Math.min(100,t/Vocal.MAX*100).toFixed(1));$v('vocT').textContent=`0:${String(Math.ceil(r)).padStart(2,'0')}`;
+        const m=Math.min(1,(V.m||0)*2.2);lv.forEach((b,i)=>{const k=1-Math.abs(i-4)/5;b.style.height=Math.max(6,Math.round(6+24*m*k*(.6+Math.random()*.4)))+'px';});if(t>=Vocal.MAX)arrete();},90);};
+    $v('vocEc').onclick=ecoute;
+    document.querySelectorAll('#vocFx button').forEach(b=>b.onclick=()=>{V.fx=b.dataset.fx;document.querySelectorAll('#vocFx button').forEach(z=>z.classList.toggle('on',z===b));ecoute();});
+    $v('vocRe').onclick=()=>{Vocal.arret();V.pcm=null;V.etat='pret';$v('vocA').hidden=true;$v('vocZ').hidden=false;repos();msg(`Un message pour ${esc(qui)} !`,'Appuie sur le bouton rouge et parle. Appuie encore pour arrêter.');};
+    $v('vocNon').onclick=()=>{fin();closeAllModals();};
+    $v('vocGo').onclick=async()=>{if(V.etat!=='pret2')return;V.etat='envoi';Vocal.arret();const g=$v('vocGo');g.disabled=true;g.textContent='Envoi…';let r;
+      try{const p=Vocal.effet(V.pcm,V.fx),bl=await Vocal.mp3(p);r=await Acct.sb.rpc('salon_vocal_envoyer',{p_salon:x.id,p_profil:Acct.pid,p_audio:await Vocal.b64(bl),p_mime:bl.type,p_duree:Math.round(p.length/Vocal.R*1000),p_effet:V.fx});}catch(e){r={error:e};}
+      const dd=r&&r.data;if(!$v('vocBox'))return;
+      if(!r||r.error||!dd||dd.erreur){V.etat='pret2';g.disabled=false;g.textContent=`Envoyer à ${qui} 🚀`;
+        const E={trop:'Assez de messages vocaux pour aujourd’hui 😉',vite:'Attends un peu avant d’en renvoyer un 😉',off_lui:`Les parents de ${qui} ont coupé les messages vocaux`,off_moi:'Les messages vocaux sont coupés dans l’Espace parents',salon:'Cette équipe n’est plus active',duree:'Message trop long',fichier:'Message trop long'};
+        return toast((dd&&E[dd.erreur])||'Pas envoyé : vérifie la connexion et réessaie');}
+      fin();$v('vocBox').innerHTML=`<div class="voc-ok">✅</div><h2>Envoyé à ${esc(qui)} !</h2><p class="hint">Il l’entendra en ouvrant Malino.</p>`;
+      try{Amis.son('badge');Confetti.burst(90);}catch(e){}setTimeout(()=>{if($v('vocBox'))closeAllModals();},1700);this.t=0;this.charger('salon').then(()=>{if(SCR==='amis'&&!modalOpen)render();});};},
+  // écouter un vocal reçu : gros bouton ▶, l'avatar du copain « parle », puis « Répondre »
+  vocalJoue(sid,vid){const d=this.frais(),x=d&&d.salons.find(s=>s.id===sid),c=x&&x.copain,qui=esc(this.nom(c));closeAllModals();
+    queueModal(`<div class="voc voc-in" id="vjBox"><div class="voc-av" id="vjAv">${this.av(c,'lg')}</div><h2>${qui} t’a envoyé un message vocal ! 🎙️</h2>
+      <button class="voc-play" id="vjP" aria-label="Écouter">▶</button><p class="hint" id="vjT">Touche pour écouter</p>
+      ${x&&this.actif(x)?`<button class="btn r block am-go" id="vjR"><span class="am-ic">🎙️</span> Répondre à ${qui}</button>`:''}<button class="alink" data-act="mclose">Fermer</button></div>`,()=>{
+      const $v=k=>document.getElementById(k),P=$v('vjP');if(!P)return;let charge=false;
+      const pause=t=>{const a=$v('vjAv');if(a)a.classList.remove('parle');P.textContent='▶';const h=$v('vjT');if(h)h.textContent=t;};
+      const jouer=async()=>{if(charge)return;charge=true;$v('vjT').textContent='Chargement…';const r=await Vocal.charge(vid);charge=false;if(!$v('vjBox'))return;
+        if(r.err)return pause(r.err==='expire'?'Ce message n’est plus disponible':'Impossible de l’écouter : réessaie');
+        $v('vjT').textContent='🔊 Écoute…';$v('vjAv').classList.add('parle');P.textContent='⏸';
+        Vocal.joue(r.url,e=>{if($v('vjBox'))pause(e==='bloque'?'Touche ▶ pour écouter':'Touche ▶ pour réécouter');});if(!r.moi)this.vocLu(sid,vid);};
+      P.onclick=()=>{if(Vocal.au){Vocal.arret();pause('Touche ▶ pour réécouter');}else jouer();};
+      const R=$v('vjR');if(R)R.onclick=()=>{Vocal.arret();this.vocal(sid);};
+      try{this.son('epic');}catch(e){}setTimeout(jouer,450);const w=setInterval(()=>{if(!$v('vjBox')){clearInterval(w);Vocal.arret();}},400);});},
+  vocLu(sid,vid){try{Acct.sb.rpc('salon_vocal_ecoute',{p_id:+vid,p_profil:Acct.pid}).then(()=>{},()=>{});}catch(e){}const d=this.frais(),x=d&&d.salons.find(s=>s.id===sid);if(x&&x.vocaux)x.vocaux=x.vocaux.filter(v=>String(v.id)!==String(vid));},
+  vocBulles(x){const c=x.copain,qui=esc(this.nom(c));return (x.vocaux||[]).slice(0,2).map(v=>`<button class="am-voc" data-act="amisvocjoue" data-arg="${x.id}|${v.id}">${this.av(c,'xs')}<span><b>${qui}</b> t’a envoyé un message vocal · ${Math.max(1,Math.round(v.duree/1000))} s</span><i>▶</i></button>`).join('');},
   motModal(id){this.sid=id;const d=this.frais(),x=d&&d.salons.find(s=>s.id===id),c=x&&x.copain;
-    queueModal(`${c?`<div class="hero-duo">${this.av(c,'lg')}</div>`:'<div class="bigemoji sm">💬</div>'}<h2>Encourager ${c?esc(this.nom(c)):''}</h2><div class="amis-mots gm">${this.court(Object.entries(AMIS_MOTS),this.mot,4,'gm',(k,[e,t],x)=>`<button class="${this.mot===k?'on':''} ${x}" data-act="amismotc" data-arg="${k}"><span>${e}</span>${esc(t)}</button>`)}</div>
+    queueModal(`${c?`<div class="hero-duo">${this.av(c,'lg')}</div>`:'<div class="bigemoji sm">💬</div>'}<h2>Encourager ${c?esc(this.nom(c)):''}</h2>${x&&this.actif(x)?`<button class="btn r block am-go" data-act="amisvocal" data-arg="${id}"><span class="am-ic">🎙️</span> Enregistrer ma voix</button><p class="voc-sep">ou un petit mot tout prêt :</p>`:''}<div class="amis-mots gm">${this.court(Object.entries(AMIS_MOTS),this.mot,4,'gm',(k,[e,t],x)=>`<button class="${this.mot===k?'on':''} ${x}" data-act="amismotc" data-arg="${k}"><span>${e}</span>${esc(t)}</button>`)}</div>
       <p style="margin:10px 0 6px">Avec quelle voix ?</p><div class="amis-voix gv">${this.court([['robot',AMIS_VOIX.robot],['souris',AMIS_VOIX.souris],['geant',AMIS_VOIX.geant],['rigolo',AMIS_VOIX.rigolo],['normale',AMIS_VOIX.normale]],this.voix,3,'gv',(k,[e,n],x)=>`<button class="${this.voix===k?'on':''} ${x}" data-act="amisvoix" data-arg="${k}"><span>${e}</span>${n}</button>`)}</div>
       <button class="btn g block" style="margin-top:12px" data-act="amisenvoi">Envoyer 🚀</button><button class="alink" data-act="mclose">Annuler</button>`);},
   async envoi(){const {data,error}=await Acct.sb.rpc('salon_mot',{p_salon:this.sid,p_profil:Acct.pid,p_mot:this.mot,p_voix:this.voix});nextModal();
@@ -4070,8 +4208,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.77';
+const VERSION='2.78';
 const VERSIONS=[
+ ['2.78','06/12/2026 21:00','Entre amis : messages vocaux ! Un gros bouton rouge pour enregistrer sa voix (15 s) et l’envoyer à son coéquipier, surtout après une partie gagnée, avec des voix rigolotes (souris, géant, robot). Réglable et écoutable dans l’Espace parents'],
  ['2.77','06/12/2026 19:30','Entre amis : un enfant ajouté dans l’équipe d’un copain voit une présentation « Bienvenue dans l’équipe de … » à sa première visite'],
  ['2.77','06/12/2026 09:00','Sons : correction d’une erreur qui pouvait couper un bruitage ou une voix (sans effet visible pour les enfants)'],
  ['2.76','05/12/2026 12:00','Entre amis : le lien d’invitation reçu par mail marche même si le parent n’est pas connecté sur ce téléphone (connexion puis équipe rejointe toute seule, même après l’accueil des nouveaux parents)'],
@@ -4227,6 +4366,7 @@ function paneSettings(){
    ${Limite.note('fr')}${lvlList('fr',FR_LEVELS,st.frLevel,(L,i)=>{const n=i+1,mm=levelMastery('fr',n);return `<button class="lvl ${n===st.frLevel?'on':''} ${n>Limite.max('fr')?'lk':''}" data-act="setfr" data-arg="${n}"><span class="le">${n>Limite.max('fr')?'🔒':L.e}</span><span class="ln"><b>${n}. ${L.n}</b><small>${diffTxt(i,FR_LEVELS)} · ${L.items.length} éléments · ${pct(mm)} maîtrisés</small><span class="mbar2"><i style="width:${mm*100}%"></i></span></span>${n===st.frLevel?'<span class="cur">Actuel</span>':''}</button>`;})}</div></details>
   <details class="acard rg" name="rg" data-k="temps" ${RGO==="temps"?"open":""}><summary class="rgs"><span class="rgt">⏳ Temps d’écran</span><small>${st.dayLimit?`${st.dayLimit} min par jour`:'pas de limite'} · aujourd’hui ${fmtDur(TimeT.sec())}</small><i class="rgi">›</i></summary><div class="rgb"><p class="hint">Limite de jeu par jour. Une fois atteinte, ${nm()} ne peut plus lancer de partie jusqu’au lendemain (la partie en cours se termine). Aujourd’hui : ${fmtDur(TimeT.sec())}.</p>${seg('dayLimit',[[0,'Aucune'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 h']])}${tog('pauseTip','Proposer une pause','Après 20 minutes de jeu d’affilée')}</div></details>
   <details class="acard rg" name="rg" data-k="son" ${RGO==="son"?"open":""}><summary class="rgs"><span class="rgt">🔊 Son et voix</span><small>${SNDL[st.sndMode]||'son'}</small><i class="rgi">›</i></summary><div class="rgb"><div class="row" style="margin-top:0"><span>Bruitages</span>${seg('sndMode',[['off','Pas de son'],['classic','Un peu'],['soft','Moyen'],['max','Beaucoup']])}<small class="hint" style="margin:0">Un peu : un seul son discret par action. Moyen : des sons variés. Beaucoup : sons variés + sons rigolos (mèmes), environ une fois sur trois pour les erreurs et les réponses rapides.</small></div>${tog('voice','Voix : corrections et félicitations')}${tog('voiceQ','Lire aussi chaque calcul à voix haute','Utile s’il ne lit pas encore bien les nombres')}${tog('mascotte','🦉 Mascotte animée','La chouette réagit aux bonnes réponses et aux gros événements')}<div class="tog"><span>${Voice.label()}</span><button class="btn w sm" data-act="testvoice">Tester</button></div><details class="rgsub" data-k="lettres" ${RGO2==="lettres"?"open":""}><summary>🎙️ Enregistrer les sons des lettres</summary><div><p class="hint">La voix de la tablette lit bien les voyelles, les syllabes et les mots, mais pas une consonne seule (elle dit « èsse » au lieu de « sss »). Enregistrez vos propres sons : ils remplacent la voix dans les exercices. Appuyez sur ●, puis dites le son tout de suite (1,5 s).</p><div class="snds">${Object.keys(PHON).map(k=>{const r=Rec.rec&&Rec.rec.k===k;return `<div class="snd ${Rec.has(k)?'has':''}"><b class="read">${k}</b><small>${PHON[k].e} ${PHON[k].ex}</small><button class="${r?'recing':''}" data-act="recsnd" data-arg="${k}" aria-label="Enregistrer">${r?'🔴':'●'}</button><button data-act="playsnd" data-arg="${k}" aria-label="Écouter">▶︎</button>${Rec.has(k)?`<button data-act="delsnd" data-arg="${k}" aria-label="Effacer">✕</button>`:''}</div>`;}).join('')}</div><p class="hint">Case verte = son enregistré (✕ pour l’effacer). Sans enregistrement, ▶︎ fait entendre la voix de la tablette.</p></div></details><details class="rgsub" data-k="messons" ${RGO2==="messons"?"open":""}><summary>🎵 Ajouter mes bruitages</summary><div><p class="hint">Ajoutez vos propres bruitages (mp3). Ils restent sur cet appareil et se mélangent aux sons de l’appli : le même son ne passe jamais deux fois de suite. Chaque son est classé d’après son nom, et vous pouvez changer sa catégorie.</p><button class="btn w sm" data-act="packadd">➕ Ajouter des fichiers</button><input type="file" id="packFile" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple class="hidden">${Pack.list.length?`<div class="plist">${Pack.list.map(p=>`<div class="prow"><b>${esc(p.name)}</b><select data-pack="${p.id}">${Object.entries(PCATS).map(([k,l])=>`<option value="${k}" ${p.cat===k?'selected':''}>${l}</option>`).join('')}</select><button data-act="packplay" data-arg="${p.id}" aria-label="Écouter">▶︎</button><button data-act="packdel" data-arg="${p.id}" aria-label="Retirer">✕</button></div>`).join('')}</div>`:''}${Plan.info&&Plan.info.admin?`<div class="shbox"><b>🌍 Sons communs à tous les comptes</b><p class="hint">${Sound.shared.length} son${Sound.shared.length>1?'s':''} partagé${Sound.shared.length>1?'s':''}. Ils passent en réglage « Beaucoup » pour tous les enfants.</p>${Pack.list.length?'<button class="btn sm" data-act="packshare">📤 Partager mes sons avec tout le monde</button>':''}${Sound.shared.length?`<div class="plist">${Sound.shared.map(p=>`<div class="prow"><b>${esc(p.n)}</b><small>${esc(PCATS[p.c]||p.c)}</small>${p.db?`<button data-act="shareddel" data-arg="${esc(p.f)}" aria-label="Retirer pour tous">✕</button>`:''}</div>`).join('')}</div>`:''}</div>`:''}</div></details></div></details>
+  <details class="acard rg" name="rg" data-k="vocaux" ${RGO==="vocaux"?"open":""}><summary class="rgs"><span class="rgt">🎙️ Messages vocaux</span><small>${st.vocalNon?'coupés':'entre copains d’équipe'}</small><i class="rgi">›</i></summary><div class="rgb"><div class="tog"><span>Messages vocaux entre copains<small>Dans « Entre amis », votre enfant peut envoyer et recevoir de courts messages vocaux (15 s maximum, 10 par jour) avec son coéquipier. Ils sont effacés au bout de 30 jours.</small></span><button class="sw ${st.vocalNon?'':'on'}" data-act="vocaltog" aria-label="Messages vocaux"><i></i></button></div><p class="hint" style="margin:8px 0 4px">Vous pouvez écouter tous les messages envoyés et reçus :</p><div id="vocPar"><button class="btn w sm" data-act="vocpar">🎧 Voir les messages</button></div></div></details>
   <details class="acard rg" name="rg" data-k="coffres" ${RGO==="coffres"?"open":""}><summary class="rgs"><span class="rgt">🗝️ Coffres magiques</span><small>${st.coffres?'activés':'désactivés'}</small><i class="rgi">›</i></summary><div class="rgb">${tog('coffres',`Coffres à ouvrir après ${CFG.cofH} h`,'Gagnés en jouant : 3 étoiles, nouveau niveau, mission du jour. Dedans : pièces, autocollants, objets… ou une farce !')}</div></details>
   <details class="acard rg" name="rg" data-k="langue" ${RGO==="langue"?"open":""}><summary class="rgs"><span class="rgt">🌐 Langue · Language</span><small>${(window.MLANG||'fr')==='en'?'English':'Français'}</small><i class="rgi">›</i></summary><div class="rgb"><div class="seg" data-noi18n>${[['fr','🇫🇷 Français'],['en','🇬🇧 English']].map(([c,l])=>`<button class="${(window.MLANG||'fr')===c?'on':''}" data-act="setlang" data-arg="${c}">${l}</button>`).join('')}</div><p class="hint">En anglais : maths et jeux visuels. La lecture et l’orthographe restent en français.</p></div></details>
   <details class="acard rg" name="rg" data-k="code" ${RGO==="code"?"open":""}><summary class="rgs"><span class="rgt">🔒 Code parent</span><small>protège l’Espace parents</small><i class="rgi">›</i></summary><div class="rgb"><button class="btn w sm" data-act="changepin">Changer le code</button></div></details>`;
@@ -4390,6 +4530,11 @@ const ACT={
   amiscode(){Amis.code();},amiscode2(){Amis.code2();},
   amismot(id){Amis.motModal(id);},amismotc(k){Amis.mot=k;Amis.dire(k,Amis.voix);Amis.sel('amismotc',k);},amisvoix(k){Amis.voix=k;Amis.dire(Amis.mot,k);Amis.sel('amisvoix',k);},amisenvoi(){Amis.envoi();},
   amisdire(a){const [m,v]=String(a).split('|');Amis.dire(m,v);},
+  amisvocal(id){Amis.vocal(id);},amisvocjoue(a){const [s0,v]=String(a).split('|');Amis.vocalJoue(s0,v);},
+  vocaltog(){S.settings.vocalNon=!S.settings.vocalNon;save();keepScroll(render);},
+  async vocpar(){const el=$('#vocPar');if(!el||!Acct.sb||!Acct.pid)return;el.innerHTML='<p class="hint">Chargement…</p>';let L=[];try{const {data}=await Acct.sb.rpc('vocaux_parent',{p_profil:Acct.pid});L=Array.isArray(data)?data:[];}catch(e){}
+    el.innerHTML=L.length?L.map(v=>`<div class="vocl"><span>${v.envoye?'📤':'📥'}</span><span>${v.envoye?'À':'De'} <b>${esc(v.copain||'copain')}</b> · ${Math.max(1,Math.round(v.duree/1000))} s<br><small>${new Date(v.le).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${v.effet&&v.effet!=='normale'?' · voix '+esc(v.effet):''}${!v.envoye&&!v.lu?' · pas encore écouté':''}</small></span>${v.dispo?`<button data-act="vocparjoue" data-arg="${v.id}">▶ Écouter</button>`:'<small>effacé</small>'}</div>`).join(''):'<p class="hint">Aucun message vocal ces 30 derniers jours.</p>';},
+  async vocparjoue(id){const r=await Vocal.charge(id);if(r.err)return toast(r.err==='expire'?'Ce message a été effacé':'Impossible de l’écouter');Vocal.joue(r.url);},
   amisaide(){Amis.presente(true);},
   amisjouer(k){if(k!=='math'&&k!=='fr'&&!THEMES[k])return;closeAllModals();if(k!=='math'&&!today().math){toast('🔒 D’abord ta séance de maths : elle compte aussi pour l’équipe si vous jouez aux maths !');return setTimeout(()=>startGame('math','train'),900);}startGame(k,'train',{amis:1});},
   amisrejouer(){const k=G&&G.sub;closeAllModals();if(k)startGame(k,'train',{amis:1});else ACT.amis();},
