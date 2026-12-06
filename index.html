@@ -260,6 +260,22 @@ h1,h2,h3,h4{font-weight:700}
 .am-ajout{display:block;margin:4px auto 16px;background:none;border:0;color:var(--ink2);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;opacity:.75}
 .am-wait{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:10px 12px;border-radius:16px;background:#fff;border:0;color:var(--ink2);font-weight:700;font-size:13px;text-align:left;box-shadow:0 3px 0 rgba(36,38,58,.08)}
 .am-wait u{margin-left:auto;color:var(--vd);font-size:12.5px}
+/* Entre amis : équipes repliées en lignes, une seule ouverte */
+.sal-l{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px 10px 8px 8px;border:0;border-left:5px solid var(--cl);border-radius:16px;background:#fff;text-align:left;color:var(--ink);box-shadow:0 3px 0 #E6E2F5,0 6px 14px rgba(80,60,180,.08)}
+.sl-a{position:relative;flex:none;display:flex}.sl-on{position:absolute;right:-1px;bottom:0;width:10px;height:10px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px #fff}
+.sl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.sl-t>b{font-size:14.5px;line-height:1.15}.sl-t small{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-g{display:block;height:5px;border-radius:9px;background:#ECEAF7;overflow:hidden;margin-top:3px}.sl-g i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--cm),var(--cl))}
+.sl-n{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#EF4444;color:#fff;font-style:normal;font-weight:800;font-size:11.5px;display:grid;place-items:center;box-shadow:0 2px 0 #B91C1C}
+.sl-v{flex:none;color:#9AA3B8;font-size:14px}
+.sal-l.chaud{background:linear-gradient(90deg,#FFF5D6,#fff 70%);box-shadow:0 3px 0 #F5DFA0,0 6px 14px rgba(245,158,11,.15);animation:slPulse 1.6s ease-in-out infinite}.sal-l.chaud small{color:#94560A}
+@keyframes slPulse{50%{transform:scale(1.015)}}
+.sal-ouv{position:relative}.sal-rep{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#7C7F99;font-size:14px;line-height:1;box-shadow:0 2px 0 rgba(36,38,58,.1);z-index:3}
+/* équipe ouverte quand il y en a plusieurs : version resserrée pour que la liste tienne sur un écran */
+.sal-ouv .card{padding:10px 12px}.sal-ouv .tm{padding:8px 8px 9px;margin-bottom:8px}.sal-ouv .tm-t{font-size:14px;margin-bottom:5px;padding:0 26px}
+.sal-ouv .tm-pill,.sal-ouv .tm small{display:none}.sal-ouv .tm-av{width:50px;height:50px;border-width:3px}.sal-ouv .tm-ch{width:64px}.sal-ouv .tm-plus{margin-top:-20px;width:24px;height:24px;font-size:15px}.sal-ouv .tm-g{margin-top:6px}
+.sal-ouv .sal-mini{margin-top:10px}.sal-ouv .smb{min-width:72px;padding:5px 8px 4px}.sal-ouv .tm-quit{margin-top:4px}
+.sal-ouv .radar{width:100px;height:100px}.sal-ouv .inv-av{transform:scale(.8);margin:-8px auto -10px}.sal-ouv .lob-duo .amav.lg{width:56px;height:56px}
+.am-ajout small{font-weight:600;opacity:.75;margin-left:3px;text-decoration:none;display:inline-block}.am-ajout.plein{opacity:.55}
 /* Coffres : profondeur, lumières selon le prestige, animations */
 .t-argent{--gl:rgba(200,220,255,.75)}.t-or{--gl:rgba(255,215,90,.85)}.t-epique{--gl:rgba(180,120,255,.85)}.t-legende{--gl:rgba(255,120,220,.9)}.t-diamant{--gl:rgba(120,230,255,.95)}
 .cslot{position:relative}
@@ -3574,7 +3590,7 @@ const PinFam={h:null,ok:false,u:null,
 // la bonne référence pour l'écran du code : celle de la famille, sinon l'ancien code de l'appareil
 function pinRef(){if(pinChange)return null;if(PinFam.actif()&&PinFam.h)return {h:PinFam.h};if(S.pin)return {pin:S.pin};return null;}
 let SCR='home',shopCat='obj',shopPrev=null,adminOk=false,adminTab='reglages',pinBuf='',pinStage='enter',pinFirst='',mapLevel=0,gateAns=0;
-function go(s){SCR=s;render();window.scrollTo(0,0);}
+function go(s){if(s==='amis'&&SCR!=='amis')try{Amis.ouv=null;}catch(e){}SCR=s;render();window.scrollTo(0,0);}
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y);}
 function render(){
   const R={amis:renderAmis,home:renderHome,game:renderGame,result:renderResult,shop:renderShop,badges:renderBadges,album:renderAlbum,gifts:renderGifts,pin:renderPin,admin:()=>adminOk?renderAdmin():renderPin()};
@@ -3862,8 +3878,30 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
   code6(c){c=String(c||'');return /^\d{6}$/.test(c)?c.slice(0,3)+' '+c.slice(3):c;},
   main(){return '<i class="am-hand">👆</i>';},
   // les parties en cours d'abord ; un salon qui attend un copain = une ligne discrète, le code ne s'affiche que sur demande
+  // équipes : une seule ouverte, les autres repliées en lignes (tout tient sur un écran) ; on ouvre d'office celle qui attend une action
+  maxEq(){return Plan.plus()?10:3;},
+  pleines(){const d=this.frais();return ((d&&d.salons)||[]).length>=this.maxEq();},
+  focus(A){const p=x=>this.invite(x)?6:(this.defiAFaire(x)||(this.gagne(x)&&!x.recompense_prise))?5:((x.vocaux||[]).length||this.nouvDuCopain(x).length)?4:(x.copain&&x.copain.en_ligne)?3:2;
+    let b=null,bp=-1;A.forEach(x=>{const v=p(x);if(v>bp){bp=v;b=x;}});return b&&b.id;},
+  ligne(x){const T=amisTh()[x.theme]||{n:x.theme,e:'🎲'},c=x.copain,qui=esc(this.nom(c)),et=this.etat(x),D=x.defi,o=x.objectif||100,tot=x.moi+x.lui,pct=Math.min(100,Math.round(tot/o*100));
+    const n=(x.vocaux||[]).length+this.nouvDuCopain(x).length+(this.gagne(x)&&!x.recompense_prise?1:0)+(this.invite(x)?1:0)+(this.defiAFaire(x)?1:0);
+    let st,ch=0;
+    if(this.invite(x)){st=`🎮 <b>${qui} t’attend !</b>`;ch=1;}
+    else if(D&&!D.expire&&!D.fini&&D.moi==null){st=`⚔️ <b>${qui} te défie !</b>`;ch=1;}
+    else if(et==='gagne'){st=x.recompense_prise?'🏆 Partie gagnée':'🏆 <b>Gagné ! Ouvre le coffre</b>';ch=!x.recompense_prise;}
+    else if(et==='attente')st=`⏳ On attend ${qui}`;
+    else st=`${T.e} ${esc(T.n)} · <b>${tot}</b> / ${o}`;
+    return `<button class="sal-l${ch?' chaud':''}" data-act="amisouv" data-arg="${esc(String(x.id))}" style="${this.cols(x.createur)}"><span class="sl-a">${this.av(c,'sm')}${c&&c.en_ligne?'<i class="sl-on"></i>':''}</span><span class="sl-t"><b>${qui}</b><small>${st}</small>${et==='jeu'?`<span class="sl-g"><i style="width:${pct}%"></i></span>`:''}</span>${n?`<em class="sl-n">${n}</em>`:''}<span class="sl-v" aria-hidden="true">▾</span></button>`;},
   listeCartes(L){const A=L.filter(x=>this.actif(x)),W=L.filter(x=>!this.actif(x));
-    return A.map(x=>this.carte(x)).join('')+W.map(x=>`<button class="am-wait" data-act="amisvoircode" data-arg="${esc(String(x.id))}"><span>⏳</span> Un copain doit encore rejoindre<u>Voir le code</u></button>`).join('');},
+    const att=W.map(x=>`<button class="am-wait" data-act="amisvoircode" data-arg="${esc(String(x.id))}"><span>⏳</span> Un copain doit encore rejoindre<u>Voir le code</u></button>`).join('');
+    if(A.length<2)return A.map(x=>this.carte(x)).join('')+att;
+    if(this.ouv!=='aucun'&&!A.some(x=>x.id===this.ouv))this.ouv=this.focus(A);
+    return A.map(x=>x.id===this.ouv?`<div class="sal-ouv">${this.carte(x)}<button class="sal-rep" data-act="amisrep" aria-label="Replier">▴</button></div>`:this.ligne(x)).join('')+att;},
+  // un code ne sert qu'une fois : le premier copain qui l'utilise prend la place
+  dejaPris(){try{Sound.play('bad');}catch(e){}queueModal(`<div class="bigemoji sm">🔒</div><h2>Ce code a déjà servi</h2><p>Un autre copain a déjà rejoint cette équipe avec ce code. Demande à ton copain de t’en créer un nouveau !</p><button class="btn g block" data-act="mclose">OK</button>`);},
+  limite(mx){mx=mx||this.maxEq();const pl=mx>3||Plan.plus();
+    queueModal(`<div class="bigemoji sm">👫</div><h2>${mx} équipes, c’est le maximum</h2><p>${pl?'Pour jouer avec un nouveau copain, quitte d’abord une de tes équipes.':`Pour jouer avec un nouveau copain, quitte une de tes équipes… ou demande <b>Malino+</b> à tes parents : jusqu’à <b>10 équipes</b> !`}</p>${pl?'':'<button class="btn v block" data-act="offre" data-arg="amis">👑 Demander Malino+</button>'}<button class="alink" data-act="mclose">${pl?'OK':'Plus tard'}</button>`);
+    try{Trace.go('amis_limite','limite des équipes atteinte',{max:mx});}catch(e){}},
   codeModal(id){const x=((this.frais()||{salons:[]}).salons||[]).find(s=>s.id===id);if(!x)return;
     queueModal(`<div class="bigemoji sm am-ic">🔑</div><h2>Ton code</h2><p>Donne-le à ton copain pour qu’il rejoigne la partie :</p><div class="sal-code">${esc(this.code6(x.code))}</div><button class="btn o block am-go" data-act="amispartage" data-arg="${esc(x.code)}"><span class="am-ic">📤</span> Envoyer le code${this.main()}</button><button class="alink" data-act="mclose">Fermer</button>`);},
   carte(x){const T=amisTh()[x.theme]||{n:x.theme,e:'🎲',c:'#7B5CFF'},c=x.copain;
@@ -3970,7 +4008,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
       <button class="btn o block am-go" data-act="amispartage" data-arg="${esc(x.code)}"><span class="am-ic">📤</span> Envoyer le code${this.main()}</button><small class="prep-th">${amisTh()[x.theme]?amisTh()[x.theme].e+' '+esc(amisTh()[x.theme].n):''} · objectif ${x.objectif} à deux</small></div>`;},
   vide(){return `<div class="card amis-hero"><div class="hero-duo">${this.av(this.moi(),'lg')}<span class="hx am-ic">+</span><span class="amav lg q">?</span></div><h3>Joue avec un copain !</h3><p class="hero-p">Chacun joue chez soi, et vos bonnes réponses s’additionnent.</p>
     <button class="btn g block am-go" data-act="amiscreer"><span class="am-ic">🔢</span> Créer un code${this.main()}</button><button class="btn w block" style="margin-top:12px" data-act="amiscode"><span class="am-ic">⌨️</span> J’ai un code</button></div>`;},
-  ajout(){queueModal(`<div class="bigemoji sm">👫</div><h2>Ajouter un copain</h2><button class="btn g block" data-act="amiscreer"><span class="am-ic">🔢</span> Créer un code</button><button class="btn w block" style="margin-top:8px" data-act="amiscode"><span class="am-ic">⌨️</span> J’ai un code</button><button class="alink" data-act="mclose">Annuler</button>`);},
+  ajout(){if(this.pleines())return this.limite();queueModal(`<div class="bigemoji sm">👫</div><h2>Ajouter un copain</h2><button class="btn g block" data-act="amiscreer"><span class="am-ic">🔢</span> Créer un code</button><button class="btn w block" style="margin-top:8px" data-act="amiscode"><span class="am-ic">⌨️</span> J’ai un code</button><button class="alink" data-act="mclose">Annuler</button>`);},
   partage(code){const t=`Rejoins ${S.name||'moi'} sur Malino pour jouer en équipe ! Code du salon : ${this.code6(code)}`;
     if(navigator.share){navigator.share({title:'Malino',text:t,url:'https://malino.paceapp.fr/'}).catch(()=>{});return;}
     try{navigator.clipboard.writeText(t+' — https://malino.paceapp.fr/').then(()=>toast('Code copié ✅'),()=>toast('Code : '+code));}catch(e){toast('Code : '+code);}},
@@ -3985,7 +4023,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     queueModal(`<div class="bigemoji sm am-ic">🎮</div><h2>À quel jeu jouez-vous ?</h2><div class="amis-th gt">${this.court(ids.map(k=>[k,TH[k]]),this.th,5,'gt',(k,T,x)=>`<button class="${this.th===k?'on':''} ${x}" data-act="amisth" data-arg="${k}" style="--c:${T.c}"><span>${T.e}</span>${esc(T.n)}</button>`)}</div>
       <button class="btn g block" style="margin-top:12px" data-act="amiscreer2">Créer mon code</button><button class="alink" data-act="mclose">Annuler</button>`);},
   async creer2(){closeAllModals();const {data,error}=await Acct.sb.rpc('salon_creer',{p_profil:Acct.pid,p_theme:this.th,p_objectif:this.obj});
-    if(error||!data||data.erreur)return toast(data&&data.erreur==='trop'?'3 salons au maximum':'Réessaie dans un instant');
+    if(data&&data.erreur==='trop')return this.limite(data.max);if(error||!data||data.erreur)return toast('Réessaie dans un instant');
     await this.charger();render();queueModal(`<div class="bigemoji sm am-ic">🔑</div><h2>Voici ton code !</h2><p>Donne-le à ton copain :</p><div class="sal-code">${esc(this.code6(data.code))}</div><button class="btn o block am-go" data-act="amispartage" data-arg="${esc(data.code)}"><span class="am-ic">📤</span> Envoyer le code${this.main()}</button><button class="alink" data-act="mclose">Plus tard</button>`);},
   code(){this.kp='';this.kpBusy=0;closeAllModals();queueModal(`<div class="bigemoji sm am-ic">🔑</div><h2>Tape le code</h2><p>Le code à 6 chiffres de ton copain :</p><div class="kp-d" id="kpD">${'<i></i>'.repeat(6)}</div>
       <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="amkp" data-arg="${n}">${n}</button>`).join('')}<button class="kpx" data-act="amkp" data-arg="x" aria-label="Effacer">⌫</button><button data-act="amkp" data-arg="0">0</button><button class="kpok" data-act="amkp" data-arg="ok" aria-label="Valider">✓</button></div><button class="alink" data-act="mclose">Annuler</button>`);},
@@ -3995,7 +4033,8 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
   kpMaj(err){const d=$('#kpD');if(!d)return;d.innerHTML=[0,1,2,3,4,5].map(i=>`<i class="${i<this.kp.length?'on':''}">${this.kp[i]||''}</i>`).join('');d.classList.toggle('err',!!err);if(err){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');}},
   async code2(v){if(this.kpBusy)return;this.kpBusy=1;let data,error;try{({data,error}=await Acct.sb.rpc('salon_rejoindre',{p_profil:Acct.pid,p_code:v}));}catch(e){error=e;}this.kpBusy=0;
     if(error||!data)return toast('Réessaie dans un instant');
-    if(data.erreur){toast({code:'Ce code n’existe pas. Vérifie-le !',deja:'Tu es déjà dans ce salon',complet:'Ce salon est déjà complet',trop:'3 copains au maximum',trop_essais:'Trop d’essais : réessaie dans une heure'}[data.erreur]||'Impossible de rejoindre');this.kp='';this.kpMaj(true);try{Sound.play('bad');}catch(e){}return;}
+    if(data.erreur==='trop'||data.erreur==='complet'){closeAllModals();return data.erreur==='trop'?this.limite(data.max):this.dejaPris();}
+    if(data.erreur){toast({code:'Ce code n’existe pas. Vérifie-le !',deja:'Tu es déjà dans cette équipe',trop_essais:'Trop d’essais : réessaie dans une heure'}[data.erreur]||'Impossible de rejoindre');this.kp='';this.kpMaj(true);try{Sound.play('bad');}catch(e){}return;}
     closeAllModals();await this.charger();render();this.bravo(data.id);},
   // invitation reçue par lien (mail, message) : l'enfant visé rejoint l'équipe sans taper le code
   depuisLien(o){const q=new URLSearchParams(location.search);o=o||InvAmis.lire()||{};InvAmis.vider();const pp=o.p||q.get('p'),sc=String(o.s||q.get('salon')||'').replace(/\D/g,'').slice(0,6);
@@ -4007,7 +4046,8 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     this._lien=false;setTimeout(()=>this.presente(),400);
     const d=r&&r.data;if(!r||r.error||!d)return toast('Invitation : réessaie dans un instant');
     if(d.erreur==='deja')return toast('Tu es déjà dans cette équipe ✅');
-    if(d.erreur)return toast({code:'Cette invitation n’existe plus',complet:'Cette équipe est déjà complète',trop:'3 copains au maximum',trop_essais:'Trop d’essais : réessaie dans une heure'}[d.erreur]||'Impossible de rejoindre');
+    if(d.erreur==='trop'){closeAllModals();return this.limite(d.max);}if(d.erreur==='complet'){closeAllModals();return this.dejaPris();}
+    if(d.erreur)return toast({code:'Cette invitation n’existe plus',trop_essais:'Trop d’essais : réessaie dans une heure'}[d.erreur]||'Impossible de rejoindre');
     closeAllModals();await this.charger();if(SCR==='amis')render();this.bravo(d.id);},
   // présentation d'Entre amis : la première fois (ou avec le bouton ❓), 4 petites étapes animées, lues à voix haute
   presente(force,sx){if(!force&&S.amisOnb)return;S.amisOnb=1;save();
@@ -4152,9 +4192,10 @@ function renderAmis(){
   const d=Amis.frais();
   if(!d){if(!Amis.load)Amis.load=Amis.charger().finally(()=>{Amis.load=null;if(SCR==='amis')render();});return `<div class="amis">${top}<p class="hint" style="text-align:center">Chargement…</p></div>`;}
   if((d.salons||[]).some(x=>(x.mots||[]).length))setTimeout(()=>Amis.lus(),1500);
-  const L=d.salons||[];Amis.ouvert();setTimeout(()=>Amis.fetes(),0);
+  const L=d.salons||[],A=L.filter(x=>Amis.actif(x));if(Amis.ouv==null&&A.length>1)Amis.ouv=Amis.focus(A);
+  Amis.ouvert();setTimeout(()=>Amis.fetes(),0);const mx=Amis.maxEq(),pl=L.length>=mx;
   return `<div class="amis">${top}${Amis.coach()}
-    ${L.length?Amis.listeCartes(L)+(L.length<3?`<button class="am-ajout" data-act="amisajout">＋ Ajouter un copain</button>`:''):Amis.vide()}</div>`;
+    ${L.length?Amis.listeCartes(L)+`<button class="am-ajout${pl?' plein':''}" data-act="amisajout">${pl?'🔒':'＋'} Ajouter un copain <small>${L.length}/${mx} équipes</small></button>`:Amis.vide()}</div>`;
 }
 
 function renderHome(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
@@ -4267,8 +4308,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.81';
+const VERSION='2.82';
 const VERSIONS=[
+ ['2.82','06/12/2026 20:50','Entre amis : les équipes se replient (une seule ouverte, les autres en lignes), tout tient sur un écran. Un code ne sert qu’une fois. 3 équipes en gratuit, 10 avec Malino+, avec un message clair quand c’est plein.'],
  ['2.81','06/12/2026 20:25','Messages vocaux : le micro démarre enfin sur iPhone (le réglage du son de l’appli bloquait l’enregistrement).'],
  ['2.80','06/12/2026 20:40','Entre amis : plus simple pour les enfants, une seule voix (la normale) pour les petits mots et les messages vocaux. Sons : plus jamais deux sons longs en même temps, le plus important passe et les autres se taisent'],
  ['2.79','06/12/2026 20:30','Messages vocaux : le micro marche sur iPhone (enregistrement par la méthode officielle d’Apple), demande d’autorisation expliquée avant la fenêtre du téléphone, et marche à suivre si le micro est bloqué'],
@@ -4586,7 +4628,7 @@ const ACT={
   amis(a,el){if(el&&el.classList&&el.classList.contains('locked')){toast('🔒 Fais d’abord ta séance de maths : Entre amis se débloque juste après !');if(S.settings.voice)try{Voice.say('Fais d’abord ta séance de maths, et Entre amis se débloque !');}catch(e){}return setTimeout(()=>startGame('math','train'),900);}
     Amis.t=0;Amis.d=Amis.frais();go('amis');if(!S.amisOnb&&!Amis._lien&&Acct.user)setTimeout(()=>{if(SCR==='amis')Amis.presente();},600);if(Amis.ok()){Amis.charger('salon').then(()=>{if(SCR!=='amis')return;Amis.accueil();Amis.nouveaux();render();});Amis.vivre();}},
   amispartage(c){Amis.partage(c);},amisajout(){Amis.ajout();},amkp(k){Amis.kpTape(k);},amisparent(){closeAllModals();Amis.goSec=1;adminTab='compte';ACT.parent();},
-  amiscreer(){Amis.creer();},amisvoircode(id){Amis.codeModal(id);},amisjeu(id){Amis.jeu(id);},amisjeuok(a){Amis.jeuOk(a);},amisquitk(id){Amis.quitter(id);},amisth(k){Amis.th=k;Amis.sel('amisth',k);},amisobj(n){Amis.obj=+n;Amis.sel('amisobj',n);},
+  amiscreer(){Amis.creer();},amisvoircode(id){Amis.codeModal(id);},amisouv(id){try{Sound.play('tap');}catch(e){}Amis.ouv=id;render();setTimeout(()=>{const el=document.querySelector('.sal-ouv');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});},40);},amisrep(){try{Sound.play('tap');}catch(e){}Amis.ouv='aucun';render();},amisjeu(id){Amis.jeu(id);},amisjeuok(a){Amis.jeuOk(a);},amisquitk(id){Amis.quitter(id);},amisth(k){Amis.th=k;Amis.sel('amisth',k);},amisobj(n){Amis.obj=+n;Amis.sel('amisobj',n);},
   amisplus(g,el){document.querySelectorAll('#modal .'+g+' .xtra').forEach(b=>b.classList.remove('xtra'));if(el)el.remove();},amiscreer2(){Amis.creer2();},
   amisgo(){closeAllModals();ACT.amis('',null);},
   amiscode(){Amis.code();},amiscode2(){Amis.code2();},
@@ -5259,7 +5301,7 @@ const Offre={after:null,src:'',
     else if(k==='gratuit')status=`<p class="okline">Ton essai est terminé : les jeux de base restent gratuits.</p>`;
     const of=Offre.promo();
     const buy=k==='plus'&&!Plan.offert()?(i.abonne?`<button class="btn sm o block" data-act="portail">Gérer mon abonnement</button>`:''):(of?`<p class="promo">🎁 <b>−${of.pct} %</b> pour toi jusqu’au ${fmtDate(of.jusqua)}</p>`:'')+`<button class="btn g block planbtn" data-act="payer" data-arg="annuel"><span>${of?'<s>29,99 €</s> 20,99 € la 1re année':'29,99 € par an'}</span><small>${of?'puis 29,99 € par an':'soit 2,50 €/mois · le plus avantageux'}</small></button><button class="btn sm o block" style="margin-top:8px" data-act="payer" data-arg="mensuel">${of?'<s>3,99 €</s> 2,79 € par mois pendant 3 mois':'3,99 € par mois'}</button><p class="fine">Sans engagement, résiliable en 2 clics · paiement sécurisé Stripe</p>`;
-    queueModal(`<div class="bigemoji sm">👑</div><h2>Malino+</h2>${status}<ul class="plist"><li>🎲 Toutes les thématiques, tous les mondes</li><li>👨‍👩‍👧 Jusqu’à 4 enfants</li><li>📊 Le suivi détaillé de chaque enfant</li><li>💎 Les objets Plasma et un coffre doré chaque semaine</li></ul>${buy}<div class="orow"><button class="alink" data-act="codepromo">🎟️ J’ai un code</button><button class="alink" data-act="offrir">🎁 Offrir Malino+</button>${k==='essai'||k==='gratuit'?'<button class="alink" data-act="parrain">👥 Inviter des amis</button>':''}</div><button class="alink" data-act="mclose">Fermer</button>`);
+    queueModal(`<div class="bigemoji sm">👑</div><h2>Malino+</h2>${status}<ul class="plist"><li>🎲 Toutes les thématiques, tous les mondes</li><li>👨‍👩‍👧 Jusqu’à 4 enfants</li><li>👫 Jusqu’à 10 équipes entre amis</li><li>📊 Le suivi détaillé de chaque enfant</li><li>💎 Les objets Plasma et un coffre doré chaque semaine</li></ul>${buy}<div class="orow"><button class="alink" data-act="codepromo">🎟️ J’ai un code</button><button class="alink" data-act="offrir">🎁 Offrir Malino+</button>${k==='essai'||k==='gratuit'?'<button class="alink" data-act="parrain">👥 Inviter des amis</button>':''}</div><button class="alink" data-act="mclose">Fermer</button>`);
   },
   pay(f){
     if(!Acct.user){Offre.after=()=>Offre.pay(f);nextModal();Acct.note='Connecte-toi d’abord : l’abonnement sera rattaché à ton compte.';Acct.show('login');return;}
