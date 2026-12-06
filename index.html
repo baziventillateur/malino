@@ -3509,8 +3509,9 @@ const Sons={buf:{},cur:null,tk:0,
     const s=c.createBufferSource(),g=c.createGain(),vol=o.vol||.8,t=c.currentTime+.02,d=o.max?Math.min(o.max,b.duration):b.duration,fade=Math.min(o.fade||1,d/2);
     s.buffer=b;s.connect(g);g.connect(c.destination);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(d>8?.25:.04));
-    if(d<b.duration||d>8){g.gain.setValueAtTime(vol,t+d-fade);g.gain.linearRampToValueAtTime(.0001,t+d);s.stop(t+d+.03);}
-    this.cur={s,g};s.onended=()=>{if(this.cur&&this.cur.s===s)this.cur=null;};s.start(t);},
+    if(d<b.duration||d>8){g.gain.setValueAtTime(vol,t+d-fade);g.gain.linearRampToValueAtTime(.0001,t+d);}
+    this.cur={s,g};s.onended=()=>{if(this.cur&&this.cur.s===s)this.cur=null;};
+    try{s.start(t);if(d<b.duration||d>8)s.stop(t+d+.03);}catch(e){this.cur=null;}},
   stopSoft(){const k=this.cur;if(!k)return;this.cur=null;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+.15);k.s.stop(t+.18);}catch(e){}},
   exc(){this.play(this.pick('exc'),{max:14,fade:1.2});},
   pal(){this.play(this.pick('pal'),{max:8,fade:1});},
@@ -4066,8 +4067,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.76';
+const VERSION='2.77';
 const VERSIONS=[
+ ['2.77','06/12/2026 09:00','Sons : correction d’une erreur qui pouvait couper un bruitage ou une voix (sans effet visible pour les enfants)'],
  ['2.76','05/12/2026 12:00','Entre amis : le lien d’invitation reçu par mail marche même si le parent n’est pas connecté sur ce téléphone (connexion puis équipe rejointe toute seule, même après l’accueil des nouveaux parents)'],
  ['2.75','02/12/2026 21:00','Suivi des paiements : l’ouverture de l’offre Malino+ et le clic sur « payer » sont notés pour mieux vous accompagner'],
  ['2.72','30/11/2026 12:30','Cadeau des fêtes : un bandeau sur l’accueil pour offrir 1 mois de Malino à ses proches (envoi le 25 décembre)'],
