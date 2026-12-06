@@ -3598,9 +3598,11 @@ const Vocal={MAX:15,R:22050,ctx:null,stream:null,src:null,proc:null,mute:null,ch
   lame(){if(window.lamejs)return Promise.resolve(true);if(this._lp)return this._lp;
     this._lp=new Promise(ok=>{const s=document.createElement('script');s.src='lib/lame.min.js';s.async=true;s.onload=()=>ok(!!window.lamejs);s.onerror=()=>{this._lp=null;ok(false);};document.head.appendChild(s);});return this._lp;},
   // le micro : demandé directement dans l'appui (l'iPhone affiche alors sa fenêtre « Autoriser »)
-  async micro(){if(this.stream&&this.stream.getAudioTracks().some(t=>t.readyState==='live'))return this.stream;let s;
+  // iPhone : l'appli met la session audio en « playback » (son même en silencieux), ce qui interdit le micro → « play-and-record » le temps d'enregistrer
+  sess(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t;}catch(e){}},
+  async micro(){this.sess('play-and-record');if(this.stream&&this.stream.getAudioTracks().some(t=>t.readyState==='live'))return this.stream;let s;
     try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
-    catch(e){if(e&&/NotAllowed|Security|PermissionDenied/.test(e.name||''))throw e;s=await navigator.mediaDevices.getUserMedia({audio:true});}
+    catch(e){if(e&&/NotAllowed|Security|PermissionDenied/.test(e.name||''))throw e;if(e&&e.name==='InvalidStateError')this.sess('auto');s=await navigator.mediaDevices.getUserMedia({audio:true});}
     this.stream=s;try{localStorage.setItem('malino_micro','1');}catch(e){}return s;},
   // état de l'autorisation : granted / denied / prompt / inconnu
   async permission(){try{if(navigator.permissions&&navigator.permissions.query){const p=await navigator.permissions.query({name:'microphone'});if(p&&p.state)return p.state;}}catch(e){}
@@ -3622,7 +3624,7 @@ const Vocal={MAX:15,R:22050,ctx:null,stream:null,src:null,proc:null,mute:null,ch
     this.on=true;this.lame();},
   debranche(){clearInterval(this.lvT);try{this.src&&this.src.disconnect();}catch(e){}try{this.an&&this.an.disconnect();}catch(e){}try{this.proc&&this.proc.disconnect();}catch(e){}try{this.mute&&this.mute.disconnect();}catch(e){}
     if(this.proc)this.proc.onaudioprocess=null;this.src=this.an=this.proc=this.mute=null;},
-  coupe(){if(this.stream){this.stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});this.stream=null;}},
+  coupe(){if(this.stream){this.stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});this.stream=null;}this.sess('playback');},
   async stop(){this.on=false;this.debranche();let out;
     if(this.mode==='mr'&&this.mr){const mr=this.mr;this.mr=null;
       await new Promise(ok=>{if(mr.state==='inactive')return ok();mr.onstop=()=>ok();try{mr.stop();}catch(e){ok();}setTimeout(ok,2000);});
@@ -4265,8 +4267,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.80';
+const VERSION='2.81';
 const VERSIONS=[
+ ['2.81','06/12/2026 20:25','Messages vocaux : le micro démarre enfin sur iPhone (le réglage du son de l’appli bloquait l’enregistrement).'],
  ['2.80','06/12/2026 20:40','Entre amis : plus simple pour les enfants, une seule voix (la normale) pour les petits mots et les messages vocaux. Sons : plus jamais deux sons longs en même temps, le plus important passe et les autres se taisent'],
  ['2.79','06/12/2026 20:30','Messages vocaux : le micro marche sur iPhone (enregistrement par la méthode officielle d’Apple), demande d’autorisation expliquée avant la fenêtre du téléphone, et marche à suivre si le micro est bloqué'],
  ['2.78','06/12/2026 21:00','Entre amis : messages vocaux ! Un gros bouton rouge pour enregistrer sa voix (15 s) et l’envoyer à son coéquipier, surtout après une partie gagnée, avec des voix rigolotes (souris, géant, robot). Réglable et écoutable dans l’Espace parents'],
