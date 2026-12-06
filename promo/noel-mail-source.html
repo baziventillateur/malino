@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Visuel animé du mail « Vacances de Noël » (640×360, boucle de 6 s) — rendu image par image avec draw(t) */
+*{box-sizing:border-box;margin:0}
+html,body{width:640px;height:360px;overflow:hidden;background:#0A1A44;font-family:"Inter","Helvetica Neue",Arial,sans-serif}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(85% 120% at 78% 30%,#2F56C9 0%,#1B3A93 32%,#10265F 62%,#081538 100%)}
+#lune{position:absolute;left:560px;top:-40px;width:300px;height:300px;margin-left:-150px;background:radial-gradient(closest-side,rgba(255,240,200,.45),rgba(255,240,200,.12) 55%,rgba(255,240,200,0))}
+.etoile{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.8)}
+.fl{position:absolute;left:0;top:0;border-radius:50%;background:#fff;will-change:transform}
+.sol{position:absolute;left:0;right:0;bottom:0;height:70px}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 55% 45%,rgba(0,0,0,0) 55%,rgba(0,8,30,.5) 100%);pointer-events:none}
+/* colonne de gauche */
+.logo{position:absolute;left:28px;top:22px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.2px}
+.logo img{width:30px;height:30px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.pill{position:absolute;left:28px;top:72px;background:#E8323C;color:#fff;font-weight:900;font-size:11px;letter-spacing:1.5px;padding:5px 11px;border-radius:99px;box-shadow:0 3px 0 #A3161F,0 8px 16px rgba(0,0,0,.3)}
+.t1,.t2{position:absolute;left:28px;font-weight:900;font-size:33px;line-height:38px;letter-spacing:-1px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.3);white-space:nowrap}
+.t1{top:100px}.t2{top:138px;color:#FFD23F}
+.sub{position:absolute;left:28px;top:186px;font-size:16px;font-weight:600;color:rgba(255,255,255,.9)}
+.offre{position:absolute;left:28px;top:262px;overflow:hidden;color:#fff;font-weight:800;font-size:15px;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+.offre i{position:absolute;top:-10px;bottom:-10px;width:40px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));transform:skewX(-20deg)}
+/* téléphone */
+#ph{position:absolute;left:418px;top:28px;width:184px;height:356px;transform-origin:50% 40%;will-change:transform}
+.fr{position:absolute;inset:0;border-radius:30px;background:linear-gradient(145deg,#2B3444,#0B0F19 40%,#151B28);box-shadow:0 30px 50px rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.scr{position:absolute;left:7px;top:7px;width:170px;height:340px;border-radius:24px;overflow:hidden;background:#EDE9FF}
+.scr img{width:170px;height:340px;display:block}
+.notch{position:absolute;left:62px;top:12px;width:60px;height:13px;border-radius:9px;background:#0B0F19}
+.reflet{position:absolute;inset:7px;border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%);pointer-events:none}
+/* bonnet de Noël posé sur le coin du téléphone */
+#bonnet{position:absolute;left:-30px;top:-38px;width:92px;height:80px;transform:rotate(-24deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+/* carte « calcul » qui flotte devant */
+#carte{position:absolute;left:318px;top:206px;width:190px;height:124px;border-radius:16px;overflow:hidden;background:#DCE6FF;box-shadow:0 22px 40px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.7);will-change:transform}
+#carte img{width:190px;height:124px;display:block}
+#vert{position:absolute;left:66px;top:63px;width:58px;height:55px;border-radius:12px;background:#22C55E;box-shadow:0 4px 0 #15803D;color:#fff;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;opacity:0}
+#vert b{position:absolute;right:-5px;top:-6px;width:18px;height:18px;border-radius:50%;background:#fff;color:#16A34A;font-size:12px;line-height:18px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+#doigt{position:absolute;left:0;top:0;width:34px;height:34px;opacity:0}
+#doigt .c{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+#doigt .h{position:absolute;left:14px;top:12px;font-size:26px;transform:rotate(-12deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.fx{position:absolute;left:318px;top:206px;width:190px;height:124px;overflow:visible;pointer-events:none}
+.cf{position:absolute;left:0;top:0;width:6px;height:9px;border-radius:2px}
+#bravo{position:absolute;left:-24px;top:-42px;font-weight:900;font-size:30px;color:#FFD23F;letter-spacing:-.5px;text-shadow:0 3px 0 #B7791F,0 10px 18px rgba(0,0,0,.4);white-space:nowrap;opacity:0;transform-origin:50% 60%}
+#piece{position:absolute;left:150px;top:-14px;font-weight:900;font-size:15px;color:#7A4A00;background:radial-gradient(circle at 35% 30%,#FFF6C8,#FFC531 60%,#F29D0B);width:34px;height:34px;border-radius:50%;line-height:34px;text-align:center;box-shadow:0 4px 10px rgba(242,157,11,.5);opacity:0}
+.chip{position:absolute;background:#fff;color:#1B2A6B;font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.12),0 12px 22px rgba(0,0,0,.3);white-space:nowrap;will-change:transform}
+.spk{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 8px 2px rgba(255,240,170,.85)}
+</style></head><body><div id="st">
+<div id="lune"></div>
+<div id="etoiles"></div>
+<div id="neige0"></div>
+<svg class="sol" viewBox="0 0 640 70" preserveAspectRatio="none">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE7FF"/><stop offset="1" stop-color="#A9BEF0"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D8FF"/></linearGradient></defs>
+  <g fill="#0E2257" opacity=".75"><path d="M20 44 l12 -26 l12 26z M28 30 l4 -9 l4 9z"/><path d="M262 40 l10 -22 l10 22z"/><path d="M286 44 l8 -17 l8 17z"/></g>
+  <path d="M0 40 Q120 18 250 36 T640 30 V70 H0z" fill="url(#g1)" opacity=".55"/>
+  <path d="M0 54 Q160 34 330 50 T640 46 V70 H0z" fill="url(#g2)"/>
+</svg>
+<div id="neige1"></div>
+<div class="logo"><img src="../icon-192.png">Malino</div>
+<div class="pill">OFFRE DE NOËL 🎄</div>
+<div class="t1">Vacances de Noël :</div>
+<div class="t2">ils progressent</div>
+<div class="sub">en jouant, 10 minutes par jour</div>
+<div class="offre"><span>🎁 1 mois de Malino+ offert</span><i id="shine"></i></div>
+<div id="ph">
+  <div class="fr"></div>
+  <div class="scr"><img src="noel-ecran-accueil.png"></div>
+  <div class="notch"></div>
+  <div class="reflet"></div>
+  <svg id="bonnet" viewBox="0 0 92 80"><path d="M14 58 C22 30 40 8 66 6 C74 6 80 14 78 22 C70 18 62 22 58 30 C52 40 50 50 52 60z" fill="#E8323C"/><path d="M30 40 C40 22 54 12 66 10" stroke="#FF6B72" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><rect x="6" y="52" width="58" height="18" rx="9" fill="#fff"/><rect x="6" y="52" width="58" height="7" rx="3.5" fill="#F1F4FF"/><circle cx="80" cy="24" r="10" fill="#fff"/></svg>
+</div>
+<div class="chip" id="c1">🔢 Maths</div>
+<div class="chip" id="c2">📖 Lecture</div>
+<div class="chip" id="c3">ع Arabe</div>
+<div id="carte"><img src="noel-ecran-calcul.png"><div id="vert">4<b>✓</b></div><div id="doigt"><div class="c"></div><div class="h">👆</div></div></div>
+<div class="fx" id="fx"><div id="bravo">Bravo !</div><div id="piece">+1</div></div>
+<div id="spks"></div>
+<div id="neige2"></div>
+<div class="vig"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),T=6,TAU=Math.PI*2,W=640,H=360;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const bk=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const set=(e,tf,op)=>{e.style.transform=tf;if(op!=null)e.style.opacity=op;};
+// étoiles qui scintillent
+const ets=[];for(let i=0;i<22;i++){const d=document.createElement('div');d.className='etoile';$('etoiles').appendChild(d);ets.push({d,x:rnd()*640,y:rnd()*170,ph:rnd()*TAU,k:1+Math.floor(rnd()*2)});}
+// neige sur 3 plans (profondeur) : chaque flocon descend d'un nombre entier de « hauteurs » par boucle → boucle parfaite
+const flocons=[];
+[[14,'neige0',1.6,2.4,.45,1.2,1],[12,'neige1',2.6,3.6,.7,0,1],[7,'neige2',4.5,6.5,.9,0,2]].forEach(([n,id,a,b,op,bl,k])=>{for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fl';const s=a+rnd()*(b-a);d.style.width=d.style.height=s+'px';d.style.opacity=op;if(bl)d.style.filter=`blur(${bl}px)`;$(id).appendChild(d);flocons.push({d,x:rnd()*W,y:rnd()*(H+40),k,am:6+rnd()*10,ph:rnd()*TAU,m:1+Math.floor(rnd()*2)});}});
+// étincelles
+const spk=[];for(let i=0;i<8;i++){const d=document.createElement('div');d.className='spk';$('spks').appendChild(d);spk.push({d,x:330+rnd()*300,y:20+rnd()*300,ph:rnd()*TAU,k:1+Math.floor(rnd()*3)});}
+// confettis de Noël (repère de la carte, partent du « 4 »)
+const cfc=['#FFD23F','#E8323C','#22C55E','#FFFFFF','#5CE1E6','#FF9F43'];const cfs=[];
+for(let i=0;i<34;i++){const d=document.createElement('div');d.className='cf';d.style.background=cfc[i%cfc.length];$('fx').appendChild(d);const a=-Math.PI/2+(rnd()-.5)*2.6;cfs.push({d,a,v:110+rnd()*160,r:rnd()*900-450});}
+window.draw=function(t){t=((t%T)+T)%T;const p=t/T;
+  ets.forEach(e=>{const v=.35+.65*Math.max(0,Math.sin(e.ph));set(e.d,`translate(${e.x}px,${e.y}px) scale(${.6+v*.6})`,v);});
+  flocons.forEach(f=>{const y=((f.y+p*f.k*(H+40))%(H+40))-20,x=f.x+Math.sin(p*TAU*f.m+f.ph)*f.am;set(f.d,`translate(${x}px,${y}px)`);});
+  spk.forEach(s=>{const v=Math.max(0,Math.sin(p*TAU*s.k+s.ph));if(s.x<0)return;set(s.d,`translate(${s.x}px,${s.y}px) scale(${.4+v})`,v*.9);});
+  // téléphone en 3D, léger balancement
+  set($('ph'),`perspective(900px) rotateY(-14deg) rotateX(3deg) rotateZ(2.5deg)`);
+  set($('carte'),`perspective(800px) rotateY(10deg) rotateZ(-4deg)`);
+  $('fx').style.transform=$('carte').style.transform;
+  [['c1',0,350,46],['c2',2.1,540,168],['c3',4.2,560,262]].forEach(([id,ph,x,y],i)=>set($(id),`translate(${x}px,${y}px) rotate(${i%2?4:-5}deg)`));
+  // reflet qui balaie l'offre une fois par boucle
+  $('shine').style.left=(-60+seg(t,.6,1.6)*330)+'px';
+  // le doigt touche le « 4 »
+  const fa=eo(seg(t,2.0,2.7)),fp=Math.sin(Math.PI*seg(t,2.75,2.97)),fo=t>2.0?Math.min(1,(t-2.0)*4)*(1-seg(t,3.5,3.8)):0;
+  set($('doigt'),`translate(${95-17+60*(1-fa)}px,${90-17+60*(1-fa)}px) scale(${1-.25*fp})`,fo);
+  const hit=t>=2.85&&t<5.6;set($('vert'),`scale(${hit?.9+.1*bk(seg(t,2.85,3.2)):1})`,hit?1-seg(t,5.3,5.6):0);
+  const bv=seg(t,2.9,3.35);set($('bravo'),`translateY(${-Math.sin(p*TAU*2)*2}px) scale(${.3+.7*bk(bv)}) rotate(${-8+(1-eo(bv))*-10}deg)`,t>2.9?1-seg(t,4.9,5.3):0);
+  const pc=seg(t,3.2,3.6);set($('piece'),`translateY(${-pc*10}px) scale(${.5+.5*bk(pc)})`,t>3.2?1-seg(t,4.9,5.3):0);
+  cfs.forEach(c=>{const k=Math.max(0,t-2.9);const x=95+Math.cos(c.a)*c.v*k,y=90+Math.sin(c.a)*c.v*k+250*k*k;set(c.d,`translate(${x}px,${y}px) rotate(${c.r*k}deg)`,k>0&&k<1.6?1-seg(t,4.0,4.5):0);});
+};
+draw(0);
+</script></body></html>
