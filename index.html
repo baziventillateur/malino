@@ -1072,6 +1072,94 @@ h1,h2,h3,h4{font-weight:700}
   .modal>.mbox,#ask>.mbox{zoom:1.2;max-height:76vh}.auth>.abox{zoom:1.2}
   .tbub{max-width:400px}.tbub p{font-size:16px}.tbh b{font-size:19px}.tbh span{font-size:30px}
 }
+/* Accueil : le village (mission du jour, île en 3D, onglets, barre du bas) */
+.v3{max-width:560px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.v3-in>*{animation:viIn .5s cubic-bezier(.2,1.3,.4,1) both}.v3-in>*:nth-child(2){animation-delay:.06s}.v3-in>*:nth-child(3){animation-delay:.12s}.v3-in>*:nth-child(4){animation-delay:.18s}.v3-in>*:nth-child(n+5){animation-delay:.24s}
+@keyframes viIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.vi-m{position:relative;background:#fff;border-radius:22px;padding:11px 13px 13px;margin:6px 0 4px;box-shadow:0 4px 0 #DCD6F3,0 10px 24px rgba(80,60,180,.10)}
+.vi-mh{display:flex;align-items:center;justify-content:space-between;font-weight:700}.vi-mh .t{font-size:15px}.vi-mh span+span{font-size:12px;color:#5B5F7A}
+.vi-ms{display:flex;gap:5px;margin:8px 0 10px}
+.vi-st{flex:1;min-width:0;border:0;padding:5px 2px;border-radius:99px;background:#F1F2F7;color:#5B5F7A;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-st.ok{background:#DCFCE7;color:#14633A}.vi-st.cur{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--sc);animation:viCur 1.6s ease-in-out infinite}
+@keyframes viCur{50%{box-shadow:inset 0 0 0 2px var(--sc),0 0 0 4px rgba(124,92,255,.16)}}
+.vi-go{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;padding:10px 12px 10px 10px;border-radius:18px;background:var(--c);color:#fff;text-align:left;font:inherit;box-shadow:0 6px 0 var(--d),0 12px 20px rgba(0,0,0,.12);overflow:hidden;animation:viPulse 2.4s ease-in-out infinite}
+.vi-go:active{transform:translateY(4px)!important;box-shadow:0 2px 0 var(--d)}
+.vi-go::after,.vi-spot::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);animation:viShine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes viShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes viPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.vi-gi{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:26px}
+.vi-gt{flex:1;min-width:0;display:flex;flex-direction:column}.vi-gt b{font-size:19px;line-height:1.15}.vi-gt small{font-size:13px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-gp{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--d);display:grid;place-items:center;font-size:13px}
+.vi-hh{position:absolute;right:22px;bottom:-14px;font-size:36px;font-style:normal;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));animation:hhTap 1.3s ease-in-out infinite}
+.vi-done{text-align:center}.vi-done b{display:block;font-size:18px}.vi-done small{color:#5B5F7A;font-size:13px}
+.vi-db{display:flex;gap:8px;margin-top:9px}.vi-db button{flex:1;border:0;height:46px;border-radius:14px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--c);box-shadow:0 4px 0 var(--d)}
+.vi-ile{position:relative;height:352px;margin:0 -8px;perspective:900px;perspective-origin:50% 0;overflow:hidden}
+.vi-nu{position:absolute;left:0;height:20px;border-radius:99px;background:#fff;opacity:.85;animation:viNuage linear infinite}.vi-nu::before{content:'';position:absolute;left:18%;top:-11px;width:48%;height:28px;border-radius:50%;background:#fff}
+.vi-n1{top:12px;width:66px;animation-duration:38s;animation-delay:-8s}.vi-n2{top:58px;width:50px;opacity:.7;animation-duration:54s;animation-delay:-30s}.vi-n3{top:30px;width:42px;opacity:.55;animation-duration:46s;animation-delay:-20s}
+@keyframes viNuage{from{transform:translateX(-90px)}to{transform:translateX(620px)}}
+.vi-sc{position:absolute;left:50%;top:22px;width:300px;height:300px;margin-left:-150px;transform-style:preserve-3d;animation:viFlotte 6s ease-in-out infinite}
+@keyframes viFlotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.vi-pl{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(55deg)}
+.vi-pl>i{position:absolute;display:block;font-style:normal}
+.vi-eau{inset:-26px;border-radius:80px;background:rgba(143,211,255,.5);transform:translateZ(-32px);animation:viEau 3.2s ease-in-out infinite}
+@keyframes viEau{50%{transform:translateZ(-32px) scale(1.05);opacity:.65}}
+.vi-fd{inset:0;border-radius:54px;background:#3E9A64;transform:translateZ(-24px)}
+.vi-sol{inset:0;border-radius:54px;background:radial-gradient(circle at 40% 35%,#A4EBBE 0%,#6CCB8F 60%,#55B97C 100%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+.vi-pl .vi-ch{left:66px;top:70px;width:154px;height:154px;box-sizing:border-box;border:7px dashed rgba(255,255,255,.78);border-radius:40px}
+.vi-pl .vi-lac{left:124px;top:126px;width:52px;height:52px;border-radius:50%;background:#8FD3FF;box-shadow:inset 0 0 0 5px #C9EBFF}
+.vi-pl .vi-om{width:92px;height:32px;border-radius:50%;background:rgba(20,60,40,.22)}
+.vi-pl .vi-ar{font-size:26px;transform-origin:50% 100%;transform:rotateX(-55deg)}
+.vi-pl .vi-sp{font-size:14px;transform:rotateX(-55deg);animation:viTw 2.2s ease-in-out infinite}
+@keyframes viTw{0%,100%{opacity:.2;transform:rotateX(-55deg) scale(.6)}50%{opacity:1;transform:rotateX(-55deg) scale(1.1)}}
+.vi-b{position:absolute;width:104px;height:116px;border:0;padding:0;background:none;font:inherit;transform-origin:50% 100%;transform:rotateX(-55deg);display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vi-b .r{width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:28px solid var(--d)}
+.vi-b .c{position:relative;width:90px;height:56px;border-radius:0 0 14px 14px;background:var(--c);box-shadow:inset -12px 0 0 rgba(0,0,0,.12),0 6px 0 var(--d);display:grid;place-items:center;font-size:30px;transition:transform .12s}
+.vi-b .l{margin-top:9px;padding:3px 10px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 2px 0 #C9CEE4;white-space:nowrap}
+.vi-b:active .c{transform:scale(.9)}
+.vi-dot{position:absolute;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#FF3B6B;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 #C21E4A;animation:viDot 1.6s ease-in-out infinite}
+@keyframes viDot{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.vi-b .vi-dot{top:-34px;right:-6px}.vi-t .vi-dot{top:-6px;right:-6px}.vi-nt .vi-dot{top:2px;right:calc(50% - 30px);min-width:18px;height:18px;font-size:11px}
+.vi-lkd{margin-top:2px}.vi-lkd summary{cursor:pointer;list-style:none;padding:10px 14px;border-radius:16px;background:#fff;color:#5B5F7A;font-weight:700;font-size:14px;text-align:center;box-shadow:0 3px 0 #DCD6F3}.vi-lkd summary::-webkit-details-marker{display:none}.vi-lkd[open] summary{margin-bottom:10px}
+.vi-moi .loginbtn{margin-top:10px}
+.vi-b.hop{animation:viHop 1.8s ease-in-out infinite}
+@keyframes viHop{0%,100%{transform:rotateX(-55deg) translateY(0)}35%{transform:rotateX(-55deg) translateY(-10px)}55%{transform:rotateX(-55deg) translateY(0)}70%{transform:rotateX(-55deg) translateY(-3px)}}
+.vi-be{left:12px;top:-8px;--c:#2EA3FF;--d:#1679D1}.vi-bj{left:184px;top:-8px;--c:#FF9A1F;--d:#C46E00}.vi-ba{left:12px;top:160px;--c:#12B886;--d:#0B8A61}.vi-bm{left:184px;top:160px;--c:#7C5CFF;--d:#5B3FD6}
+.vi-bateau{position:absolute;left:0;bottom:30px;font-size:22px;font-style:normal;animation:viBateau 16s ease-in-out infinite alternate}
+@keyframes viBateau{0%{transform:translateX(18px) rotate(-4deg)}50%{transform:translateX(190px) rotate(4deg)}100%{transform:translateX(330px) rotate(-3deg)}}
+.vi-msg{position:absolute;left:12px;right:12px;bottom:6px;margin:0;text-align:center;font-size:14px;font-weight:700;color:#3E4260}
+.vi-hd{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.vi-hd h1{flex:1;margin:0;font-size:24px}
+.vi-bk{flex:none;width:42px;height:42px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:20px;font-weight:800;box-shadow:0 3px 0 #D6DAEA}
+.vi-sub{margin:-4px 4px 12px;color:#5B5F7A;font-size:14px}
+.vi-spot{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;padding:12px 14px;border-radius:20px;background:var(--c);color:#fff;text-align:left;font:inherit;box-shadow:0 6px 0 var(--d),0 12px 22px rgba(0,0,0,.12);overflow:hidden}
+.vi-spot .e{flex:none;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:28px}
+.vi-spot .tx{display:flex;flex-direction:column;min-width:0}.vi-spot small{font-size:12px;opacity:.92;font-weight:700}.vi-spot b{font-size:19px;line-height:1.15}.vi-spot .tx span{font-size:13px;opacity:.95}
+.vi-sec{font-size:15px;font-weight:700;margin:16px 4px 8px;color:var(--ink2)}
+.vi-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vi-g.c2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.vi-t{position:relative;min-height:94px;border:0;border-radius:20px;background:var(--c);color:#fff;font:inherit;box-shadow:0 5px 0 var(--d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;text-align:center}
+.vi-t:active{transform:translateY(3px);box-shadow:0 2px 0 var(--d)}
+.vi-t .e{font-size:30px;line-height:1;animation:viBob 2.6s ease-in-out infinite}.vi-t:nth-child(2) .e{animation-delay:.3s}.vi-t:nth-child(3) .e{animation-delay:.6s}.vi-t:nth-child(4) .e{animation-delay:.9s}
+.vi-t .tx{display:flex;flex-direction:column;min-width:0}.vi-t b{font-size:13px;line-height:1.15}.vi-t small{font-size:11px;opacity:.95;margin-top:1px}
+.vi-t.lk{background:#E6E3F0;color:#5B5F7A;box-shadow:0 5px 0 #C9C5DA}.vi-t.lk .e{filter:grayscale(1);opacity:.55;animation:none}.vi-lk{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px}
+.vi-g.c2 .vi-t{flex-direction:row;justify-content:flex-start;text-align:left;min-height:70px;padding:8px 12px;gap:10px}.vi-g.c2 .vi-t b{font-size:15px}.vi-g.c2 .vi-t small{font-size:12px}
+@keyframes viBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.vi-th{margin-top:16px}
+.vi-moi{display:flex;flex-direction:column;align-items:center;text-align:center;margin:8px 0 12px}
+.vi-av{position:relative;width:112px;height:112px;border:5px solid #fff;border-radius:50%;padding:0;background:#fff;box-shadow:0 6px 0 #C9BDF5,0 14px 28px rgba(91,63,214,.25);animation:viFlotte 4s ease-in-out infinite}
+.vi-av svg{width:100%;height:100%;border-radius:50%;display:block}
+.vi-av i{position:absolute;right:-6px;bottom:0;width:36px;height:36px;border-radius:50%;background:#7C5CFF;display:grid;place-items:center;font-style:normal;font-size:15px;box-shadow:0 3px 0 #5B3FD6}
+.vi-moi h1{margin:10px 0 6px;font-size:24px}
+.vi-lv{display:flex;align-items:center;gap:8px;width:min(260px,80%)}.vi-lv .b{padding:2px 9px;border-radius:99px;background:#7C5CFF;color:#fff;font-size:12px;font-weight:700}.vi-lv .x{flex:1;height:10px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px #DCD3F7}.vi-lv .x i{display:block;height:100%;background:#FF9A1F;border-radius:99px}
+.vi-ch2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}.vi-ch2 span{padding:3px 10px;border-radius:99px;background:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 0 #DCD6F3}
+.vi-who{margin-top:10px;border:0;padding:8px 14px;border-radius:14px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#3D3475;box-shadow:0 3px 0 #DCD6F3}
+.v3-moi .week{margin-top:12px}.v3-moi .parentrow{margin-top:14px}
+.vi-nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(540px,calc(100% - 20px));z-index:60;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;box-sizing:border-box;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;box-shadow:0 4px 0 #DCD6F3,0 10px 30px rgba(60,40,150,.18)}
+.vi-nt{position:relative;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;height:54px;border-radius:18px;color:#4B4F6B;font-size:12px;font-weight:700;-webkit-tap-highlight-color:transparent}
+.vi-nt .e{font-size:23px;line-height:1.1}.vi-nt.on{background:#EEE9FF;color:#4A30B5}.vi-nt.on .e{animation:viNb .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes viNb{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+body.navb #mq{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+body.navb:not(.tdo) #tidio-chat iframe{bottom:76px!important}
+body.navb .amis{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.v3 *,.v3-in>*,.vi-nav *{animation:none!important}}
 @media (min-width:800px) and (min-height:600px){#app{zoom:1.36}}
 @media (min-width:960px) and (min-height:600px){#app{zoom:1.55}}
 @media (min-width:1000px) and (min-height:600px) and (orientation:landscape){
@@ -2462,8 +2550,13 @@ const subLevel=sub=>sub==='fr'?S.settings.frLevel:(S.settings.lv[sub]||1);
 const keyOf=(sub,lv,x)=>(sub==='fr'?'f':sub)+lv+':'+itemKey(x);
 const makeQ=(sub,lv,x)=>sub==='fr'?frQ(lv,x):Object.assign({key:keyOf(sub,lv,x),type:'gen',lv,fastMs:7000},THEMES[sub].levels[lv-1].q(x));
 const dayDone=d=>!!d&&Object.keys(d).some(k=>k!=='chest'&&d[k]);
-function themesHTML(){const st=S.settings,ids=Object.keys(THEMES).filter(k=>st.thOn[k]!==false);if(!ids.length)return '';const lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;
-  return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(k=>{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>${T.pay&&!thPaye()?`👑 Malino+<span class="ttl">pour les abonnés</span>`:`🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span>`}</small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}).join('')}</div>`;}
+// plie : les jeux encore verrouillés sont rangés derrière « À débloquer » (salle de jeux)
+function themesHTML(plie){const st=S.settings,ids=Object.keys(THEMES).filter(k=>st.thOn[k]!==false);if(!ids.length)return '';const lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;
+  const ouvert=k=>thUnlocked(k)||isTestU();
+  if(plie){const L=ids.filter(k=>!ouvert(k)),O=ids.filter(ouvert),nP=L.filter(k=>THEMES[k].pay&&!thPaye()).length;
+    return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${O.map(themeBtn).join('')}</div>${L.length?`<details class="vi-lkd"><summary>🔒 À débloquer · ${L.length} jeu${L.length>1?'x':''}${nP?` (dont ${nP} avec 👑 Malino+)`:''}</summary><div class="tgrid">${L.map(themeBtn).join('')}</div></details>`:''}`;}
+  return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(themeBtn).join('')}</div>`;}
+function themeBtn(k){const st=S.settings,lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>${T.pay&&!thPaye()?`👑 Malino+<span class="ttl">pour les abonnés</span>`:`🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span>`}</small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}}
 // Liste courte : seulement le monde en cours ; tous les autres derrière « Voir tous les mondes »
 const LVOPEN={};
 function lvlList(id,levels,cur,row){const c=Math.min(Math.max(cur||1,1),levels.length),open=LVOPEN[id];
@@ -3628,11 +3721,11 @@ const PinFam={h:null,ok:false,u:null,
 // la bonne référence pour l'écran du code : celle de la famille, sinon l'ancien code de l'appareil
 function pinRef(){if(pinChange)return null;if(PinFam.actif()&&PinFam.h)return {h:PinFam.h};if(S.pin)return {pin:S.pin};return null;}
 let SCR='home',shopCat='obj',shopPrev=null,adminOk=false,adminTab='reglages',pinBuf='',pinStage='enter',pinFirst='',mapLevel=0,gateAns=0;
-function go(s){if(s==='amis'&&SCR!=='amis')try{Amis.ouv=null;}catch(e){}SCR=s;render();window.scrollTo(0,0);}
+function go(s){if(s==='amis'&&SCR!=='amis')try{Amis.ouv=null;}catch(e){}if(s==='home'&&SCR!=='home')V3ANIM=true;SCR=s;render();window.scrollTo(0,0);}
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y);}
 function render(){
   const R={amis:renderAmis,home:renderHome,game:renderGame,result:renderResult,shop:renderShop,badges:renderBadges,album:renderAlbum,gifts:renderGifts,pin:renderPin,admin:()=>adminOk?renderAdmin():renderPin()};
-  const ap=$('#app');ap.className='scr-'+SCR;ap.innerHTML=(R[SCR]||renderHome)();
+  const ap=$('#app'),nav=SCR==='home'||SCR==='amis';ap.className='scr-'+SCR;ap.innerHTML=(R[SCR]||renderHome)()+(nav?navBas():'');document.body.classList.toggle('navb',nav);
   try{Install.maj();}catch(e){}
   try{Presence.maj();}catch(e){}
   try{if(SCR==='admin'&&adminOk)AstuceCo.check();}catch(e){}
@@ -4263,7 +4356,72 @@ function renderAmis(){
     ${L.length?Amis.listeCartes(L)+`<button class="am-ajout${pl?' plein':''}" data-act="amisajout">${pl?'🔒':'＋'} Ajouter un copain <small>${L.length}/${mx} équipes</small></button>`:Amis.vide()}</div>`;
 }
 
-function renderHome(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
+// ---------- Accueil : le village (mission du jour + 4 lieux en 3D + barre du bas) ----------
+// Village = un gros bouton pour la mission du jour et une île avec École, Salle de jeux, Parc des amis, Ma maison.
+// Les onglets (village, école, jeux, moi) restent sur l'écran « home » ; « Amis » ouvre l'écran Entre amis.
+var HTAB=(function(){try{return sessionStorage.getItem('malino_htab')||'village';}catch(e){return 'village';}})(),V3ANIM=true;
+function setHtab(k){HTAB=k;V3ANIM=true;try{sessionStorage.setItem('malino_htab',k);}catch(e){}}
+function navBas(){const a=SCR==='amis'?'amis':(HTAB==='ecole'?'village':HTAB);let na=0;try{na=Amis.nonLus();}catch(e){}
+  let mo=false;try{mo=S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente());}catch(e){}
+  const T=[['village','🏝️','Village'],['jeux','🎮','Jeux'],['amis','👫','Amis'],['moi','🏠','Moi']];
+  return `<nav class="vi-nav" aria-label="Menu">${T.map(([k,e,l])=>`<button class="vi-nt${a===k?' on':''}" data-act="${k==='amis'?'amis':'htab'}" data-arg="${k}"${a===k?' aria-current="page"':''}><span class="e">${e}</span>${l}${k==='amis'&&na?`<i class="vi-dot">${na}</i>`:k==='moi'&&mo?'<i class="vi-dot">!</i>':''}</button>`).join('')}</nav>`;}
+function renderHome(){try{return renderVillage();}catch(e){try{console.error(e);PH('accueil_erreur',{msg:String(e&&e.message||e).slice(0,160)});}catch(x){}return renderHomeV1();}}
+function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
+  const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
+  const avant=!t.math,neuf=!(S.sessions&&S.sessions.length),en=window.MLANG==='en',fr=frOnNow(),frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
+  let na=0;try{na=Amis.nonLus();}catch(e){}
+  const tab=['village','ecole','jeux','moi'].includes(HTAB)?HTAB:'village',an=V3ANIM;V3ANIM=false;
+  const cadeaux=S.gifts.filter(g=>g.reached&&!g.given).length,cle=Dem.dispo()&&!Dem.attente(),fetesOk=Date.now()<Date.parse('2027-01-01T00:00:00+01:00');
+  const back=`<button class="vi-bk" data-act="htab" data-arg="village" aria-label="Retour au village">←</button>`;
+  const tile=(act,e,l,sub,c,d,o)=>{o=o||{};return `<button class="vi-t${o.lk?' lk':''}${o.blink?' blink':''}" style="--c:${c};--d:${d}" data-act="${o.lk?'lockinfo':act}"${o.arg?` data-arg="${o.arg}"`:''}><span class="e">${e}</span><span class="tx"><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span>${o.lk?'<i class="vi-lk">🔒</i>':''}${o.dot?`<i class="vi-dot">${o.dot}</i>`:''}</button>`;};
+  let body='';
+  if(tab==='village'){
+    const head=`<div class="top hd2"><button class="me av2" data-act="${Acct.user?'who':'shop'}" aria-label="${Acct.user?'Changer d’enfant':'Mon personnage'}"><span class="avm">${avatarSVG(S.avatar)}</span>${Acct.user?'<i class="avsw" aria-hidden="true">🔄</i>':''}</button>
+    <div class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="hchips"><span class="hc">🪙 ${fmtP(S.coins)}</span><span class="hc">🔥 ${curStreak()}</span><span class="xpt">${li.into} / ${li.need} XP</span></span></div>
+    <div class="htools">${Acct.user||Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}<button class="hflag" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}" aria-label="Langue / Language">${en?'🇬🇧 EN':'🇫🇷 FR'}</button></div></div>`;
+    const ms=[['math','Maths'],fr?['fr','Lecture']:null,['defi','Défi'],['chest','Coffre']].filter(Boolean),cur=ms.findIndex(x=>!t[x[0]]),fait=ms.filter(x=>t[x[0]]).length;
+    const CTA={math:['startmath','🔢','Maths',`Monde ${st.mathLevel} · ${ml.n}`,'#2EA3FF','#1679D1'],fr:['startfr','📖','Lecture',`Monde ${st.frLevel} · ${fl?fl.n:''}`,'#FF6FB5','#D94C93'],
+      defi:['startoubli','🎯','Défi des oublis','15 bonnes réponses = bonus','#14B8A6','#0E8F81'],chest:[ready?'chest':'mstep','🎁','Ouvre ton coffre','Ta récompense du jour t’attend !','#F5A700','#C27F00']};
+    const k=cur<0?null:ms[cur][0],C=k&&CTA[k];
+    const go=C?`<button class="vi-go" style="--c:${C[4]};--d:${C[5]}" data-act="${C[0]}"${C[0]==='mstep'?' data-arg="chest"':''}><span class="vi-gi">${C[1]}</span><span class="vi-gt"><b>${neuf&&k==='math'?'Commencer':fait?'Continuer':'C’est parti'} : ${C[2]}</b><small>${C[3]}</small></span><span class="vi-gp" aria-hidden="true">▶</span></button>${neuf&&avant?'<i class="vi-hh" aria-hidden="true">👆</i>':''}`
+      :`<div class="vi-done"><b>🎉 Mission réussie, bravo !</b><small>Tu peux encore jouer :</small><div class="vi-db"><button style="--c:#FF9A1F;--d:#C46E00" data-act="htab" data-arg="jeux">🎮 Salle de jeux</button><button style="--c:#12B886;--d:#0B8A61" data-act="amis">👫 Mes amis</button></div></div>`;
+    const mission=`<section class="vi-m"><div class="vi-mh"><span class="t">🎯 Ma mission du jour</span><span>${fait} / ${ms.length}</span></div><div class="vi-ms">${ms.map((x,i)=>`<button class="vi-st${t[x[0]]?' ok':i===cur?' cur':''}" style="--sc:${CTA[x[0]][4]}" data-act="mstep" data-arg="${x[0]}">${t[x[0]]?'✓ ':''}${x[1]}</button>`).join('')}</div>${go}</section>`;
+    const bat=(cl,e,l,act,arg,x)=>`<button class="vi-b ${cl}${x.hop?' hop':''}" data-act="${act}"${arg?` data-arg="${arg}"`:''} aria-label="${l}"><span class="r"></span><span class="c">${e}${x.dot?`<i class="vi-dot">${x.dot}</i>`:''}</span><span class="l">${l}</span></button>`;
+    const ecoleTodo=avant||(fr&&!t.fr&&!frLocked);
+    const msg=na?'👫 Du nouveau au parc des amis !':ecoleTodo?(avant?'📚 Ta leçon t’attend à l’école !':'📖 La lecture t’attend à l’école !'):cadeaux||cle?'🎁 Une surprise t’attend dans ta maison !':'🎮 Va jouer dans la salle de jeux !';
+    const ile=`<div class="vi-ile"><i class="vi-nu vi-n1"></i><i class="vi-nu vi-n2"></i><i class="vi-nu vi-n3"></i><div class="vi-sc"><div class="vi-pl">
+      <i class="vi-eau"></i><i class="vi-fd"></i><i class="vi-sol"></i><i class="vi-ch"></i><i class="vi-lac"></i>
+      <i class="vi-om" style="left:18px;top:88px"></i><i class="vi-om" style="left:190px;top:88px"></i><i class="vi-om" style="left:18px;top:256px"></i><i class="vi-om" style="left:190px;top:256px"></i>
+      <i class="vi-ar" style="left:132px;top:4px">🌳</i><i class="vi-ar" style="left:136px;top:226px">🌷</i><i class="vi-sp" style="left:60px;top:132px">✨</i><i class="vi-sp" style="left:232px;top:126px;animation-delay:.9s">✨</i>
+      ${bat('vi-be','📚','École','htab','ecole',{hop:ecoleTodo,dot:ecoleTodo?'!':''})}${bat('vi-bj','🎮','Salle de jeux','htab','jeux',{})}${bat('vi-ba','👫','Parc des amis','amis','',{hop:na>0,dot:na||''})}${bat('vi-bm','🏠','Ma maison','htab','moi',{hop:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}
+      </div></div><i class="vi-bateau" aria-hidden="true">⛵</i><p class="vi-msg">${msg}</p></div>`;
+    body=`${head}${mission}${ile}${neuf?'':Etapes.home()}${Plan.banner()}`;
+  }else if(tab==='ecole'){
+    const maths=`<button class="play mathp ${avant?'pulse hero':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths${avant?'<em class="todo">À faire</em>':''}</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span>${avant&&neuf?'<span class="t3 go">👉 Touche ici pour commencer</span>':`<span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span>`}</span></button>`;
+    const lecture=fr?`<button class="play ${frLocked?'locked':''} ${!frLocked&&!t.fr?'pulse':''}" style="--c:var(--p);--d:var(--pd)" data-act="startfr"><span class="ico">📖</span><span class="tx"><span class="t1">Lecture${!frLocked&&!t.fr&&t.math?'<em class="todo">À faire</em>':''}</span><span class="t2">${frLocked?'Après ton entraînement de maths':`Monde ${st.frLevel} · ${fl.n}`}</span></span>${frLocked?'<span class="lock">🔒</span>':''}</button>`:'';
+    const immersif=isTestU()?'<button class="play" style="--c:#7C5CFF;--d:#5B3FD6" data-act="immersif"><span class="ico">🗺️</span><span class="tx"><span class="t1">Mode immersif <small>BÊTA</small></span><span class="t2">La carte des mondes en 3D</span></span></button>':'';
+    body=`<div class="vi-hd">${back}<h1>📚 École</h1></div><p class="vi-sub">Ta leçon du jour : les maths${fr?', puis la lecture':''}.</p>${maths}${lecture}${immersif}`;
+  }else if(tab==='jeux'){
+    const spot=avant?`<button class="vi-spot" style="--c:#2EA3FF;--d:#1679D1" data-act="startmath"><span class="e">📚</span><span class="tx"><small>D’abord ta leçon du jour</small><b>Maths · Monde ${st.mathLevel}</b><span>Elle débloque les jeux de calcul</span></span></button>`
+      :!t.defi?`<button class="vi-spot" style="--c:#14B8A6;--d:#0E8F81" data-act="startoubli"><span class="e">🎯</span><span class="tx"><small>⭐ Conseillé aujourd’hui</small><b>Défi des oublis</b><span>Les calculs qui te résistent · bonus à 15</span></span></button>`
+      :`<button class="vi-spot" style="--c:#FF9A1F;--d:#C46E00" data-act="startsprint"><span class="e">⚡</span><span class="tx"><small>⭐ Bats ton record</small><b>Défi éclair</b><span>${best?`Record : ${best} calculs en ${st.sprintSec} s`:`Le plus de calculs en ${st.sprintSec} s !`}</span></span></button>`;
+    body=`<div class="vi-hd">${back}<h1>🎮 Salle de jeux</h1><span class="hc">🪙 ${fmtP(S.coins)}</span></div>${spot}
+      <h2 class="vi-sec">🔢 Calcul${avant?' · après ta leçon 🔒':''}</h2><div class="vi-g">${tile('startoubli','🎯','Défi des oublis',t.defi?'✅ fait':'bonus à 15','#14B8A6','#0E8F81',{lk:avant})}${tile('startdoubles','🪞','Doubles et moitiés','60 s','#F59E0B','#B45309',{lk:avant})}${tile('startsprint','⚡','Défi éclair',best?'record '+best:'60 s','#FF9A1F','#C46E00',{lk:avant})}</div>
+      <div class="vi-th">${themesHTML(true)}</div>`;
+  }else{
+    const parent=`<div class="parentrow"><button class="parentbtn" data-act="parent">🔒 Espace parents</button><button class="parentbtn" data-act="sndpanel" aria-label="Réglage du son"><span class="sndbtn">${sndIcon()}</span> Son</button><a class="parentbtn" href="aide.html" target="_blank" rel="noopener">💬 Aide</a>${Plan.pill()}<button class="parentbtn" data-act="offrir">🎁 Offrir</button><button class="parentbtn" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}">${en?'🇫🇷 FR':'🇬🇧 EN'}</button></div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button>`;
+    body=`<div class="vi-moi"><button class="vi-av" data-act="shop" aria-label="Mon personnage">${avatarSVG(S.avatar)}<i aria-hidden="true">✏️</i></button><h1>${nm()}</h1>
+      <div class="vi-lv"><span class="b">Niv. ${li.level}</span><span class="x"><i style="width:${Math.round(li.pct*100)}%"></i></span></div>
+      <div class="vi-ch2"><span>🪙 ${fmtP(S.coins)}</span><span>🔥 ${curStreak()} jour${curStreak()>1?'s':''}</span><span>${li.into} / ${li.need} XP</span></div>
+      ${Acct.user?'<button class="vi-who" data-act="who">🔄 Changer d’enfant</button>':Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}</div>
+      ${Coffre.slotsHTML()}<div class="week card">${weekHTML()}</div>
+      <div class="vi-g c2">${tile('shop','🎨','Mon perso','tenues et objets','#FF6FB5','#D94C93')}${tile('badges','🏆','Badges',`${nb} / ${BADGES.length}`,'#F59E0B','#B45309')}${tile('gifts','🎁','Cadeaux',cadeaux?`${cadeaux} à donner`:cle?'une clé t’attend':'tes récompenses','#2EA3FF','#1679D1',{blink:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}${fetesOk?tile('fetes','🎄','Cadeau des fêtes','offre 1 mois','#4F2FB8','#33197F'):tile('offrir','💝','Offrir Malino','à tes proches','#4F2FB8','#33197F')}</div>
+      ${parent}`;
+  }
+  return `<div class="v3 v3-${tab}${an?' v3-in':''}">${body}</div>`;
+}
+// ancien accueil (liste), gardé en secours si le village plante
+function renderHomeV1(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
   const sprintLocked=!t.math,frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
   // avant = séance de maths du jour pas encore faite ; neuf = n'a encore jamais joué
@@ -4373,8 +4531,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.84';
+const VERSION='2.85';
 const VERSIONS=[
+ ['2.85','07/12/2026 19:30','Nouvel accueil : le village ! Un gros bouton pour la mission du jour, une île avec l’École, la Salle de jeux, le Parc des amis et Ma maison, et une barre en bas pour tout retrouver.'],
  ['2.84','07/12/2026 19:00','Entre amis devient un mode à part : on peut jouer avec ses copains à tout moment, sans attendre la séance de maths du jour.'],
  ['2.83','06/12/2026 21:10','Messages vocaux : un fil dans chaque équipe avec les derniers messages envoyés et reçus. Le message s’envole à l’envoi, reste « Envoyé » tant que le copain ne l’a pas écouté, puis « 👂 Écouté ! ». On peut réécouter ses propres messages.'],
  ['2.82','06/12/2026 20:50','Entre amis : les équipes se replient (une seule ouverte, les autres en lignes), tout tient sur un écran. Un code ne sert qu’une fois. 3 équipes en gratuit, 10 avec Malino+, avec un message clair quand c’est plein.'],
@@ -4728,6 +4887,7 @@ const ACT={
   dok(a){Dem.repondre(a,true);},dno(a){Dem.repondre(a,false);},
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
   lockinfo(){lockedMsg();},
+  htab(k){setHtab(['village','ecole','jeux','moi'].includes(k)?k:'village');try{Sound.play('tap');}catch(e){}go('home');try{PH('accueil_onglet',{onglet:HTAB});}catch(e){}},
   fetes(){try{const k='malino-fetes-moi',m=JSON.parse(localStorage.getItem(k)||'{}');if(!m.email&&Acct.user&&Acct.user.email)m.email=Acct.user.email;localStorage.setItem(k,JSON.stringify(m));}catch(e){}try{PH('fetes_banniere');}catch(e){}location.href='fetes.html?utm_source=appli&utm_campaign=fetes';},
   startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
   startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
@@ -5865,6 +6025,7 @@ if(window.I18N)I18N.hook();
 window.PH=function(e,p){try{if(window.posthog&&posthog.capture)posthog.capture(e,p||{});else (window.__phq=window.__phq||[]).push([e,p||{}]);}catch(x){}};
 (function(){function go(){try{
   var t=document.createElement('script');t.src='https://code.tidio.co/jub5k7agyx478c0qfw044g3bepaackg7.js';t.async=true;document.body.appendChild(t);
+  document.addEventListener('tidioChat-ready',function(){try{tidioChatApi.on('open',function(){document.body.classList.add('tdo');});tidioChatApi.on('close',function(){document.body.classList.remove('tdo');});}catch(e){}});
 }catch(e){}
 try{
   var ph=document.createElement('script');ph.async=true;ph.src='https://us-assets.i.posthog.com/static/array.js';
