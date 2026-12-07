@@ -1093,7 +1093,13 @@ h1,h2,h3,h4{font-weight:700}
 .vi-hh{position:absolute;right:22px;bottom:-14px;font-size:36px;font-style:normal;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));animation:hhTap 1.3s ease-in-out infinite}
 .vi-done{text-align:center}.vi-done b{display:block;font-size:18px}.vi-done small{color:#5B5F7A;font-size:13px}
 .vi-db{display:flex;gap:8px;margin-top:9px}.vi-db button{flex:1;border:0;height:46px;border-radius:14px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--c);box-shadow:0 4px 0 var(--d)}
-.vi-ile{position:relative;height:352px;margin:0 -8px;perspective:900px;perspective-origin:50% 0;overflow:hidden}
+.vi-ile{position:relative;height:352px;margin:0 -8px;overflow:hidden}
+.vi-zo{position:absolute;left:0;right:0;top:calc((100% - 352px * var(--s,1)) / 2);height:352px;transform:scale(var(--s,1));transform-origin:50% 0;perspective:900px;perspective-origin:50% 0;pointer-events:none}
+.vi-hits{position:absolute;left:0;right:0;top:calc((100% - 352px * var(--s,1)) / 2);height:352px;transform:scale(var(--s,1));transform-origin:50% 0}
+.vi-hit{position:absolute;border:0;padding:0;margin:0;background:transparent;border-radius:24px;cursor:pointer;-webkit-tap-highlight-color:transparent}.vi-hit:focus-visible{outline:3px solid #7C5CFF}
+.h-e{left:calc(50% - 160px);top:14px;width:132px;height:130px}.h-j{left:calc(50% + 28px);top:14px;width:132px;height:130px}.h-a{left:calc(50% - 166px);top:146px;width:138px;height:136px}.h-m{left:calc(50% + 28px);top:146px;width:138px;height:136px}
+.vi-ile:has(.h-e:active) .vi-be .c,.vi-ile:has(.h-j:active) .vi-bj .c,.vi-ile:has(.h-a:active) .vi-ba .c,.vi-ile:has(.h-m:active) .vi-bm .c{transform:scale(.88)}
+.vi-ile:has(.h-e:active) .vi-be .l,.vi-ile:has(.h-j:active) .vi-bj .l,.vi-ile:has(.h-a:active) .vi-ba .l,.vi-ile:has(.h-m:active) .vi-bm .l{background:#FFF4C2}
 .vi-nu{position:absolute;left:0;height:20px;border-radius:99px;background:#fff;opacity:.85;animation:viNuage linear infinite}.vi-nu::before{content:'';position:absolute;left:18%;top:-11px;width:48%;height:28px;border-radius:50%;background:#fff}
 .vi-n1{top:12px;width:66px;animation-duration:38s;animation-delay:-8s}.vi-n2{top:58px;width:50px;opacity:.7;animation-duration:54s;animation-delay:-30s}.vi-n3{top:30px;width:42px;opacity:.55;animation-duration:46s;animation-delay:-20s}
 @keyframes viNuage{from{transform:translateX(-90px)}to{transform:translateX(620px)}}
@@ -1113,12 +1119,13 @@ h1,h2,h3,h4{font-weight:700}
 @keyframes viTw{0%,100%{opacity:.2;transform:rotateX(-55deg) scale(.6)}50%{opacity:1;transform:rotateX(-55deg) scale(1.1)}}
 .vi-b{position:absolute;width:104px;height:116px;border:0;padding:0;background:none;font:inherit;transform-origin:50% 100%;transform:rotateX(-55deg);display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vi-b .r{width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:28px solid var(--d)}
-.vi-b .c{position:relative;width:90px;height:56px;border-radius:0 0 14px 14px;background:var(--c);box-shadow:inset -12px 0 0 rgba(0,0,0,.12),0 6px 0 var(--d);display:grid;place-items:center;font-size:30px;transition:transform .12s}
+.vi-b .c{position:relative;width:90px;height:56px;box-sizing:border-box;padding-top:4px;border-radius:0 0 14px 14px;background:var(--c);box-shadow:inset -12px 0 0 rgba(0,0,0,.12),0 6px 0 var(--d);display:flex;justify-content:center;align-items:flex-start;transition:transform .12s}
+.vi-b .ce{font-size:27px;line-height:1}.vi-b .po{position:absolute;bottom:0;left:50%;width:16px;height:17px;margin-left:-8px;border-radius:8px 8px 0 0;background:rgba(0,0,0,.22)}
 .vi-b .l{margin-top:9px;padding:3px 10px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 2px 0 #C9CEE4;white-space:nowrap}
 .vi-b:active .c{transform:scale(.9)}
 .vi-dot{position:absolute;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#FF3B6B;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 #C21E4A;animation:viDot 1.6s ease-in-out infinite}
 @keyframes viDot{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-.vi-b .vi-dot{top:-34px;right:-6px}.vi-t .vi-dot{top:-6px;right:-6px}.vi-nt .vi-dot{top:2px;right:calc(50% - 30px);min-width:18px;height:18px;font-size:11px}
+.vi-b .vi-dot{top:-27px;right:-4px}.vi-t .vi-dot{top:-6px;right:-6px}.vi-nt .vi-dot{top:2px;right:calc(50% - 30px);min-width:18px;height:18px;font-size:11px}
 .vi-lkd{margin-top:2px}.vi-lkd summary{cursor:pointer;list-style:none;padding:10px 14px;border-radius:16px;background:#fff;color:#5B5F7A;font-weight:700;font-size:14px;text-align:center;box-shadow:0 3px 0 #DCD6F3}.vi-lkd summary::-webkit-details-marker{display:none}.vi-lkd[open] summary{margin-bottom:10px}
 .vi-moi .loginbtn{margin-top:10px}
 .vi-b.hop{animation:viHop 1.8s ease-in-out infinite}
@@ -1128,7 +1135,7 @@ h1,h2,h3,h4{font-weight:700}
 @keyframes viBateau{0%{transform:translateX(18px) rotate(-4deg)}50%{transform:translateX(190px) rotate(4deg)}100%{transform:translateX(330px) rotate(-3deg)}}
 .vi-msg{position:absolute;left:12px;right:12px;bottom:6px;margin:0;text-align:center;font-size:14px;font-weight:700;color:#3E4260}
 .vi-hd{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.vi-hd h1{flex:1;margin:0;font-size:24px}
-.vi-bk{flex:none;width:42px;height:42px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:20px;font-weight:800;box-shadow:0 3px 0 #D6DAEA}
+.vi-bk{flex:none;height:42px;padding:0 12px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:800;box-shadow:0 3px 0 #D6DAEA;display:flex;align-items:center;gap:4px}.vi-bk:active{transform:translateY(2px);box-shadow:0 1px 0 #D6DAEA}
 .vi-sub{margin:-4px 4px 12px;color:#5B5F7A;font-size:14px}
 .vi-spot{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;padding:12px 14px;border-radius:20px;background:var(--c);color:#fff;text-align:left;font:inherit;box-shadow:0 6px 0 var(--d),0 12px 22px rgba(0,0,0,.12);overflow:hidden}
 .vi-spot .e{flex:none;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:28px}
@@ -1157,9 +1164,18 @@ h1,h2,h3,h4{font-weight:700}
 .vi-nt .e{font-size:23px;line-height:1.1}.vi-nt.on{background:#EEE9FF;color:#4A30B5}.vi-nt.on .e{animation:viNb .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes viNb{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 body.navb #mq{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
-body.navb:not(.tdo) #tidio-chat iframe{bottom:76px!important}
 body.navb .amis{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-@media (prefers-reduced-motion:reduce){.v3 *,.v3-in>*,.vi-nav *{animation:none!important}}
+/* passage d'un lieu à l'autre */
+.vx-out-zoom{animation:vxOutZoom .25s ease-in forwards}@keyframes vxOutZoom{to{transform:scale(1.45);opacity:0}}
+.vx-in-zoom{animation:vxInZoom .36s cubic-bezier(.2,1.25,.4,1) both}@keyframes vxInZoom{from{transform:scale(.86) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.vx-out-back{animation:vxOutBack .19s ease-in forwards}@keyframes vxOutBack{to{transform:scale(.92);opacity:0}}
+.vx-in-back{animation:vxInBack .38s cubic-bezier(.2,1.2,.4,1) both}@keyframes vxInBack{from{transform:scale(1.14);opacity:0}to{transform:none;opacity:1}}
+.vx-out-left{animation:vxOutL .19s ease-in forwards}@keyframes vxOutL{to{transform:translateX(-46px);opacity:0}}
+.vx-in-left{animation:vxInL .32s cubic-bezier(.2,1.15,.4,1) both}@keyframes vxInL{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.vx-out-right{animation:vxOutR .19s ease-in forwards}@keyframes vxOutR{to{transform:translateX(46px);opacity:0}}
+.vx-in-right{animation:vxInR .32s cubic-bezier(.2,1.15,.4,1) both}@keyframes vxInR{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+.vi-nt:active .e{transform:scale(.85)}
+@media (prefers-reduced-motion:reduce){.v3 *,.v3-in>*,.vi-nav *,[class*="vx-"]{animation:none!important}}
 @media (min-width:800px) and (min-height:600px){#app{zoom:1.36}}
 @media (min-width:960px) and (min-height:600px){#app{zoom:1.55}}
 @media (min-width:1000px) and (min-height:600px) and (orientation:landscape){
@@ -3721,11 +3737,13 @@ const PinFam={h:null,ok:false,u:null,
 // la bonne référence pour l'écran du code : celle de la famille, sinon l'ancien code de l'appareil
 function pinRef(){if(pinChange)return null;if(PinFam.actif()&&PinFam.h)return {h:PinFam.h};if(S.pin)return {pin:S.pin};return null;}
 let SCR='home',shopCat='obj',shopPrev=null,adminOk=false,adminTab='reglages',pinBuf='',pinStage='enter',pinFirst='',mapLevel=0,gateAns=0;
-function go(s){if(s==='amis'&&SCR!=='amis')try{Amis.ouv=null;}catch(e){}if(s==='home'&&SCR!=='home')V3ANIM=true;SCR=s;render();window.scrollTo(0,0);}
+function go(s){if(s==='amis'&&SCR!=='amis')try{Amis.ouv=null;}catch(e){}if(s==='home'&&SCR!=='home'&&!(window.Nav&&Nav.entree))V3ANIM=true;SCR=s;render();window.scrollTo(0,0);}
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y);}
 function render(){
   const R={amis:renderAmis,home:renderHome,game:renderGame,result:renderResult,shop:renderShop,badges:renderBadges,album:renderAlbum,gifts:renderGifts,pin:renderPin,admin:()=>adminOk?renderAdmin():renderPin()};
   const ap=$('#app'),nav=SCR==='home'||SCR==='amis';ap.className='scr-'+SCR;ap.innerHTML=(R[SCR]||renderHome)()+(nav?navBas():'');document.body.classList.toggle('navb',nav);
+  if(Nav.entree){const f=ap.firstElementChild;if(f&&nav)f.classList.add('vx-in-'+Nav.entree);Nav.entree=null;}
+  try{TidioUI.maj();}catch(e){}if(SCR==='home'&&HTAB==='village')requestAnimationFrame(()=>{try{Nav.fit();}catch(e){}});
   try{Install.maj();}catch(e){}
   try{Presence.maj();}catch(e){}
   try{if(SCR==='admin'&&adminOk)AstuceCo.check();}catch(e){}
@@ -4345,7 +4363,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     if(this.goSec){this.goSec=0;const sc=$('#amisSec');if(sc){sc.scrollIntoView({behavior:'smooth',block:'center'});sc.classList.add('flashsec');setTimeout(()=>sc.classList.remove('flashsec'),2600);}}}
 };
 function renderAmis(){
-  const top=`<div class="stop"><button class="xbtn" data-act="home" aria-label="Retour">←</button><h2>👫 Entre amis</h2>${Acct.user?'<button class="xbtn amaide" data-act="amisaide" aria-label="Comment ça marche ?">❓</button>':''}</div>`;
+  const top=`<div class="stop"><button class="xbtn" data-act="nav" data-arg="village" aria-label="Retour au village">←</button><h2>👫 Entre amis</h2>${Acct.user?'<button class="xbtn amaide" data-act="amisaide" aria-label="Comment ça marche ?">❓</button>':''}</div>`;
   if(!Acct.user)return `<div class="amis">${top}<div class="card amis-hero"><h3>Joue avec un copain !</h3><p>Pour jouer en équipe, un parent doit d’abord connecter le compte.</p><button class="btn g block" data-act="openlogin">Se connecter</button></div></div>`;
   const d=Amis.frais();
   if(!d){if(!Amis.load)Amis.load=Amis.charger().finally(()=>{Amis.load=null;if(SCR==='amis')render();});return `<div class="amis">${top}<p class="hint" style="text-align:center">Chargement…</p></div>`;}
@@ -4360,11 +4378,37 @@ function renderAmis(){
 // Village = un gros bouton pour la mission du jour et une île avec École, Salle de jeux, Parc des amis, Ma maison.
 // Les onglets (village, école, jeux, moi) restent sur l'écran « home » ; « Amis » ouvre l'écran Entre amis.
 var HTAB=(function(){try{return sessionStorage.getItem('malino_htab')||'village';}catch(e){return 'village';}})(),V3ANIM=true;
-function setHtab(k){HTAB=k;V3ANIM=true;try{sessionStorage.setItem('malino_htab',k);}catch(e){}}
+function setHtab(k){HTAB=k;try{sessionStorage.setItem('malino_htab',k);}catch(e){}}
+// Passer d'un lieu à l'autre : zoom dans la maison touchée, glissement entre onglets, dézoom au retour ;
+// le bouton retour du téléphone ramène au village (une entrée d'historique tant qu'on est hors du village)
+var Nav={ord:['village','ecole','jeux','amis','moi'],entree:null,t:0,
+  cur(){return SCR==='amis'?'amis':SCR==='home'?HTAB:null;},
+  hist(){try{return !!(history.state&&history.state.malNav);}catch(e){return false;}},
+  aller(k,el){if(!this.ord.includes(k))k='village';const c=this.cur();
+    if(k===c){window.scrollTo({top:0,behavior:'smooth'});return;}
+    try{Sound.play('tap');}catch(e){}
+    if(k==='village'&&this.hist()){this.retourDemande=1;try{history.back();return;}catch(e){}}
+    if(k!=='village'&&!this.hist())try{history.pushState({malNav:1},'');}catch(e){}
+    const ic=this.ord.indexOf(c),ik=this.ord.indexOf(k),dir=c==null?null:c==='village'?'zoom':k==='village'?'back':ik>ic?'left':'right';
+    this.anim(dir,el,()=>this.faire(k));try{PH('accueil_onglet',{onglet:k});}catch(e){}},
+  faire(k){if(k==='amis'){ACT.amis();return;}setHtab(k);go('home');},
+  anim(dir,el,fn){const v=document.querySelector('#app>.v3,#app>.amis'),calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!dir||!v||calme){fn();return;}
+    if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect(),q=v.getBoundingClientRect();v.style.transformOrigin=`${Math.round(r.left-q.left+r.width/2)}px ${Math.round(r.top-q.top+r.height/2)}px`;}
+    v.classList.add('vx-out-'+dir);this.entree=dir;clearTimeout(this.t);this.t=setTimeout(fn,dir==='zoom'?250:190);},
+  // l'île prend la place libre entre la mission et la barre du bas
+  fit(){const ile=document.querySelector('.vi-ile');if(!ile)return;const nav=document.querySelector('.vi-nav'),top=ile.getBoundingClientRect().top+window.scrollY,bas=(nav?nav.getBoundingClientRect().top:innerHeight)-10;
+    let apres=0;for(let n=ile.nextElementSibling;n;n=n.nextElementSibling)apres+=n.offsetHeight+10;const h=Math.max(352,Math.min(560,bas-top-apres)),s=Math.max(1,Math.min(h/352,(ile.clientWidth-8)/356,1.3));ile.style.height=h+'px';ile.style.setProperty('--s',s.toFixed(3));}};
+window.addEventListener('popstate',()=>{const c=Nav.cur();if(c&&c!=='village'){try{if(modalOpen)closeAllModals();}catch(e){}Nav.retourDemande=0;Nav.anim('back',null,()=>Nav.faire('village'));}});
+// Bulle d'aide (Tidio) : cachée sur l'accueil et Entre amis (elle couvrait la barre du bas) ; elle revient quand Samy écrit, et « Aide » l'ouvre
+var TidioUI={pret:false,nonLu:false,
+  maj(){if(!this.pret||!window.tidioChatApi)return;try{if(document.body.classList.contains('navb')&&!this.nonLu&&!document.body.classList.contains('tdo'))tidioChatApi.hide();else tidioChatApi.show();}catch(e){}},
+  ouvrir(){try{if(this.pret&&window.tidioChatApi){tidioChatApi.show();tidioChatApi.open();return true;}}catch(e){}return false;}};
+document.addEventListener('tidioChat-ready',()=>{TidioUI.pret=true;try{tidioChatApi.on('open',()=>{document.body.classList.add('tdo');TidioUI.nonLu=false;});tidioChatApi.on('close',()=>{document.body.classList.remove('tdo');TidioUI.maj();});tidioChatApi.on('messageFromOperator',()=>{TidioUI.nonLu=true;TidioUI.maj();});}catch(e){}TidioUI.maj();});
 function navBas(){const a=SCR==='amis'?'amis':(HTAB==='ecole'?'village':HTAB);let na=0;try{na=Amis.nonLus();}catch(e){}
   let mo=false;try{mo=S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente());}catch(e){}
   const T=[['village','🏝️','Village'],['jeux','🎮','Jeux'],['amis','👫','Amis'],['moi','🏠','Moi']];
-  return `<nav class="vi-nav" aria-label="Menu">${T.map(([k,e,l])=>`<button class="vi-nt${a===k?' on':''}" data-act="${k==='amis'?'amis':'htab'}" data-arg="${k}"${a===k?' aria-current="page"':''}><span class="e">${e}</span>${l}${k==='amis'&&na?`<i class="vi-dot">${na}</i>`:k==='moi'&&mo?'<i class="vi-dot">!</i>':''}</button>`).join('')}</nav>`;}
+  return `<nav class="vi-nav" aria-label="Menu">${T.map(([k,e,l])=>`<button class="vi-nt${a===k?' on':''}" data-act="nav" data-arg="${k}"${a===k?' aria-current="page"':''}><span class="e">${e}</span>${l}${k==='amis'&&na?`<i class="vi-dot">${na}</i>`:k==='moi'&&mo?'<i class="vi-dot">!</i>':''}</button>`).join('')}</nav>`;}
 function renderHome(){try{return renderVillage();}catch(e){try{console.error(e);PH('accueil_erreur',{msg:String(e&&e.message||e).slice(0,160)});}catch(x){}return renderHomeV1();}}
 function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
@@ -4372,7 +4416,7 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   let na=0;try{na=Amis.nonLus();}catch(e){}
   const tab=['village','ecole','jeux','moi'].includes(HTAB)?HTAB:'village',an=V3ANIM;V3ANIM=false;
   const cadeaux=S.gifts.filter(g=>g.reached&&!g.given).length,cle=Dem.dispo()&&!Dem.attente(),fetesOk=Date.now()<Date.parse('2027-01-01T00:00:00+01:00');
-  const back=`<button class="vi-bk" data-act="htab" data-arg="village" aria-label="Retour au village">←</button>`;
+  const back=`<button class="vi-bk" data-act="nav" data-arg="village" aria-label="Retour au village"><span aria-hidden="true">←</span> 🏝️</button>`;
   const tile=(act,e,l,sub,c,d,o)=>{o=o||{};return `<button class="vi-t${o.lk?' lk':''}${o.blink?' blink':''}" style="--c:${c};--d:${d}" data-act="${o.lk?'lockinfo':act}"${o.arg?` data-arg="${o.arg}"`:''}><span class="e">${e}</span><span class="tx"><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span>${o.lk?'<i class="vi-lk">🔒</i>':''}${o.dot?`<i class="vi-dot">${o.dot}</i>`:''}</button>`;};
   let body='';
   if(tab==='village'){
@@ -4384,17 +4428,17 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       defi:['startoubli','🎯','Défi des oublis','15 bonnes réponses = bonus','#14B8A6','#0E8F81'],chest:[ready?'chest':'mstep','🎁','Ouvre ton coffre','Ta récompense du jour t’attend !','#F5A700','#C27F00']};
     const k=cur<0?null:ms[cur][0],C=k&&CTA[k];
     const go=C?`<button class="vi-go" style="--c:${C[4]};--d:${C[5]}" data-act="${C[0]}"${C[0]==='mstep'?' data-arg="chest"':''}><span class="vi-gi">${C[1]}</span><span class="vi-gt"><b>${neuf&&k==='math'?'Commencer':fait?'Continuer':'C’est parti'} : ${C[2]}</b><small>${C[3]}</small></span><span class="vi-gp" aria-hidden="true">▶</span></button>${neuf&&avant?'<i class="vi-hh" aria-hidden="true">👆</i>':''}`
-      :`<div class="vi-done"><b>🎉 Mission réussie, bravo !</b><small>Tu peux encore jouer :</small><div class="vi-db"><button style="--c:#FF9A1F;--d:#C46E00" data-act="htab" data-arg="jeux">🎮 Salle de jeux</button><button style="--c:#12B886;--d:#0B8A61" data-act="amis">👫 Mes amis</button></div></div>`;
+      :`<div class="vi-done"><b>🎉 Mission réussie, bravo !</b><small>Tu peux encore jouer :</small><div class="vi-db"><button style="--c:#FF9A1F;--d:#C46E00" data-act="nav" data-arg="jeux">🎮 Salle de jeux</button><button style="--c:#12B886;--d:#0B8A61" data-act="nav" data-arg="amis">👫 Mes amis</button></div></div>`;
     const mission=`<section class="vi-m"><div class="vi-mh"><span class="t">🎯 Ma mission du jour</span><span>${fait} / ${ms.length}</span></div><div class="vi-ms">${ms.map((x,i)=>`<button class="vi-st${t[x[0]]?' ok':i===cur?' cur':''}" style="--sc:${CTA[x[0]][4]}" data-act="mstep" data-arg="${x[0]}">${t[x[0]]?'✓ ':''}${x[1]}</button>`).join('')}</div>${go}</section>`;
-    const bat=(cl,e,l,act,arg,x)=>`<button class="vi-b ${cl}${x.hop?' hop':''}" data-act="${act}"${arg?` data-arg="${arg}"`:''} aria-label="${l}"><span class="r"></span><span class="c">${e}${x.dot?`<i class="vi-dot">${x.dot}</i>`:''}</span><span class="l">${l}</span></button>`;
+    const bat=(cl,e,l,act,arg,x)=>`<span class="vi-b ${cl}${x.hop?' hop':''}" aria-hidden="true"><span class="r"></span><span class="c"><span class="ce">${e}</span><i class="po"></i>${x.dot?`<i class="vi-dot">${x.dot}</i>`:''}</span><span class="l">${l}</span></span>`;
     const ecoleTodo=avant||(fr&&!t.fr&&!frLocked);
     const msg=na?'👫 Du nouveau au parc des amis !':ecoleTodo?(avant?'📚 Ta leçon t’attend à l’école !':'📖 La lecture t’attend à l’école !'):cadeaux||cle?'🎁 Une surprise t’attend dans ta maison !':'🎮 Va jouer dans la salle de jeux !';
-    const ile=`<div class="vi-ile"><i class="vi-nu vi-n1"></i><i class="vi-nu vi-n2"></i><i class="vi-nu vi-n3"></i><div class="vi-sc"><div class="vi-pl">
+    const ile=`<div class="vi-ile"><i class="vi-nu vi-n1"></i><i class="vi-nu vi-n2"></i><i class="vi-nu vi-n3"></i><div class="vi-zo"><div class="vi-sc"><div class="vi-pl">
       <i class="vi-eau"></i><i class="vi-fd"></i><i class="vi-sol"></i><i class="vi-ch"></i><i class="vi-lac"></i>
       <i class="vi-om" style="left:18px;top:88px"></i><i class="vi-om" style="left:190px;top:88px"></i><i class="vi-om" style="left:18px;top:256px"></i><i class="vi-om" style="left:190px;top:256px"></i>
       <i class="vi-ar" style="left:132px;top:4px">🌳</i><i class="vi-ar" style="left:136px;top:226px">🌷</i><i class="vi-sp" style="left:60px;top:132px">✨</i><i class="vi-sp" style="left:232px;top:126px;animation-delay:.9s">✨</i>
       ${bat('vi-be','📚','École','htab','ecole',{hop:ecoleTodo,dot:ecoleTodo?'!':''})}${bat('vi-bj','🎮','Salle de jeux','htab','jeux',{})}${bat('vi-ba','👫','Parc des amis','amis','',{hop:na>0,dot:na||''})}${bat('vi-bm','🏠','Ma maison','htab','moi',{hop:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}
-      </div></div><i class="vi-bateau" aria-hidden="true">⛵</i><p class="vi-msg">${msg}</p></div>`;
+      </div></div></div><div class="vi-hits"><button class="vi-hit h-e" data-act="nav" data-arg="ecole" aria-label="École : la leçon du jour"></button><button class="vi-hit h-j" data-act="nav" data-arg="jeux" aria-label="Salle de jeux"></button><button class="vi-hit h-a" data-act="nav" data-arg="amis" aria-label="Parc des amis"></button><button class="vi-hit h-m" data-act="nav" data-arg="moi" aria-label="Ma maison"></button></div><i class="vi-bateau" aria-hidden="true">⛵</i><p class="vi-msg">${msg}</p></div>`;
     body=`${head}${mission}${ile}${neuf?'':Etapes.home()}${Plan.banner()}`;
   }else if(tab==='ecole'){
     const maths=`<button class="play mathp ${avant?'pulse hero':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths${avant?'<em class="todo">À faire</em>':''}</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span>${avant&&neuf?'<span class="t3 go">👉 Touche ici pour commencer</span>':`<span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span>`}</span></button>`;
@@ -4409,8 +4453,8 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       <h2 class="vi-sec">🔢 Calcul${avant?' · après ta leçon 🔒':''}</h2><div class="vi-g">${tile('startoubli','🎯','Défi des oublis',t.defi?'✅ fait':'bonus à 15','#14B8A6','#0E8F81',{lk:avant})}${tile('startdoubles','🪞','Doubles et moitiés','60 s','#F59E0B','#B45309',{lk:avant})}${tile('startsprint','⚡','Défi éclair',best?'record '+best:'60 s','#FF9A1F','#C46E00',{lk:avant})}</div>
       <div class="vi-th">${themesHTML(true)}</div>`;
   }else{
-    const parent=`<div class="parentrow"><button class="parentbtn" data-act="parent">🔒 Espace parents</button><button class="parentbtn" data-act="sndpanel" aria-label="Réglage du son"><span class="sndbtn">${sndIcon()}</span> Son</button><a class="parentbtn" href="aide.html" target="_blank" rel="noopener">💬 Aide</a>${Plan.pill()}<button class="parentbtn" data-act="offrir">🎁 Offrir</button><button class="parentbtn" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}">${en?'🇫🇷 FR':'🇬🇧 EN'}</button></div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button>`;
-    body=`<div class="vi-moi"><button class="vi-av" data-act="shop" aria-label="Mon personnage">${avatarSVG(S.avatar)}<i aria-hidden="true">✏️</i></button><h1>${nm()}</h1>
+    const parent=`<div class="parentrow"><button class="parentbtn" data-act="parent">🔒 Espace parents</button><button class="parentbtn" data-act="sndpanel" aria-label="Réglage du son"><span class="sndbtn">${sndIcon()}</span> Son</button><button class="parentbtn" data-act="aide">💬 Aide</button>${Plan.pill()}<button class="parentbtn" data-act="offrir">🎁 Offrir</button><button class="parentbtn" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}">${en?'🇫🇷 FR':'🇬🇧 EN'}</button></div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button>`;
+    body=`<div class="vi-hd">${back}<h1>🏠 Ma maison</h1></div><div class="vi-moi"><button class="vi-av" data-act="shop" aria-label="Mon personnage">${avatarSVG(S.avatar)}<i aria-hidden="true">✏️</i></button><h1>${nm()}</h1>
       <div class="vi-lv"><span class="b">Niv. ${li.level}</span><span class="x"><i style="width:${Math.round(li.pct*100)}%"></i></span></div>
       <div class="vi-ch2"><span>🪙 ${fmtP(S.coins)}</span><span>🔥 ${curStreak()} jour${curStreak()>1?'s':''}</span><span>${li.into} / ${li.need} XP</span></div>
       ${Acct.user?'<button class="vi-who" data-act="who">🔄 Changer d’enfant</button>':Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}</div>
@@ -4531,8 +4575,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.85';
+const VERSION='2.86';
 const VERSIONS=[
+ ['2.86','07/12/2026 19:30','Village : les maisons répondent à coup sûr au toucher, on entre dans un lieu avec une animation et on revient au village avec la flèche ou le bouton retour du téléphone. La bulle d’aide ne cache plus la barre du bas.'],
  ['2.85','07/12/2026 19:30','Nouvel accueil : le village ! Un gros bouton pour la mission du jour, une île avec l’École, la Salle de jeux, le Parc des amis et Ma maison, et une barre en bas pour tout retrouver.'],
  ['2.84','07/12/2026 19:00','Entre amis devient un mode à part : on peut jouer avec ses copains à tout moment, sans attendre la séance de maths du jour.'],
  ['2.83','06/12/2026 21:10','Messages vocaux : un fil dans chaque équipe avec les derniers messages envoyés et reçus. Le message s’envole à l’envoi, reste « Envoyé » tant que le copain ne l’a pas écouté, puis « 👂 Écouté ! ». On peut réécouter ses propres messages.'],
@@ -4887,7 +4932,7 @@ const ACT={
   dok(a){Dem.repondre(a,true);},dno(a){Dem.repondre(a,false);},
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
   lockinfo(){lockedMsg();},
-  htab(k){setHtab(['village','ecole','jeux','moi'].includes(k)?k:'village');try{Sound.play('tap');}catch(e){}go('home');try{PH('accueil_onglet',{onglet:HTAB});}catch(e){}},
+  htab(k,el){Nav.aller(k,el);},nav(k,el){Nav.aller(k,el);},aide(){if(!TidioUI.ouvrir())window.open('aide.html','_blank','noopener');},
   fetes(){try{const k='malino-fetes-moi',m=JSON.parse(localStorage.getItem(k)||'{}');if(!m.email&&Acct.user&&Acct.user.email)m.email=Acct.user.email;localStorage.setItem(k,JSON.stringify(m));}catch(e){}try{PH('fetes_banniere');}catch(e){}location.href='fetes.html?utm_source=appli&utm_campaign=fetes';},
   startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
   startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},

@@ -318,8 +318,8 @@ const PushA={
   tester(groupe){return this.fn(groupe?{test:true,groupe}:{test:true});},
   async couper(){const r=await this.reg(),s=r&&await r.pushManager.getSubscription();if(s){await sb.rpc('malino_push_desabonner',{p_endpoint:s.endpoint});await s.unsubscribe();}}
 };
-async function openBell(){if($('#bellov'))return;const ov=document.createElement('div');ov.id='fiche';ov.innerHTML='<div class="fbar row"><button class="o" id="nBack">← Retour</button><b style="flex:1">🔔 Notifications</b></div><main id="bellov"><p class="mut">Chargement…</p></main>';document.body.appendChild(ov);document.body.style.overflow='hidden';
-  const close=()=>{ov.remove();document.body.style.overflow='';if(location.hash==='#notifs')try{history.replaceState(null,'',VIEW==='contrib'?'#contrib':location.pathname);}catch(e){}};$('#nBack').onclick=close;
+async function openBell(){if($('#bellov'))return;const ov=document.createElement('div');ov.id='fiche';ov.innerHTML='<div class="fbar row"><button class="o" id="nBack">← Retour</button><b style="flex:1">🔔 Notifications</b><button class="o" id="nRef" aria-label="Actualiser">🔄 Actualiser</button></div><main id="bellov"><p class="mut">Chargement…</p></main>';document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const close=()=>{ov.remove();document.body.style.overflow='';if(location.hash==='#notifs')try{history.replaceState(null,'',VIEW==='contrib'?'#contrib':location.pathname);}catch(e){}};$('#nBack').onclick=close;$('#nRef').onclick=()=>{const b=$('#nRef');b.disabled=true;b.textContent='⏳';ov.remove();openBell().then(()=>{bellCount();const n=$('#nRef');if(n){n.textContent='✅ À jour';setTimeout(()=>{const x=$('#nRef');if(x)x.textContent='🔄 Actualiser';},1500);}});};
   const {data,error}=await sb.rpc('admin_notifs',{p_limit:120}),m=$('#bellov');if(!m)return;
   if(error||!data){m.innerHTML='<p class="msg">Chargement impossible.</p>';return;}
   const vu=data.vu_le?Date.parse(data.vu_le):0,L=data.items||[];let jour='';
