@@ -4282,12 +4282,12 @@ function renderHome(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   <button class="play" style="--c:var(--o);--d:var(--od)" data-act="startsprint"><span class="ico">⚡</span><span class="tx"><span class="t1">Défi éclair</span><span class="t2">${best?`Record : ${best} calculs en ${st.sprintSec} s`:`Le plus de calculs en ${st.sprintSec} s !`}</span></span></button>`;
   // avant la séance : les jeux qui se débloquent après, regroupés dans une seule carte grise
   let na=0;try{na=Amis.nonLus();}catch(e){}
-  const apres=[['🎯','Défi des oublis'],['🪞','Doubles et moitiés'],['⚡','Défi éclair'],fr&&frLocked?['📖','Lecture']:null,['👫','Entre amis',na]].filter(Boolean);
+  const apres=[['🎯','Défi des oublis'],['🪞','Doubles et moitiés'],['⚡','Défi éclair'],fr&&frLocked?['📖','Lecture']:null].filter(Boolean);
   const teaser=`<button class="lockt" data-act="lockinfo"><span class="lkh">🔒 <b>Après ta séance de maths</b></span><span class="lkc">${apres.map(x=>`<span>${x[0]} ${x[1]}${x[2]?`<i class="dot">${x[2]}</i>`:''}</span>`).join('')}</span></button>`;
   const fetes=Date.now()<Date.parse('2027-01-01T00:00:00+01:00')?'<button class="fetesb" data-act="fetes"><span class="fg">🎁</span><span class="ft"><b>Cadeau des fêtes</b><small>Offre 1 mois de Malino à tes proches</small></span><span class="fa">→</span></button>':'';
   const coffres=(avant&&!Coffre.list().length)?'':Coffre.slotsHTML(),week=neuf?'':`<div class="week card">${weekHTML()}</div>`,etapes=neuf?'':Etapes.home();
   const col1=avant
-    ?`${head}${maths}${immersif}${mission}${coffres}${teaser}${fetes}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
+    ?`${head}${maths}${immersif}${Amis.tuile()}${mission}${coffres}${teaser}${fetes}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
     :`${head}${mission}${fr&&!t.fr?lecture:''}${fetes}${etapes}${coffres}${Plan.banner()}${week}${maths}${immersif}${Amis.tuile()}${jeux}${fr&&t.fr?lecture:''}`;
   return `<div class="home"><div class="hcol">${col1}
   </div><div class="hcol">${themesHTML()}
@@ -4373,8 +4373,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.83';
+const VERSION='2.84';
 const VERSIONS=[
+ ['2.84','07/12/2026 19:00','Entre amis devient un mode à part : on peut jouer avec ses copains à tout moment, sans attendre la séance de maths du jour.'],
  ['2.83','06/12/2026 21:10','Messages vocaux : un fil dans chaque équipe avec les derniers messages envoyés et reçus. Le message s’envole à l’envoi, reste « Envoyé » tant que le copain ne l’a pas écouté, puis « 👂 Écouté ! ». On peut réécouter ses propres messages.'],
  ['2.82','06/12/2026 20:50','Entre amis : les équipes se replient (une seule ouverte, les autres en lignes), tout tient sur un écran. Un code ne sert qu’une fois. 3 équipes en gratuit, 10 avec Malino+, avec un message clair quand c’est plein.'],
  ['2.81','06/12/2026 20:25','Messages vocaux : le micro démarre enfin sur iPhone (le réglage du son de l’appli bloquait l’enregistrement).'],
