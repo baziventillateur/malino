@@ -29,6 +29,9 @@ td{padding:6px;border-bottom:1px solid #F3F1FA;vertical-align:top}tr:last-child 
 .alert{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F1FA;font-size:13px}.alert:last-child{border-bottom:0}
 .alert[data-notif]{cursor:pointer}.alert.hl{background:#F6F2FF;border-radius:8px;padding:6px;margin:0 -6px;border-bottom:0}
 .nd-h{display:flex;gap:10px;align-items:flex-start}.nd-h .ic{font-size:26px;line-height:30px}.nd-h b{font-size:15.5px;display:block}.nd-p{margin:8px 0 0;font-size:14px;line-height:1.45}
+.vp{flex:none;align-self:center;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:#EF4444;color:#fff;font-size:12px;box-shadow:0 2px 0 #B91C1C}.vp.on,.vbig.on{background:#7B5CFF;box-shadow:0 2px 0 #5A3FD0}
+.vbig{flex:none;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#FF8A8A,#F03D3D 50%,#C81E1E);color:#fff;font-size:18px;box-shadow:0 4px 0 #A31414,0 8px 16px rgba(200,30,30,.25)}
+.nd-voc{background:linear-gradient(180deg,#FFF,#F7F4FF)}
 .nd-out{margin:8px 0 0;font-size:13px;padding:6px 9px;border-radius:9px;background:#F3F1FA}.nd-out.ok{background:#DCFCE7;color:#14532D}.nd-out.ko{background:#FFF3C9;color:#7A5200}
 .nd-who{cursor:pointer}.nd-who:active{background:#FAF8FF}.nd-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}.nd-kv dt{color:var(--mut)}.nd-kv dd{margin:0;font-weight:600;word-break:break-word}
 .nd-day{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 2px}
@@ -250,8 +253,8 @@ async function load(){
 }
 
 // ---------- Cloche : notifications importantes (journal) et push sur le téléphone ----------
-const NTYPE={inscription:['👋','Nouveau compte'],en_ligne:['🟢','Famille en ligne'],contrib_debut:['🎙️','Contribution commencée'],contrib_fin:['✅','Contribution terminée'],contrib_recompense:['🎁','Mois offert gagné (contributions)'],code_utilise:['🎟️','Code promo utilisé'],code_refuse:['🚫','Code promo refusé'],cadeau_achete:['🎁','Cadeau Malino+ acheté'],cadeau_sans_formulaire:['🎁','Cadeau payé sans destinataire'],nouvel_abonne:['🎉','Nouvel abonné Malino+'],paiement_recu:['💶','Paiement reçu'],paiement_echoue:['⚠️','Paiement échoué'],paiement_abandonne:['🛒','Paiement commencé puis abandonné'],paiement_clic:['💳','Clic sur « payer »'],offre_vue:['👑','Offre Malino+ ouverte'],resiliation:['👋','Résiliation'],resiliation_prevue:['👋','Résiliation programmée'],remboursement:['↩️','Remboursement'],abonne_sans_compte:['⚠️','Abonné sans compte reconnu'],webhook_erreur:['🚨','Erreur Stripe'],envoi_code_echec:['🚨','Code de connexion non envoyé'],envoi_cadeau_echec:['🚨','Cadeau non envoyé']};
-const NGROUPES=[['comptes','👋','Nouveaux comptes'],['en_ligne','🟢','Familles en ligne'],['contrib_debut','🎙️','Contributions commencées'],['contrib_fin','✅','Contributions terminées et mois offerts'],['paiements','💶','Paiements et abonnements'],['codes','🎟️','Codes promo et cadeaux'],['departs','👋','Résiliations et remboursements'],['erreurs','🚨','Erreurs techniques']];
+const NTYPE={inscription:['👋','Nouveau compte'],en_ligne:['🟢','Famille en ligne'],vocal:['🎙️','Message vocal'],contrib_debut:['🎙️','Contribution commencée'],contrib_fin:['✅','Contribution terminée'],contrib_recompense:['🎁','Mois offert gagné (contributions)'],code_utilise:['🎟️','Code promo utilisé'],code_refuse:['🚫','Code promo refusé'],cadeau_achete:['🎁','Cadeau Malino+ acheté'],cadeau_sans_formulaire:['🎁','Cadeau payé sans destinataire'],nouvel_abonne:['🎉','Nouvel abonné Malino+'],paiement_recu:['💶','Paiement reçu'],paiement_echoue:['⚠️','Paiement échoué'],paiement_abandonne:['🛒','Paiement commencé puis abandonné'],paiement_clic:['💳','Clic sur « payer »'],offre_vue:['👑','Offre Malino+ ouverte'],resiliation:['👋','Résiliation'],resiliation_prevue:['👋','Résiliation programmée'],remboursement:['↩️','Remboursement'],abonne_sans_compte:['⚠️','Abonné sans compte reconnu'],webhook_erreur:['🚨','Erreur Stripe'],envoi_code_echec:['🚨','Code de connexion non envoyé'],envoi_cadeau_echec:['🚨','Cadeau non envoyé']};
+const NGROUPES=[['comptes','👋','Nouveaux comptes'],['en_ligne','🟢','Familles en ligne'],['vocaux','🎙️','Messages vocaux entre enfants'],['contrib_debut','🎙️','Contributions commencées'],['contrib_fin','✅','Contributions terminées et mois offerts'],['paiements','💶','Paiements et abonnements'],['codes','🎟️','Codes promo et cadeaux'],['departs','👋','Résiliations et remboursements'],['erreurs','🚨','Erreurs techniques']];
 const PLOPEN={};
 function plierEl(el){const n=+el.dataset.plier||5,k=el.dataset.plk||'',open=!!PLOPEN[k];
   const rows=el.tagName==='TABLE'?[...el.querySelectorAll('tr')].filter(t=>!t.querySelector('th')):[...el.querySelectorAll(el.dataset.plrow||':scope > *')].filter(x=>!x.classList.contains('plb'));
@@ -332,7 +335,7 @@ async function openBell(){if($('#bellov'))return;const ov=document.createElement
   m.innerHTML=(nNL?`<div class="row" id="nLuR" style="justify-content:space-between;margin:0 2px 8px"><span class="small"><b>${nNL}</b> nouvelle${nNL>1?'s':''}</span><button class="o small" id="nLu">✓ Tout marquer comme lu</button></div>`:'')
     +`<div id="nlist" data-plier="8" data-plk="bell" data-plrow=".nit">`+(L.length?L.map(n=>{const [ic,ti]=NTYPE[n.type]||['🔔',n.type],d=new Date(n.cree_le),dj=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),h=dj!==jour?`<div class="nday">${dj===new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})?'Aujourd’hui':dj}</div>`:'';jour=dj;
     const pn=(n.prenom||'').trim(),sub=n.type.startsWith('contrib_')?esc(n.detail||''):[pn&&!String(n.detail||'').startsWith(pn)?`<b style="display:inline;font-size:12.5px">${esc(pn)}</b>`:'',esc(n.email||''),esc(n.detail||'')].filter(Boolean).join(' · ');
-    return h+`<div class="nit${Date.parse(n.cree_le)>vu?' new':''}" data-nt="${esc(n.type)}" data-ne="${esc(n.email||'')}" data-ni="${n.id}"><span class="ic">${ic}</span><span class="tx"><b>${esc(ti)}</b>${sub?`<span>${sub}</span>`:''}</span><small>${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small></div>`;}).join(''):'<p class="mut small">Aucune notification pour le moment.</p>')+`</div>`
+    return h+`<div class="nit${Date.parse(n.cree_le)>vu?' new':''}" data-nt="${esc(n.type)}" data-ne="${esc(n.email||'')}" data-ni="${n.id}"><span class="ic">${ic}</span><span class="tx"><b>${esc(ti)}</b>${sub?`<span>${sub}</span>`:''}</span>${n.type==='vocal'&&n.donnees&&n.donnees.vocal_id?`<button class="vp" data-vp="${+n.donnees.vocal_id}" aria-label="Écouter">▶</button>`:''}<small>${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small></div>`;}).join(''):'<p class="mut small">Aucune notification pour le moment.</p>')+`</div>`
     +'<div class="card row" id="pushc" style="justify-content:space-between;margin-top:12px"></div><div class="card" id="nprefs"></div>';
   const lu=$('#nLu');if(lu)lu.onclick=async()=>{lu.disabled=true;await sb.rpc('admin_notifs_vu');m.querySelectorAll('.nit.new').forEach(x=>x.classList.remove('new'));const r=$('#nLuR');if(r)r.remove();bellCount();};
   pc();
@@ -366,7 +369,7 @@ async function openBell(){if($('#bellov'))return;const ov=document.createElement
         else{go.disabled=false;go.textContent='Enregistrer';msg.textContent='⚠️ '+({format:'Format non pris en charge (MP3, M4A, WAV, OGG).',taille:'Fichier trop lourd : 1 Mo maximum.',nom:'Donne un nom au son.',trop:'40 sons maximum : supprimes-en un.'}[r&&r.error]||'Envoi impossible, réessaie.');}};};
     draw();};
   np();
-  m.querySelectorAll('[data-nt]').forEach(el=>el.onclick=()=>{const t=el.dataset.nt;
+  m.querySelectorAll('[data-nt]').forEach(el=>el.onclick=e=>{const t=el.dataset.nt,vp=e.target.closest('[data-vp]');if(vp){VocA.jouer(vp.dataset.vp,vp);return;}
     if(t.startsWith('contrib_')){close();setView('contrib');return;}
     if(el.dataset.ni)openNotif(el.dataset.ni);});
 }
@@ -376,6 +379,18 @@ const SRCOFF={theme:'un monde verrouillé',plasma:'un objet Plasma de la boutiqu
 const JEMO={en_ligne:'🟢',enfant_ajoute:'🧒',enfant_renomme:'✏️',enfant_genre:'🧒',enfant_supprime:'🗑️',inscription:'👋',code_utilise:'🎟️',paiement_recu:'💶',nouvel_abonne:'👑',cadeau_admin:'🎁',cadeau_achete:'🎁',paiement_clic:'💳',offre_vue:'👑',paiement_abandonne:'🛒',paiement_echoue:'⚠️',resiliation:'👋',resiliation_prevue:'👋',remboursement:'↩️'};
 const dhl=x=>{const t=new Date(x);return t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});};
 const hhm=x=>new Date(x).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+// ---------- Messages vocaux entre enfants : écoute par l'admin ----------
+const VocA={au:null,cur:null,url:{},info:{},
+  async charger(id){if(this.url[id])return this.info[id];const {data,error}=await sb.rpc('admin_vocal_lire',{p_id:+id});if(error||!data||data.erreur)return null;this.info[id]=data;
+    if(data.audio){const b=atob(data.audio),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);this.url[id]=URL.createObjectURL(new Blob([a],{type:data.mime||'audio/mpeg'}));}return data;},
+  etat(b,on){if(!b)return;b.textContent=on?'⏸':'▶';b.classList.toggle('on',!!on);},
+  async jouer(id,b){id=String(id);if(this.au&&this.cur===id){this.au.pause();this.au=null;this.cur=null;document.querySelectorAll(`[data-vp="${id}"]`).forEach(x=>this.etat(x,0));return;}
+    if(this.au){this.au.pause();this.au=null;}document.querySelectorAll('[data-vp].on').forEach(x=>this.etat(x,0));
+    if(b)b.textContent='…';const v=await this.charger(id);
+    if(!v||!this.url[id]){this.etat(b,0);return uiAlert(v&&!v.audio?'Ce message a plus de 30 jours : le son a été effacé.':'Lecture impossible, réessaie.',{icon:'🎙️',title:'Message vocal'});}
+    const au=new Audio(this.url[id]);this.au=au;this.cur=id;document.querySelectorAll(`[data-vp="${id}"]`).forEach(x=>this.etat(x,1));
+    const fin=()=>{if(this.au===au){this.au=null;this.cur=null;}document.querySelectorAll(`[data-vp="${id}"]`).forEach(x=>this.etat(x,0));};
+    au.onended=fin;au.onerror=fin;au.play().catch(fin);}};
 async function openNotif(id){
   const ov=document.createElement('div');ov.id='fiche';ov.innerHTML='<div class="fbar row"><button class="o" data-x>← Retour</button><b style="flex:1">Détail de la notification</b></div><main><p class="mut">Chargement…</p></main>';
   document.body.appendChild(ov);document.body.style.overflow='hidden';
@@ -392,6 +407,12 @@ async function openNotif(id){
   else if(n.type==='paiement_clic')phrase=`<b>${qui}</b> a touché « payer » pour <b>${esc(form)}${prix?` (${esc(prix)})`:''}</b>${src?` depuis ${esc(src)}`:''}${o.promo?`, avec la réduction <b>${esc(o.promo)}</b>`:''}, puis a ouvert la page de paiement Stripe.`;
   else if(n.type==='offre_vue')phrase=`<b>${qui}</b> a ouvert l’offre Malino+${src?` depuis ${esc(src)}`:''}.`;
   else if(n.type==='nouvel_abonne'||n.type==='paiement_recu')phrase=`<b>${qui}</b> · ${esc(n.detail||'')}`;
+  let vocH='';
+  if(n.type==='vocal'&&o.vocal_id){const V=await VocA.charger(o.vocal_id),s=Math.max(1,Math.round((o.duree_ms||0)/1000)),de=esc(o.de_nom||'?'),a=esc(o.a_nom||'?');
+    phrase=`<b>${de}</b> a envoyé un message vocal de ${s} s à <b>${a}</b>.`;
+    const A=V&&V.a,ec=V&&V.ecoute_le;
+    vocH=`<div class="card nd-voc"><div class="row" style="gap:12px;align-items:center"><button class="vbig" data-vp="${+o.vocal_id}" aria-label="Écouter">▶</button><div style="flex:1;min-width:0"><b>🎙️ ${de} → ${a}</b><div class="small mut">${s} s · ${V&&!V.audio?'son effacé (plus de 30 jours)':ec?`✅ écouté par ${a} le ${dhl(ec)}`:`⏳ pas encore écouté par ${a}`}</div></div></div>
+      ${A&&A.user_id?`<div class="row small" style="gap:8px;margin-top:9px;justify-content:space-between;flex-wrap:wrap"><span>Pour <b>${a}</b> · famille de ${esc(A.prenom||'?')} <span class="mut">${esc(A.email||'')}</span></span><button class="o small" data-famA="${A.user_id}">Fiche de sa famille</button></div>`:''}</div>`;}
   // et la suite ?
   const apres=X.apres||[],paye=apres.find(j=>j.type==='nouvel_abonne'||j.type==='paiement_recu'),aband=apres.find(j=>j.type==='paiement_abandonne'),echec=apres.find(j=>j.type==='paiement_echoue');
   let suite='';
@@ -431,7 +452,7 @@ async function openNotif(id){
   let jr='';const tlH=ev.map(x=>{const dj=new Date(x.t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),hd=dj!==jr?`<div class="nd-day">${dj}</div>`:'';jr=dj;
     return hd+`<div class="alert${x.hl?' hl':''}"${x.id?` data-notif="${x.id}"`:''}><span class="mut small" style="min-width:${x.h&&x.h.length>5?84:40}px">${x.h||hhm(x.t)}</span><span>${x.e} ${x.x}</span></div>`;}).join('');
   m.innerHTML=`<div class="card"><div class="nd-h"><span class="ic">${ic}</span><div style="flex:1;min-width:0"><b>${esc(ti)}</b><span class="small mut">🕐 ${dhl(n.cree_le)}</span></div></div><p class="nd-p">${phrase}</p>${suite}</div>
-    ${pers}
+    ${vocH}${pers}
     ${kv.length?`<div class="card"><h2 style="margin-bottom:6px">🧾 Ce qui s’est passé</h2><dl class="nd-kv">${kv.join('')}</dl></div>`:''}
     <div class="card"><h2 style="margin-bottom:2px">🕑 Ce que la famille faisait</h2><p class="small mut" style="margin:0 0 4px">Parties et évènements autour de ce moment, le moment clé surligné. Tout l’historique est dans sa fiche famille.</p>${ev.length>1?tlH:'<p class="small mut">Rien d’autre autour de ce moment.</p>'}</div>
     ${(X.paiements||[]).length?`<div class="card"><h2 style="margin-bottom:4px">💳 Ses paiements</h2>${X.paiements.map(p=>`<div class="alert"><span class="mut small" style="min-width:76px">${dh(p.cree_le)}</span><span>${eur(p.montant)} · ${p.type==='cadeau'?'cadeau':'abonnement'} · ${esc(p.statut)}</span></div>`).join('')}</div>`:''}`;
@@ -440,6 +461,8 @@ async function openNotif(id){
     m.querySelector('[data-mail]').onclick=e=>{e.stopPropagation();location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent('Malino');};
     m.querySelector('[data-copy]').onclick=async e=>{e.stopPropagation();const b=e.currentTarget;try{await navigator.clipboard.writeText(c.email);b.textContent='Copié ✅';}catch(x){uiCopy(c.email,'E-mail');}};}
   m.querySelectorAll('[data-notif]').forEach(r=>r.onclick=()=>{if(+r.dataset.notif!==+n.id)openNotif(r.dataset.notif);});
+  m.querySelectorAll('[data-vp]').forEach(b=>b.onclick=e=>{e.stopPropagation();VocA.jouer(b.dataset.vp,b);});
+  const fa=m.querySelector('[data-famA]');if(fa)fa.onclick=()=>openFiche(fa.dataset.fama);
 }
 // ---------- Contributions : pages publiques où des personnes aident (voix, réponses), et ce qu'elles envoient ----------
 const FNC=SB_URL+'/functions/v1/malino-contrib',HUBURL=location.origin+'/contribution.html',CURL=id=>HUBURL+'?d='+encodeURIComponent(id);
