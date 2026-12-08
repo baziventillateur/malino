@@ -106,12 +106,26 @@ h1,h2,h3,h4{font-weight:700}
 .tbub p{margin:4px 0 8px;font-size:14px;line-height:1.35;color:var(--ink2)}.tbh{display:flex;align-items:center;gap:8px}.tbh span{font-size:26px}.tbh b{font-size:16.5px}
 .tarr{position:absolute;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)}.tbub.b .tarr{top:-7px}.tbub.h .tarr{bottom:-7px}
 .tbf{display:flex;align-items:center;gap:8px}.tbf .btn{margin-left:auto}.tbf .alink{margin:0;font-size:13px}.tdots{display:flex;gap:4px}.tdots i{width:7px;height:7px;border-radius:50%;background:#E3DCFB}.tdots i.on{background:var(--v)}
-.week{display:flex;justify-content:space-between;gap:4px;margin-bottom:12px;padding:10px 12px}
-.day{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--ink2)}
-.day b{display:flex;align-items:center;justify-content:center;margin:4px auto 0;width:34px;height:34px;border-radius:50%;background:var(--soft);font-size:17px}
-.day.done b{background:#FFE3BF}
-.day.today b{box-shadow:0 0 0 3px var(--v)}
-.day.miss b{background:#ECEEF6;color:var(--mut)}
+.week{margin-bottom:12px;padding:9px 10px 8px}
+.wk-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 4px}.wk-h b{font-size:14px}.wk-h small{font-size:12px;font-weight:700;color:#169B5A}
+.wk-r{display:flex;justify-content:space-between;gap:3px}
+.day{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;color:var(--ink2)}
+.day .dn{line-height:18px;min-width:20px;padding:0 4px;border-radius:9px}
+.day b{position:relative;display:flex;align-items:center;justify-content:center;margin-top:3px;width:30px;height:30px;border-radius:50%;background:#F1F2F8;font-size:17px;font-weight:900;color:#fff}
+.day.done b{background:linear-gradient(180deg,#3DDC84,#1FAE63);box-shadow:0 2px 0 #148A4C}
+.day.miss b{background:#ECEEF6}.day.miss b:after{content:"";width:8px;height:2px;border-radius:2px;background:#C9CCDB}
+.day.fut b{background:transparent;border:2px dashed #E1E3EE}
+.day.today .dn{background:var(--v);color:#fff}
+.day.today b{border:2px dashed var(--v);background:#F3EEFF}
+.day.today b:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--v);opacity:0;animation:wkPulse 1.8s ease-out infinite}
+.day.today.done b{border:0;background:linear-gradient(180deg,#3DDC84,#1FAE63);animation:wkPop .6s cubic-bezier(.3,1.6,.5,1) both}
+.day.today.done b:before{border-color:#1FAE63}
+@keyframes wkPulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+@keyframes wkPop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.wk-l{display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0 0;font-size:12px;font-weight:700;color:var(--v)}.wk-l.ok{color:#169B5A}
+.wk-l i{font-style:normal;display:inline-block;animation:wkHop 1.2s ease-in-out infinite}.wk-l.ok i{animation:none}
+@keyframes wkHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.day.today b:before,.wk-l i,.day.today.done b{animation:none!important}}
 .giftban{background:var(--p);color:#fff;border-radius:18px;padding:12px 14px;font-weight:600;margin-bottom:12px;box-shadow:0 5px 0 var(--pd);animation:pulse 1.6s infinite;cursor:pointer}
 .mission{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .mtx{flex:1}
@@ -1159,6 +1173,12 @@ h1,h2,h3,h4{font-weight:700}
 .vi-ch2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}.vi-ch2 span{padding:3px 10px;border-radius:99px;background:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 0 #DCD6F3}
 .vi-who{margin-top:10px;border:0;padding:8px 14px;border-radius:14px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#3D3475;box-shadow:0 3px 0 #DCD6F3}
 .v3-moi .week{margin-top:12px}.v3-moi .parentrow{margin-top:14px}
+.vi-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
+.vi-o{min-width:0;border:0;font:inherit;cursor:pointer;background:rgba(255,255,255,.7);border-radius:14px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink2);box-shadow:0 2px 0 rgba(60,40,140,.08)}
+.vi-o:active{transform:translateY(2px);box-shadow:none}
+.vi-o .i{font-size:19px;line-height:1.1}.vi-o .i .sndbtn{font-size:inherit}
+.vi-o .l{max-width:100%;font-size:11.5px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-o.pl{background:linear-gradient(180deg,#FFE27A,#FFC83D);color:#5C3D00}.vi-o.pl.on{background:linear-gradient(180deg,#B58AFF,#7B3CFF);color:#fff}
 .vi-nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(540px,calc(100% - 20px));z-index:60;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;box-sizing:border-box;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;box-shadow:0 4px 0 #DCD6F3,0 10px 30px rgba(60,40,150,.18)}
 .vi-nt{position:relative;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;height:54px;border-radius:18px;color:#4B4F6B;font-size:12px;font-weight:700;-webkit-tap-highlight-color:transparent}
 .vi-nt .e{font-size:23px;line-height:1.1}.vi-nt.on{background:#EEE9FF;color:#4A30B5}.vi-nt.on .e{animation:viNb .5s cubic-bezier(.3,1.8,.5,1)}
@@ -3750,7 +3770,10 @@ function render(){
   try{if(Push.st==null&&!Push._c){Push._c=1;Push.check();}}catch(e){}
   if(SCR==='home'&&!modalOpen&&!(typeof Onb!=='undefined'&&Onb.should()))setTimeout(()=>{try{if(SCR==='home'&&!modalOpen)unlockCheck();}catch(e){}},350);
 }
-function weekHTML(){const now=new Date(),dow=(now.getDay()+6)%7,mon=addDays(now,-dow),t=dayKey();return (window.MLANG==='en'?['M','T','W','T','F','S','S']:['L','M','M','J','V','S','D']).map((n,i)=>{const d=dayKey(addDays(mon,i)),st=S.days[d],done=dayDone(st);const cls=(done?'done ':d<t?'miss ':'')+(d===t?'today':'');return `<div class="day ${cls}">${n}<b>${done?'🔥':d===t?'⭐':''}</b></div>`;}).join('');}
+function weekHTML(){const en=window.MLANG==='en',now=new Date(),dow=(now.getDay()+6)%7,mon=addDays(now,-dow),t=dayKey();let nb=0,tok=false;
+  const cells=(en?['M','T','W','T','F','S','S']:['L','M','M','J','V','S','D']).map((n,i)=>{const d=dayKey(addDays(mon,i)),done=dayDone(S.days[d]),td=d===t;if(done)nb++;if(td)tok=done;
+    return `<div class="day ${done?'done':d<t?'miss':'fut'}${td?' today':''}"><span class="dn">${n}</span><b>${done?'✓':''}</b></div>`;}).join('');
+  return `<div class="wk-h"><b>Ma semaine</b><small>${nb?`${nb} ${nb>1?'jours joués':'jour joué'}`:''}</small></div><div class="wk-r">${cells}</div><p class="wk-l ${tok?'ok':''}"><i>${tok?'🎉':'👆'}</i><span>${tok?'Aujourd’hui est coché, bravo !':'Joue aujourd’hui pour cocher ta case'}</span></p>`;}
 
 // ---------- Jouer entre amis : en équipe (parties avec un objectif commun), petits mots (le mode Défi a été retiré) ----------
 // Salon privé par code, accepté par les deux parents. On voit le prénom et le badge du copain (avatar, niveau, série, badges) pour se comparer.
@@ -4415,14 +4438,14 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const avant=!t.math,neuf=!(S.sessions&&S.sessions.length),en=window.MLANG==='en',fr=frOnNow(),frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
   let na=0;try{na=Amis.nonLus();}catch(e){}
   const tab=['village','ecole','jeux','moi'].includes(HTAB)?HTAB:'village',an=V3ANIM;V3ANIM=false;
-  const cadeaux=S.gifts.filter(g=>g.reached&&!g.given).length,cle=Dem.dispo()&&!Dem.attente(),fetesOk=Date.now()<Date.parse('2027-01-01T00:00:00+01:00');
+  const cadeaux=S.gifts.filter(g=>g.reached&&!g.given).length,cle=Dem.dispo()&&!Dem.attente();
   const back=`<button class="vi-bk" data-act="nav" data-arg="village" aria-label="Retour au village"><span aria-hidden="true">←</span> 🏝️</button>`;
   const tile=(act,e,l,sub,c,d,o)=>{o=o||{};return `<button class="vi-t${o.lk?' lk':''}${o.blink?' blink':''}" style="--c:${c};--d:${d}" data-act="${o.lk?'lockinfo':act}"${o.arg?` data-arg="${o.arg}"`:''}><span class="e">${e}</span><span class="tx"><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span>${o.lk?'<i class="vi-lk">🔒</i>':''}${o.dot?`<i class="vi-dot">${o.dot}</i>`:''}</button>`;};
   let body='';
   if(tab==='village'){
     const head=`<div class="top hd2"><button class="me av2" data-act="${Acct.user?'who':'shop'}" aria-label="${Acct.user?'Changer d’enfant':'Mon personnage'}"><span class="avm">${avatarSVG(S.avatar)}</span>${Acct.user?'<i class="avsw" aria-hidden="true">🔄</i>':''}</button>
     <div class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="hchips"><span class="hc">🪙 ${fmtP(S.coins)}</span><span class="hc">🔥 ${curStreak()}</span><span class="xpt">${li.into} / ${li.need} XP</span></span></div>
-    <div class="htools">${Acct.user||Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}<button class="hflag" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}" aria-label="Langue / Language">${en?'🇬🇧 EN':'🇫🇷 FR'}</button></div></div>`;
+    <div class="htools">${Acct.user||Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}</div></div>`;
     const ms=[['math','Maths'],fr?['fr','Lecture']:null,['defi','Défi'],['chest','Coffre']].filter(Boolean),cur=ms.findIndex(x=>!t[x[0]]),fait=ms.filter(x=>t[x[0]]).length;
     const CTA={math:['startmath','🔢','Maths',`Monde ${st.mathLevel} · ${ml.n}`,'#2EA3FF','#1679D1'],fr:['startfr','📖','Lecture',`Monde ${st.frLevel} · ${fl?fl.n:''}`,'#FF6FB5','#D94C93'],
       defi:['startoubli','🎯','Défi des oublis','15 bonnes réponses = bonus','#14B8A6','#0E8F81'],chest:[ready?'chest':'mstep','🎁','Ouvre ton coffre','Ta récompense du jour t’attend !','#F5A700','#C27F00']};
@@ -4453,13 +4476,14 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       <h2 class="vi-sec">🔢 Calcul${avant?' · après ta leçon 🔒':''}</h2><div class="vi-g">${tile('startoubli','🎯','Défi des oublis',t.defi?'✅ fait':'bonus à 15','#14B8A6','#0E8F81',{lk:avant})}${tile('startdoubles','🪞','Doubles et moitiés','60 s','#F59E0B','#B45309',{lk:avant})}${tile('startsprint','⚡','Défi éclair',best?'record '+best:'60 s','#FF9A1F','#C46E00',{lk:avant})}</div>
       <div class="vi-th">${themesHTML(true)}</div>`;
   }else{
-    const parent=`<div class="parentrow"><button class="parentbtn" data-act="parent">🔒 Espace parents</button><button class="parentbtn" data-act="sndpanel" aria-label="Réglage du son"><span class="sndbtn">${sndIcon()}</span> Son</button><button class="parentbtn" data-act="aide">💬 Aide</button>${Plan.pill()}<button class="parentbtn" data-act="offrir">🎁 Offrir</button><button class="parentbtn" data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}">${en?'🇫🇷 FR':'🇬🇧 EN'}</button></div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button>`;
+    const kp=Plan.kind(),cel=(a,ic,l,x='')=>`<button class="vi-o${x}" ${a}><span class="i">${ic}</span><span class="l">${l}</span></button>`;
+    const parent=`<div class="vi-out parentrow">${cel('data-act="parent"','🔒','Parents')}${cel('data-act="sndpanel" aria-label="Réglage du son"',`<span class="sndbtn">${sndIcon()}</span>`,'Son')}${cel('data-act="aide"','💬','Aide')}${kp==='invite'?'':kp==='essai'?cel('data-act="offre"','⏳',`Essai ${Plan.jours()} j`,' pl'):cel('data-act="offre"','👑','Malino+',kp==='plus'?' pl on':' pl')}${cel(`data-noi18n data-act="setlang" data-arg="${en?'fr':'en'}" aria-label="Langue / Language"`,en?'🇫🇷':'🇬🇧',en?'Français':'English')}</div><button class="vtag2 ${Maj.dispo?'perimee':''}" data-act="versions">v${VERSION}${Maj.dispo?' · nouvelle version':''}</button>`;
     body=`<div class="vi-hd">${back}<h1>🏠 Ma maison</h1></div><div class="vi-moi"><button class="vi-av" data-act="shop" aria-label="Mon personnage">${avatarSVG(S.avatar)}<i aria-hidden="true">✏️</i></button><h1>${nm()}</h1>
       <div class="vi-lv"><span class="b">Niv. ${li.level}</span><span class="x"><i style="width:${Math.round(li.pct*100)}%"></i></span></div>
       <div class="vi-ch2"><span>🪙 ${fmtP(S.coins)}</span><span>🔥 ${curStreak()} jour${curStreak()>1?'s':''}</span><span>${li.into} / ${li.need} XP</span></div>
       ${Acct.user?'<button class="vi-who" data-act="who">🔄 Changer d’enfant</button>':Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}</div>
       ${Coffre.slotsHTML()}<div class="week card">${weekHTML()}</div>
-      <div class="vi-g c2">${tile('shop','🎨','Mon perso','tenues et objets','#FF6FB5','#D94C93')}${tile('badges','🏆','Badges',`${nb} / ${BADGES.length}`,'#F59E0B','#B45309')}${tile('gifts','🎁','Cadeaux',cadeaux?`${cadeaux} à donner`:cle?'une clé t’attend':'tes récompenses','#2EA3FF','#1679D1',{blink:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}${fetesOk?tile('fetes','🎄','Cadeau des fêtes','offre 1 mois','#4F2FB8','#33197F'):tile('offrir','💝','Offrir Malino','à tes proches','#4F2FB8','#33197F')}</div>
+      <div class="vi-g" style="margin-top:12px">${tile('shop','🎨','Mon perso','tenues et objets','#FF6FB5','#D94C93')}${tile('badges','🏆','Badges',`${nb} / ${BADGES.length}`,'#F59E0B','#B45309')}${tile('gifts','🎁','Cadeaux',cadeaux?`${cadeaux} à donner`:cle?'une clé t’attend':'tes récompenses','#2EA3FF','#1679D1',{blink:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}</div>
       ${parent}`;
   }
   return `<div class="v3 v3-${tab}${an?' v3-in':''}">${body}</div>`;
@@ -4486,11 +4510,10 @@ function renderHomeV1(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   let na=0;try{na=Amis.nonLus();}catch(e){}
   const apres=[['🎯','Défi des oublis'],['🪞','Doubles et moitiés'],['⚡','Défi éclair'],fr&&frLocked?['📖','Lecture']:null].filter(Boolean);
   const teaser=`<button class="lockt" data-act="lockinfo"><span class="lkh">🔒 <b>Après ta séance de maths</b></span><span class="lkc">${apres.map(x=>`<span>${x[0]} ${x[1]}${x[2]?`<i class="dot">${x[2]}</i>`:''}</span>`).join('')}</span></button>`;
-  const fetes=Date.now()<Date.parse('2027-01-01T00:00:00+01:00')?'<button class="fetesb" data-act="fetes"><span class="fg">🎁</span><span class="ft"><b>Cadeau des fêtes</b><small>Offre 1 mois de Malino à tes proches</small></span><span class="fa">→</span></button>':'';
   const coffres=(avant&&!Coffre.list().length)?'':Coffre.slotsHTML(),week=neuf?'':`<div class="week card">${weekHTML()}</div>`,etapes=neuf?'':Etapes.home();
   const col1=avant
-    ?`${head}${maths}${immersif}${Amis.tuile()}${mission}${coffres}${teaser}${fetes}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
-    :`${head}${mission}${fr&&!t.fr?lecture:''}${fetes}${etapes}${coffres}${Plan.banner()}${week}${maths}${immersif}${Amis.tuile()}${jeux}${fr&&t.fr?lecture:''}`;
+    ?`${head}${maths}${immersif}${Amis.tuile()}${mission}${coffres}${teaser}${fr&&!frLocked?lecture:''}${week}${Plan.banner()}${etapes}`
+    :`${head}${mission}${fr&&!t.fr?lecture:''}${etapes}${coffres}${Plan.banner()}${week}${maths}${immersif}${Amis.tuile()}${jeux}${fr&&t.fr?lecture:''}`;
   return `<div class="home"><div class="hcol">${col1}
   </div><div class="hcol">${themesHTML()}
   <div class="minis"><button class="mini" data-act="shop"><span>🎨</span>Mon perso</button><button class="mini" data-act="badges"><span>🏆</span>Badges ${nb}/${BADGES.length}</button><button class="mini ${S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente())?'blink':''}" data-act="gifts"><span>🎁</span>Cadeaux${S.gifts.some(g=>g.reached&&!g.given)?`<i class="dot">${S.gifts.filter(g=>g.reached&&!g.given).length}</i>`:Dem.dispo()&&!Dem.attente()?'<i class="dot">🔑</i>':''}</button></div>
@@ -4575,8 +4598,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.86';
+const VERSION='2.87';
 const VERSIONS=[
+ ['2.87','08/12/2026 10:40','« Cadeau des fêtes » et « Offrir » quittent Ma maison de l’enfant : ils sont dans l’Espace parents. Ma maison : boutons du bas rangés en 5 cases égales (Parents, Son, Aide, Malino+, Langue) ; la langue n’est plus en haut du village. Calendrier de la semaine plus clair : une coche verte ✓ pour chaque jour joué, le jour actuel entouré avec une animation'],
  ['2.86','07/12/2026 19:30','Village : les maisons répondent à coup sûr au toucher, on entre dans un lieu avec une animation et on revient au village avec la flèche ou le bouton retour du téléphone. La bulle d’aide ne cache plus la barre du bas.'],
  ['2.85','07/12/2026 19:30','Nouvel accueil : le village ! Un gros bouton pour la mission du jour, une île avec l’École, la Salle de jeux, le Parc des amis et Ma maison, et une barre en bas pour tout retrouver.'],
  ['2.84','07/12/2026 19:00','Entre amis devient un mode à part : on peut jouer avec ses copains à tout moment, sans attendre la séance de maths du jour.'],
@@ -4698,6 +4722,7 @@ function renderAdmin(){
   const com=[['compte','👤 Famille & compte'],['donnees','💾 Données']];if(adm)setTimeout(admBell,0);
   const tb=l=>l.map(([k,t])=>`<button class="${adminTab===k?'on':''}" data-act="tab" data-arg="${k}">${t}</button>`).join('');
   return `<div class="stop"><button class="xbtn" data-act="leaveadmin" aria-label="Retour">←</button><h2>Espace parents</h2>${adm?`<span class="admtop"><a href="admin.html#notifs" class="admb bell" aria-label="Notifications">🔔<b id="admN">${admBell.n||''}</b></a><a href="admin.html" class="admb">🛠 Admin</a></span>`:''}</div>
+  ${Date.now()<Date.parse('2027-01-01T00:00:00+01:00')?'<button class="fetesb" data-act="fetes" data-arg="parents"><span class="fg">🎁</span><span class="ft"><b>Cadeau des fêtes</b><small>Offrez 1 mois de Malino+ à vos proches</small></span><span class="fa">→</span></button>':''}
   ${sw}
   <div class="tgrp"><span class="tlab">Pour ${esc(S.name||'l’enfant')}</span><div class="tabs">${tb(enf)}</div></div>
   <div class="tgrp"><span class="tlab">Commun à la famille</span><div class="tabs">${tb(com)}</div></div>
@@ -4933,7 +4958,7 @@ const ACT={
   home(){stopGame();closeAllModals();go('home');checkGifts().forEach(giftModal);},
   lockinfo(){lockedMsg();},
   htab(k,el){Nav.aller(k,el);},nav(k,el){Nav.aller(k,el);},aide(){if(!TidioUI.ouvrir())window.open('aide.html','_blank','noopener');},
-  fetes(){try{const k='malino-fetes-moi',m=JSON.parse(localStorage.getItem(k)||'{}');if(!m.email&&Acct.user&&Acct.user.email)m.email=Acct.user.email;localStorage.setItem(k,JSON.stringify(m));}catch(e){}try{PH('fetes_banniere');}catch(e){}location.href='fetes.html?utm_source=appli&utm_campaign=fetes';},
+  fetes(a){try{const k='malino-fetes-moi',m=JSON.parse(localStorage.getItem(k)||'{}');if(!m.email&&Acct.user&&Acct.user.email)m.email=Acct.user.email;localStorage.setItem(k,JSON.stringify(m));}catch(e){}try{PH('fetes_banniere',{lieu:a||'appli'});}catch(e){}location.href='fetes.html?utm_source='+(a==='parents'?'espace_parents':'appli')+'&utm_campaign=fetes';},
   startmath(){if(isTestU())return adminLvPick('mtrain');startGame('math','train');},
   startsprint(a,el){if(isTestU())return adminLvPick('msprint');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint');},
   startdoubles(a,el){if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{doubles:true});},
