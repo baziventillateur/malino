@@ -5,3 +5,4 @@ Object.assign(window.MALINO_LANG.D,{"Village": "Village", "Jeux": "Games", "Amis
 Object.assign(window.MALINO_LANG.D,{"Offrez 1 mois de Malino+ à vos proches":"Give 1 month of Malino+ to your loved ones"});
 Object.assign(window.MALINO_LANG.D,{"Aide":"Help","Essai # j":"Trial # d"});
 Object.assign(window.MALINO_LANG.D,{"Ma semaine":"My week","# jours joués":"# days played","# jour joué":"# day played","Aujourd’hui est coché, bravo !":"Today is ticked, well done!","Joue aujourd’hui pour cocher ta case":"Play today to tick your box"});
+Object.assign(window.MALINO_LANG.D,{"¤ Coffres":"¤ Chests","# à ouvrir !":"# to open!","ils s’ouvrent bientôt":"opening soon","gagne-les en jouant":"win them by playing"});

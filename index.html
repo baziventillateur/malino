@@ -1172,7 +1172,21 @@ h1,h2,h3,h4{font-weight:700}
 .vi-lv{display:flex;align-items:center;gap:8px;width:min(260px,80%)}.vi-lv .b{padding:2px 9px;border-radius:99px;background:#7C5CFF;color:#fff;font-size:12px;font-weight:700}.vi-lv .x{flex:1;height:10px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px #DCD3F7}.vi-lv .x i{display:block;height:100%;background:#FF9A1F;border-radius:99px}
 .vi-ch2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}.vi-ch2 span{padding:3px 10px;border-radius:99px;background:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 0 #DCD6F3}
 .vi-who{margin-top:10px;border:0;padding:8px 14px;border-radius:14px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#3D3475;box-shadow:0 3px 0 #DCD6F3}
-.v3-moi .week{margin-top:12px}.v3-moi .parentrow{margin-top:14px}
+.v3-moi .week{margin-top:12px}
+.cofm{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px}
+.cofm-t{display:flex;flex-direction:column;flex:none;min-width:0;line-height:1.2}.cofm-t b{font-size:14px}.cofm-t small{font-size:11.5px;font-weight:700;color:var(--mut)}
+.cofm.on .cofm-t small{color:#B07800}
+.cofm-s{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.cm{position:relative;height:44px;border:0;border-radius:12px;background:#F6F4FF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font:inherit;cursor:pointer}
+.cm .csvg{width:30px;height:27px}.cm small{font-size:9.5px;font-weight:800;color:var(--mut);line-height:1;margin-top:1px;white-space:nowrap}
+.cm.vide{border:1.5px dashed #E0DCF3;background:transparent;cursor:default}
+.cm.ready{background:linear-gradient(180deg,#FFF6CC,#FFE58A);box-shadow:0 0 0 2px #FFC400,0 0 10px rgba(255,196,0,.55)}
+.cm.ready .csvg{width:34px;height:31px;animation:cofBob 1.8s ease-in-out infinite}
+.cm-go{position:absolute;top:-6px;right:-5px;width:18px;height:18px;border-radius:50%;background:#FF3B5C;color:#fff;font-style:normal;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;animation:viDot 1.6s ease-in-out infinite}
+.cm.t-diamant .csvg{width:30px;height:28px}
+.cofm-a{flex:none;border:0;font:inherit;cursor:pointer;background:var(--soft);border-radius:12px;width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--v)}
+.cofm-a span{font-size:18px;line-height:1}.cofm-a small{font-size:10px;font-weight:800}
+@media (prefers-reduced-motion:reduce){.cm.ready .csvg,.cm-go{animation:none!important}}.v3-moi .parentrow{margin-top:14px}
 .vi-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
 .vi-o{min-width:0;border:0;font:inherit;cursor:pointer;background:rgba(255,255,255,.7);border-radius:14px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink2);box-shadow:0 2px 0 rgba(60,40,140,.08)}
 .vi-o:active{transform:translateY(2px);box-shadow:none}
@@ -3204,8 +3218,12 @@ const Coffre={plein:false,
   slotsHTML(){if(!this.on())return '';const l=this.list();let h='';
     for(let i=0;i<CFG.cofSlots;i++){const c=l[i];h+=c?`<button class="cslot t-${c.t} ${this.ready(c)?'ready':''}" data-act="cofopen" data-arg="${c.id}" aria-label="${COFT[c.t].n}">${chestSVG(c.t)}<small data-cof="${c.ready}">${this.ready(c)?'Ouvrir !':'⏳ '+this.left(c)}</small></button>`:'<div class="cslot empty"><span>＋</span><small>Libre</small></div>';}
     return `<div class="cofs card"><div class="cofh"><b>🗝️ Mes coffres</b><button class="cofalb" data-act="album">📒 Album ${this.nb()}/${ALBUM.length}</button></div><div class="cslots">${h}</div>${l.length?'':`<p class="cofhint">Gagne des coffres en jouant : mission du jour, nouveau niveau, belles parties… Ils s’ouvrent au bout de ${CFG.cofH} h.</p>`}</div>`;},
+  // bandeau compact (Ma maison) : une ligne, les coffres prêts brillent
+  miniHTML(){if(!this.on())return '';const l=this.list(),pr=l.filter(c=>this.ready(c)).length;let h='';
+    for(let i=0;i<CFG.cofSlots;i++){const c=l[i];h+=c?`<button class="cm t-${c.t} ${this.ready(c)?'ready':''}" data-act="cofopen" data-arg="${c.id}" aria-label="${COFT[c.t].n}">${chestSVG(c.t)}${this.ready(c)?'<i class="cm-go">!</i>':`<small data-cof="${c.ready}" data-m="1">${this.left(c)}</small>`}</button>`:'<span class="cm vide" aria-hidden="true"></span>';}
+    return `<div class="cofm card ${pr?'on':''}"><div class="cofm-t"><b>🗝️ Coffres</b><small>${pr?`${pr} à ouvrir !`:l.length?'ils s’ouvrent bientôt':'gagne-les en jouant'}</small></div><div class="cofm-s">${h}</div><button class="cofm-a" data-act="album" aria-label="Mon album"><span>📒</span><small>${this.nb()}/${ALBUM.length}</small></button></div>`;},
   // met à jour les comptes à rebours ; prévient quand un coffre devient prêt
-  tick(){if(!S||SCR!=='home')return;let flip=false;$$('[data-cof]').forEach(el=>{const t=+el.dataset.cof,b=el.closest('.cslot');if(Date.now()>=t){if(b&&!b.classList.contains('ready'))flip=true;}else el.textContent='⏳ '+this.left({ready:t});});
+  tick(){if(!S||SCR!=='home')return;let flip=false;$$('[data-cof]').forEach(el=>{const t=+el.dataset.cof,b=el.closest('.cslot,.cm');if(Date.now()>=t){if(b&&!b.classList.contains('ready'))flip=true;}else el.textContent=(el.dataset.m?'':'⏳ ')+this.left({ready:t});});
     if(flip&&!modalOpen){render();if(Sons.ok())Sons.play('warzone_notif',{max:3});else Sound.play('badge');toast('🎁 Un coffre est prêt : viens l’ouvrir !');}}
 };
 function renderAlbum(){const a=S.album||{},got=Coffre.nb();
@@ -4482,8 +4500,8 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       <div class="vi-lv"><span class="b">Niv. ${li.level}</span><span class="x"><i style="width:${Math.round(li.pct*100)}%"></i></span></div>
       <div class="vi-ch2"><span>🪙 ${fmtP(S.coins)}</span><span>🔥 ${curStreak()} jour${curStreak()>1?'s':''}</span><span>${li.into} / ${li.need} XP</span></div>
       ${Acct.user?'<button class="vi-who" data-act="who">🔄 Changer d’enfant</button>':Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}</div>
-      ${Coffre.slotsHTML()}<div class="week card">${weekHTML()}</div>
-      <div class="vi-g" style="margin-top:12px">${tile('shop','🎨','Mon perso','tenues et objets','#FF6FB5','#D94C93')}${tile('badges','🏆','Badges',`${nb} / ${BADGES.length}`,'#F59E0B','#B45309')}${tile('gifts','🎁','Cadeaux',cadeaux?`${cadeaux} à donner`:cle?'une clé t’attend':'tes récompenses','#2EA3FF','#1679D1',{blink:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}</div>
+      <div class="week card">${weekHTML()}</div>
+      <div class="vi-g" style="margin-top:12px">${tile('shop','🎨','Mon perso','tenues et objets','#FF6FB5','#D94C93')}${tile('badges','🏆','Badges',`${nb} / ${BADGES.length}`,'#F59E0B','#B45309')}${tile('gifts','🎁','Cadeaux',cadeaux?`${cadeaux} à donner`:cle?'une clé t’attend':'tes récompenses','#2EA3FF','#1679D1',{blink:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}</div>${Coffre.miniHTML()}
       ${parent}`;
   }
   return `<div class="v3 v3-${tab}${an?' v3-in':''}">${body}</div>`;
@@ -4598,9 +4616,10 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.87';
+const VERSION='2.88';
 const VERSIONS=[
- ['2.87','08/12/2026 10:40','« Cadeau des fêtes » et « Offrir » quittent Ma maison de l’enfant : ils sont dans l’Espace parents. Ma maison : boutons du bas rangés en 5 cases égales (Parents, Son, Aide, Malino+, Langue) ; la langue n’est plus en haut du village. Calendrier de la semaine plus clair : une coche verte ✓ pour chaque jour joué, le jour actuel entouré avec une animation'],
+ ['2.88','08/12/2026 10:35','Ma maison : les coffres tiennent sur une seule ligne compacte, sous les tuiles ; un coffre prêt brille avec un « ! » rouge, les autres affichent le temps restant ; l’album est à droite'],
+ ['2.87','08/12/2026 10:40','« Cadeau des fêtes » et « Offrir » quittent Ma maison de l’enfant : ils sont dans l’Espace parents. Ma maison : boutons du bas rangés en 5 cases égales (Parents, Son, Aide, Malino+, Langue) ; la langue n’est plus en haut du village. Calendrier de la semaine plus clair : une coche verte ✓ pour chaque jour joué, le jour actuel entouré avec une animation.'],
  ['2.86','07/12/2026 19:30','Village : les maisons répondent à coup sûr au toucher, on entre dans un lieu avec une animation et on revient au village avec la flèche ou le bouton retour du téléphone. La bulle d’aide ne cache plus la barre du bas.'],
  ['2.85','07/12/2026 19:30','Nouvel accueil : le village ! Un gros bouton pour la mission du jour, une île avec l’École, la Salle de jeux, le Parc des amis et Ma maison, et une barre en bas pour tout retrouver.'],
  ['2.84','07/12/2026 19:00','Entre amis devient un mode à part : on peut jouer avec ses copains à tout moment, sans attendre la séance de maths du jour.'],
