@@ -986,6 +986,14 @@ h1,h2,h3,h4{font-weight:700}
 .giftrow .ge{font-size:32px}
 .giftrow .gt{flex:1;display:flex;flex-direction:column;gap:2px}
 .giftrow small{color:var(--ink2)}
+.giftrow.goff .ge{filter:grayscale(.6);opacity:.7}
+.gst{align-self:flex-start;margin-top:3px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#EEF0F7;color:var(--mut)}
+.gst.run{background:#E3F8EC;color:#169B5A}.gst.won{background:#FFF1C9;color:#9A6A00}.gst.ok{background:#E3F8EC;color:#169B5A}
+.gbar.gmini{height:7px;margin-top:5px;max-width:170px}.gbar.gmini i{background:#22C55E}.gv{font-size:11.5px;font-weight:700}
+.giftrow .btn.glance{white-space:nowrap;padding:7px 11px;font-size:13px;min-height:0}.gst{white-space:nowrap}
+.gform .alink.full{grid-column:1/-1;justify-self:center;margin-top:-2px}
+.bigemoji.gnew{animation:gNew 1.2s cubic-bezier(.3,1.6,.5,1) both}.gnew-t{font-size:18px;margin:4px 0}.gbar.gnew-b{max-width:220px;margin:6px auto 2px}
+@keyframes gNew{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 .tag{background:#DCFCE7;color:#166534;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
 .del{font-size:20px;padding:6px}
 .gform{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-top:8px}
@@ -2980,7 +2988,7 @@ function checkBadges(sess){const out=[];BADGES.forEach(b=>{if(S.badges[b.id])ret
 const GIFT_TYPES={streak:'jours d’affilée',level:'niveau à atteindre',days:'jours d’entraînement au total',ok:'bonnes réponses au total',tdays:'jours dans la semaine avec 10 min de jeu (7 max)',tweek:'minutes de jeu dans la semaine',tfr:'minutes de lecture au total',ttot:'minutes de jeu au total'};
 const fmtMinG=m=>m>=60&&m%60===0?`${m/60} h`:m>=60?`${Math.floor(m/60)} h ${pad2(m%60)}`:`${m} min`;
 function giftCond(g){if(g.base!=null){if(g.type==='ttot')return `${fmtMinG(g.target)} de jeu`;if(g.type==='tfr')return `${fmtMinG(g.target)} de lecture`;if(g.type==='ok')return `${g.target} bonnes réponses`;if(g.type==='days')return `${g.target} jours de jeu`;}if(g.type==='tdays')return `10 min par jour, ${g.target} jour${g.target>1?'s':''} dans la semaine`;if(g.type==='tweek')return `${g.target} min de jeu dans la semaine`;if(g.type==='tfr')return `${g.target} min de lecture au total`;if(g.type==='ttot')return `${g.target} min de jeu au total`;return g.type==='level'?`Atteindre le niveau ${g.target}`:g.type==='streak'?`${g.target} jours d’affilée`:g.type==='days'?`${g.target} jours d’entraînement`:`${g.target} bonnes réponses`;}
-function giftVal(g){let v=giftRaw(g.type);if(g.type==='streak'&&g.since)v=Math.min(v,Math.round((Date.parse(dayKey())-Date.parse(g.since))/864e5)+1);else if(g.base!=null)v=Math.max(0,v-g.base);return v;}
+function giftVal(g){let v=giftRaw(g.type);if(g.type==='streak'&&g.since)v=Math.min(v,giftStreak(g.since));else if(g.base!=null)v=Math.max(0,v-g.base);return v;}
 function giftRaw(type){const g={type};switch(g.type){case 'streak':return curStreak();case 'level':return levelInfo(S.xp).level;case 'days':return Object.values(S.days).filter(dayDone).length;case 'ok':return S.stats.ok;case 'tdays':return TimeT.weekDays(600);case 'tweek':return Math.floor(TimeT.weekSec()/60);case 'tfr':return Math.floor(TimeT.all('f')/60);case 'ttot':return Math.floor(TimeT.all()/60);}return 0;}
 // ---------- Demandes de cadeaux : l'enfant gagne des clés en jouant (jours et temps de jeu) ou en trouve dans les coffres ----------
 const DEM_IDEES=[['glace','🍦','Une glace','petit'],['gateau','🍰','Un gâteau','petit'],['console','🎮','30 min de console','petit'],['tard','🌙','Se coucher plus tard','petit'],['pizza','🍕','Une pizza','moyen'],['parc','🎡','Une sortie au parc','moyen'],['livre','📚','Un livre','moyen'],['foot','⚽','Un match de foot','moyen'],['activite','🎨','Une activité créative','moyen'],['cine','🎬','Une séance de ciné','gros'],['piscine','🏊','Une sortie piscine','gros'],['jouet','🧸','Un petit jouet','gros']];
@@ -3110,7 +3118,24 @@ const Install={
   plusTard(){try{localStorage.setItem('malino-inst-x',String(Date.now()+5*864e5));}catch(e){}this.maj();},
   card(){return this.autonome()?'':`<section class="acard"><h3>📲 Installer l’appli</h3><p class="hint">Malino sur l’écran d’accueil, en plein écran, comme une vraie appli.</p><button class="btn p sm" data-act="installer">Installer sur cet appareil</button></section>`;}
 };
-function checkGifts(){const out=[];S.gifts.forEach(g=>{if(!g.reached&&!g.given&&giftVal(g)>=g.target){g.reached=Date.now();out.push(g);}});if(out.length)save();return out;}
+// Cadeaux : « pas lancé » (préparé par les parents, invisible pour l'enfant) → « en cours » (compte à partir du lancement) → gagné → donné
+const Cadeau={
+  on(g){return g.on!==undefined?!!g.on:!!(g.given||g.reached||g.dem||g.id==='g1'||g.id==='g2');},
+  demarrer(g){g.on=true;g.lance=Date.now();g.vu=false;delete g.base;delete g.since;if(g.type==='streak')g.since=dayKey();else if(!['level','tdays','tweek'].includes(g.type))g.base=giftRaw(g.type);},
+  dejaAtteint(g){return g.type==='level'&&levelInfo(S.xp).level>=g.target;},
+  async prevenir(g){try{if(!Acct.user||!Acct.sb)return 0;const {data}=await Acct.sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return 0;
+    const r=await fetch(SB_URL+'/functions/v1/malino-push',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:SB_KEY},body:JSON.stringify({cadeau:{id:g.id,prenom:S.name||'',titre:g.title,emoji:g.emoji,cond:giftCond(g)},appareil:Dev.id()})});
+    const j=await r.json().catch(()=>({}));return j.sent||0;}catch(e){return 0;}},
+  async lancer(g){if(this.dejaAtteint(g)){toast(`${S.name||'L’enfant'} est déjà au niveau ${levelInfo(S.xp).level} : choisissez un niveau plus haut`);return false;}
+    this.demarrer(g);save();try{PH('cadeau_lance',{type:g.type});}catch(e){}
+    const n=await this.prevenir(g);toast(n?`🚀 Cadeau lancé ! ${S.name||'L’enfant'} est prévenu sur ${n>1?n+' appareils':'son appareil'}`:`🚀 Cadeau lancé ! ${S.name||'L’enfant'} le découvrira en ouvrant Malino`);return true;},
+  // côté enfant : annonce chaque nouveau cadeau lancé, une seule fois
+  annonces(){try{if(SCR!=='home'||modalOpen||Intro.on||(typeof Onb!=='undefined'&&Onb.on))return;const g=S.gifts.find(x=>x.on===true&&x.vu===false&&!x.reached&&!x.given);if(!g)return;
+    g.vu=true;save();const v=Math.min(giftVal(g),g.target);
+    queueModal(`<div class="bigemoji gnew">${esc(g.emoji)}</div><h2>Nouveau cadeau ! 🎁</h2><p>Papa et maman ont lancé un cadeau pour toi :</p><p class="gnew-t"><b>${esc(g.title)}</b></p><p class="demdefi">Pour le gagner : <b>${esc(giftCond(g))}</b></p><span class="gbar gnew-b"><i style="width:${Math.round(v/g.target*100)}%"></i></span><p class="small mut">${v} / ${g.target}${['ttot','tfr','tweek'].includes(g.type)?' min':''}</p><button class="btn p block" data-act="demvoir">C’est parti ! 💪</button>`,()=>{Sound.play('level');Confetti.burst(120);if(S.settings.voice)Voice.say(`Nouveau cadeau : ${g.title}. Pour le gagner : ${giftCond(g)}`);});}catch(e){}}
+};
+function giftStreak(since){let d=dayKey();if(!dayDone(S.days[d]))d=dayKey(addDays(new Date(),-1));let n=0,k=0;while(d>=since&&dayDone(S.days[d])&&k<400){n++;k++;d=dayKey(addDays(new Date(Date.parse(d)+12*36e5),-1));}return n;}
+function checkGifts(){const out=[];S.gifts.forEach(g=>{if(Cadeau.on(g)&&!g.reached&&!g.given&&giftVal(g)>=g.target){g.reached=Date.now();out.push(g);}});if(out.length)save();return out;}
 // ---------- Coffres magiques : gagnés en jouant, ils s'ouvrent au bout de 12 h ----------
 // nombre de coffres par jour, emplacements, délai d'ouverture : voir CFG (cofDay, cofSlots, cofH)
 // p = chances sur 100 : [farce, bon, épique] ; m = multiplicateur de pièces
@@ -3781,7 +3806,7 @@ function render(){
   const R={amis:renderAmis,home:renderHome,game:renderGame,result:renderResult,shop:renderShop,badges:renderBadges,album:renderAlbum,gifts:renderGifts,pin:renderPin,admin:()=>adminOk?renderAdmin():renderPin()};
   const ap=$('#app'),nav=SCR==='home'||SCR==='amis';ap.className='scr-'+SCR;ap.innerHTML=(R[SCR]||renderHome)()+(nav?navBas():'');document.body.classList.toggle('navb',nav);
   if(Nav.entree){const f=ap.firstElementChild;if(f&&nav)f.classList.add('vx-in-'+Nav.entree);Nav.entree=null;}
-  try{TidioUI.maj();}catch(e){}if(SCR==='home'&&HTAB==='village')requestAnimationFrame(()=>{try{Nav.fit();}catch(e){}});
+  try{TidioUI.maj();}catch(e){}if(SCR==='home')setTimeout(()=>Cadeau.annonces(),700);if(SCR==='home'&&HTAB==='village')requestAnimationFrame(()=>{try{Nav.fit();}catch(e){}});
   try{Install.maj();}catch(e){}
   try{Presence.maj();}catch(e){}
   try{if(SCR==='admin'&&adminOk)AstuceCo.check();}catch(e){}
@@ -4596,13 +4621,13 @@ const PinOubli={
 function pinOk(){adminOk=true;pinBuf='';pinStage='enter';go('admin');const f=window.__apresPin;window.__apresPin=null;if(f)setTimeout(f,350);}
 function giftGiven(id){const g=S.gifts.find(x=>x.id===id);if(g&&!g.given){g.given=true;g.givenAt=Date.now();save();}pinBuf='';pinGift=null;toast('Cadeau remis ✅');go('gifts');}
 function renderGifts(){Dem.sync();
-  const show=S.gifts.filter(g=>!g.given),hist=S.gifts.filter(g=>g.given).sort((a,b)=>(b.givenAt||0)-(a.givenAt||0));
+  const show=S.gifts.filter(g=>!g.given&&Cadeau.on(g)),hist=S.gifts.filter(g=>g.given).sort((a,b)=>(b.givenAt||0)-(a.givenAt||0));
   const card=g=>{const pend=!!g.reached&&!g.given,v=Math.min(giftVal(g),g.target);return pend
     ?`<button class="gcard won shine" data-act="giftcard" data-arg="${g.id}"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>Gagné le ${fdate(g.reached)}</small><small><b>Touche pour le montrer 🎉</b></small></div></button>`
     :`<div class="gcard"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>${giftCond(g)}</small><span class="gbar"><i style="width:${Math.round(v/g.target*100)}%"></i></span><small>${v} / ${g.target}${['ttot','tfr','tweek'].includes(g.type)?' min':''}</small></div></div>`;};
   return `<div class="stop"><button class="xbtn" data-act="home" aria-label="Retour">←</button><h2>Mes cadeaux</h2></div><p class="lead">Papa et maman ont prévu des cadeaux. Entraîne-toi pour les gagner !</p>
   ${Dem.carte()}
-  ${show.length?show.map(card).join(''):(S.gifts.length?'':'<div class="empty">Pas encore de cadeau. Gagne une clé 🔑 pour en demander un, ou demande à papa ou maman d’en ajouter.</div>')}
+  ${show.length?show.map(card).join(''):(hist.length?'':'<div class="empty">Pas encore de cadeau. Gagne une clé 🔑 pour en demander un, ou demande à papa ou maman d’en ajouter.</div>')}
   ${hist.length?`<div class="histg"><h3>Déjà reçus</h3>${hist.map(g=>`<div class="hrow"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>Gagné le ${fdate(g.reached)} · remis le ${fdate(g.givenAt||g.reached)}</small></div></div>`).join('')}</div>`:''}`;
 }
 
@@ -4616,8 +4641,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.88';
+const VERSION='2.89';
 const VERSIONS=[
+ ['2.89','08/12/2026 21:10','Cadeaux : chaque cadeau a un état clair (pas lancé, en cours, gagné, donné). Bouton « ▶ Lancer » côté parents : l’enfant reçoit une notification et une annonce animée, et sa progression compte à partir du lancement'],
  ['2.88','08/12/2026 10:35','Ma maison : les coffres tiennent sur une seule ligne compacte, sous les tuiles ; un coffre prêt brille avec un « ! » rouge, les autres affichent le temps restant ; l’album est à droite'],
  ['2.87','08/12/2026 10:20','« Cadeau des fêtes » et « Offrir » quittent Ma maison de l’enfant : ils sont dans l’Espace parents. Ma maison : boutons du bas rangés en 5 cases égales (Parents, Son, Aide, Malino+, Langue) ; la langue n’est plus en haut du village. Calendrier de la semaine plus clair : une coche verte ✓ pour chaque jour joué, le jour actuel entouré avec une animation.'],
  ['2.86','07/12/2026 19:30','Village : les maisons répondent à coup sûr au toucher, on entre dans un lieu avec une animation et on revient au village avec la flèche ou le bouton retour du téléphone. La bulle d’aide ne cache plus la barre du bas.'],
@@ -4925,9 +4951,15 @@ function paneProgressFull(){
 }
 let giftN=5;
 function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
-  return `<div id="demP"></div><section class="acard"><h3>🎁 Cadeaux à gagner</h3><p class="hint">Fixez de vraies récompenses. ${nm()} voit sa progression vers chacune, et une fête s’affiche quand l’objectif est atteint.</p>
-  ${S.gifts.length?S.gifts.slice(0,giftN).map(g=>`<div class="giftrow"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>${giftCond(g)} · actuellement ${giftVal(g)}</small></div>${g.given?'<span class="tag">Donné ✅</span>':g.reached?`<button class="btn g sm" data-act="giftgiven" data-arg="${g.id}">Donné ✓</button>`:''}<button class="del" data-act="giftdel" data-arg="${g.id}" aria-label="Supprimer">🗑️</button></div>`).join('')+(S.gifts.length>5?`<button class="dlink gmore" data-act="giftmore">${S.gifts.length>giftN?`▾ Voir ${Math.min(5,S.gifts.length-giftN)} de plus (${S.gifts.length-giftN} cachés)`:'▴ Réduire'}</button>`:''):'<div class="empty">Aucun cadeau.</div>'}</section>
-  <section class="acard"><h3>➕ Ajouter un cadeau</h3><div class="gform"><input id="gEmoji" class="ginput" value="🎁" maxlength="4" aria-label="Émoji"><input id="gTitle" class="ginput" placeholder="Ex. : choisir le dessert" maxlength="40"><select id="gType" class="ginput full">${Object.entries(GIFT_TYPES).map(([k,l])=>`<option value="${k}">Objectif : ${l}</option>`).join('')}</select><input id="gTarget" class="ginput full" type="number" min="1" inputmode="numeric" placeholder="Nombre à atteindre (ex. 7)"><button class="btn g full" data-act="giftadd">Ajouter</button></div><p class="hint">Conseil : récompensez la régularité plutôt que la durée, par exemple « 10 min par jour, 5 jours dans la semaine ».</p><p class="hint">Idées : une glace, choisir le dessert, une sortie au parc, un autocollant, 15 min de dessin animé, inviter un copain…</p></section>`;
+  const rang=g=>g.given?3:g.reached?0:Cadeau.on(g)?1:2,L=S.gifts.map((g,i)=>[g,i]).sort((a,b)=>rang(a[0])-rang(b[0])||a[1]-b[1]).map(x=>x[0]);
+  const row=g=>{const on=Cadeau.on(g),v=Math.min(giftVal(g),g.target),u=['ttot','tfr','tweek'].includes(g.type)?' min':'';
+    const st=g.given?'<span class="gst ok">✅ Donné</span>':g.reached?`<span class="gst won">🎉 Gagné le ${fdate(g.reached)}</span>`:on?`<span class="gst run">● En cours</span>`:'<span class="gst off">Pas encore lancé</span>';
+    const bar=on&&!g.reached&&!g.given?`<span class="gbar gmini"><i style="width:${Math.round(v/g.target*100)}%"></i></span><small class="gv">${v} / ${g.target}${u}</small>`:'';
+    const act=g.given?'':g.reached?`<button class="btn g sm" data-act="giftgiven" data-arg="${g.id}">Donné ✓</button>`:on?'':`<button class="btn p sm glance" data-act="giftlance" data-arg="${g.id}">▶ Lancer</button>`;
+    return `<div class="giftrow ${on||g.given?'':'goff'}"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>${giftCond(g)}</small>${st}${bar}</div>${act}<button class="del" data-act="giftdel" data-arg="${g.id}" aria-label="Supprimer">🗑️</button></div>`;};
+  return `<div id="demP"></div><section class="acard"><h3>🎁 Cadeaux à gagner</h3><p class="hint">Lancez un cadeau : ${nm()} reçoit une notification, le voit dans « Mes cadeaux » et sa progression compte à partir de ce moment. Une fête s’affiche quand l’objectif est atteint.</p>
+  ${L.length?L.slice(0,giftN).map(row).join('')+(L.length>5?`<button class="dlink gmore" data-act="giftmore">${L.length>giftN?`▾ Voir ${Math.min(5,L.length-giftN)} de plus (${L.length-giftN} cachés)`:'▴ Réduire'}</button>`:''):'<div class="empty">Aucun cadeau.</div>'}</section>
+  <section class="acard"><h3>➕ Nouveau cadeau</h3><div class="gform"><input id="gEmoji" class="ginput" value="🎁" maxlength="4" aria-label="Émoji"><input id="gTitle" class="ginput" placeholder="Ex. : choisir le dessert" maxlength="40"><select id="gType" class="ginput full">${Object.entries(GIFT_TYPES).map(([k,l])=>`<option value="${k}">Objectif : ${l}</option>`).join('')}</select><input id="gTarget" class="ginput full" type="number" min="1" inputmode="numeric" placeholder="Nombre à atteindre (ex. 7)"><button class="btn g full" data-act="giftadd" data-arg="go">🚀 Lancer ce cadeau</button><button class="alink full" data-act="giftadd">ou l’enregistrer pour plus tard</button></div><p class="hint">Conseil : récompensez la régularité plutôt que la durée, par exemple « 10 min par jour, 5 jours dans la semaine ».</p><p class="hint">Idées : une glace, choisir le dessert, une sortie au parc, un autocollant, 15 min de dessin animé, inviter un copain…</p></section>`;
 }
 function paneData(){
   return `<section class="acard"><h3>🪙 Bonus des parents</h3><p class="hint">Pour récompenser un effort de la vraie vie.</p><div class="seg"><button data-act="bonus" data-arg="10">+10 🪙</button><button data-act="bonus" data-arg="25">+25 🪙</button><button data-act="bonus" data-arg="50">+50 🪙</button><button data-act="bonus" data-arg="100">+100 🪙</button></div></section>
@@ -5111,7 +5143,11 @@ const ACT={
   testvoice(){Voice.say(`Bonjour ${S.name||''} ! Deux plus deux égale quatre.`);},
   changepin(){pinChange=true;pinStage='enter';pinBuf='';adminOk=false;go('pin');},
   maplvl(n){mapLevel=+n;keepScroll(render);},
-  giftadd(){const e=$('#gEmoji').value.trim()||'🎁',t=$('#gTitle').value.trim(),ty=$('#gType').value,n=parseInt($('#gTarget').value,10);if(!t||!n||n<1)return toast('Indiquez un cadeau et un nombre à atteindre');S.gifts.push({id:'g'+Date.now(),emoji:e,title:t,type:ty,target:ty==='tdays'?Math.min(7,n):n,reached:null,given:false});save();toast('Cadeau ajouté 🎁');keepScroll(render);},
+  async giftadd(a){const e=$('#gEmoji').value.trim()||'🎁',t=$('#gTitle').value.trim(),ty=$('#gType').value,n=parseInt($('#gTarget').value,10);if(!t||!n||n<1)return toast('Indiquez un cadeau et un nombre à atteindre');
+    const g={id:'g'+Date.now(),emoji:e,title:t,type:ty,target:ty==='tdays'?Math.min(7,n):n,reached:null,given:false,on:false};
+    if(Cadeau.dejaAtteint(g))return toast(`${S.name||'L’enfant'} est déjà au niveau ${levelInfo(S.xp).level} : choisissez un niveau plus haut`);
+    S.gifts.push(g);save();if(a==='go')await Cadeau.lancer(g);else toast('Cadeau enregistré : touchez ▶ Lancer quand vous voulez');keepScroll(render);},
+  async giftlance(id,el){const g=S.gifts.find(x=>x.id===id);if(!g)return;if(el)el.disabled=true;await Cadeau.lancer(g);keepScroll(render);},
   giftgiven(id){const g=S.gifts.find(x=>x.id===id);if(g){g.given=true;g.givenAt=Date.now();save();}keepScroll(render);},
   giftdel(id){S.gifts=S.gifts.filter(x=>x.id!==id);save();keepScroll(render);},
   bonus(n){S.coins+=+n;save();toast(`+${n} 🪙 pour ${S.name||'votre enfant'}`);},
@@ -5158,7 +5194,7 @@ const Presence={t:0,last:'',tm:0,
   maj(){clearTimeout(this.tm);this.tm=setTimeout(()=>{try{if(this.cle().join('|')!==this.last)this.ping();}catch(e){}},1500);}};
 setInterval(()=>Presence.ping(),60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(!d.malinoNotif)return;
-  try{if(d.malinoNotif==='enfant'){Sound.play('epic');setTimeout(()=>Amis.maj&&(Amis.t=0,Amis.maj()),300);}else Sound.play('tick');}catch(x){}
+  try{if(/^🎁 Nouveau cadeau/.test(d.titre||'')){try{Acct.refresh(true).then(()=>setTimeout(()=>Cadeau.annonces(),400));}catch(x){}}if(d.malinoNotif==='enfant'){Sound.play('epic');setTimeout(()=>Amis.maj&&(Amis.t=0,Amis.maj()),300);}else Sound.play('tick');}catch(x){}
   if(d.titre)toast((d.malinoNotif==='enfant'?'':'👨‍👩‍👧 ')+d.titre);});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Presence.ping();});
 // ---------- Appareils : chaque tablette ou téléphone est relié au compte parent et, sauf s'il est partagé, à un enfant ----------
 const Dev={
@@ -5935,7 +5971,7 @@ const Onb={i:0,d:{},
     if(this.i===0&&d.prenom){Offre.gp=Offre.gp||d.prenom;Offre.ip=Offre.ip||d.prenom;if(Acct.sb)Acct.sb.rpc('maj_parent',{p_prenom:d.prenom,p_onb:false}).then(()=>{});}
     if(this.i===4&&!skipGift){
       const [e,t]=d.prize===-1?['🎁',d.custom||'Une surprise']:this.PRIZES[d.prize||0],[ty,n]=this.GOALS[d.goal||0];
-      S.gifts=S.gifts.filter(g=>g.id!=='g1'||g.reached);S.gifts.unshift({id:'g'+Date.now(),emoji:e,title:t,type:ty,target:n,reached:null,given:false});save();toast('Cadeau créé 🎁');
+      S.gifts=S.gifts.filter(g=>g.id!=='g1'||g.reached);const g0={id:'g'+Date.now(),emoji:e,title:t,type:ty,target:n,reached:null,given:false};Cadeau.demarrer(g0);S.gifts.unshift(g0);save();toast('Cadeau lancé 🎁');
     }
     if(this.i>=this.steps().length-1)return this.done();
     this.i++;this.draw();
