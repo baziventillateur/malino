@@ -161,6 +161,33 @@ details.nouv{background:#F8F6FF;border-radius:10px;padding:6px 8px;margin-bottom
 .ktm{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding-top:8px;border-top:1px solid #EEE;font-size:13px}
 .kth{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #F0EEF8;font-size:13.5px}.kth.off{opacity:.5}.kth .small{text-align:right}
 .kset{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px}.kset span{color:#6B6F8A}.kset b{text-align:right}
+/* Connexions par jour (calendrier façon GitHub) */
+.cxk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.cxk div{background:#F6F4FF;border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cxk b{font-size:19px;line-height:1.1;color:var(--ink)}.cxk span{font-size:11px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxk .up{color:var(--g)}.cxk .down{color:var(--r)}
+.heat{display:flex;flex-direction:column;gap:3px}
+.hmois{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:2px;font-size:9.5px;color:var(--mut);height:12px}
+.hmois span{white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:2px}
+.hw{display:grid;grid-template-rows:repeat(7,auto);gap:2px}
+.hgrid i,.hl i{display:block;aspect-ratio:1;border-radius:2.5px;background:#EBEDF0;width:100%}
+.hgrid i[data-d]{cursor:pointer}.hgrid i.vide{background:none}
+.hgrid i.auj{box-shadow:inset 0 0 0 1.5px var(--v)}
+.h1{background:#9BE9A8!important}.h2{background:#40C463!important}.h3{background:#30A14E!important}.h4{background:#216E39!important}
+.hgrid i.sel{outline:2px solid var(--vd);outline-offset:1px;position:relative;z-index:1}
+.hleg{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;margin-top:3px}
+.hl{display:inline-flex;align-items:center;gap:3px}.hl i{width:10px;height:10px}
+.cxd{margin-top:10px;border-top:1px solid #ECEAF5;padding-top:9px}
+.cxd h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.cxd h3 small{color:var(--mut);font-weight:600}
+.cxp{display:flex;align-items:center;gap:9px;padding:7px 2px;border-top:1px solid #F1EFF8;cursor:pointer}
+.cxp:first-of-type{border-top:0}
+.cxa{flex:none;width:30px;height:30px;border-radius:50%;background:#EFEAFF;color:var(--vd);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.cxm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.cxm b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxm small{color:var(--mut);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxh{flex:none;text-align:right;display:flex;flex-direction:column;gap:1px;font-size:12px;font-weight:700;color:var(--ink2)}.cxh small{font-size:11px;color:var(--mut);font-weight:600}
+.cxt{font-size:10.5px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.cxt.plus{background:#EFE7FF;color:#6B3CE0}.cxt.abonne{background:#DCFCE7;color:#15803D}.cxt.essai{background:#FFF4D6;color:#A16207}.cxt.gratuit{background:#F1F1F5;color:#8A8DA3}.cxt.nouv{background:#E0F2FE;color:#0369A1}.cxt.adm{background:#FEE2E2;color:#B91C1C}
 </style>
 </head>
 <body>
@@ -813,6 +840,47 @@ function periode(F,a,b,cur){const ka=dk(a),kb=dk(b),inR=t=>{t=Date.parse(t);retu
     nouv:F.filter(f=>inR(f.cree_le)).length,act,sec,moy:act?sec/act:0,abos:S?S.abonnes.filter(inR).length:null,codes:S?S.codes.filter(inR).length:null};}
 const delta=(c,p,fmt)=>{if(c==null||p==null)return '';fmt=fmt||(x=>x);const dv=Math.round((c-p)*100)/100;if(!dv)return '<span class="dl eq">= pareil</span>';const up=dv>0,pct=p?Math.round(Math.abs(dv)/p*100):null;
   return `<span class="dl ${up?'up':'dn'}">${up?'▲ +':'▼ −'}${fmt(Math.abs(dv))}${pct!=null?`<br>${up?'+':'−'}${pct} %`:''}</span>`;};
+// ---------- Connexions par jour : calendrier façon GitHub, un carré = un jour, toucher un carré = qui s'est connecté
+let CX=null,CXT=0,CXBUSY=false,CXSEL=null,CXL={},CXERR='';
+const cxIso=t=>new Date(t).toISOString().slice(0,10),cxT=d=>Date.parse(d+'T00:00:00Z');
+const cxNom=d=>{const s=new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});return s.charAt(0).toUpperCase()+s.slice(1);};
+const cxCourt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(/\./g,'');
+const cxH=t=>t?new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'';
+async function cxCharger(force){if(CXBUSY||(!force&&CX&&Date.now()-CXT<60000))return;CXBUSY=true;
+  try{const {data,error}=await sb.rpc('admin_connexions',{p_jours:190});if(error)throw error;CX=data;CXT=Date.now();CXERR='';if(!CXSEL)CXSEL=data.auj;if(force)CXL={};}
+  catch(e){CXERR='base';}finally{CXBUSY=false;}cxMaj();cxListe(CXSEL);}
+async function cxListe(d){if(!d||CXL[d])return;CXL[d]='…';const {data,error}=await sb.rpc('admin_connexions_jour',{p_jour:d});CXL[d]=error?'err':(data||[]);if(CXSEL===d)cxMaj();}
+function cxHTML(){if(!CX||Date.now()-CXT>60000)setTimeout(()=>cxCharger(),0);return `<div class="card" id="cxCard">${cxInner()}</div>`;}
+function cxInner(){
+  const h2=`<h2 style="justify-content:space-between">📅 Connexions par jour <button class="o small" id="cxRef" title="Actualiser">🔄</button></h2>`;
+  if(CXERR)return h2+'<p class="small mut">Impossible de charger les connexions.</p>';
+  if(!CX)return h2+'<p class="small mut">Chargement…</p>';
+  const M=new Map((CX.jours||[]).map(x=>[x.j,x])),get=d=>M.get(d)||{n:0,s:0},auj=CX.auj,t0=cxT(auj),DAY=864e5;
+  const hier=get(cxIso(t0-DAY)).n,n0=get(auj).n,ec=n0-hier;let s7=0;for(let i=0;i<7;i++)s7+=get(cxIso(t0-i*DAY)).n;
+  const lun=t0-((new Date(t0).getUTCDay()+6)%7)*DAY,debut=lun-25*7*DAY;
+  let maxH=1;for(let t=debut;t<=t0;t+=DAY)maxH=Math.max(maxH,get(cxIso(t)).n);
+  const niv=n=>n?Math.min(4,Math.max(1,Math.ceil(4*Math.sqrt(n/maxH)))):0;
+  let cal='',mois='',tot=0,actifs=0;
+  for(let w=0;w<26;w++){const tw=debut+w*7*DAY,dw=new Date(tw);
+    if(dw.getUTCDate()<=7)mois+=`<span style="grid-column:${w+1}">${dw.toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'}).replace('.','')}</span>`;
+    cal+='<div class="hw">'+[0,1,2,3,4,5,6].map(k=>{const t=tw+k*DAY;if(t>t0)return '<i class="vide"></i>';const d=cxIso(t),x=get(d);tot+=x.n;if(x.n)actifs++;
+      return `<i class="h${niv(x.n)} ${d===CXSEL?'sel':''} ${d===auj?'auj':''}" data-d="${d}" title="${cxCourt(d)} : ${x.n} personne${x.n>1?'s':''}${x.s?` · ${x.s} ouverture${x.s>1?'s':''}`:''}"></i>`;}).join('')+'</div>';}
+  const L=CXL[CXSEL],sx=get(CXSEL);
+  const tag=(c,l)=>`<span class="tag cxt ${c}">${l}</span>`,ST={plus:'Malino+',abonne:'Abonné',essai:'Essai',gratuit:'Gratuit'};
+  const row=p=>{const nom=p.prenom||String(p.email||'').split('@')[0],ini=(nom||'?').trim().charAt(0).toUpperCase(),mn=Math.round((p.secondes||0)/60);
+    const h=p.premiere?(cxH(p.premiere)+(p.derniere&&cxH(p.derniere)!==cxH(p.premiere)?'–'+cxH(p.derniere):'')):'';
+    const det=[p.nb>1?p.nb+' ouvertures':'',mn?'≈ '+(mn>=60?Math.floor(mn/60)+' h '+String(mn%60).padStart(2,'0'):mn+' min'):''].filter(Boolean).join(' · ');
+    return `<div class="cxp" data-fiche="${p.fam||p.user_id}"><span class="cxa">${esc(ini)}</span><div class="cxm"><b>${esc(nom)}${tag(p.statut,ST[p.statut]||p.statut)}${p.nouveau?tag('nouv','Nouveau'):''}${p.admin?tag('adm','Admin'):''}</b><small>${p.prenom?esc(p.email)+' · ':''}${p.enfants?'👧 '+esc(p.enfants):'Aucun enfant'}</small></div><div class="cxh">${h||'<small>a joué</small>'}${det?`<small>${det}</small>`:''}</div></div>`;};
+  const liste=L==='…'||L===undefined?'<p class="small mut">Chargement…</p>':L==='err'?'<p class="small mut">Impossible de charger la liste.</p>':!L.length?'<p class="small mut">Personne ne s’est connecté ce jour-là.</p>':`<div data-plier="5" data-plk="cxl" data-plrow=":scope > .cxp">${L.map(row).join('')}</div>`;
+  return h2+`<div class="cxk"><div><b>${n0}</b><span>aujourd’hui</span></div><div><b>${hier}</b><span>hier${ec?` <em class="${ec>0?'up':'down'}">${ec>0?'▲':'▼'}${Math.abs(ec)}</em>`:''}</span></div><div><b>${(s7/7).toFixed(1).replace('.',',')}</b><span>par jour (7 j)</span></div><div><b>${CX.personnes||0}</b><span>pers. / 6 mois</span></div></div>
+  <div class="heat"><div class="hmois">${mois}</div><div class="hgrid">${cal}</div>
+  <div class="hleg small mut"><span>${tot} connexion${tot>1?'s':''} sur 6 mois · ${actifs} jour${actifs>1?'s':''} actif${actifs>1?'s':''}</span><span class="hl">Moins <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> Plus</span></div></div>
+  <div class="cxd"><h3><span>${cxNom(CXSEL)}</span><small>${sx.n} personne${sx.n>1?'s':''}${sx.s?` · ${sx.s} ouverture${sx.s>1?'s':''}`:''}</small></h3>${liste}<p class="small mut" style="margin:6px 0 0;font-size:11px">Comptes parents connectés (une personne = un compte). 🎮 = l’enfant a joué ce jour-là. Avant le 9 décembre, jours reconstitués (heures parfois inconnues).</p></div>`;}
+function cxMaj(){const c=document.getElementById('cxCard');if(!c)return;c.innerHTML=cxInner();cxBind();}
+function cxBind(){const c=document.getElementById('cxCard');if(!c)return;
+  c.querySelectorAll('.hgrid [data-d]').forEach(i=>i.onclick=()=>{CXSEL=i.dataset.d;PLOPEN.cxl=false;cxMaj();cxListe(CXSEL);});
+  c.querySelectorAll('.cxp[data-fiche]').forEach(r=>r.onclick=()=>openFiche(r.dataset.fiche));
+  const b=c.querySelector('#cxRef');if(b)b.onclick=()=>{b.disabled=true;cxCharger(true);};}
 function evolHTML(F){const now=Date.now(),N=PER*DAY,c=periode(F,now-N,now,1),p=periode(F,now-2*N,now-N),lab=(PERS.find(x=>x[0]===PER)||PERS[0])[1];
   const k=(v,l,dl,hl)=>`<div class="kpi ${hl?'hl':''}"><b>${v}</b><small>${l}</small>${dl}</div>`;
   return `<div class="card evol"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">📈 Évolution</h2><div class="chips" style="margin:0">${PERS.map(([n,l])=>`<button class="chip ${PER===n?'on':''}" data-per="${n}">${l}</button>`).join('')}</div></div>
@@ -848,6 +916,7 @@ function draw(){
   const famRows=()=>flt.map(f=>`<div class="fam" data-fiche="${f.user_id}"><div class="row" style="justify-content:space-between"><b style="word-break:break-all"><span class="live" data-live="${f.user_id}" title="Hors ligne"></span>${f.prenom?esc(f.prenom)+' · ':''}${esc(f.email)}<span class="dev" data-dev="${f.user_id}"></span> <span class="go">›</span></b></div><div class="lieu" data-lieu="${f.user_id}"></div><div class="row" style="margin:3px 0 2px;gap:4px 5px">${st(f)}<span class="tag ${f._p.cls}">${f._p.tag}</span>${f._p.score!=null&&f._p.k!=='client'?`<span class="small mut">${f._p.score} %</span>`:''}${f.offre_jusqua?`<span class="tag t-chaud">−30 % → ${d(f.offre_jusqua)}</span>`:''}<button class="o small" data-gift="${esc(f.email)}" style="margin-left:auto;padding:2px 8px;font-size:12px">+1 mois</button></div><div class="small mut">Inscrit le ${d(f.cree_le)} · actif il y a ${ilya(f.derniere_activite)}${f.total?` · payé ${eur(f.total)}`:''}${f.bonus_jours?` · +${f.bonus_jours} j parrainage`:''}${f.code?` · 🎟️ ${esc(f.code)}`:''}</div><div class="kids" style="margin-top:3px">${f.proprio?`<span class="small mut">👥 co-parent de ${esc(f.proprio)}</span>`:''}${f.enfants.map(k=>`<span class="kid">${esc(k.nom)} · niv. ${lvl(k.xp)} · ${k.seances} séances${k.t7>=60?` · ${Math.round(k.t7/60)} min/7 j`:''}</span>`).join('')||(f.proprio?'':'<span class="small mut">aucun enfant</span>')}</div></div>`).join('')||`<p class="mut small">${ONL?'Personne en ligne pour le moment. La liste se met à jour toute seule.':'Aucune famille'}</p>`;
   const SEC={
   evol:()=>evolHTML(F),
+  connexions:()=>cxHTML(),
   now:()=>`<div class="kpis now">
     <div class="kpi"><b>${eur(dumois)}</b><small>encaissé ce mois-ci</small></div>
     <div class="kpi"><b>${eur(total)}</b><small>total encaissé</small></div>
@@ -878,7 +947,7 @@ function draw(){
   auto:()=>autoCard(),
   stops:()=>`<div class="card"><h2>🛑 Demandes STOP <span class="mut small">${D.stops.length}</span></h2><p class="small mut" style="margin:0 0 6px">Ces adresses ne reçoivent plus d’invitations ni de cadeaux par e-mail (les codes de connexion restent possibles).</p><div class="row"><input type="email" id="sEmail" placeholder="e-mail à bloquer"><button id="sAdd" class="r">Ajouter</button></div><div class="lst" style="margin-top:6px" data-plier="5" data-plk="stops" data-plrow=":scope > .li">${D.stops.map(s=>`<div class="li"><div class="l1"><span class="nm" style="font-weight:600">${esc(s.email)}</span><span class="small mut nw">${d(s.cree_le)}</span><button class="o small" data-unstop="${esc(s.email)}">Retirer</button></div></div>`).join('')}</div></div>`,
   rang:()=>rangHTML(F)};
-  const VUES={tableau:['evol','now','alertes','journal'],familles:['familles','rang'],ventes:['codes','offrir','paiements','cadeaux'],emails:['contacts','auto','stops']};
+  const VUES={tableau:['evol','now','alertes','journal'],familles:['connexions','familles','rang'],ventes:['codes','offrir','paiements','cadeaux'],emails:['contacts','auto','stops']};
   app.innerHTML=(VUES[VIEW]||VUES.tableau).map(k=>VIEW==='tableau'&&k==='now'?'<h3 class="nowh">📌 En ce moment</h3>'+SEC[k]():SEC[k]()).join('')+(VIEW==='tableau'?`<p class="small mut" style="text-align:center">Mis à jour à ${dh(D.maintenant)} · Stripe : compte Pace, produit Malino+</p>`:'');
   tabBadges(alerts.length);
   app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{PER=+b.dataset.per;localStorage.setItem('adm_per',PER);keepY(draw);});
@@ -898,6 +967,7 @@ function draw(){
   app.querySelectorAll('[data-flt]').forEach(b=>b.onclick=()=>{FLT=b.dataset.flt;ONL=false;draw();});
   const tgOnl=()=>{ONL=!ONL;LIVE.sig=null;draw();};if($('#fOnl'))$('#fOnl').onclick=tgOnl
   app.querySelectorAll('[data-fiche]').forEach(r=>r.onclick=e=>{if(e.target.closest('button'))return;openFiche(r.dataset.fiche);});
+  cxBind();
   app.querySelectorAll('[data-gift]').forEach(b=>b.onclick=async()=>{if(await uiConfirm(`Un e-mail sera envoyé à ${b.dataset.gift}.`,{icon:'🎁',title:'Offrir 1 mois de Malino+ ?',ok:'Offrir'}))offrir(b.dataset.gift,1,'');});
   devLink();
   if($('#sAdd'))$('#sAdd').onclick=async()=>{const e=$('#sEmail').value.trim();if(!e)return;await sb.rpc('admin_stop',{mail:e,ajouter:true});load();};
