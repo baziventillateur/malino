@@ -3476,7 +3476,9 @@ const ArAudio={buf:{},cur:null,
   async play(t){const my=this.tok=(this.tok||0)+1;const b=await this.load(t);if(my!==this.tok)return;
     if(!b){if(Voice.ar)Voice.native(t,{lang:'ar-SA',rate:.75});return;}
     const c=Sound.ctx;if(c.state==='suspended')try{c.resume();}catch(e){}
-    this.stop();const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=b.g||1;s.connect(g);g.connect(c.destination);s.start(0,b.off||0);this.cur=s;s.onended=()=>{if(this.cur===s)this.cur=null;};},
+    this.stop();const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=b.g||1;s.connect(g);g.connect(c.destination);s.start(0,b.off||0);this.cur=s;this.fin=c.currentTime+Math.max(0,b.duration-(b.off||0));s.onended=()=>{if(this.cur===s)this.cur=null;};},
+  // temps restant (s) du mot arabe en cours : une phrase en français attend la fin au lieu de le couper
+  reste(){try{return this.cur&&Sound.ctx?Math.max(0,(this.fin||0)-Sound.ctx.currentTime):0;}catch(e){return 0;}},
   preload(list){(list||[]).forEach(t=>{if(t)this.load(t);});}
 };
 try{AR_SYL.forEach(x=>AR_SYN.add(ArAudio.key(x.ar)));}catch(e){}
@@ -3509,21 +3511,24 @@ const Voice={v:null,ok:'speechSynthesis' in window,warm:false,t:0,cur:null,
   init(){if(!this.ok)return;const pv=()=>{const all=speechSynthesis.getVoices();this.n=all.length;this.ar=all.find(v=>/^ar[-_]SA/i.test(v.lang))||all.find(v=>/^ar/i.test(v.lang))||null;const es=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));this.en=es.find(v=>/en[-_]GB/i.test(v.lang))||es.find(v=>/en[-_]US/i.test(v.lang))||es[0]||null;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));this.v=vs.find(v=>/fr[-_]FR/i.test(v.lang)&&/google|amélie|amelie|audrey|thomas|marie|hortense|denise|julie/i.test(v.name))||vs.find(v=>/fr[-_]FR/i.test(v.lang))||vs[0]||null;};pv();try{speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',pv):(speechSynthesis.onvoiceschanged=pv);}catch(e){}},
   unlock(){Rec.unlock();if(!this.ok||this.warm)return;this.warm=true;try{const u=new SpeechSynthesisUtterance(' ');u.lang='fr-FR';u.volume=0;speechSynthesis.speak(u);}catch(e){}},
   busy(){try{return this.ok&&(speechSynthesis.speaking||speechSynthesis.pending);}catch(e){return false;}},
-  speak(text,o){o=o||{};if(text&&/^ar/i.test(o.lang||'')){ArAudio.play(text);return;}const vk=VoixC.key(text,o.lang);if(VoixC.useV(vk,false)){VoixC.play(vk);return;}const fk=frKey(text,o.lang);if(fk){FrAudio.play(fk).then(ok=>{if(!ok)this.native(text,o);});return;}this.native(text,o);},
+  speak(text,o){o=o||{};if(text&&/^ar/i.test(o.lang||'')){ArAudio.play(text);return;}{const r=ArAudio.reste();if(r>.05&&r<6){this.t=setTimeout(()=>this.speak(text,o),Math.round(r*1000)+150);return;}}const vk=VoixC.key(text,o.lang);if(VoixC.useV(vk,false)){VoixC.play(vk);return;}const fk=frKey(text,o.lang);if(fk){FrAudio.play(fk).then(ok=>{if(!ok)this.native(text,o);});return;}this.native(text,o);},
   native(text,o){if(!this.ok||!text)return;o=o||{};try{const u=new SpeechSynthesisUtterance(text);const isAr=/^ar/i.test(o.lang||'');if(isAr&&!this.ar&&this.n)return;u.lang=o.lang||'fr-FR';const vv=isAr?this.ar:o.lang?this.en:this.v;if(vv)u.voice=vv;u.rate=o.rate||.9;u.pitch=1.05;u.volume=1;this.cur=u;if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){}},
   hush(){clearTimeout(this.t);ArAudio.stop();VoixC.stop();try{FrAudio.stop();}catch(e){}try{if(this.busy())speechSynthesis.cancel();}catch(e){}},
   // Annuler puis parler immédiatement fait taire certains navigateurs : on laisse 90 ms entre les deux
-  say(text,o){Chain.stop();Rec.stopPlay();if(text&&o&&/^ar/i.test(o.lang||'')){this.hush();ArAudio.play(text);return;}if(!this.ok||!text)return;const b=this.busy();this.hush();if(b)this.t=setTimeout(()=>this.speak(text,o),90);else this.speak(text,o);},
+  say(text,o){Chain.stop();Rec.stopPlay();if(text&&o&&/^ar/i.test(o.lang||'')){this.hush();ArAudio.play(text);return;}if(!this.ok||!text)return;{const r=ArAudio.reste();if(r>.05&&r<6){clearTimeout(this.t);this.t=setTimeout(()=>this.say(text,o),Math.round(r*1000)+150);return;}}const b=this.busy();this.hush();if(b)this.t=setTimeout(()=>this.speak(text,o),90);else this.speak(text,o);},
   stop(){Chain.stop();this.hush();Rec.stopPlay();},
   label(){if(!this.ok)return '❌ Voix non disponible sur ce navigateur';const v=window.MLANG==='en'?this.en:this.v;return v?`✅ Voix : ${v.name}`:'⚠️ Pas de voix française trouvée';}
 };
 const estMs=(t,r)=>Math.round((320+String(t).length*72)/(r||.9));
 // Enchaîne voix, sons enregistrés et effets visuels (ex. « s… e… se »)
 const Chain={t:[],
-  run(steps,done){Voice.stop();let at=Voice.busy()?120:30;const add=(fn,d)=>this.t.push(setTimeout(fn,d));
+  run(steps,done){const ar=(steps||[]).filter(st=>st&&st.say&&/^ar/i.test(st.lang||'')&&!ArAudio.dur(st.say));
+    if(ar.length){Voice.stop();this.stop();const my=this.gen;Promise.race([Promise.all(ar.map(st=>ArAudio.load(st.say))),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(my===this.gen)this._run(steps,done);});return 0;}
+    return this._run(steps,done);},
+  _run(steps,done){Voice.stop();let at=Voice.busy()?120:30;const add=(fn,d)=>this.t.push(setTimeout(fn,d));
     (steps||[]).forEach(st=>{if(!st)return;if(st.fn)add(st.fn,at);else if(st.say){const tx=st.say,r=st.rate,lg=st.lang;add(()=>Voice.speak(tx,{rate:r,lang:lg}),at);const fk=frKey(tx,lg),ad=/^ar/i.test(lg||'')?ArAudio.dur(tx):VoixC.dur(VoixC.key(tx,lg))||(fk?FrAudio.dur(fk):0);at+=ad?Math.round(ad*1000)+250:estMs(tx,r);}else if(st.rec){const k=st.rec;add(()=>Rec.play(k),at);at+=1050;}else if(st.wait)at+=st.wait;});
     if(done)add(done,at);return at;},
-  stop(){this.t.forEach(clearTimeout);this.t=[];}
+  stop(){this.gen=(this.gen||0)+1;this.t.forEach(clearTimeout);this.t=[];}
 };
 // Sons de lecture pré-enregistrés (voix libre Piper « siwis », générée phonème par phonème) : les sons des lettres et les syllabes.
 // Une voix de contribution choisie dans l'admin passe devant ; la voix du navigateur reste en secours.
@@ -4726,8 +4731,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.92';
+const VERSION='2.93';
 const VERSIONS=[
+ ['2.93','11/12/2026 22:10','Arabe : les mots et les lettres prononcés ne sont plus coupés au milieu ; la phrase suivante attend la fin du mot'],
  ['2.92','11/12/2026 22:00','Accueil : l’enfant (avatar, niveau, pièces, série, XP, bouton pour changer d’enfant) et « Ma semaine » sont affichés partout : village, école, jeux, amis et maison. Tablette : mise en page sur deux colonnes, sans grands vides sur les côtés'],
  ['2.91','11/12/2026 21:45','Sauvegarde : quand deux appareils jouent sur le même enfant, plus aucune progression n’est écrasée par une vieille copie, les deux sont fusionnées (on garde le niveau, les badges et les jours les plus avancés)'],
  ['2.90','11/12/2026 20:05','Cadeaux : idées d’objectifs adaptées au rythme de l’enfant (petit, moyen, gros cadeau), état actuel affiché (niveau, série, temps de jeu…), durée estimée et objectif modifiable avant de lancer'],
