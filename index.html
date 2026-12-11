@@ -997,6 +997,17 @@ h1,h2,h3,h4{font-weight:700}
 .tag{background:#DCFCE7;color:#166534;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
 .del{font-size:20px;padding:6px}
 .gform{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-top:8px}
+.getat{background:#F4F1FF;border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.4;color:var(--ink)}.getat small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.glab{font-size:13px;font-weight:700;color:var(--ink2);margin:2px 0 -4px}
+.gtrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gtrow .ginput{width:110px;flex:none}
+.gchips{display:flex;gap:5px;flex-wrap:wrap}.gchip{border:0;font:inherit;font-size:13px;font-weight:700;padding:7px 10px;border-radius:99px;background:var(--soft);color:var(--v);cursor:pointer}
+.gprev{font-size:14px;line-height:1.4;min-height:20px}.gprev .gdur{color:#169B5A;font-weight:700}.gwarn{color:#C2410C;font-weight:700}
+.gid-t{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 5px}
+.gid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gidc{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0;box-shadow:0 2px 0 rgba(60,40,140,.06)}
+.gidc:active{transform:translateY(1px)}.gidc .e{font-size:24px;line-height:1.1}.gidc b{font-size:12.5px;line-height:1.2}.gidc small{font-size:11.5px;color:var(--ink2);line-height:1.25}
+.gidc i{font-style:normal;font-size:11px;font-weight:700;color:#169B5A;background:#E3F8EC;border-radius:99px;padding:1px 7px;margin-top:2px;white-space:nowrap}
+#gNew.gflash{animation:gFlash 1.2s ease-out}@keyframes gFlash{0%{box-shadow:0 0 0 0 rgba(123,60,255,.55)}100%{box-shadow:0 0 0 14px rgba(123,60,255,0)}}
 .gform .full{grid-column:1/-1}
 
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
@@ -2990,6 +3001,53 @@ const fmtMinG=m=>m>=60&&m%60===0?`${m/60} h`:m>=60?`${Math.floor(m/60)} h ${pad2
 function giftCond(g){if(g.base!=null){if(g.type==='ttot')return `${fmtMinG(g.target)} de jeu`;if(g.type==='tfr')return `${fmtMinG(g.target)} de lecture`;if(g.type==='ok')return `${g.target} bonnes réponses`;if(g.type==='days')return `${g.target} jours de jeu`;}if(g.type==='tdays')return `10 min par jour, ${g.target} jour${g.target>1?'s':''} dans la semaine`;if(g.type==='tweek')return `${g.target} min de jeu dans la semaine`;if(g.type==='tfr')return `${g.target} min de lecture au total`;if(g.type==='ttot')return `${g.target} min de jeu au total`;return g.type==='level'?`Atteindre le niveau ${g.target}`:g.type==='streak'?`${g.target} jours d’affilée`:g.type==='days'?`${g.target} jours d’entraînement`:`${g.target} bonnes réponses`;}
 function giftVal(g){let v=giftRaw(g.type);if(g.type==='streak'&&g.since)v=Math.min(v,giftStreak(g.since));else if(g.base!=null)v=Math.max(0,v-g.base);return v;}
 function giftRaw(type){const g={type};switch(g.type){case 'streak':return curStreak();case 'level':return levelInfo(S.xp).level;case 'days':return Object.values(S.days).filter(dayDone).length;case 'ok':return S.stats.ok;case 'tdays':return TimeT.weekDays(600);case 'tweek':return Math.floor(TimeT.weekSec()/60);case 'tfr':return Math.floor(TimeT.all('f')/60);case 'ttot':return Math.floor(TimeT.all()/60);}return 0;}
+// ---------- Cadeaux : état actuel de l'enfant, durée estimée et idées d'objectifs adaptées à son rythme
+const GiftAide={
+  LAB:{streak:'Nombre de jours d’affilée',level:'Niveau à atteindre',days:'Nombre de jours de jeu',ok:'Nombre de bonnes réponses',tdays:'Jours dans la semaine (7 max)',tweek:'Minutes de jeu dans la semaine',tfr:'Minutes de lecture',ttot:'Minutes de jeu'},
+  T:['ttot','tfr','tweek'],
+  stats(){const K=Array.from({length:28},(_,i)=>dayKey(addDays(new Date(),-i))),act=K.filter(k=>dayDone(S.days[k])||TimeT.sec(k)>=60),n=Math.max(1,act.length);
+    const tot=Math.max(1,Object.values(S.days).filter(dayDone).length);
+    return {actifs:act.length,parSem:Math.max(1,Math.min(7,act.length/4)),min:Math.max(5,act.reduce((a,k)=>a+TimeT.sec(k),0)/60/n),fr:act.reduce((a,k)=>a+TimeT.d(k).f,0)/60/n,ok:Math.max(10,(S.stats.ok||0)/tot),xp:Math.max(20,(S.xp||0)/tot)};},
+  // durée estimée en jours de calendrier, au rythme actuel de l'enfant
+  jours(type,t){const s=this.stats(),cal=n=>n*7/s.parSem;
+    switch(type){case 'streak':return t;case 'days':return cal(t);case 'level':{const r=xpTot(t)-S.xp;return r<=0?0:cal(r/s.xp);}
+      case 'ok':return cal(t/s.ok);case 'ttot':return cal(t/s.min);case 'tfr':return cal(t/Math.max(2,s.fr));case 'tdays':case 'tweek':return 7;}return 0;},
+  duree(j,type){if(type==='tdays'||type==='tweek')return 'cette semaine (lundi → dimanche)';if(j<=0)return 'déjà atteint';j=Math.ceil(j);return j<=1?'≈ 1 jour':j<7?`≈ ${j} jours`:j<11?'≈ 1 semaine':j<60?`≈ ${Math.round(j/7)} semaines`:'plus de 2 mois';},
+  etat(type){const s=this.stats(),nm=esc(S.name||'Votre enfant'),li=levelInfo(S.xp),dep='<small>Pour ce cadeau, on compte à partir du lancement.</small>';
+    switch(type){
+      case 'level':return `⭐ ${nm} est au <b>niveau ${li.level}</b> (${Math.round(li.pct*100)} % vers le niveau ${li.level+1}).`;
+      case 'streak':return `🔥 Série actuelle : <b>${curStreak()} jour${curStreak()>1?'s':''} d’affilée</b>.${dep}`;
+      case 'days':return `📅 ${nm} joue environ <b>${Math.round(s.parSem)} jour${s.parSem>=1.5?'s':''} par semaine</b> (${s.actifs} jours sur les 4 dernières semaines).${dep}`;
+      case 'ok':return `✅ <b>${(S.stats.ok||0).toLocaleString('fr-FR')}</b> bonnes réponses depuis le début, environ <b>${Math.round(s.ok)} par jour de jeu</b>.${dep}`;
+      case 'ttot':return `⏱️ <b>${fmtMinG(Math.floor(TimeT.all()/60))}</b> de jeu depuis le début, environ <b>${Math.round(s.min)} min par jour de jeu</b>.${dep}`;
+      case 'tfr':return `📖 <b>${fmtMinG(Math.floor(TimeT.all('f')/60))}</b> de lecture depuis le début, environ <b>${Math.round(s.fr)} min par jour de jeu</b>.${dep}`;
+      case 'tdays':return `📆 Cette semaine : <b>${TimeT.weekDays(600)} jour${TimeT.weekDays(600)>1?'s':''}</b> avec au moins 10 min de jeu.`;
+      case 'tweek':return `⏱️ Cette semaine : <b>${fmtMinG(Math.floor(TimeT.weekSec()/60))}</b> de jeu.`;}return '';},
+  niv(j){const L=levelInfo(S.xp).level;let k=1;while(k<20&&this.jours('level',L+k)<j)k++;return L+k;},
+  defaut(type){const s=this.stats(),r15=x=>Math.max(15,Math.round(x/15)*15),r50=x=>Math.max(50,Math.round(x/50)*50);
+    switch(type){case 'level':return this.niv(7);case 'streak':return 5;case 'days':return 7;case 'ok':return Math.min(3000,r50(s.ok*5));case 'ttot':return Math.min(900,r15(s.min*5));
+      case 'tfr':return Math.min(600,r15(Math.max(5,s.fr)*5));case 'tdays':return 5;case 'tweek':return Math.min(600,r15(s.min*s.parSem));}return 5;},
+  apercu(g){if(!g.type||!(g.target>0))return '';const L=levelInfo(S.xp).level;
+    if(g.type==='level'&&g.target<=L)return `<span class="gwarn">⚠️ ${esc(S.name||'L’enfant')} est déjà au niveau ${L} : choisissez au moins le niveau ${L+1}.</span>`;
+    const x=Object.assign({},g);if(['ttot','tfr','ok','days'].includes(g.type))x.base=0;
+    return `🎯 <b>${esc(giftCond(x))}</b>${g.type==='level'?` (+${g.target-L} niveau${g.target-L>1?'x':''})`:''} · <span class="gdur">${this.duree(this.jours(g.type,g.target),g.type)}</span>`;},
+  idees(){const s=this.stats(),r15=x=>Math.max(15,Math.round(x/15)*15),r50=x=>Math.max(50,Math.round(x/50)*50),f=s.parSem/7;
+    const L=[['petit','🍦','Une glace','streak',3],['petit','🎮','30 min de console','ttot',Math.min(240,r15(s.min*4*f))],['petit','🍰','Choisir le dessert','ok',Math.min(2000,r50(s.ok*4*f))],
+      ['moyen','🍕','Une pizza','streak',7],['moyen','🎡','Une sortie au parc','level',this.niv(10)],['moyen','📚','Un livre','tdays',5],
+      ['gros','🎬','Une séance de ciné','level',this.niv(21)],['gros','🏊','Une sortie piscine','days',Math.max(10,Math.round(s.parSem*3))],['gros','🧸','Un petit jouet','ttot',Math.min(900,r15(s.min*25*f))]];
+    const pris=new Set(S.gifts.filter(g=>!g.given).map(g=>g.title.toLowerCase()));
+    return L.filter(x=>!pris.has(x[2].toLowerCase())).map(([taille,emoji,title,type,target])=>({taille,emoji,title,type,target}));},
+  ideesHTML(){const I=this.idees();this.cache=I;if(!I.length)return '';const T={petit:'Petit cadeau · quelques jours',moyen:'Moyen · 1 à 2 semaines',gros:'Gros cadeau · 3 à 4 semaines'};
+    return ['petit','moyen','gros'].map(t=>{const l=I.map((x,i)=>[x,i]).filter(([x])=>x.taille===t);if(!l.length)return '';
+      return `<div class="gid-t">${T[t]}</div><div class="gid">${l.map(([x,i])=>{const g=Object.assign({},x);if(['ttot','tfr','ok','days'].includes(g.type))g.base=0;
+        return `<button class="gidc" data-act="giftidee" data-arg="${i}"><span class="e">${x.emoji}</span><b>${esc(x.title)}</b><small>${esc(giftCond(g))}</small><i>${this.duree(this.jours(x.type,x.target),x.type).replace('cette semaine (lundi → dimanche)','cette semaine')}</i></button>`;}).join('')}</div>`;}).join('');},
+  chips(type){return this.T.includes(type)?[30,60,120,300].map(m=>`<button class="gchip" data-act="giftmin" data-arg="${m}">${fmtMinG(m)}</button>`).join(''):'';},
+  maj(nouvType){const ty=$('#gType');if(!ty)return;const type=ty.value,inp=$('#gTarget');
+    if(nouvType){inp.value=this.defaut(type);}
+    inp.max=type==='tdays'?7:'';inp.min=type==='level'?levelInfo(S.xp).level+1:1;
+    $('#gEtat').innerHTML=this.etat(type);$('#gLab').textContent=this.LAB[type]||'Nombre à atteindre';$('#gChips').innerHTML=this.chips(type);
+    $('#gPrev').innerHTML=this.apercu({type,target:parseInt(inp.value,10)});}
+};
 // ---------- Demandes de cadeaux : l'enfant gagne des clés en jouant (jours et temps de jeu) ou en trouve dans les coffres ----------
 const DEM_IDEES=[['glace','🍦','Une glace','petit'],['gateau','🍰','Un gâteau','petit'],['console','🎮','30 min de console','petit'],['tard','🌙','Se coucher plus tard','petit'],['pizza','🍕','Une pizza','moyen'],['parc','🎡','Une sortie au parc','moyen'],['livre','📚','Un livre','moyen'],['foot','⚽','Un match de foot','moyen'],['activite','🎨','Une activité créative','moyen'],['cine','🎬','Une séance de ciné','gros'],['piscine','🏊','Une sortie piscine','gros'],['jouet','🧸','Un petit jouet','gros']];
 const DEM_DEFIS={petit:[['streak',3],['ttot',30],['ok',100]],moyen:[['streak',5],['ttot',60],['days',7]],gros:[['streak',7],['ttot',180],['level',3]]};
@@ -4641,8 +4699,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.89';
+const VERSION='2.90';
 const VERSIONS=[
+ ['2.90','11/12/2026 20:05','Cadeaux : idées d’objectifs adaptées au rythme de l’enfant (petit, moyen, gros cadeau), état actuel affiché (niveau, série, temps de jeu…), durée estimée et objectif modifiable avant de lancer'],
  ['2.89','08/12/2026 21:10','Cadeaux : chaque cadeau a un état clair (pas lancé, en cours, gagné, donné). Bouton « ▶ Lancer » côté parents : l’enfant reçoit une notification et une annonce animée, et sa progression compte à partir du lancement'],
  ['2.88','08/12/2026 10:35','Ma maison : les coffres tiennent sur une seule ligne compacte, sous les tuiles ; un coffre prêt brille avec un « ! » rouge, les autres affichent le temps restant ; l’album est à droite'],
  ['2.87','08/12/2026 10:20','« Cadeau des fêtes » et « Offrir » quittent Ma maison de l’enfant : ils sont dans l’Espace parents. Ma maison : boutons du bas rangés en 5 cases égales (Parents, Son, Aide, Malino+, Langue) ; la langue n’est plus en haut du village. Calendrier de la semaine plus clair : une coche verte ✓ pour chaque jour joué, le jour actuel entouré avec une animation.'],
@@ -4959,7 +5018,8 @@ function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
     return `<div class="giftrow ${on||g.given?'':'goff'}"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>${giftCond(g)}</small>${st}${bar}</div>${act}<button class="del" data-act="giftdel" data-arg="${g.id}" aria-label="Supprimer">🗑️</button></div>`;};
   return `<div id="demP"></div><section class="acard"><h3>🎁 Cadeaux à gagner</h3><p class="hint">Lancez un cadeau : ${nm()} reçoit une notification, le voit dans « Mes cadeaux » et sa progression compte à partir de ce moment. Une fête s’affiche quand l’objectif est atteint.</p>
   ${L.length?L.slice(0,giftN).map(row).join('')+(L.length>5?`<button class="dlink gmore" data-act="giftmore">${L.length>giftN?`▾ Voir ${Math.min(5,L.length-giftN)} de plus (${L.length-giftN} cachés)`:'▴ Réduire'}</button>`:''):'<div class="empty">Aucun cadeau.</div>'}</section>
-  <section class="acard"><h3>➕ Nouveau cadeau</h3><div class="gform"><input id="gEmoji" class="ginput" value="🎁" maxlength="4" aria-label="Émoji"><input id="gTitle" class="ginput" placeholder="Ex. : choisir le dessert" maxlength="40"><select id="gType" class="ginput full">${Object.entries(GIFT_TYPES).map(([k,l])=>`<option value="${k}">Objectif : ${l}</option>`).join('')}</select><input id="gTarget" class="ginput full" type="number" min="1" inputmode="numeric" placeholder="Nombre à atteindre (ex. 7)"><button class="btn g full" data-act="giftadd" data-arg="go">🚀 Lancer ce cadeau</button><button class="alink full" data-act="giftadd">ou l’enregistrer pour plus tard</button></div><p class="hint">Conseil : récompensez la régularité plutôt que la durée, par exemple « 10 min par jour, 5 jours dans la semaine ».</p><p class="hint">Idées : une glace, choisir le dessert, une sortie au parc, un autocollant, 15 min de dessin animé, inviter un copain…</p></section>`;
+  <section class="acard"><h3>💡 Idées pour ${nm()}</h3><p class="hint">Adaptées à son rythme actuel. Touchez une idée : le formulaire se remplit et vous pouvez tout modifier avant de lancer.</p>${GiftAide.ideesHTML()}</section>
+  <section class="acard" id="gNew"><h3>➕ Nouveau cadeau</h3><div class="gform"><input id="gEmoji" class="ginput" value="🎁" maxlength="4" aria-label="Émoji"><input id="gTitle" class="ginput" placeholder="Ex. : choisir le dessert" maxlength="40"><select id="gType" class="ginput full">${Object.entries(GIFT_TYPES).map(([k,l])=>`<option value="${k}">Objectif : ${l}</option>`).join('')}</select><div class="getat full" id="gEtat">${GiftAide.etat('streak')}</div><label class="glab full" id="gLab" for="gTarget">${GiftAide.LAB.streak}</label><div class="gtrow full"><input id="gTarget" class="ginput" type="number" min="1" inputmode="numeric" value="${GiftAide.defaut('streak')}"><span id="gChips" class="gchips"></span></div><div class="gprev full" id="gPrev">${GiftAide.apercu({type:'streak',target:GiftAide.defaut('streak')})}</div><button class="btn g full" data-act="giftadd" data-arg="go">🚀 Lancer ce cadeau</button><button class="alink full" data-act="giftadd">ou l’enregistrer pour plus tard</button></div><p class="hint">Conseil : récompensez la régularité plutôt que la durée, par exemple « 10 min par jour, 5 jours dans la semaine ».</p></section>`;
 }
 function paneData(){
   return `<section class="acard"><h3>🪙 Bonus des parents</h3><p class="hint">Pour récompenser un effort de la vraie vie.</p><div class="seg"><button data-act="bonus" data-arg="10">+10 🪙</button><button data-act="bonus" data-arg="25">+25 🪙</button><button data-act="bonus" data-arg="50">+50 🪙</button><button data-act="bonus" data-arg="100">+100 🪙</button></div></section>
@@ -4998,6 +5058,9 @@ const ACT={
   tournext(){Tour.next();},tourskip(){Tour.end();},tourgo(){Tour.start();},
   askok(){Ask.done(true);},askno(){Ask.done(false);},askalt(){Ask.done('alt');},
   dhist(){Dem.hOpen=!Dem.hOpen;Dem.hN=5;Dem.parentDessiner();},dhmore(){Dem.hN+=5;Dem.parentDessiner();},
+  giftidee(i){const x=(GiftAide.cache||[])[+i];if(!x)return;$('#gEmoji').value=x.emoji;$('#gTitle').value=x.title;$('#gType').value=x.type;GiftAide.maj(true);$('#gTarget').value=x.target;GiftAide.maj();
+    const f=$('#gNew');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});f.classList.remove('gflash');void f.offsetWidth;f.classList.add('gflash');}},
+  giftmin(m){const i=$('#gTarget');if(!i)return;i.value=m;GiftAide.maj();},
   giftmore(){giftN=S.gifts.length>giftN?giftN+5:5;keepScroll(render);},
   installer(){Promise.resolve(Install.installer()).then(()=>Etapes.redraw());},instx(){Install.plusTard();},instcopie(){const u=location.origin+location.pathname+location.search;try{navigator.clipboard.writeText(u).then(()=>toast('Lien copié : colle-le dans ton navigateur'),()=>toast(u));}catch(e){toast(u);}},
   demcat(){Dem.catalogue();},demvoir(){nextModal();if(SCR!=='gifts')go('gifts');},demidee(a){Dem.confirmer(a);},demenv(a){Dem.envoyer(a);},demann(){Dem.annuler();},
@@ -5165,8 +5228,8 @@ document.addEventListener('click',e=>{
   const fn=ACT[el.getAttribute('data-act')];if(fn)fn(el.getAttribute('data-arg'),el,e);
 });
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el);});
-document.addEventListener('input',e=>{const el=e.target;if(el.getAttribute&&el.getAttribute('data-field')==='name'){S.name=el.value.trim().slice(0,20);save();}});
-document.addEventListener('change',e=>{const el=e.target;if(el.id==='importFile'&&el.files&&el.files[0]){importFile(el.files[0]);el.value='';}
+document.addEventListener('input',e=>{const el=e.target;if(el.getAttribute&&el.getAttribute('data-field')==='name'){S.name=el.value.trim().slice(0,20);save();}if(el.id==='gTarget')GiftAide.maj();});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='gType')GiftAide.maj(true);if(el.id==='importFile'&&el.files&&el.files[0]){importFile(el.files[0]);el.value='';}
   if(el.id==='packFile'&&el.files&&el.files.length){Sound.unlock();Pack.add(el.files,()=>keepScroll(render));el.value='';}
   if(el.dataset&&el.dataset.pack){const p=Pack.list.find(x=>x.id===el.dataset.pack);if(p){p.cat=el.value;Pack.save();}}});
 document.addEventListener('keydown',e=>{
