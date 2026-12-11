@@ -4699,8 +4699,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.90';
+const VERSION='2.91';
 const VERSIONS=[
+ ['2.91','11/12/2026 21:45','Sauvegarde : quand deux appareils jouent sur le même enfant, plus aucune progression n’est écrasée par une vieille copie, les deux sont fusionnées (on garde le niveau, les badges et les jours les plus avancés)'],
  ['2.90','11/12/2026 20:05','Cadeaux : idées d’objectifs adaptées au rythme de l’enfant (petit, moyen, gros cadeau), état actuel affiché (niveau, série, temps de jeu…), durée estimée et objectif modifiable avant de lancer'],
  ['2.89','08/12/2026 21:10','Cadeaux : chaque cadeau a un état clair (pas lancé, en cours, gagné, donné). Bouton « ▶ Lancer » côté parents : l’enfant reçoit une notification et une annonce animée, et sa progression compte à partir du lancement'],
  ['2.88','08/12/2026 10:35','Ma maison : les coffres tiennent sur une seule ligne compacte, sous les tuiles ; un coffre prêt brille avec un « ! » rouge, les autres affichent le temps restant ; l’album est à droite'],
@@ -5027,7 +5028,7 @@ function paneData(){
   <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0).</p></section>
   <section class="acard"><h3>♻️ Remise à zéro</h3><p class="hint">Efface pièces, niveaux, badges et statistiques. Les réglages, le code et les cadeaux sont conservés.</p><button class="btn r sm" data-act="reset">Tout remettre à zéro</button></section>`;
 }
-function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!('xp' in d))throw 0;S=deepMerge(defaultState(),d);try{arMigrate();ecoMigrate();cleMigrate();}catch(e){}save();toast('Sauvegarde importée ✅');render();}catch(e){toast('Fichier non reconnu');}};r.readAsText(file);}
+function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!('xp' in d))throw 0;S=deepMerge(defaultState(),d);S.resetAt=Date.now();try{arMigrate();ecoMigrate();cleMigrate();}catch(e){}save();toast('Sauvegarde importée ✅');render();}catch(e){toast('Fichier non reconnu');}};r.readAsText(file);}
 
 // ---------- Actions ----------
 const lockedMsg=()=>{toast('Fais d’abord ton entraînement de maths ! 🔢');if(S.settings.voice)Voice.say('Fais d’abord ton entraînement de maths !');};
@@ -5216,7 +5217,7 @@ const ACT={
   bonus(n){S.coins+=+n;save();toast(`+${n} 🪙 pour ${S.name||'votre enfant'}`);},
   export(){const blob=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`supercerveau-${(S.name||'sauvegarde').replace(/[^\w-]/g,'')}-${dayKey()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},600);},
   import(){const f=$('#importFile');if(f)f.click();},
-  async reset(){if(!(await Ask.open({e:'♻️',t:'Tout remettre à zéro ?',p:`Toute la progression de ${esc(S.name||'l’enfant')} sera effacée : pièces, niveaux, badges et statistiques.`,ok:'Oui, tout effacer',cls:'r',no:'Non, garder'})))return;const keep={name:S.name,pin:S.pin,settings:S.settings,gifts:S.gifts.map(g=>Object.assign({},g,{reached:null,given:false})),welcomed:true};S=Object.assign(defaultState(),keep);save();toast('Progression remise à zéro');render();},
+  async reset(){if(!(await Ask.open({e:'♻️',t:'Tout remettre à zéro ?',p:`Toute la progression de ${esc(S.name||'l’enfant')} sera effacée : pièces, niveaux, badges et statistiques.`,ok:'Oui, tout effacer',cls:'r',no:'Non, garder'})))return;const keep={name:S.name,pin:S.pin,settings:S.settings,gifts:S.gifts.map(g=>Object.assign({},g,{reached:null,given:false})),welcomed:true};S=Object.assign(defaultState(),keep);S.resetAt=Date.now();save();toast('Progression remise à zéro');render();},
 };
 
 // ---------- Écouteurs ----------
@@ -5488,6 +5489,9 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
     this.list.push(data);this.pid=data.id;localStorage.setItem('malino_pid',data.id);
   },
   use(row,cmp,fus){
+    const meme=localStorage.getItem('malino_pid')===row.id||this.pid===row.id;
+    if(!fus&&meme&&row.data){const lx=+S.xp||0,cx=+row.data.xp||0;   // deux appareils sur le même enfant : on garde le meilleur des deux
+      if((cmp&&(S.ts||0)>(Date.parse(row.updated_at)||0)+1500&&cx>lx)||(lx>cx))fus=true;}
     this.pid=row.id;localStorage.setItem('malino_pid',row.id);
     if(fus&&row.data){try{const fm=fusionEtat(JSON.parse(JSON.stringify(S)),row.data);['avatar','genre'].forEach(k=>{if(row.data[k]!=null)fm[k]=row.data[k];});if(row.nom&&row.nom!=='Champion')fm.name=row.nom;localStorage.setItem(STORE_KEY,JSON.stringify(fm));load();recoverPartial();save();this.push();if(SCR!=='game'){SCR='home';render();}return;}catch(e){}}
     if(cmp&&(S.ts||0)>(Date.parse(row.updated_at)||0)+1500){this.push();return;}   // l'appareil a des changements plus récents
@@ -5503,7 +5507,9 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
     this.hide();if(SCR==='home')render();toast('Connecté ✅');Plan.refresh();if(Offre.after){const fn=Offre.after;Offre.after=null;setTimeout(fn,400);}
   },
   dirty(){clearTimeout(this.t);this.t=setTimeout(()=>this.push(),2500);},
-  push(){if(!this.user||!this.pid||!this.sb)return;const id=this.pid;this.sb.from('profils').update({data:S,nom:S.name||'Champion'}).eq('id',id).select('id').then(r=>{if(r.error)console.warn('sync',r.error.message);else if(Array.isArray(r.data)&&!r.data.length&&id===this.pid)this.refresh(true);});},
+  push(){if(!this.user||!this.pid||!this.sb)return;const id=this.pid;this.sb.from('profils').update({data:S,nom:S.name||'Champion'}).eq('id',id).select('id').then(async r=>{if(r.error){console.warn('sync',r.error.message);
+      if(/perime/.test(r.error.message||'')&&id===this.pid&&!this.fusEnCours){this.fusEnCours=1;try{const q=await this.sb.from('profils').select('id,nom,data,updated_at,created_at').eq('id',id).single();if(q.data&&id===this.pid){this.use(q.data,false,true);toast('🔄 Progression mise à jour depuis un autre appareil');try{PH('sync_fusion',{});}catch(e){}}}catch(e){}finally{setTimeout(()=>{this.fusEnCours=0;},5000);}}}
+    else if(Array.isArray(r.data)&&!r.data.length&&id===this.pid)this.refresh(true);});},
   async switchTo(id){TimeT.flush();
     if(id===this.pid)return;this.push();
     const {data,error}=await this.sb.from('profils').select('id,nom,data,updated_at,created_at').eq('id',id).single();
