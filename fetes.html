@@ -159,7 +159,7 @@ function viewOffrir(){
       <div class="or2">ou sans leurs e-mails</div>
       <button class="wa" id="lien">📲 Obtenir mon lien à partager sur WhatsApp</button></div>`;
     const dl=$('#dl');let n=0;
-    const ajoute=(v='')=>{if(n>=10)return;n++;const d=document.createElement('div');d.className='r';d.innerHTML=`<span>🎁</span><input type="email" inputmode="email" autocomplete="off" placeholder="proche${n}@exemple.fr" value="${esc(v)}">`;dl.appendChild(d);if(n>=10)$('#add').style.display='none';};
+    const ajoute=(v='')=>{if(n>=10)return;n++;const d=document.createElement('div');d.className='r';d.innerHTML=`<span>🎁</span><input type="email" inputmode="email" autocomplete="off" aria-label="E-mail du proche ${n}" placeholder="proche${n}@exemple.fr" value="${esc(v)}">`;dl.appendChild(d);if(n>=10)$('#add').style.display='none';};
     (dests.length?dests:[]).forEach(v=>ajoute(v));while(n<3)ajoute();
     $('#add').onclick=()=>{ajoute();dl.lastChild.querySelector('input').focus();};
     $('#go').onclick=()=>{const ds=[...new Set([...dl.querySelectorAll('input')].map(i=>i.value.trim().toLowerCase()).filter(Boolean))],bad=ds.filter(d=>!/^\S+@\S+\.\S+$/.test(d));

@@ -3109,7 +3109,7 @@ const Dem={
   async notifier(id){try{const {data}=await Acct.sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(tk)fetch(SB_URL+'/functions/v1/malino-cadeau',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:JSON.stringify({mode:'notifier',id})}).catch(()=>{});}catch(e){}},
   async annuler(){const d=this.attente();if(!d)return;
     if(!(await Ask.open({e:'↩️',t:'Annuler ta demande ?',p:`<b>${esc(d.emoji)} ${esc(d.titre)}</b><br>Ta clé 🔑 te sera rendue.`,ok:'Oui, annuler',cls:'r',no:'Non, je la garde'})))return;
-    if(!d.local&&this.enLigne()){const {error}=await Acct.sb.from('cadeaux_demandes').update({statut:'annule',applique_le:new Date().toISOString()}).eq('id',d.id).eq('statut','attente');if(error)return toast('Pas de connexion : réessaie');}
+    if(!d.local&&this.enLigne()){const {error}=await Acct.sb.from('cadeaux_demandes').update({statut:'annule',applique_le:new Date().toISOString()}).eq('id',d.id).eq('statut','attente');if(error)return toast('Annulation non enregistrée : vérifie la connexion et réessaie');}
     else this.histo({emoji:d.emoji,titre:d.titre,prenom:S.name||'',statut:'annule',applique_le:new Date().toISOString()});
     S.demande=null;S.cleN=(S.cleN||0)+1;save();keepScroll(render);},
   // réponse des parents : transformée en cadeau à gagner (le défi compte à partir de maintenant)
@@ -3166,7 +3166,7 @@ const Dem={
     if(!oui&&!(await Ask.open({e:esc(r.emoji),t:'Refuser cette demande ?',p:`<b>${esc(r.titre)}</b><br>La clé 🔑 sera rendue à ${esc(r.prenom||nm())}, qui verra « Pas cette fois ».`,ok:'Oui, refuser',cls:'r',no:'Non, revenir'})))return;
     const D=DEM_DEFIS[r.taille]||DEM_DEFIS.petit,maj=oui?{statut:'accepte',r_emoji:st.e,r_titre:st.t,r_type:D[st.i][0],r_cible:st.n,mot:st.m||null,repondu_le:new Date().toISOString()}:{statut:'refuse',mot:st.m||null,repondu_le:new Date().toISOString()};
     if(r.local||String(id).startsWith('l')){if(S.demande&&S.demande.id===id)Object.assign(S.demande,maj);if(!oui)this.histo(Object.assign({emoji:r.emoji,titre:r.titre,prenom:r.prenom},maj));save();}
-    else{const {error}=await Acct.sb.from('cadeaux_demandes').update(maj).eq('id',id).eq('statut','attente');if(error)return toast('Non enregistré : réessayez');}
+    else{const {error}=await Acct.sb.from('cadeaux_demandes').update(maj).eq('id',id).eq('statut','attente');if(error)return toast('Réponse non enregistrée : vérifiez la connexion et réessayez');}
     if(!oui)this.H.unshift(Object.assign({},r,maj));
     delete this.P[id];this.L=this.L.filter(x=>x!==r);this.parentDessiner();toast(oui?`✅ Défi envoyé : ${r.prenom||nm()} le verra à sa prochaine partie`:'Réponse envoyée');}
 };
@@ -3363,7 +3363,7 @@ const Push={pub:'BFLJzcDWvgan1IMMnPf51wZb-fSJOCpnpv5yd-CBrMAjsNzUSDMy0iCBp5Nzzjo
     try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Notifications refusées');return this.check();}
       const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:this.key()});const j=s.toJSON();
       const {error}=await Acct.sb.rpc('malino_push_abonner',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200),p_appareil:Dev.id()});if(error)throw error;
-      toast('🔔 Notifications activées');this.test();}catch(e){console.warn('push',e);toast('Activation impossible, réessayez');}this.check();},
+      toast('🔔 Notifications activées');this.test();}catch(e){console.warn('push',e);toast('Notifications non activées : vérifiez la connexion, puis réessayez');}this.check();},
   async test(){try{const {data}=await Acct.sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return;const r=await fetch(SB_URL+'/functions/v1/malino-push',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:SB_KEY},body:JSON.stringify({test_moi:true})});const j=await r.json().catch(()=>({}));if(!j.sent)toast('Notification de test non reçue : réessayez');}catch(e){}},
   async disable(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s){if(Acct.sb)await Acct.sb.rpc('malino_push_desabonner',{p_endpoint:s.endpoint});await s.unsubscribe();}}catch(e){}toast('Notifications désactivées');this.check();},
   card(){if(this.st===null)this.check();const st=this.st;
@@ -4308,7 +4308,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     if(r.error||!r.data||r.data.erreur)return toast(r.data&&r.data.erreur==='en_cours'?'Finissez d’abord la partie en cours 😉':'Réessaie dans un instant');
     this.son('go');await this.charger('salon');render();},
   async pret(id){this.joining=id;let r;try{r=await Acct.sb.rpc('salon_pret',{p_salon:id,p_profil:Acct.pid});}catch(e){r={error:1};}setTimeout(()=>{if(this.joining===id)this.joining=null;},15000);
-    if(r.error||!r.data||r.data.erreur)return toast('Réessaie dans un instant');
+    if(r.error||!r.data||r.data.erreur)return toast('Impossible de rejoindre l’équipe : vérifie la connexion et réessaie');
     await this.charger('salon');const x=(this.frais()||{salons:[]}).salons.find(s=>s.id===id);
     if(r.data.etat==='jeu'&&x){this.direTexte('C’est parti !');startGame(x.theme,'train',{amis:1});}else render();},
   // ce qui a changé pendant qu'on regarde l'écran : le copain est arrivé, la partie est gagnée, une invitation…
@@ -4344,7 +4344,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     queueModal(`<div class="bigemoji sm am-ic">🎮</div><h2>À quel jeu jouez-vous ?</h2><div class="amis-th gt">${this.court(ids.map(k=>[k,TH[k]]),this.th,5,'gt',(k,T,x)=>`<button class="${this.th===k?'on':''} ${x}" data-act="amisth" data-arg="${k}" style="--c:${T.c}"><span>${T.e}</span>${esc(T.n)}</button>`)}</div>
       <button class="btn g block" style="margin-top:12px" data-act="amiscreer2">Créer mon code</button><button class="alink" data-act="mclose">Annuler</button>`);},
   async creer2(){closeAllModals();const {data,error}=await Acct.sb.rpc('salon_creer',{p_profil:Acct.pid,p_theme:this.th,p_objectif:this.obj});
-    if(data&&data.erreur==='trop')return this.limite(data.max);if(error||!data||data.erreur)return toast('Réessaie dans un instant');
+    if(data&&data.erreur==='trop')return this.limite(data.max);if(error||!data||data.erreur)return toast('Équipe non créée : vérifie la connexion et réessaie');
     await this.charger();render();queueModal(`<div class="bigemoji sm am-ic">🔑</div><h2>Voici ton code !</h2><p>Donne-le à ton copain :</p><div class="sal-code">${esc(this.code6(data.code))}</div><button class="btn o block am-go" data-act="amispartage" data-arg="${esc(data.code)}"><span class="am-ic">📤</span> Envoyer le code${this.main()}</button><button class="alink" data-act="mclose">Plus tard</button>`);},
   code(){this.kp='';this.kpBusy=0;closeAllModals();queueModal(`<div class="bigemoji sm am-ic">🔑</div><h2>Tape le code</h2><p>Le code à 6 chiffres de ton copain :</p><div class="kp-d" id="kpD">${'<i></i>'.repeat(6)}</div>
       <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="amkp" data-arg="${n}">${n}</button>`).join('')}<button class="kpx" data-act="amkp" data-arg="x" aria-label="Effacer">⌫</button><button data-act="amkp" data-arg="0">0</button><button class="kpok" data-act="amkp" data-arg="ok" aria-label="Valider">✓</button></div><button class="alink" data-act="mclose">Annuler</button>`);},
@@ -4353,7 +4353,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     this.kpMaj();if(this.kp.length===6)setTimeout(()=>{if(this.kp.length===6)this.code2(this.kp);},250);},
   kpMaj(err){const d=$('#kpD');if(!d)return;d.innerHTML=[0,1,2,3,4,5].map(i=>`<i class="${i<this.kp.length?'on':''}">${this.kp[i]||''}</i>`).join('');d.classList.toggle('err',!!err);if(err){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');}},
   async code2(v){if(this.kpBusy)return;this.kpBusy=1;let data,error;try{({data,error}=await Acct.sb.rpc('salon_rejoindre',{p_profil:Acct.pid,p_code:v}));}catch(e){error=e;}this.kpBusy=0;
-    if(error||!data)return toast('Réessaie dans un instant');
+    if(error||!data)return toast('Code non vérifié : vérifie la connexion et réessaie');
     if(data.erreur==='trop'||data.erreur==='complet'){closeAllModals();return data.erreur==='trop'?this.limite(data.max):this.dejaPris();}
     if(data.erreur){toast({code:'Ce code n’existe pas. Vérifie-le !',deja:'Tu es déjà dans cette équipe',trop_essais:'Trop d’essais : réessaie dans une heure'}[data.erreur]||'Impossible de rejoindre');this.kp='';this.kpMaj(true);try{Sound.play('bad');}catch(e){}return;}
     closeAllModals();await this.charger();render();this.bravo(data.id);},
@@ -4365,7 +4365,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     if(pp&&!mien&&sc)toast('Cette invitation est pour un autre compte Malino');},
   async lien(code){let r;try{r=await Acct.sb.rpc('salon_rejoindre',{p_profil:Acct.pid,p_code:code});}catch(e){r={error:e};}
     this._lien=false;setTimeout(()=>this.presente(),400);
-    const d=r&&r.data;if(!r||r.error||!d)return toast('Invitation : réessaie dans un instant');
+    const d=r&&r.data;if(!r||r.error||!d)return toast('Invitation non ouverte : vérifie la connexion et rouvre le lien');
     if(d.erreur==='deja')return toast('Tu es déjà dans cette équipe ✅');
     if(d.erreur==='trop'){closeAllModals();return this.limite(d.max);}if(d.erreur==='complet'){closeAllModals();return this.dejaPris();}
     if(d.erreur)return toast({code:'Cette invitation n’existe plus',trop_essais:'Trop d’essais : réessaie dans une heure'}[d.erreur]||'Impossible de rejoindre');
@@ -4749,8 +4749,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.94';
+const VERSION='2.95';
 const VERSIONS=[
+ ['2.95','13/12/2026 17:00','Plus clair et plus sûr : une confirmation avant de supprimer un cadeau ou un son, des messages d’erreur qui disent quoi faire, le nom des champs toujours visible'],
  ['2.94','11/12/2026 22:30','Cadeaux : les changements faits depuis un autre appareil (ajout, suppression, modification) arrivent tout seuls sur la tablette de l’enfant, sans rien écraser. Tablette en paysage : barre fixe en haut avec l’enfant, son niveau et sa semaine ; village sur deux colonnes (mission et île côte à côte), jeux sur trois colonnes'],
  ['2.93','11/12/2026 22:10','Arabe : les mots et les lettres prononcés ne sont plus coupés au milieu ; la phrase suivante attend la fin du mot'],
  ['2.92','11/12/2026 22:00','Accueil : l’enfant (avatar, niveau, pièces, série, XP, bouton pour changer d’enfant) et « Ma semaine » sont affichés partout : village, école, jeux, amis et maison. Tablette : mise en page sur deux colonnes, sans grands vides sur les côtés'],
@@ -5060,7 +5061,7 @@ function paneProgressFull(){
   <section class="acard"><h3>❗ Calculs à retravailler</h3>${weakList()}</section>
   <section class="acard"><h3>📖 Lecture</h3><p class="hint">Bonnes réponses du premier coup, par jour. Lecture éclair : le mot reste affiché ${sec(S.frFlashMs)}.</p>${lineChart(fd.map(x=>({lab:fmtD(x.d),y:Math.round(x.acc*100)})),{yMin:0,yMax:100,fmt:v=>Math.round(v)+' %',color:'#7B5CFF',title:'Réussite en lecture par jour'})}</section>
   <section class="acard"><h3>🎲 Autres jeux</h3>${themeSummary()}</section>
-  <section class="acard"><h3>🕘 Dernières parties</h3>${last.length?`<table class="hist">${last.map(s=>`<tr><td>${fmtD(s.d)}</td><td>${s.type==='math'?'🔢 Maths':s.type==='fr'?'📖 Lecture':THEMES[s.type]?THEMES[s.type].e+' '+THEMES[s.type].n:'⚡ Éclair'}</td><td>monde ${s.lvl}</td><td>${s.type==='sprint'?s.score+' justes':s.ok+'/'+s.n}${s.p?' <span title="Partie arrêtée avant la fin">⏸️</span>':''}</td><td>${s.avgMs?sec(s.avgMs):'–'}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune partie pour l’instant.</div>'}</section>`;
+  <section class="acard"><h3>🕘 Dernières parties</h3>${last.length?`<table class="hist">${last.map(s=>`<tr><td>${fmtD(s.d)}</td><td>${s.type==='math'?'🔢 Maths':s.type==='fr'?'📖 Lecture':THEMES[s.type]?THEMES[s.type].e+' '+THEMES[s.type].n:'⚡ Éclair'}</td><td>monde ${s.lvl}</td><td>${s.type==='sprint'?s.score+' justes':s.ok+'/'+s.n}${s.p?' <span title="Partie arrêtée avant la fin">⏸️</span>':''}</td><td>${s.avgMs?sec(s.avgMs):'–'}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune partie pour l’instant : elles s’afficheront ici après la première séance.</div>'}</section>`;
 }
 let giftN=5;
 function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
@@ -5071,9 +5072,9 @@ function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
     const act=g.given?'':g.reached?`<button class="btn g sm" data-act="giftgiven" data-arg="${g.id}">Donné ✓</button>`:on?'':`<button class="btn p sm glance" data-act="giftlance" data-arg="${g.id}">▶ Lancer</button>`;
     return `<div class="giftrow ${on||g.given?'':'goff'}"><span class="ge">${esc(g.emoji)}</span><div class="gt"><b>${esc(g.title)}</b><small>${giftCond(g)}</small>${st}${bar}</div>${act}<button class="del" data-act="giftdel" data-arg="${g.id}" aria-label="Supprimer">🗑️</button></div>`;};
   return `<div id="demP"></div><section class="acard"><h3>🎁 Cadeaux à gagner</h3><p class="hint">Lancez un cadeau : ${nm()} reçoit une notification, le voit dans « Mes cadeaux » et sa progression compte à partir de ce moment. Une fête s’affiche quand l’objectif est atteint.</p>
-  ${L.length?L.slice(0,giftN).map(row).join('')+(L.length>5?`<button class="dlink gmore" data-act="giftmore">${L.length>giftN?`▾ Voir ${Math.min(5,L.length-giftN)} de plus (${L.length-giftN} cachés)`:'▴ Réduire'}</button>`:''):'<div class="empty">Aucun cadeau.</div>'}</section>
+  ${L.length?L.slice(0,giftN).map(row).join('')+(L.length>5?`<button class="dlink gmore" data-act="giftmore">${L.length>giftN?`▾ Voir ${Math.min(5,L.length-giftN)} de plus (${L.length-giftN} cachés)`:'▴ Réduire'}</button>`:''):'<div class="empty">Aucun cadeau pour l’instant. Créez le premier avec « ➕ Nouveau cadeau ».</div>'}</section>
   <section class="acard"><h3>💡 Idées pour ${nm()}</h3><p class="hint">Adaptées à son rythme actuel. Touchez une idée : le formulaire se remplit et vous pouvez tout modifier avant de lancer.</p>${GiftAide.ideesHTML()}</section>
-  <section class="acard" id="gNew"><h3>➕ Nouveau cadeau</h3><div class="gform"><input id="gEmoji" class="ginput" value="🎁" maxlength="4" aria-label="Émoji"><input id="gTitle" class="ginput" placeholder="Ex. : choisir le dessert" maxlength="40"><select id="gType" class="ginput full">${Object.entries(GIFT_TYPES).map(([k,l])=>`<option value="${k}">Objectif : ${l}</option>`).join('')}</select><div class="getat full" id="gEtat">${GiftAide.etat('streak')}</div><label class="glab full" id="gLab" for="gTarget">${GiftAide.LAB.streak}</label><div class="gtrow full"><input id="gTarget" class="ginput" type="number" min="1" inputmode="numeric" value="${GiftAide.defaut('streak')}"><span id="gChips" class="gchips"></span></div><div class="gprev full" id="gPrev">${GiftAide.apercu({type:'streak',target:GiftAide.defaut('streak')})}</div><button class="btn g full" data-act="giftadd" data-arg="go">🚀 Lancer ce cadeau</button><button class="alink full" data-act="giftadd">ou l’enregistrer pour plus tard</button></div><p class="hint">Conseil : récompensez la régularité plutôt que la durée, par exemple « 10 min par jour, 5 jours dans la semaine ».</p></section>`;
+  <section class="acard" id="gNew"><h3>➕ Nouveau cadeau</h3><div class="gform"><label class="glab full" for="gTitle">Nom du cadeau</label><input id="gEmoji" class="ginput" value="🎁" maxlength="4" aria-label="Émoji"><input id="gTitle" class="ginput" placeholder="Ex. : choisir le dessert" maxlength="40"><select id="gType" class="ginput full">${Object.entries(GIFT_TYPES).map(([k,l])=>`<option value="${k}">Objectif : ${l}</option>`).join('')}</select><div class="getat full" id="gEtat">${GiftAide.etat('streak')}</div><label class="glab full" id="gLab" for="gTarget">${GiftAide.LAB.streak}</label><div class="gtrow full"><input id="gTarget" class="ginput" type="number" min="1" inputmode="numeric" value="${GiftAide.defaut('streak')}"><span id="gChips" class="gchips"></span></div><div class="gprev full" id="gPrev">${GiftAide.apercu({type:'streak',target:GiftAide.defaut('streak')})}</div><button class="btn g full" data-act="giftadd" data-arg="go">🚀 Lancer ce cadeau</button><button class="alink full" data-act="giftadd">ou l’enregistrer pour plus tard</button></div><p class="hint">Conseil : récompensez la régularité plutôt que la durée, par exemple « 10 min par jour, 5 jours dans la semaine ».</p></section>`;
 }
 function paneData(){
   return `<section class="acard"><h3>🪙 Bonus des parents</h3><p class="hint">Pour récompenser un effort de la vraie vie.</p><div class="seg"><button data-act="bonus" data-arg="10">+10 🪙</button><button data-act="bonus" data-arg="25">+25 🪙</button><button data-act="bonus" data-arg="50">+50 🪙</button><button data-act="bonus" data-arg="100">+100 🪙</button></div></section>
@@ -5107,7 +5108,7 @@ const ACT={
   defilancer(id){Amis.defiLancer(id);},defilancer2(){Amis.defiLancer2();},defirelever(id){Amis.defiRelever(id);},defigo(id){Amis.defiGo(id);},defires(id){Amis.defiRes(id);},
   defibravo(){nextModal();Amis.mot='bravo';if(Amis.sid)Amis.motModal(Amis.sid);},
   amisreco(id){Amis.reco(id);},amisnouv(id){closeAllModals();Amis.partieNouv(id);},amisnouv2(){Amis.partieNouv2();},amispret(id){Amis.pret(id);},
-  amisval(a){const [sid,pid,ok]=String(a).split('|');Acct.sb.rpc('salon_valider',{p_salon:sid,p_profil:pid,p_ok:ok==='1'}).then(({error})=>{if(error)return toast('Réessayez dans un instant');toast(ok==='1'?'Salon validé ✅':'Demande refusée');Amis.t=0;Amis.d=null;Amis.parents();});},
+  amisval(a){const [sid,pid,ok]=String(a).split('|');Acct.sb.rpc('salon_valider',{p_salon:sid,p_profil:pid,p_ok:ok==='1'}).then(({error})=>{if(error)return toast('Réponse non enregistrée : vérifiez la connexion et réessayez');toast(ok==='1'?'Salon validé ✅':'Demande refusée');Amis.t=0;Amis.d=null;Amis.parents();});},
   amisquit(a){const [sid,pid]=String(a).split('|');Ask.open({e:'👫',t:'Retirer ce salon ?',p:'Votre enfant ne jouera plus en équipe dans ce salon. Il pourra en créer un autre.',ok:'Retirer',cls:'r',no:'Annuler'}).then(v=>{if(v!==true)return;Acct.sb.rpc('salon_quitter',{p_salon:sid,p_profil:pid}).then(()=>{toast('Salon retiré');Amis.t=0;Amis.d=null;Amis.parents();});});},
   tournext(){Tour.next();},tourskip(){Tour.end();},tourgo(){Tour.start();},
   askok(){Ask.done(true);},askno(){Ask.done(false);},askalt(){Ask.done('alt');},
@@ -5185,7 +5186,7 @@ const ACT={
   sylhelp(){if(!G||!G.cur||G.cur.done||!G.cur.q.word)return;G.cur.helped=true;Chain.run(sylChain(G.cur.q.word));},
   recsnd(k){Rec.record(k,()=>keepScroll(render));},
   playsnd(k){if(Rec.ok(k)){Voice.stop();Rec.play(k);}else{const p=PHON[k];Voice.say(p&&p.tts?p.tts:'la lettre '+(LETTER_NAME[k]||k));}},
-  delsnd(k){Rec.del(k);keepScroll(render);},
+  async delsnd(k){if(!(await Ask.open({e:'🎙️',t:'Effacer cet enregistrement ?',p:'Le son d’origine reviendra à la place.',ok:'Oui, effacer',cls:'r',no:'Non, le garder'})))return;Rec.del(k);keepScroll(render);},
   async packshare(){if(!Acct.sb||!(Plan.info&&Plan.info.admin))return;const L=Pack.list.filter(p=>p.cat&&p.cat!=='off');let ok=0;toast('Envoi des sons…');
     for(const p of L){try{const blob=await (await fetch(p.d)).blob(),f=p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mp3';
       const up=await Acct.sb.storage.from('bruitages').upload(f,blob,{upsert:true,contentType:blob.type||'audio/mpeg'});if(up.error)throw up.error;
@@ -5194,7 +5195,7 @@ const ACT={
   async shareddel(f){if(!(await Ask.open({e:'🔈',t:'Retirer ce son ?',p:'Il sera retiré pour tous les comptes.',ok:'Oui, retirer',cls:'r',no:'Non'})))return;await Acct.sb.storage.from('bruitages').remove([f]);await Acct.sb.from('bruitages').delete().eq('f',f);Sound.shared=Sound.shared.filter(p=>p.f!==f);keepScroll(render);},
   packadd(){const f=$('#packFile');if(f)f.click();},
   packplay(id){Sound.unlock();Voice.stop();Sound.pr=10;Sound.gp++;Sound.coupeLong();Sound.sample('u:'+id,0,.7,5);},
-  packdel(id){Pack.del(id);keepScroll(render);},
+  async packdel(id){if(!(await Ask.open({e:'🔈',t:'Retirer ce son ?',p:'Il ne sera plus joué sur cet appareil.',ok:'Oui, retirer',cls:'r',no:'Non, le garder'})))return;Pack.del(id);keepScroll(render);},
   fixok(){const fx=$('#fix');if(fx)fx.classList.add('hidden');const c=G&&G.fixCont;if(G)G.fixCont=null;Voice.stop();if(c)c();},
   quit(){const n=G&&G.mode!=='sprint'?G.mainN:0;queueModal(`<div class="bigemoji sm">🤔</div><h2>Tu veux arrêter ?</h2><p>${n?`Tes ${n} réponse${n>1?'s':''} et tes pièces sont gardées. Mais les étoiles et le bonus de fin, c’est seulement si tu finis !`:'Tu n’as encore répondu à rien.'}</p>`+'<div class="row2"><button class="btn w" data-act="mclose">Je continue</button><button class="btn r" data-act="quitok">Arrêter</button></div>');},
   quitok(){const ps=savePartial();closeAllModals();stopGame();go('home');if(ps)toast(`✅ ${ps.n} réponse${ps.n>1?'s':''} gardée${ps.n>1?'s':''}`);},
@@ -5203,11 +5204,11 @@ const ACT={
   offrir(){if(modalOpen)nextModal();SCR==='admin'?Offre.gift():Offre.gate(()=>Offre.gift());},giftm(m){Offre.giftKeep();Offre.gm=+m;nextModal();Offre.gift();},giftpay(){Offre.giftPay();},
   parrain(){if(modalOpen)nextModal();Offre.invite();},
   setgenre(g){S.genre=g;if(g==='f')S.avatar=Object.assign({},S.avatar,{hair:'hair_long',shirt:'sh_rouge'});save();render();},
-  famInviter(){const em=(($('#famMail')||{}).value||'').trim();Acct.sb.rpc('famille_inviter',{p_email:em}).then(({data,error})=>{if(error||!data)return toast('Réessayez dans un instant');const m={connexion:'Connectez-vous d’abord.',coparent:'Vous êtes déjà dans un autre espace famille.',complet:'Cet espace a déjà deux parents.',email:'Adresse e-mail invalide.',soi:'Vous ne pouvez pas vous inviter vous-même.',trop:"Trop d'invitations aujourd'hui."};if(data.err)return toast(m[data.err]||'Invitation refusée');toast('Invitation envoyée ✅');Plan.refresh(true).then(()=>render());});},
+  famInviter(){const em=(($('#famMail')||{}).value||'').trim();Acct.sb.rpc('famille_inviter',{p_email:em}).then(({data,error})=>{if(error||!data)return toast('Invitation non envoyée : vérifiez l’e-mail et la connexion, puis réessayez');const m={connexion:'Connectez-vous d’abord.',coparent:'Vous êtes déjà dans un autre espace famille.',complet:'Cet espace a déjà deux parents.',email:'Adresse e-mail invalide.',soi:'Vous ne pouvez pas vous inviter vous-même.',trop:"Trop d'invitations aujourd'hui."};if(data.err)return toast(m[data.err]||'Invitation refusée');toast('Invitation envoyée ✅');Plan.refresh(true).then(()=>render());});},
   famAnnuler(){Acct.sb.rpc('famille_annuler').then(()=>Plan.refresh(true).then(()=>render()));},
-  famRetirer(){queueModal(`<div class="bigemoji sm">👋</div><h2>Retirer l’autre parent ?</h2><p>Il ne verra plus les enfants ni leur progression. Son compte restera vide : il pourra être réinvité plus tard, par un nouveau lien.</p><button class="btn r block" id="frr">Oui, le retirer</button><button class="alink" data-act="mclose">Annuler</button>`,()=>{const b=$('#frr');if(b)b.onclick=()=>{nextModal();Acct.sb.rpc('famille_retirer').then(({error})=>{if(error)return toast('Réessayez dans un instant');toast('Parent retiré de l’espace famille');Plan.refresh(true).then(()=>render());});};});},
-  famQuitter(){const pr=esc((Plan.info&&(Plan.info.proprio_prenom||Plan.info.proprio_email))||'');const noms=(Acct.list||[]).map(r=>esc(r.nom)).join(', ')||'les enfants';queueModal(`<div class="bigemoji sm">🏡</div><h2>Rester dans l’espace famille ?</h2><p>Vous suivez ${noms} avec ${pr}. En quittant, vous ne verrez plus leur progression ni les rapports.</p><p>Pour revenir, il faudra une nouvelle invitation.</p><button class="btn p block" data-act="mclose">Rester dans l’espace famille</button><button class="alink" id="fqq" style="color:#8A83B5;font-size:13px">Quitter quand même</button>`,()=>{const b=$('#fqq');if(b)b.onclick=async()=>{nextModal();const {error}=await Acct.sb.rpc('famille_quitter');if(error)return toast('Réessayez dans un instant');try{localStorage.removeItem('malino_pid');}catch(e){}S=defaultState();S.gs0=0;save();await Acct.afterLogin(false);await Plan.refresh(true);render();toast('Vous avez quitté l’espace famille');};});},
-  rapports(){const el=document.getElementById('rapOn');if(!el||!Acct.sb)return;const on=!!el.checked;Acct.sb.rpc('maj_rapports',{p_on:on}).then(r=>{if(r.error){el.checked=!on;toast('Réessayez dans un instant');return;}if(Plan.info){Plan.info.rapports=on;Plan.set(Plan.info);}toast(on?'Rapports activés ✅':'Rapports désactivés');});},
+  famRetirer(){queueModal(`<div class="bigemoji sm">👋</div><h2>Retirer l’autre parent ?</h2><p>Il ne verra plus les enfants ni leur progression. Son compte restera vide : il pourra être réinvité plus tard, par un nouveau lien.</p><button class="btn r block" id="frr">Oui, le retirer</button><button class="alink" data-act="mclose">Annuler</button>`,()=>{const b=$('#frr');if(b)b.onclick=()=>{nextModal();Acct.sb.rpc('famille_retirer').then(({error})=>{if(error)return toast('Parent non retiré : vérifiez la connexion et réessayez');toast('Parent retiré de l’espace famille');Plan.refresh(true).then(()=>render());});};});},
+  famQuitter(){const pr=esc((Plan.info&&(Plan.info.proprio_prenom||Plan.info.proprio_email))||'');const noms=(Acct.list||[]).map(r=>esc(r.nom)).join(', ')||'les enfants';queueModal(`<div class="bigemoji sm">🏡</div><h2>Rester dans l’espace famille ?</h2><p>Vous suivez ${noms} avec ${pr}. En quittant, vous ne verrez plus leur progression ni les rapports.</p><p>Pour revenir, il faudra une nouvelle invitation.</p><button class="btn p block" data-act="mclose">Rester dans l’espace famille</button><button class="alink" id="fqq" style="color:#8A83B5;font-size:13px">Quitter quand même</button>`,()=>{const b=$('#fqq');if(b)b.onclick=async()=>{nextModal();const {error}=await Acct.sb.rpc('famille_quitter');if(error)return toast('Vous n’avez pas quitté la famille : vérifiez la connexion et réessayez');try{localStorage.removeItem('malino_pid');}catch(e){}S=defaultState();S.gs0=0;save();await Acct.afterLogin(false);await Plan.refresh(true);render();toast('Vous avez quitté l’espace famille');};});},
+  rapports(){const el=document.getElementById('rapOn');if(!el||!Acct.sb)return;const on=!!el.checked;Acct.sb.rpc('maj_rapports',{p_on:on}).then(r=>{if(r.error){el.checked=!on;toast('Réglage non enregistré : vérifiez la connexion et réessayez');return;}if(Plan.info){Plan.info.rapports=on;Plan.set(Plan.info);}toast(on?'Rapports activés ✅':'Rapports désactivés');});},
   onbnext(){Onb.next();},onbprev(){Onb.prev();},onbskip(){Onb.skip();},onbset(a){Onb.set(a);},onbinvite(){Onb.done();setTimeout(()=>Offre.invite(),300);},onbstart(){Onb.start();},invsend(){Offre.inviteSend();},
   openlogin(){Acct.show('login');},authclose(){Acct.hide();},authsend(a){Acct.send(a==='again');},authverify(){Acct.verify();},
   who(){Famille.who(true);},
@@ -5266,7 +5267,7 @@ const ACT={
     S.gifts.push(g);save();if(a==='go')await Cadeau.lancer(g);else toast('Cadeau enregistré : touchez ▶ Lancer quand vous voulez');keepScroll(render);},
   async giftlance(id,el){const g=S.gifts.find(x=>x.id===id);if(!g)return;if(el)el.disabled=true;await Cadeau.lancer(g);keepScroll(render);},
   giftgiven(id){const g=S.gifts.find(x=>x.id===id);if(g){g.given=true;g.givenAt=Date.now();save();}keepScroll(render);},
-  giftdel(id){S.gifts=S.gifts.filter(x=>x.id!==id);save();keepScroll(render);},
+  async giftdel(id){const g=S.gifts.find(x=>x.id===id);if(g&&!(await Ask.open({e:'🗑️',t:'Supprimer ce cadeau ?',p:`« ${esc(g.title||'')} » sera retiré de la liste de ${esc(S.name||'l’enfant')}.`,ok:'Oui, supprimer',cls:'r',no:'Non, le garder'})))return;S.gifts=S.gifts.filter(x=>x.id!==id);save();keepScroll(render);},
   bonus(n){S.coins+=+n;save();toast(`+${n} 🪙 pour ${S.name||'votre enfant'}`);},
   export(){const blob=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`supercerveau-${(S.name||'sauvegarde').replace(/[^\w-]/g,'')}-${dayKey()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},600);},
   import(){const f=$('#importFile');if(f)f.click();},
@@ -5370,17 +5371,17 @@ const DevP={L:[],tout:0,
       <div class="pksec" style="text-align:center">Il s’ouvre directement sur…</div><div class="seg dvseg">${opt}</div><p class="hint" style="font-size:12px;margin-top:6px">« Partagé » : plusieurs enfants y jouent, avec le bouton « Changer ».</p>
       <button class="btn r sm block" style="margin-top:12px" data-act="devretirer" data-arg="${id}">Retirer cet appareil</button><button class="alink" data-act="mclose">Fermer</button>`);},
   async pour(arg){const [id,p]=String(arg).split('|'),part=p==='p',a=this.L.find(x=>x.id===id),pid=part?((a&&a.profil_id)||null):p;
-    const {error}=await Acct.sb.rpc('appareil_regler',{p_id:id,p_profil:pid,p_partage:part});if(error)return toast('Réessaie dans un instant');
+    const {error}=await Acct.sb.rpc('appareil_regler',{p_id:id,p_profil:pid,p_partage:part});if(error)return toast('Réglage de l’appareil non enregistré : vérifie la connexion et réessaie');
     if(a){a.partage=part;a.profil_id=pid;const r=(Acct.list||[]).find(x=>x.id===pid);a.enfant=r?r.nom:a.enfant;}
     closeAllModals();toast('Enregistré ✅');this.draw();
     if(id===Dev.id()){Dev.set({lie:1,profil_id:pid,partage:part});if(!part&&pid&&pid!==Acct.pid){await Acct.switchTo(pid);SCR='admin';render();}}},
   async retirer(id){const a=this.L.find(x=>x.id===id),moi=id===Dev.id();closeAllModals();
     if(!(await Ask.open({e:'📱',t:'Retirer cet appareil ?',p:moi?'Cet appareil sera déconnecté du compte. Les progrès restent enregistrés dans le compte.':`« ${esc(a?a.nom:'Appareil')} » sera déconnecté dès sa prochaine ouverture. Les progrès restent enregistrés dans le compte.`,ok:'Retirer',cls:'r',no:'Annuler'})))return;
-    const {error}=await Acct.sb.rpc('appareil_retirer',{p_id:id});if(error)return toast('Réessaie dans un instant');
+    const {error}=await Acct.sb.rpc('appareil_retirer',{p_id:id});if(error)return toast('Appareil non retiré : vérifie la connexion et réessaie');
     if(moi){await Acct.retire(true);return;}
     this.L=this.L.filter(x=>x.id!==id);this.draw();toast('Appareil retiré');},
   async ajout(){closeAllModals();clearInterval(this.ti);let r;try{r=await Acct.sb.rpc('appareil_code');}catch(e){r={error:1};}
-    if(r.error||!r.data)return toast('Réessaie dans un instant');
+    if(r.error||!r.data)return toast('Code non créé : vérifie la connexion et réessaie');
     const c=String(r.data.code),fin=Date.now()+600000,avant=new Set(this.L.map(a=>a.id));let k=0;
     queueModal(`<div class="dvadd"><div class="bigemoji sm">📲</div><h2>Ajouter un appareil</h2>
       <ol class="dvst"><li><i>1</i><span>Sur la tablette de l’enfant, ouvrez <b>Malino</b> et touchez <b>Se connecter</b>.</span></li><li><i>2</i><span>Touchez <b>🔢 J’ai un code</b> et tapez :</span></li></ol>
@@ -5499,7 +5500,7 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
     if(this.view==='pour')return;
     this.hide();toast('Connecté ✅');Plan.refresh();
     if(Offre.after){const fn=Offre.after;Offre.after=null;setTimeout(fn,400);}
-    if(this.forgot){this.forgot=false;queueModal(`<div class="bigemoji">🔑</div><h2>Nouveau mot de passe</h2><p>Choisis un mot de passe pour te connecter plus facilement la prochaine fois (facultatif).</p><label class="fld" style="text-align:left"><input id="npw" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></label><button class="btn p sm block" style="margin-top:10px" data-act="acctsetpw" data-arg="npw">Enregistrer</button><button class="alink" data-act="mclose">Plus tard</button>`);}
+    if(this.forgot){this.forgot=false;queueModal(`<div class="bigemoji">🔑</div><h2>Nouveau mot de passe</h2><p>Choisis un mot de passe pour te connecter plus facilement la prochaine fois (facultatif).</p><label class="fld" style="text-align:left">Nouveau mot de passe<input id="npw" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></label><button class="btn p sm block" style="margin-top:10px" data-act="acctsetpw" data-arg="npw">Enregistrer</button><button class="alink" data-act="mclose">Plus tard</button>`);}
   },
   // ----- profils enfants et synchronisation -----
   async afterLogin(fresh){
@@ -5539,7 +5540,7 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
   async createFromLocal(dup){
     const {data,error}=await this.sb.from('profils').insert({owner:this.user.id,nom:S.name||'Champion',data:dup?Object.assign({},S,{doublon_ok:'1'}):S}).select('id,nom,data,updated_at,created_at').single();
     if(error&&/deja_existe/.test(error.message||'')){const q=await this.sb.from('profils').select('id,nom,data,updated_at,created_at').order('created_at');if(!q.error&&q.data){this.list=q.data;const m=q.data.find(r=>this.norm(r.nom)===this.norm(S.name));if(m){this.use(m,false,true);return;}}}
-    if(error){toast('Profil non créé : réessaie plus tard');return;}
+    if(error){toast('Profil non créé : vérifie la connexion et réessaie');return;}
     this.list.push(data);this.pid=data.id;localStorage.setItem('malino_pid',data.id);
   },
   use(row,cmp,fus){
@@ -5677,7 +5678,7 @@ function paneAccount0(){
   <p class="hint" style="margin-top:10px">Profil actif : <b>${esc(S.name||'')}</b></p><p class="hint" style="margin:6px 0 4px">Classe : <b>${Classe.label()||'non renseignée'}</b></p><div class="seg" style="flex-wrap:wrap">${Classe.L.map(([c,l])=>`<button class="${S.classe===c?'on':''}" data-act="classepar" data-arg="${c}">${l}</button>`).join('')}</div><div class="seg">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${(S.genre||'g')===c?'on':''}" data-act="setgenre" data-arg="${c}">${l}</button>`).join('')}</div>
   <label class="fld" style="margin-top:10px">Ajouter un profil<input id="newprof" maxlength="20" placeholder="Prénom de l’enfant" autocomplete="off"></label><div class="seg" style="margin-top:6px">${[['g','👦 Garçon'],['f','👧 Fille']].map(([c,l])=>`<button class="${(Acct.newG||'g')===c?'on':''}" data-act="newgenre" data-arg="${c}">${l}</button>`).join('')}</div><button class="btn p sm" style="margin-top:8px" data-act="acctadd">➕ Ajouter</button></section>
   <section class="acard"><h3>📬 Rapports par e-mail</h3><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" id="rapOn" data-act="rapports" ${pi.rapports===false?'':'checked'} style="width:22px;height:22px;flex:none;margin-top:2px"><span>Recevoir les rapports de progression et les messages sur l’essai et l’abonnement.<br><span class="hint" style="display:block;margin-top:4px">Un message de temps en temps (jamais tous les jours) : félicitations, récap de la semaine, points à retravailler. Décochez pour tout arrêter.</span></span></label></section>
-  <section class="acard"><h3>🔑 Mot de passe</h3><p class="hint">Facultatif : pour se connecter sans attendre un code par e-mail.</p><label class="fld"><input id="apw" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe (8 caractères min.)"></label><button class="btn p sm" style="margin-top:8px" data-act="acctsetpw" data-arg="apw">Enregistrer</button></section>
+  <section class="acard"><h3>🔑 Mot de passe</h3><p class="hint">Facultatif : pour se connecter sans attendre un code par e-mail.</p><label class="fld">Nouveau mot de passe<input id="apw" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></label><button class="btn p sm" style="margin-top:8px" data-act="acctsetpw" data-arg="apw">Enregistrer</button></section>
   <section class="acard"><button class="btn r sm" data-act="acctlogout">Se déconnecter</button></section>`;
 }
 
@@ -5829,7 +5830,7 @@ const Offre={after:null,src:'',
   async codeGo(){
     const v=(($('#pcIn')||{}).value||'').trim();if(!v)return toast('Entre ton code');
     const {data,error}=await Acct.sb.rpc('utiliser_code',{p_code:v});
-    if(error||!data)return toast('Impossible pour le moment, réessaie');
+    if(error||!data)return toast('Code non vérifié : vérifie la connexion et réessaie');
     if(!data.ok){const M={invalide:'Code inconnu : vérifie l’orthographe',expire:'Ce code a expiré',epuise:'Ce code a atteint sa limite d’utilisations',deja:'Tu as déjà utilisé un code',abonne:'Tu es déjà abonné(e) à Malino+',trop:'Trop d’essais, réessaie dans une heure',connexion:'Connecte-toi d’abord'};return toast(M[data.error]||'Code refusé');}
     nextModal();await Plan.refresh(true);
     queueModal(`<div class="bigemoji sm">🎉</div><h2>Malino+ activé !</h2><p><b>${data.jours} jours</b> offerts, jusqu’au <b>${fmtDate(data.fin)}</b>. Toutes les thématiques et tous les mondes sont débloqués.</p><button class="btn g block" data-act="mclose">C’est parti ! 🚀</button>`,()=>{Sound.play('epic');Confetti.burst(180);});render();},
@@ -6203,7 +6204,7 @@ const Famille={
   },
   async join(id,sup){
     const {data,error}=await Acct.sb.rpc('famille_rejoindre',{p_token:id,p_supprimer:!!sup});
-    if(error||!data)return toast('Réessayez dans un instant');
+    if(error||!data)return toast('Vous n’avez pas rejoint la famille : vérifiez la connexion et rouvrez le lien');
     nextModal();
     if(data.etat==='confirmer'){
       const a=this._a||{},liste=(a.a_supprimer||[]).length?` (${(a.a_supprimer||[]).map(esc).join(', ')})`:'';

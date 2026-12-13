@@ -416,6 +416,7 @@ async function viewEmail(){
   app.innerHTML=`<div class="card c"><div class="hero">📨</div><h1>C’est envoyé, merci ${esc(ST.prenom)} !</h1>
    ${rwBox(g)}
    <p>${gagne?'Laissez votre e-mail pour recevoir aussi votre code cadeau par e-mail.':`Laissez votre e-mail : je vous enverrai votre code cadeau dès ${(g.seuil||3)} contributions, et des nouvelles de vos ${DEM&&DEM.items.some(x=>x.mode!=='texte')?'enregistrements':'réponses'}.`}</p>
+   <label class="small" for="em" style="font-weight:700;display:block;margin:4px 0 6px">Votre e-mail</label>
    <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" style="text-align:center" value="${esc(mail0)}">
    <button class="big" id="ok" style="margin-top:10px">Valider</button><p class="msg" id="msg"></p>
    <button class="ghost small" id="skip">Non merci</button>
