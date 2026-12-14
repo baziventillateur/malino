@@ -4754,8 +4754,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.97';
+const VERSION='2.98';
 const VERSIONS=[
+ ['2.98','14/12/2026 18:30','Lien de connexion reçu par e-mail : il connecte en un clic et active aussi le code cadeau qu’il contient'],
  ['2.97','14/12/2026 18:00','École et salle de jeux réunies en un seul lieu, « École & jeux » : la leçon du jour en haut, puis tous les jeux'],
  ['2.96','14/12/2026 15:30','Mesure du parcours des nouvelles familles corrigée (première partie, compte créé, premier enfant), pour mieux comprendre où les gens s’arrêtent'],
  ['2.95','13/12/2026 17:00','Plus clair et plus sûr : une confirmation avant de supprimer un cadeau ou un son, des messages d’erreur qui disent quoi faire, le nom des champs toujours visible'],
@@ -5420,7 +5421,7 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
     this.restoring=true;
     try{
       const sb=await this.lib();
-      if(th){history.replaceState(null,'',location.pathname);this.mode='login';this.view='load';this.draw();
+      if(th){const kq=new URLSearchParams(location.search);kq.delete('th');kq.delete('ty');history.replaceState(null,'',location.pathname+(kq.toString()?'?'+kq:''));this.mode='login';this.view='load';this.draw();
         let r={error:1};for(const t of [ty,'magiclink','email','signup'].filter((x,i,a)=>x&&a.indexOf(x)===i)){r=await sb.auth.verifyOtp({token_hash:th,type:t});if(!r.error)break;}
         if(r.error||!r.data.session){this.view='email';this.draw();this.setMsg('Ce lien a expiré : demande un nouveau code');return;}
         this.user=r.data.session.user;await this.signedIn();return;}
@@ -5862,7 +5863,7 @@ const Offre={after:null,src:'',
     const q=new URLSearchParams(location.search);if(!q.has('paye')&&!q.has('cadeau')&&!q.has('invite')&&!q.has('offrir')&&!q.has('code'))return;
     const cad=q.get('cadeau'),mail=q.get('email')||'';history.replaceState(null,'',location.pathname);
     if(q.has('offrir'))return Offre.gift();
-    if(q.has('code')){try{localStorage.setItem('malino_code',(q.get('code')||'').toUpperCase().slice(0,24));}catch(e){}return Offre.code(q.get('code').toUpperCase().slice(0,24));}
+    if(q.has('code')){const cv=(q.get('code')||'').toUpperCase().slice(0,24);try{localStorage.setItem('malino_code',cv);}catch(e){}return Acct.user&&cv?Offre.auto(cv):Offre.code(cv);}
     if(cad==='ok')return queueModal(`<div class="bigemoji sm">🎁</div><h2>Merci pour ce cadeau !</h2><p>La personne va recevoir un e-mail pour activer Malino+. Tu reçois aussi une confirmation.</p><button class="btn g block" data-act="mclose">Super</button>`,()=>Confetti.burst(120));
     if(cad||q.has('invite')){
       if(Acct.user){await Plan.refresh();return;}
