@@ -4749,8 +4749,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.95';
+const VERSION='2.96';
 const VERSIONS=[
+ ['2.96','14/12/2026 15:30','Mesure du parcours des nouvelles familles corrigée (première partie, compte créé, premier enfant), pour mieux comprendre où les gens s’arrêtent'],
  ['2.95','13/12/2026 17:00','Plus clair et plus sûr : une confirmation avant de supprimer un cadeau ou un son, des messages d’erreur qui disent quoi faire, le nom des champs toujours visible'],
  ['2.94','11/12/2026 22:30','Cadeaux : les changements faits depuis un autre appareil (ajout, suppression, modification) arrivent tout seuls sur la tablette de l’enfant, sans rien écraser. Tablette en paysage : barre fixe en haut avec l’enfant, son niveau et sa semaine ; village sur deux colonnes (mission et île côte à côte), jeux sur trois colonnes'],
  ['2.93','11/12/2026 22:10','Arabe : les mots et les lettres prononcés ne sont plus coupés au milieu ; la phrase suivante attend la fin du mot'],
@@ -6284,6 +6285,7 @@ if(window.I18N)I18N.hook();
 })();
 
 // ---------- Bulle d'aide (Tidio) + mesure des visites et du parcours (PostHog), chargées après le démarrage ----------
+window.PHid=function(){try{var P=window.posthog;if(!P||!P.__loaded||typeof Acct==='undefined'||!Acct.user)return;if(P.get_distinct_id()!==Acct.user.id)P.identify(Acct.user.id);P.setPersonProperties&&P.setPersonProperties({nb_enfants:(Acct.list||[]).length});}catch(e){}};
 window.PH=function(e,p){try{if(window.posthog&&posthog.capture)posthog.capture(e,p||{});else (window.__phq=window.__phq||[]).push([e,p||{}]);}catch(x){}};
 (function(){function go(){try{
   var t=document.createElement('script');t.src='https://code.tidio.co/jub5k7agyx478c0qfw044g3bepaackg7.js';t.async=true;document.body.appendChild(t);
@@ -6295,9 +6297,10 @@ try{
     posthog.init('phc_m9pO96fyW0EAhF05dy88qTEiyMfYI693p7p8UHWF0wX',{api_host:'https://us.i.posthog.com',autocapture:true,capture_pageview:false,capture_dead_clicks:true,capture_exceptions:true,persistence:'localStorage',ip:false,person_profiles:'identified_only',
       disable_session_recording:false,session_recording:{maskAllInputs:true,maskTextSelector:'.ph-mask,#pr,.pin',recordCrossOriginIframes:false},enable_heatmaps:true,
       loaded:function(h){try{h.register({app_v:VERSION,src:localStorage.getItem('malino_src')||'direct'});}catch(e){}}});
+    PHid();
     var q=new URLSearchParams(window.__Q0||location.search);
     try{var u={};['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))u[k]=q.get(k);});if(q.get('code'))u.code_lien=q.get('code').toUpperCase().slice(0,24);if(Object.keys(u).length)posthog.register_once(u);}catch(e){}
-    PH('malino_visite',{code:q.get('code')||null,utm_source:q.get('utm_source')||null,utm_campaign:q.get('utm_campaign')||null,standalone:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),$current_url:location.origin+location.pathname});
+    PH('malino_visite',{connecte:typeof Acct!=='undefined'&&!!Acct.user,code:q.get('code')||null,utm_source:q.get('utm_source')||null,utm_campaign:q.get('utm_campaign')||null,standalone:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),$current_url:location.origin+location.pathname});
     (window.__phq||[]).forEach(function(x){posthog.capture(x[0],x[1]);});window.__phq=[];
   }catch(e){}};
   document.body.appendChild(ph);
@@ -6309,11 +6312,18 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
   addEventListener('appinstalled',function(){PH('app_installee');});
   addEventListener('beforeinstallprompt',function(){once('bip','install_proposee');});
   var w=function(o,n,f){try{var x=o[n];if(typeof x!=='function')return;o[n]=function(){var r=x.apply(this,arguments);try{f.apply(this,arguments);}catch(e){}return r;};}catch(e){}};
-  w(Acct,'signedIn',function(){try{if(Acct.user)posthog.identify&&window.posthog&&posthog.identify(Acct.user.id);}catch(e){}once('conn','connexion');});
-  var ap=Acct.addProfile0;if(typeof ap==='function')Acct.addProfile0=async function(){var n=(this.list||[]).length,r=await ap.apply(this,arguments);try{if((this.list||[]).length>n)PH('enfant_ajoute',{nb_enfants:this.list.length});}catch(e){}return r;};
+  // Vraie connexion (code, lien, mot de passe, appairage) ; le simple retour d'un parent déjà connecté passe par afterLogin
+  w(Acct,'signedIn',function(){PHid();once('conn','connexion');try{var c=Date.parse(Acct.user&&Acct.user.created_at);if(c&&Date.now()-c<30*60e3)once('cc','compte_cree',{parties_avant:(S.sessions||[]).length});}catch(e){}});
+  var al=Acct.afterLogin;if(typeof al==='function')Acct.afterLogin=async function(){var r=await al.apply(this,arguments);PHid();return r;};
+  var ajout=function(f,premier){if(typeof f!=='function')return f;return async function(){var n=(this.list||[]).length,r=await f.apply(this,arguments);try{if((this.list||[]).length>n){PH('enfant_ajoute',{nb_enfants:this.list.length,premier:premier});PHid();}}catch(e){}return r;};};
+  Acct.addProfile0=ajout(Acct.addProfile0,false);
+  Acct.createFromLocal=ajout(Acct.createFromLocal,true);
+  var lo=Acct.logout;if(typeof lo==='function')Acct.logout=async function(){var r=await lo.apply(this,arguments);try{if(!Acct.user&&window.posthog&&posthog.__loaded)posthog.reset();}catch(e){}return r;};
   w(Push,'enable',function(){setTimeout(function(){try{Push.check&&Push.check();}catch(e){}PH('push_demande');},0);});
   var en=Push.enable;if(typeof en==='function')Push.enable=async function(){var r=await en.apply(this,arguments);try{var reg=await navigator.serviceWorker.ready,sb=await reg.pushManager.getSubscription();PH(sb?'push_active':'push_refuse');}catch(e){}return r;};
-  w(window,'startGame',function(sub,mode){once('game','premiere_partie',{theme:sub,mode:mode});PH('partie_lancee',{theme:sub,mode:mode});});
+  // 1re partie : une seule fois par appareil, et seulement si l'enfant n'a encore jamais joué
+  var sg=window.startGame;if(typeof sg==='function')window.startGame=function(sub,mode){var p1=false;try{if(!localStorage.getItem('ph_g1')){localStorage.setItem('ph_g1','1');p1=!(+S.xp>0)&&!(S.sessions||[]).length;}}catch(e){}
+    var r=sg.apply(this,arguments);try{if(p1)PH('premiere_partie',{theme:sub,mode:mode,connecte:!!Acct.user});PH('partie_lancee',{theme:sub,mode:mode});}catch(e){}return r;};
   w(Offre,'open',function(w2){PH('offre_ouverte',{ou:w2||null});});
 }catch(e){}})();
 </script>
