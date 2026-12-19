@@ -4029,7 +4029,7 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     (data.salons||[]).forEach(x=>{x.defi=null;x.etoiles=null;x.evts=this.sansDefi(x.evts);});/* mode Défi retiré */this.d=data;this.d.pid=pid;this.t=Date.now();return data;},
   frais(){return this.d&&this.d.pid===Acct.pid?this.d:null;},
   sansDefi(L){return (L||[]).filter(e=>e.type!=='defi'&&e.type!=='defi_joue');},
-  maj(){if(!this.ok()||this.load||Date.now()-this.t<45000)return;const avant=JSON.stringify(this.frais());this.load=this.charger('accueil').finally(()=>{this.load=null;if(SCR!=='home')return;this.nouveaux();if(!modalOpen&&JSON.stringify(this.frais())!==avant)render();setTimeout(()=>{this.recoModal();this.ligne();},900);});},
+  maj(){if(!this.ok()||this.load||Date.now()-this.t<45000)return;const avant=JSON.stringify(this.frais());this.load=this.charger('accueil').finally(()=>{this.load=null;if(SCR!=='home')return;this.nouveaux();if(!modalOpen&&JSON.stringify(this.frais())!==avant)render();setTimeout(()=>{this.recoModal();this.copainEnLigne();},900);});},
   // objectif d'équipe atteint : on le dit dès l'accueil (une fois par salon et par semaine)
   recoModal(){const d=this.frais();if(!d||SCR!=='home'||modalOpen)return;const x=d.salons.find(s=>this.gagne(s)&&!s.recompense_prise);if(!x)return;
     const k=x.id+'|'+(x.manche||d.semaine),vu=this.lsGet('amis-reco-')||{};if(vu[k])return;vu[k]=1;this.lsSet('amis-reco-',vu);
@@ -4057,7 +4057,8 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
     try{Confetti.burst(R?140:50);if(R)setTimeout(()=>Confetti.burst(100),700);}catch(z){}
     setTimeout(()=>this.direTexte(R?`${this.nom(c)} a rejoint la partie ! Il t’attend !`:`${this.nom(c)} est connecté ! Va jouer avec lui !`),600);
     try{if(navigator.vibrate)navigator.vibrate(R?[120,60,120,60,260]:[100,50,100]);}catch(z){}},
-  ligne(){if(modalOpen||SCR!=='home'||!this.ok())return;const d=this.frais();if(!d)return;
+  // Nom distinct de ligne(x) (rendu d'une partie) : dans un même objet le second écrasait le premier (v3.00).
+  copainEnLigne(){if(modalOpen||SCR!=='home'||!this.ok())return;const d=this.frais();if(!d)return;
     const x=(d.salons||[]).find(s=>this.actif(s)&&s.copain&&s.copain.en_ligne);if(!x)return;
     const m=this.lsGet('amis-lg-')||{};if(Date.now()-(m[x.id]||0)<30*60000)return;m[x.id]=Date.now();this.lsSet('amis-lg-',m);this.grosse(x,'ligne');},
   nq:[],
@@ -4754,8 +4755,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.99';
+const VERSION='3.00';
 const VERSIONS=[
+ ['3.00','19/12/2026 20:00','Entre amis : l’annonce « ton copain est en ligne » s’affiche de nouveau sur l’accueil (elle plantait sans rien montrer)'],
  ['2.99','19/12/2026 18:30','Code promo reçu par lien : l’enfant joue tout de suite, le code est gardé et s’active tout seul à la création du compte parent'],
  ['2.98','14/12/2026 18:30','Lien de connexion reçu par e-mail : il connecte en un clic et active aussi le code cadeau qu’il contient'],
  ['2.97','14/12/2026 18:00','École et salle de jeux réunies en un seul lieu, « École & jeux » : la leçon du jour en haut, puis tous les jeux'],
@@ -5212,7 +5214,6 @@ const ACT={
   offre(src){if(modalOpen)nextModal();Offre.ask(src);},pgateok(){Offre.gateOk();},payer(f){Offre.pay(f);},portail(){Offre.portail();},
   offrir(){if(modalOpen)nextModal();SCR==='admin'?Offre.gift():Offre.gate(()=>Offre.gift());},giftm(m){Offre.giftKeep();Offre.gm=+m;nextModal();Offre.gift();},giftpay(){Offre.giftPay();},
   parrain(){if(modalOpen)nextModal();Offre.invite();},
-  setgenre(g){S.genre=g;if(g==='f')S.avatar=Object.assign({},S.avatar,{hair:'hair_long',shirt:'sh_rouge'});save();render();},
   famInviter(){const em=(($('#famMail')||{}).value||'').trim();Acct.sb.rpc('famille_inviter',{p_email:em}).then(({data,error})=>{if(error||!data)return toast('Invitation non envoyée : vérifiez l’e-mail et la connexion, puis réessayez');const m={connexion:'Connectez-vous d’abord.',coparent:'Vous êtes déjà dans un autre espace famille.',complet:'Cet espace a déjà deux parents.',email:'Adresse e-mail invalide.',soi:'Vous ne pouvez pas vous inviter vous-même.',trop:"Trop d'invitations aujourd'hui."};if(data.err)return toast(m[data.err]||'Invitation refusée');toast('Invitation envoyée ✅');Plan.refresh(true).then(()=>render());});},
   famAnnuler(){Acct.sb.rpc('famille_annuler').then(()=>Plan.refresh(true).then(()=>render()));},
   famRetirer(){queueModal(`<div class="bigemoji sm">👋</div><h2>Retirer l’autre parent ?</h2><p>Il ne verra plus les enfants ni leur progression. Son compte restera vide : il pourra être réinvité plus tard, par un nouveau lien.</p><button class="btn r block" id="frr">Oui, le retirer</button><button class="alink" data-act="mclose">Annuler</button>`,()=>{const b=$('#frr');if(b)b.onclick=()=>{nextModal();Acct.sb.rpc('famille_retirer').then(({error})=>{if(error)return toast('Parent non retiré : vérifiez la connexion et réessayez');toast('Parent retiré de l’espace famille');Plan.refresh(true).then(()=>render());});};});},
