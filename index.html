@@ -4754,8 +4754,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='2.98';
+const VERSION='2.99';
 const VERSIONS=[
+ ['2.99','19/12/2026 18:30','Code promo reçu par lien : l’enfant joue tout de suite, le code est gardé et s’active tout seul à la création du compte parent'],
  ['2.98','14/12/2026 18:30','Lien de connexion reçu par e-mail : il connecte en un clic et active aussi le code cadeau qu’il contient'],
  ['2.97','14/12/2026 18:00','École et salle de jeux réunies en un seul lieu, « École & jeux » : la leçon du jour en haut, puis tous les jeux'],
  ['2.96','14/12/2026 15:30','Mesure du parcours des nouvelles familles corrigée (première partie, compte créé, premier enfant), pour mieux comprendre où les gens s’arrêtent'],
@@ -5831,6 +5832,9 @@ const Offre={after:null,src:'',
   async apply(v){try{const {data,error}=await Acct.sb.rpc('utiliser_code',{p_code:v});if(error||!data)return {ok:false,msg:'Impossible pour le moment, réessaie'};
     if(!data.ok){const M={invalide:'Code inconnu : vérifie l’orthographe',expire:'Ce code a expiré',epuise:'Ce code a atteint sa limite d’utilisations',deja:'Tu as déjà utilisé un code',abonne:'Tu es déjà abonné(e) à Malino+',trop:'Trop d’essais, réessaie dans une heure',connexion:'Connecte-toi d’abord'};return {ok:false,msg:M[data.error]||'Code refusé'};}
     PH('code_active',{code:v});await Plan.refresh(true);return {ok:true,jours:data.jours,fin:data.fin,msg:`🎉 Code ${v} activé : ${data.jours} jours de Malino+ offerts, jusqu’au ${fmtDate(data.fin)}.`};}catch(e){return {ok:false,msg:'Pas de connexion internet'};}},
+  garde(v){if(!v)return;Offre.pc=v;try{localStorage.setItem('malino_code',v);}catch(e){}if(!Offre.after)Offre.after=()=>Offre.auto(v);},
+  // code gardé lors d'une visite précédente (lien reçu par mail, saisi dans la présentation) : on le reprend
+  reprise(){if(Acct.user||Offre.pc)return;let v='';try{v=localStorage.getItem('malino_code')||'';}catch(e){}if(v)Offre.garde(v);},
   async auto(v){v=String(v||'').toUpperCase().slice(0,24);if(!v)return;const r=await this.apply(v);this.pc='';try{localStorage.removeItem('malino_code');}catch(e){}
     if(!r.ok){toast(r.msg);return;}
     if(Onb.on||Onb.should()){this.okMsg=r.msg;if(Onb.on)Onb.draw();return;}
@@ -5863,7 +5867,9 @@ const Offre={after:null,src:'',
     const q=new URLSearchParams(location.search);if(!q.has('paye')&&!q.has('cadeau')&&!q.has('invite')&&!q.has('offrir')&&!q.has('code'))return;
     const cad=q.get('cadeau'),mail=q.get('email')||'';history.replaceState(null,'',location.pathname);
     if(q.has('offrir'))return Offre.gift();
-    if(q.has('code')){const cv=(q.get('code')||'').toUpperCase().slice(0,24);try{localStorage.setItem('malino_code',cv);}catch(e){}return Acct.user&&cv?Offre.auto(cv):Offre.code(cv);}
+    if(q.has('code')){const cv=(q.get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,24);if(!cv)return;if(Acct.user)return Offre.auto(cv);
+      // visiteur sans compte : on garde le code et on le laisse jouer ; activé tout seul à la création du compte parent
+      Offre.garde(cv);PH('code_garde',{code:cv});setTimeout(()=>toast(`🎟️ Code ${cv} gardé : Malino+ s’activera tout seul à la création du compte parent`),1200);return;}
     if(cad==='ok')return queueModal(`<div class="bigemoji sm">🎁</div><h2>Merci pour ce cadeau !</h2><p>La personne va recevoir un e-mail pour activer Malino+. Tu reçois aussi une confirmation.</p><button class="btn g block" data-act="mclose">Super</button>`,()=>Confetti.burst(120));
     if(cad||q.has('invite')){
       if(Acct.user){await Plan.refresh();return;}
@@ -6269,7 +6275,7 @@ const Maj={dispo:null,dernier:0,
     try{const de=localStorage.getItem('malino-maj-de');if(de){localStorage.removeItem('malino-maj-de');if(de!==VERSION)setTimeout(()=>toast(`Malino est à jour : v${VERSION} ✅`),1500);}}catch(e){}
     document.addEventListener('visibilitychange',()=>this.verifier());addEventListener('focus',()=>this.verifier());setInterval(()=>this.verifier(),5*60000);setTimeout(()=>this.verifier(),4000);}};
 Maj.init();
-Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.fromUrl();cfgLoad();});
+Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.reprise();Offre.fromUrl();cfgLoad();});
 if(S.refund){const r=S.refund;S.refund=0;save();queueModal(`<div class="bigemoji sm">🛍️</div><h2>Nouvelle boutique !</h2><p>Des objets en bois, cuivre, argent, or… jusqu’au <b>Plasma</b> !</p><p>Certains anciens objets sont partis : tu récupères <b>${fmtP(r)} 🪙</b>.</p><button class="btn y block" data-act="mclose">Super !</button>`);}
 function kidWelcome(){S.welcomed=true;save();queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>Salut ${nm()} ! 👋</h2>${S.name?'':'<label class="fld" style="text-align:left">Comment tu t’appelles ?<input id="wname" maxlength="20" autocomplete="off" placeholder="Ton prénom"></label>'}<p>Chaque jour :<br><b>1.</b> Entraîne-toi en maths 🔢<br><b>2.</b> Fais ta lecture 📖<br><b>3.</b> Ouvre ton coffre 🎁</p><p>Gagne des pièces 🪙 pour habiller ton personnage et débloquer des surprises !</p><button class="btn g block" data-act="wstart">C’est parti ! 🚀</button>`);}
 if(Intro.should())Intro.start();
