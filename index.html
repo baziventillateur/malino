@@ -4755,8 +4755,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.00';
+const VERSION='3.01';
 const VERSIONS=[
+ ['3.01','21/12/2026 21:00','Lien cadeau malino.paceapp.fr/vacances pour la communauté (15 jours de Malino+ offerts)'],
  ['3.00','19/12/2026 20:00','Entre amis : l’annonce « ton copain est en ligne » s’affiche de nouveau sur l’accueil (elle plantait sans rien montrer)'],
  ['2.99','19/12/2026 18:30','Code promo reçu par lien : l’enfant joue tout de suite, le code est gardé et s’active tout seul à la création du compte parent'],
  ['2.98','14/12/2026 18:30','Lien de connexion reçu par e-mail : il connecte en un clic et active aussi le code cadeau qu’il contient'],
