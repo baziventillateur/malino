@@ -4755,8 +4755,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.03';
+const VERSION='3.04';
 const VERSIONS=[
+ ['3.04','22/12/2026 14:15','« Calculs à retravailler » : seulement les calculs des mondes à la portée de l’enfant'],
  ['3.03','22/12/2026 14:20','Tableau de bord : le monde affiché est celui que l’enfant a vraiment atteint (les parties interrompues ou d’essai ne comptent plus)'],
  ['3.02','21/12/2026 20:35','Le lien malino.paceapp.fr/vacances s’ouvre bien, même avec l’appli installée'],
  ['3.01','21/12/2026 21:00','Lien cadeau malino.paceapp.fr/vacances pour la communauté (15 jours de Malino+ offerts)'],
@@ -4964,7 +4965,9 @@ function factMap(lv){
   return note+`<div class="chips">${list.map(f=>{const s=S.facts[f.key],tip=s&&s.n?`${fFull(f)} · vu ${s.n} fois · ${s.ok} juste${s.ok>1?'s':''}${s.ms?' · '+sec(s.ms):''}`:`${fFull(f)} · pas encore vu`;return `<span class="chip ${factStatus(s)}" data-tip="${esc(tip)}">${esc(fShort(f))}</span>`;}).join('')}</div>`;
 }
 function weakList(){
-  const m=new Map();MATH_LEVELS.forEach((L,i)=>mathFacts(i+1).forEach(f=>{const s=S.facts[f.key];if(s&&s.err&&s.st<3&&!m.has(f.key))m.set(f.key,{f,s});}));
+  // seulement les mondes à la portée de l'enfant (son monde + 2) : un essai dans un monde bien plus haut ne compte pas
+  const lim=Math.max((S.settings&&S.settings.mathLevel)||1,(Kpi.pos('math',Date.now(),true)||{W:1}).W)+2;
+  const m=new Map();MATH_LEVELS.forEach((L,i)=>{if(i+1>lim)return;mathFacts(i+1).forEach(f=>{const s=S.facts[f.key];if(s&&s.err&&s.st<3&&!m.has(f.key))m.set(f.key,{f,s});});});
   const arr=[...m.values()].sort((a,b)=>(b.s.err-b.s.ok*.3)-(a.s.err-a.s.ok*.3)).slice(0,8);
   if(!arr.length)return '<div class="empty">Rien à signaler 👍</div>';
   return arr.map(({f,s})=>`<div class="weak"><span class="chip weak">${esc(fShort(f))}</span><span>${s.err} erreur${s.err>1?'s':''} · ${s.ok} juste${s.ok>1?'s':''}${s.ms?' · '+sec(s.ms):''}</span></div>`).join('');
