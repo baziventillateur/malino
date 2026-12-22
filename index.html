@@ -4755,8 +4755,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.02';
+const VERSION='3.03';
 const VERSIONS=[
+ ['3.03','22/12/2026 14:20','Tableau de bord : le monde affiché est celui que l’enfant a vraiment atteint (les parties interrompues ou d’essai ne comptent plus)'],
  ['3.02','21/12/2026 20:35','Le lien malino.paceapp.fr/vacances s’ouvre bien, même avec l’appli installée'],
  ['3.01','21/12/2026 21:00','Lien cadeau malino.paceapp.fr/vacances pour la communauté (15 jours de Malino+ offerts)'],
  ['3.00','19/12/2026 20:00','Entre amis : l’annonce « ton copain est en ligne » s’affiche de nouveau sur l’accueil (elle plantait sans rien montrer)'],
@@ -4981,8 +4982,10 @@ const Kpi={dom:'math',k:'sc',
   faits(){if(!this._fk){const k=new Set();MATH_LEVELS.forEach((L,i)=>{if(!/retenue|dizaines|Grandes/i.test(L.n))mathFacts(i+1).forEach(f=>k.add(f.key));});this._fk=[...k];}return this._fk;},
   auto(t){const F=S.facts||{};return this.faits().filter(k=>{const f=F[k];return f&&f.st>=3&&f.ms>0&&f.ms<=3000&&(!t||(f.m||f.last||0)<=t);}).length;},
   lus(t){const F=S.fr||{};return Object.keys(F).filter(k=>{const f=F[k];return /^f\d+:/.test(k)&&f&&f.st>=3&&(!t||(f.m||f.last||0)<=t);}).length;},
-  pos(dom,t,live){const N=this.N(dom),L=(S.sessions||[]).filter(s=>s.type===dom&&s.lvl&&s.t<=t);
-    let W=L.reduce((a,s)=>Math.max(a,s.lvl),0);if(live)W=Math.max(W,(dom==='math'?S.settings.mathLevel:S.settings.frLevel)||0);if(!W)return null;W=Math.min(W,N);
+  // monde atteint : parties terminées seulement (pas les parties interrompues ni les essais de quelques questions),
+  // réussies à 60 % au moins quand il y en a ; en direct, le monde réglé actuellement compte aussi
+  pos(dom,t,live){const N=this.N(dom),L=(S.sessions||[]).filter(s=>s.type===dom&&s.lvl&&s.t<=t&&!s.p&&(s.n||0)>=3),R=L.filter(s=>(s.ok||0)/s.n>=.6);
+    let W=(R.length?R:L).reduce((a,s)=>Math.max(a,s.lvl),0);if(live)W=Math.max(W,(dom==='math'?S.settings.mathLevel:S.settings.frLevel)||0);if(!W)return null;W=Math.min(W,N);
     const r=L.filter(s=>s.lvl===W).slice(-3),n=r.reduce((a,s)=>a+(s.n||0),0),ok=r.reduce((a,s)=>a+(s.ok||0),0);
     return {W,p:(W-1)+(n?Math.min(1,ok/n):0)};},
   score(dom,p){return Math.round(p/this.N(dom)*1000);},
@@ -4999,9 +5002,12 @@ const Kpi={dom:'math',k:'sc',
     let sec=0;Object.keys(S.time||{}).forEach(k=>{if(k.startsWith(ym))sec+=TimeT.sec(k);});if(cur&&!(S.time||{})[dayKey()])sec+=TimeT.sec();
     return {sm:pm?this.score('math',pm.p):null,pm,sr:pf?this.score('fr',pf.p):null,pf,cpm:tn?Math.round(60000/(tt/tn)):null,am:acc(m),af:acc(f),
       wpm:fx.length?Math.round(60000/Math.min(...fx)):null,auto:this.auto(cur?0:t),lus:this.lus(cur?0:t),j:new Set(M.map(s=>s.d)).size,min:Math.round((sec||M.reduce((a,s)=>a+(s.dur||0),0))/60)};},
-  get(ym){if(ym===this.ym())return this.mois(ym);const k=S.kpi&&S.kpi[ym];return k&&k.v===1?k:this.mois(ym);},
+  get(ym){if(ym===this.ym())return this.mois(ym);const k=S.kpi&&S.kpi[ym];if(k&&k.v===2)return k;
+    // mois gardé avec l'ancien calcul du monde (v1) : on recalcule seulement le monde et le score
+    if(k&&k.v===1){const t=this.fin(ym),pm=this.pos('math',t,false)||k.pm,pf=this.pos('fr',t,false)||k.pf;return Object.assign({},k,{pm,pf,sm:pm?this.score('math',pm.p):k.sm,sr:pf?this.score('fr',pf.p):k.sr});}
+    return this.mois(ym);},
   // photo du mois en cours, gardée à la fin de chaque partie : les mois passés restent tels qu'ils étaient
-  snap(){try{const ym=this.ym();S.kpi=S.kpi||{};S.kpi[ym]=Object.assign(this.mois(ym),{v:1});const ks=Object.keys(S.kpi).sort();while(ks.length>24)delete S.kpi[ks.shift()];}catch(e){}},
+  snap(){try{const ym=this.ym();S.kpi=S.kpi||{};S.kpi[ym]=Object.assign(this.mois(ym),{v:2});const ks=Object.keys(S.kpi).sort();while(ks.length>24)delete S.kpi[ks.shift()];}catch(e){}},
   mois6(){const d0=(S.sessions||[]).length?this.ym(S.sessions[0].t):this.ym(),cur=this.ym(),r=[];for(let i=5;i>=0;i--){const ym=this.prev(cur,i);if(ym>=d0)r.push(ym);}return r;}
 };
 function kpiChart(pts,o){
