@@ -1517,6 +1517,7 @@ html.fete-nuit{background:#0A1033}
 body.fete-nuit{background:radial-gradient(120% 45% at 50% 108%,rgba(255,150,60,.38),rgba(255,150,60,0) 62%),radial-gradient(110% 60% at 88% -8%,#3B2C9E 0%,rgba(59,44,158,0) 62%),linear-gradient(180deg,#0A1033 0%,#171459 42%,#2A1A6A 100%) fixed}
 body.fete-nuit .top .hello{color:#fff}body.fete-nuit .xpt{color:#C9C2F2}
 body.fete-nuit .vi-msg{color:#FFE4B0;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+body.fete-nuit #app h1,body.fete-nuit .vi-sec,body.fete-nuit .sect{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}body.fete-nuit .vtag2{color:#C9C2F2}body.fete-nuit .amis>.stop h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 body.fete-nuit .vi-nu{opacity:.16}
 body.fete-nuit .vi-sc{filter:brightness(.9) saturate(.95)}
 body.fete-nuit .vi-b .c{box-shadow:inset -12px 0 0 rgba(0,0,0,.12),inset 0 4px 0 #fff,0 6px 0 var(--d),0 0 28px rgba(255,176,80,.6)}
@@ -1639,7 +1640,7 @@ body.fete-on .vi-b .c{box-shadow:inset -12px 0 0 rgba(0,0,0,.12),inset 0 4px 0 #
    ========================================================= */
 
 // ---------- Réglages du jeu (modifiables dans l'admin › Réglages du jeu) ----------
-const CFG0={xpK:425,xpE:2.15,coinLv:5,coinMul:100,cofDay:3,cofSlots:4,cofH:12,cof3:25,cof2:8,cofGame:1,cofWorld:40,keyDays:5,keyMin:180,keyChest:6,wall:20,objPartie:1,
+const CFG0={xpK:425,xpE:2.15,coinLv:5,coinMul:100,cofDay:3,cofSlots:4,cofH:12,cof3:25,cof2:8,cofGame:1,cofWorld:40,keyDays:5,keyMin:180,keyChest:6,wall:5,objPartie:1,
   u_heure:3,u_quoi:4,u_formes:5,u_chiffres:6,u_probl:7,u_drapeaux:8,u_espace:10,u_ortho:12,plusOff:8};
 const CFG=Object.assign({},CFG0);try{Object.assign(CFG,JSON.parse(localStorage.getItem('malino_cfg')||'{}'));}catch(e){}
 // ---------- Outils ----------
@@ -2701,12 +2702,12 @@ const keyOf=(sub,lv,x)=>(sub==='fr'?'f':sub)+lv+':'+itemKey(x);
 const makeQ=(sub,lv,x)=>sub==='fr'?frQ(lv,x):Object.assign({key:keyOf(sub,lv,x),type:'gen',lv,fastMs:7000},THEMES[sub].levels[lv-1].q(x));
 const dayDone=d=>!!d&&Object.keys(d).some(k=>k!=='chest'&&d[k]);
 // plie : les jeux encore verrouillés sont rangés derrière « À débloquer » (salle de jeux)
-function themesHTML(plie){const st=S.settings,ids=Object.keys(THEMES).filter(k=>st.thOn[k]!==false);if(!ids.length)return '';const lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;
+function themesHTML(plie){const st=S.settings,ids=Object.keys(THEMES).filter(k=>st.thOn[k]!==false);if(!ids.length)return '';const lock=st.thAfterMath&&!today().math&&!Fete.libre(),plv=levelInfo(S.xp).level;
   const ouvert=k=>thUnlocked(k)||isTestU();
   if(plie){const L=ids.filter(k=>!ouvert(k)),O=ids.filter(ouvert),nP=L.filter(k=>THEMES[k].pay&&!thPaye()).length;
     return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${O.map(themeBtn).join('')}</div>${L.length?`<details class="vi-lkd"><summary>🔒 À débloquer · ${L.length} jeu${L.length>1?'x':''}${nP?` (dont ${nP} avec 👑 Malino+)`:''}</summary><div class="tgrid">${L.map(themeBtn).join('')}</div></details>`:''}`;}
   return `<div class="sect">Autres jeux${lock?' · après tes maths 🔒':''}</div><div class="tgrid">${ids.map(themeBtn).join('')}</div>`;}
-function themeBtn(k){const st=S.settings,lock=st.thAfterMath&&!today().math,plv=levelInfo(S.xp).level;{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>${T.pay&&!thPaye()?`👑 Malino+<span class="ttl">pour les abonnés</span>`:`🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span>`}</small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}}
+function themeBtn(k){const st=S.settings,lock=st.thAfterMath&&!today().math&&!Fete.libre(),plv=levelInfo(S.xp).level;{const T=THEMES[k],lv=st.lv[k]||1;if(!thUnlocked(k)&&!isTestU())return `<button class="tt tlock" data-act="${isTestU()?'starttheme':'thlocked'}" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>${T.pay&&!thPaye()?`👑 Malino+<span class="ttl">pour les abonnés</span>`:`🔒 Niveau ${T.unlock}<span class="ttl">encore ${T.unlock-plv} niveau${T.unlock-plv>1?'x':''}</span>`}</small></span></button>`;return `<button class="tt ${lock?'locked':''}" style="--c:${T.c};--d:${T.d}" data-act="starttheme" data-arg="${k}"><span class="te">${T.e}</span><span><b>${T.n}</b><small>Monde ${lv}/${T.levels.length} · ${pct(levelMastery(k,lv))}<span class="ttl">${diffTxt(lv-1,T.levels,true)}</span></small></span></button>`;}}
 // Liste courte : seulement le monde en cours ; tous les autres derrière « Voir tous les mondes »
 const LVOPEN={};
 function lvlList(id,levels,cur,row){const c=Math.min(Math.max(cur||1,1),levels.length),open=LVOPEN[id];
@@ -4604,21 +4605,23 @@ var Fete={debut:Date.parse('2026-12-24T00:00:00+01:00'),fin:Date.parse('2027-01-
   on(){const n=Date.now();return n>=this.debut&&n<this.fin;},
   // bonus réel de l'événement : les coffres s'ouvrent deux fois plus vite
   cofH(){return CFG.cofH*(this.on()?.5:1);},
+  // pendant les vacances : rien n'est verrouillé derrière la séance de maths, l'enfant joue à ce qu'il veut
+  libre(){return this.on();},
   jours(){return Math.max(1,Math.ceil((this.fin-Date.now())/864e5));},
   card(){if(!this.on())return '';const en=window.MLANG==='en',cols=['#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C'];
-    const maths=!!today().math,j=this.jours(),der=j<=1;
+    const maths=!!today().math||this.libre(),j=this.jours(),der=j<=1;
     const cpt=der?(en?'⏳ Last day!':'⏳ Dernier jour !'):`⏳ ${j} ${en?'d':'j'}`;
     return `<button class="fete" data-act="${maths?'nav':'startmath'}"${maths?' data-arg="amis"':''} aria-label="${en?'Holiday event: chests open twice as fast, team challenges with friends':'Événement des vacances : coffres deux fois plus rapides, défis en équipe entre copains'}"><span class="gl" aria-hidden="true">${cols.map((c,i)=>`<i style="--c:${c};--d:${(i%3)*.5}s"></i>`).join('')}</span><span class="fc${der?' der':''}">${cpt}</span>
       <span class="fi" aria-hidden="true">❄️</span><span class="ft"><b>${en?'Holiday event':'Événement des vacances'}</b><span class="fp"><span>🗝️ ${en?'Chests 2×':'Coffres 2×'}</span><span>👫 ${en?'Team up':'Défis à deux'}</span></span></span><span class="fb${maths?'':' lk'}">${maths?(en?'Play 👫':'Jouer 👫'):(en?'🔒 After maths':'🔒 Après les maths')}</span></button>`;},
   intro(){if(!this.on()||this.vu())return;try{if(Onb.should()||SCR!=='home'||modalOpen)return;}catch(e){return;}
-    try{localStorage.setItem('malino_fete_vu','1');}catch(e){}const en=window.MLANG==='en',maths=!!today().math,cols=['#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C'];
+    try{localStorage.setItem('malino_fete_vu','1');}catch(e){}const en=window.MLANG==='en',cols=['#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C'];
     const titre=en?'The holiday event has begun!':'L’événement des vacances commence !';
     queueModal(`<div class="fete-m"><div class="fh"><span class="gl" aria-hidden="true">${cols.map((c,i)=>`<i style="--c:${c};--d:${(i%3)*.5}s"></i>`).join('')}</span><span class="fx" aria-hidden="true">❄️</span><h2>${titre}</h2><p>${en?'Until January 4':'Jusqu’au 4 janvier'}</p></div>
       <ul><li><span>🗝️</span>${en?'Chests ⚡ 2× faster':'Coffres ⚡ 2× plus vite'}</li><li><span>👫</span>${en?'Play with a friend → 💎':'Joue avec un copain → 💎'}</li><li><span>🔊</span>${en?'New Arabic voice':'Nouvelle voix arabe'}</li></ul>
       <p class="fd">${en?'Chests open in 6 h instead of 12 h · team challenges online · clear voice for 280 Arabic words':'Coffres en 6 h au lieu de 12 h · défis d’équipe en ligne · voix claire pour 280 mots arabes'}</p>
-      <button class="btn g block" id="feteGo">${maths?(en?'Play with a friend 👫':'Jouer avec un copain 👫'):(en?'Let’s go! 🔢':'C’est parti ! 🔢')}</button></div>`,()=>{
+      <button class="btn g block" id="feteGo">${en?'Let’s go!':'C’est parti !'} ❄️</button></div>`,()=>{
         try{Confetti.burst(120);}catch(e){}try{Voice.say(titre,{lang:en?'en-GB':'fr-FR'});}catch(e){}
-        const b=document.getElementById('feteGo');if(b)b.onclick=()=>{closeAllModals();if(maths){try{ACT.amis();}catch(e){}}else setTimeout(()=>{const g=document.querySelector('.vi-go');if(g){g.classList.remove('fete-pulse');void g.offsetWidth;g.classList.add('fete-pulse');}},250);};});
+        const b=document.getElementById('feteGo');if(b)b.onclick=()=>{closeAllModals();};});
     try{PH('fete_intro');}catch(e){}},
   // nuit d'hiver sur l'accueil et Entre amis seulement (les écrans de jeu et les parents restent clairs)
   nuit(){if(this._nt)return;const maj=()=>{const n=this.on()&&(SCR==='home'||SCR==='amis');document.body.classList.toggle('fete-nuit',n);document.documentElement.classList.toggle('fete-nuit',n);};
@@ -4693,7 +4696,7 @@ function semaineHTML(){const en=window.MLANG==='en',now=new Date(),mon=addDays(n
 function cadreEnfant(tab,main,an){return `<div class="v3 v3-${tab}${an?' v3-in':''}"><aside class="v3-side">${enteteEnfant()}${semaineHTML()}</aside><div class="v3-main">${main}</div></div>`;}
 function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
-  const avant=!t.math,neuf=!(S.sessions&&S.sessions.length),en=window.MLANG==='en',fr=frOnNow(),frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
+  const avant=!t.math,neuf=!(S.sessions&&S.sessions.length),en=window.MLANG==='en',fr=frOnNow(),frLocked=st.frAfterMath&&!t.math&&!Fete.libre(),best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
   let na=0;try{na=Amis.nonLus();}catch(e){}
   const tab=HTAB==='ecole'?'jeux':['village','jeux','moi'].includes(HTAB)?HTAB:'village',an=V3ANIM;V3ANIM=false;
   const cadeaux=S.gifts.filter(g=>g.reached&&!g.given).length,cle=Dem.dispo()&&!Dem.attente();
@@ -4729,7 +4732,7 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       :`<button class="vi-spot" style="--c:#FF9A1F;--d:#C46E00" data-act="startsprint"><span class="e">⚡</span><span class="tx"><small>⭐ Bats ton record</small><b>Défi éclair</b><span>${best?`Record : ${best} calculs en ${st.sprintSec} s`:`Le plus de calculs en ${st.sprintSec} s !`}</span></span></button>`;
     body=`<div class="vi-hd">${back}<h1>📚 École & jeux</h1></div>
       <h2 class="vi-sec vi-sec1">📚 Ta leçon du jour${t.math&&(!fr||t.fr)?' <span class="vi-ok">✓</span>':''}</h2><div class="vi-lec">${maths}${lecture}${immersif}</div>${spot}
-      <h2 class="vi-sec">🔢 Calcul${avant?' · après ta leçon 🔒':''}</h2><div class="vi-g">${tile('startoubli','🎯','Défi des oublis',t.defi?'✅ fait':'bonus à 15','#14B8A6','#0E8F81',{lk:avant})}${tile('startdoubles','🪞','Doubles et moitiés','60 s','#F59E0B','#B45309',{lk:avant})}${tile('startsprint','⚡','Défi éclair',best?'record '+best:'60 s','#FF9A1F','#C46E00',{lk:avant})}</div>
+      <h2 class="vi-sec">🔢 Calcul${avant&&!Fete.libre()?' · après ta leçon 🔒':''}</h2><div class="vi-g">${tile('startoubli','🎯','Défi des oublis',t.defi?'✅ fait':'bonus à 15','#14B8A6','#0E8F81',{lk:avant&&!Fete.libre()})}${tile('startdoubles','🪞','Doubles et moitiés','60 s','#F59E0B','#B45309',{lk:avant&&!Fete.libre()})}${tile('startsprint','⚡','Défi éclair',best?'record '+best:'60 s','#FF9A1F','#C46E00',{lk:avant&&!Fete.libre()})}</div>
       <div class="vi-th">${themesHTML(true)}</div>`;
   }else{
     const kp=Plan.kind(),cel=(a,ic,l,x='')=>`<button class="vi-o${x}" ${a}><span class="i">${ic}</span><span class="l">${l}</span></button>`;
@@ -4743,7 +4746,7 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
 // ancien accueil (liste), gardé en secours si le village plante
 function renderHomeV1(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
   const li=levelInfo(S.xp),st=S.settings,t=today(),ml=MATH_LEVELS[st.mathLevel-1],mm=levelMastery('math',st.mathLevel),mf=mathFacts(st.mathLevel).length,fl=FR_LEVELS[st.frLevel-1];
-  const sprintLocked=!t.math,frLocked=st.frAfterMath&&!t.math,best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
+  const sprintLocked=!t.math&&!Fete.libre(),frLocked=st.frAfterMath&&!t.math&&!Fete.libre(),best=S.stats.sprintBest[st.mathLevel]||0,nb=Object.keys(S.badges).length,ready=chestAvailable();
   // avant = séance de maths du jour pas encore faite ; neuf = n'a encore jamais joué
   const avant=!t.math,neuf=!(S.sessions&&S.sessions.length),en=window.MLANG==='en',fr=frOnNow();
   const head=`<div class="top hd2"><button class="me av2" data-act="${Acct.user?'who':'shop'}" aria-label="${Acct.user?'Changer d’enfant':'Mon personnage'}"><span class="avm">${avatarSVG(S.avatar)}</span>${Acct.user?'<i class="avsw" aria-hidden="true">🔄</i>':''}</button>
@@ -4850,8 +4853,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.09';
+const VERSION='3.10';
 const VERSIONS=[
+ ['3.10','24/12/2026 18:45','Vacances : tous les jeux ouverts sans passer par les maths ; textes lisibles sur le fond de nuit ; compte demandé après 5 parties'],
  ['3.09','24/12/2026 17:30','Ambiance nuit d’hiver sur l’accueil pendant l’événement : bleu nuit, étoiles, neige et lumières chaudes'],
  ['3.08','24/12/2026 17:24','Événement des vacances jusqu’au 4 janvier : neige, village enneigé, carte de l’événement, coffres 2× plus rapides'],
  ['3.07','24/12/2026 17:20','Le lien « Entre amis » reçu par e-mail ouvre directement l’écran pour créer une équipe'],
@@ -5224,7 +5228,7 @@ const ACT={
     el.innerHTML=L.length?L.map(v=>`<div class="vocl"><span>${v.envoye?'📤':'📥'}</span><span>${v.envoye?'À':'De'} <b>${esc(v.copain||'copain')}</b> · ${Math.max(1,Math.round(v.duree/1000))} s<br><small>${new Date(v.le).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${v.effet&&v.effet!=='normale'?' · voix '+esc(v.effet):''}${!v.envoye&&!v.lu?' · pas encore écouté':''}</small></span>${v.dispo?`<button data-act="vocparjoue" data-arg="${v.id}">▶ Écouter</button>`:'<small>effacé</small>'}</div>`).join(''):'<p class="hint">Aucun message vocal ces 30 derniers jours.</p>';},
   async vocparjoue(id){const r=await Vocal.charge(id);if(r.err)return toast(r.err==='expire'?'Ce message a été effacé':'Impossible de l’écouter');Vocal.joue(r.url);},
   amisaide(){Amis.presente(true);},
-  amisjouer(k){if(k!=='math'&&k!=='fr'&&!THEMES[k])return;closeAllModals();if(k!=='math'&&!today().math){toast('🔒 D’abord ta séance de maths : elle compte aussi pour l’équipe si vous jouez aux maths !');return setTimeout(()=>startGame('math','train'),900);}startGame(k,'train',{amis:1});},
+  amisjouer(k){if(k!=='math'&&k!=='fr'&&!THEMES[k])return;closeAllModals();if(k!=='math'&&!today().math&&!Fete.libre()){toast('🔒 D’abord ta séance de maths : elle compte aussi pour l’équipe si vous jouez aux maths !');return setTimeout(()=>startGame('math','train'),900);}startGame(k,'train',{amis:1});},
   amisrejouer(){const k=G&&G.sub;closeAllModals();if(k)startGame(k,'train',{amis:1});else ACT.amis();},
   amisrelance(id){Amis.mot='atoi';Amis.motModal(id);},
   defilancer(id){Amis.defiLancer(id);},defilancer2(){Amis.defiLancer2();},defirelever(id){Amis.defiRelever(id);},defigo(id){Amis.defiGo(id);},defires(id){Amis.defiRes(id);},
