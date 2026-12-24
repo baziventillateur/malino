@@ -4613,7 +4613,7 @@ var Fete={debut:Date.parse('2026-12-24T00:00:00+01:00'),fin:Date.parse('2027-01-
     const cpt=der?(en?'⏳ Last day!':'⏳ Dernier jour !'):`⏳ ${j} ${en?'d':'j'}`;
     return `<button class="fete" data-act="${maths?'nav':'startmath'}"${maths?' data-arg="amis"':''} aria-label="${en?'Holiday event: chests open twice as fast, team challenges with friends':'Événement des vacances : coffres deux fois plus rapides, défis en équipe entre copains'}"><span class="gl" aria-hidden="true">${cols.map((c,i)=>`<i style="--c:${c};--d:${(i%3)*.5}s"></i>`).join('')}</span><span class="fc${der?' der':''}">${cpt}</span>
       <span class="fi" aria-hidden="true">❄️</span><span class="ft"><b>${en?'Holiday event':'Événement des vacances'}</b><span class="fp"><span>🗝️ ${en?'Chests 2×':'Coffres 2×'}</span><span>👫 ${en?'Team up':'Défis à deux'}</span></span></span><span class="fb${maths?'':' lk'}">${maths?(en?'Play 👫':'Jouer 👫'):(en?'🔒 After maths':'🔒 Après les maths')}</span></button>`;},
-  intro(){if(!this.on()||this.vu())return;try{if(Onb.should()||SCR!=='home'||modalOpen)return;}catch(e){return;}
+  intro(){if(!this.on()||this.vu())return;try{if(Onb.should()||SCR!=='home'||modalOpen||!(S.sessions&&S.sessions.length)||!S.welcomed)return;}catch(e){return;}
     try{localStorage.setItem('malino_fete_vu','1');}catch(e){}const en=window.MLANG==='en',cols=['#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C'];
     const titre=en?'The holiday event has begun!':'L’événement des vacances commence !';
     queueModal(`<div class="fete-m"><div class="fh"><span class="gl" aria-hidden="true">${cols.map((c,i)=>`<i style="--c:${c};--d:${(i%3)*.5}s"></i>`).join('')}</span><span class="fx" aria-hidden="true">❄️</span><h2>${titre}</h2><p>${en?'Until January 4':'Jusqu’au 4 janvier'}</p></div>
@@ -4853,8 +4853,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.10';
+const VERSION='3.11';
 const VERSIONS=[
+ ['3.11','24/12/2026 19:00','Premier lancement plus rapide : un seul écran de présentation, le prénom, la classe en un toucher, puis le choix du jeu (4 touchers jusqu’à la 1re question)'],
  ['3.10','24/12/2026 18:45','Vacances : tous les jeux ouverts sans passer par les maths ; textes lisibles sur le fond de nuit ; compte demandé après 5 parties'],
  ['3.09','24/12/2026 17:30','Ambiance nuit d’hiver sur l’accueil pendant l’événement : bleu nuit, étoiles, neige et lumières chaudes'],
  ['3.08','24/12/2026 17:24','Événement des vacances jusqu’au 4 janvier : neige, village enneigé, carte de l’événement, coffres 2× plus rapides'],
@@ -5343,7 +5344,9 @@ const ACT={
   setgenre(g){S.genre=g;S.avatar=Object.assign({},S.avatar,g==='f'?{hair:'hair_long',shirt:'sh_rouge'}:{hair:'hair_court',shirt:'sh_bleu'});save();toast(g==='f'?'Profil : fille 👧':'Profil : garçon 👦');keepScroll(render);},
   authview(v){Acct.view=v;Acct.draw();},authpw(){Acct.pwLogin();},authforgot(){Acct.forgotSend();},authpick(id){Acct.pick(id);},authkp(k){Acct.kpTape(k);},kpidom(d){Kpi.dom=d;Kpi.k='sc';render();},kpik(k){Kpi.k=k;render();},devajout(){DevP.ajout();},devreg(id){DevP.reg(id);},devpour(a){DevP.pour(a);},devretirer(id){DevP.retirer(id);},devtout(){DevP.tout=1;DevP.draw();},
   acctlogout(){Acct.logout();},acctsetpw(id){Acct.setPw(id);},acctadd(){Acct.addProfile();},acctswitch(id){Acct.switchTo(id).then(()=>{SCR='admin';render();});},
-  wstart(){const e=$('#wname');if(e&&e.value.trim()){S.name=e.value.trim().slice(0,20);save();}nextModal();render();},
+  wstart(){const e=$('#wname');if(e&&e.value.trim()){S.name=e.value.trim().slice(0,20);save();}nextModal();
+    // nouveau joueur : la classe en un toucher, puis directement « École & jeux » pour choisir son premier jeu
+    if(!(S.sessions&&S.sessions.length)){Classe.premier=true;setHtab('jeux');go('home');setTimeout(()=>Classe.ask(),350);}else render();},
   chest(){const t=today();if(!chestAvailable()){toast(t.chest?'Coffre déjà ouvert aujourd’hui. Reviens demain ! 🌙':'Termine ta mission du jour pour ouvrir le coffre 🎁');return;}queueModal('<div class="chestbig" data-act="chestopen">🎁</div><h2>Coffre du jour</h2><p>Touche le coffre pour l’ouvrir !</p>');},
   chestopen(){
     if(!chestAvailable())return;const d=dayKey();S.days[d].chest=true;S.stats.chests=(S.stats.chests||0)+1;
@@ -6097,9 +6100,9 @@ Object.assign(ACT,{immersif(){Imm.open();},immx(){Imm.close();},immb(){Imm.back(
 
 // ---------- Classe de l'enfant : demandée une fois à l'enfant, modifiable ensuite par les parents ----------
 const Classe={L:[['gs','Grande section'],['cp','CP'],['ce1','CE1'],['ce2','CE2'],['cm1','CM1'],['cm2','CM2'],['6e','6e']],
-  should(){return !!(Acct.user&&S&&S.name&&!S.classe&&!modalOpen&&!(typeof Onb!=='undefined'&&Onb.on)&&SCR==='home'&&!isTestU());},
+  should(){return !!(S&&(S.name||this.premier)&&!S.classe&&!modalOpen&&!(typeof Onb!=='undefined'&&Onb.on)&&SCR==='home'&&!isTestU());},
   ask(){if(!this.should())return;queueModal(`<div class="bigemoji sm">🎒</div><h2>Tu es en quelle classe ?</h2><p class="hint" style="margin:0 0 10px">Choisis bien : Malino adapte les jeux à ta classe. Seuls tes parents pourront le changer ensuite.</p><div class="ochips">${this.L.map(([c,l])=>`<button data-act="classeset" data-arg="${c}">${l}</button>`).join('')}</div>`);},
-  set(c){if(!this.L.some(x=>x[0]===c))return;S.classe=c;save();nextModal();toast('C’est noté ! 🎒');},
+  set(c){if(!this.L.some(x=>x[0]===c))return;S.classe=c;save();nextModal();toast(this.premier?(window.MLANG==='en'?'Now pick a game! 🎮':'Choisis ton jeu ! 🎮'):'C’est noté ! 🎒');this.premier=false;},
   label(){const x=this.L.find(y=>y[0]===S.classe);return x?x[1]:'';}};
 Object.assign(ACT,{classeset(a){Classe.set(a);},classepar(a){if(!adminOk)return;Classe.set(a);keepScroll(render);}});
 // ---------- Illustrations animées : présentation, accueil parent, écran du compte ----------
@@ -6156,7 +6159,7 @@ const Intro={i:0,on:false,T:6500,el:null,tm:null,
     el.innerHTML=`<div class="itr-top"><div class="itr-bars">${this.S.map((_,j)=>`<i class="${j<this.i||(last&&j===this.i)?'ok':j===this.i?'on':''}"><b style="animation-duration:${this.T}ms"></b></i>`).join('')}</div>${last?'':'<button class="itr-skip" data-act="itrskip">Passer</button>'}</div>
       <div class="itr-stage">${s.a()}<button class="itr-z l" data-act="itrprev" aria-label="Précédent"></button><button class="itr-z r" data-act="itrnext" aria-label="Suivant"></button></div>
       <div class="itr-card"><h2>${s.t}</h2><p>${s.p}</p>
-        ${last?`<button class="btn g block" data-act="itrgo">▶️ Essayer avec mon enfant</button><p class="itr-fine">Gratuit · sans compte pour commencer · sans carte bancaire</p>`:`<button class="btn block" data-act="itrnext">Continuer</button>`}
+        ${last?`<button class="btn g block" data-act="itrgo">▶️ Jouer maintenant</button><p class="itr-fine">Gratuit · sans compte pour commencer · sans carte bancaire</p>`:`<button class="btn block" data-act="itrnext">Continuer</button>`}
         <div class="itr-links"><button data-act="itrlogin">J’ai déjà un compte</button><span>·</span>${Promo.link()}</div>${Promo.box()}</div>`;
     this.t0=Date.now();this.left=this.T;clearTimeout(this.tm);if(!last)this.tm=setTimeout(()=>this.next(),this.T);},
   pause(){if(!this.on||this.i>=this.S.length-1)return;clearTimeout(this.tm);if(this.el.classList.contains('pause'))return;this.left=Math.max(400,this.left-(Date.now()-this.t0));this.el.classList.add('pause');},
@@ -6167,6 +6170,8 @@ const Intro={i:0,on:false,T:6500,el:null,tm:null,
     const el=this.el;this.el=null;if(el){el.style.transition='opacity .35s';el.style.opacity='0';setTimeout(()=>el.remove(),360);}
     if(then)then();}
 };
+// un seul écran avant de jouer (les autres « stories » faisaient attendre 26 s)
+Intro.S=[Object.assign({},Intro.S[0],{t:'Malino 🦉',p:'Maths, lecture, arabe… <b>en jouant</b>. Gratuit, sans compte pour commencer.'})];
 Object.assign(ACT,{
   itrnext(){Intro.next();},itrprev(){Intro.prev();},itrskip(){Intro.i=Intro.S.length-2;Intro.next();},
   itrgo(){PH('presentation_essayer',{ecran:Intro.i+1});Intro.end(()=>{if(!S.welcomed)kidWelcome();});},
@@ -6394,7 +6399,7 @@ const Maj={dispo:null,dernier:0,
 Maj.init();
 Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.reprise();Offre.fromUrl();cfgLoad();});
 if(S.refund){const r=S.refund;S.refund=0;save();queueModal(`<div class="bigemoji sm">🛍️</div><h2>Nouvelle boutique !</h2><p>Des objets en bois, cuivre, argent, or… jusqu’au <b>Plasma</b> !</p><p>Certains anciens objets sont partis : tu récupères <b>${fmtP(r)} 🪙</b>.</p><button class="btn y block" data-act="mclose">Super !</button>`);}
-function kidWelcome(){S.welcomed=true;save();queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>Salut ${nm()} ! 👋</h2>${S.name?'':'<label class="fld" style="text-align:left">Comment tu t’appelles ?<input id="wname" maxlength="20" autocomplete="off" placeholder="Ton prénom"></label>'}<p>Chaque jour :<br><b>1.</b> Entraîne-toi en maths 🔢<br><b>2.</b> Fais ta lecture 📖<br><b>3.</b> Ouvre ton coffre 🎁</p><p>Gagne des pièces 🪙 pour habiller ton personnage et débloquer des surprises !</p><button class="btn g block" data-act="wstart">C’est parti ! 🚀</button>`);}
+function kidWelcome(){S.welcomed=true;save();const en=window.MLANG==='en';queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>${en?'Hi! 👋':'Coucou ! 👋'}</h2>${S.name?`<p><b>${esc(S.name)}</b></p>`:`<label class="fld" style="text-align:left">${en?'What’s your name?':'Comment tu t’appelles ?'}<input id="wname" maxlength="20" autocomplete="off" enterkeyhint="go" placeholder="${en?'Your name':'Ton prénom'}"></label>`}<button class="btn g block" data-act="wstart">✅ ${en?'Let’s play!':'C’est parti !'}</button>${S.name?'':`<button class="alink" data-act="wstart" data-arg="passer">${en?'Skip':'Passer'}</button>`}`,()=>{const e=$('#wname');if(e){setTimeout(()=>{try{e.focus();}catch(x){}},250);e.addEventListener('keydown',ev=>{if(ev.key==='Enter')ACT.wstart();});}try{if(S.settings.voice)Voice.say(en?'Hi! What’s your name?':'Coucou ! Comment tu t’appelles ?',{lang:en?'en-GB':'fr-FR'});}catch(x){}});}
 if(Intro.should())Intro.start();
 else if(InvAmis.lire()&&!localStorage.getItem('malino_pid')){/* invitation d'un copain : on propose d'abord la connexion (InvAmis.accueil) */}
 else if(!S.welcomed)kidWelcome();
