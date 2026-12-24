@@ -3486,7 +3486,11 @@ const ArAudio={buf:{},cur:null,
       .then(a=>a?new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko)):null).then(b=>{if(b)this.prep(b);p.b=b;return b;}).catch(()=>{delete this.buf[t];return null;});
     return this.buf[t]=p;},
   // volume égalisé et silence de début retiré (les enregistrements viennent de sources différentes)
-  prep(b){const d=b.getChannelData(0);let m=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>m)m=v;}b.g=m?Math.min(4,.9/m):1;let i=0;const th=m*.04;while(i<d.length&&Math.abs(d[i])<th)i++;b.off=Math.max(0,i/b.sampleRate-.03);},
+  prep(b){const d=b.getChannelData(0);let m=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>m)m=v;}b.g=m?Math.min(4,.9/m):1;
+    // début : par fenêtres de 10 ms, première fenêtre nettement au-dessus du bruit de fond, avec 300 ms de marge,
+    // pour ne plus couper les consonnes douces du début (أ, ث, ق, ج…) comme le faisait l'ancien seuil à 4 % du maximum
+    const w=Math.max(1,Math.round(b.sampleRate*.01)),n=Math.floor(d.length/w),e=new Float32Array(n);for(let j=0;j<n;j++){let s=0;for(let i=j*w;i<(j+1)*w;i++)s+=d[i]*d[i];e[j]=Math.sqrt(s/w);}
+    const so=Array.from(e).sort((x,y)=>x-y),th=Math.max((so[Math.floor(n*.1)]||0)*3,m*.004);let j=0;while(j<n&&e[j]<=th)j++;b.off=j>=n?0:Math.max(0,j*.01-.3);},
   dur(t){const p=this.buf[t];return p&&p.b?p.b.duration-(p.b.off||0):0;},
   stop(){const k=this.cur;this.cur=null;if(k)try{k.stop();}catch(e){}},
   async play(t){const my=this.tok=(this.tok||0)+1;const b=await this.load(t);if(my!==this.tok)return;
@@ -4755,8 +4759,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.04';
+const VERSION='3.05';
 const VERSIONS=[
+ ['3.05','24/12/2026 11:40','Mots arabes : le début du mot n’est plus coupé (consonnes douces comme أ, ث, ق)'],
  ['3.04','22/12/2026 14:15','« Calculs à retravailler » : seulement les calculs des mondes à la portée de l’enfant'],
  ['3.03','22/12/2026 14:20','Tableau de bord : le monde affiché est celui que l’enfant a vraiment atteint (les parties interrompues ou d’essai ne comptent plus)'],
  ['3.02','21/12/2026 20:35','Le lien malino.paceapp.fr/vacances s’ouvre bien, même avec l’appli installée'],
