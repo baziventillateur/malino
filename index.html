@@ -1512,6 +1512,35 @@ body.navb .amis{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body:has(.itr) #mq,body:has(#auth:not(.hidden)) #mq,body:has(#onb:not(.hidden)) #mq{display:none!important}
 @media (max-height:640px){.itr-card{padding-top:14px}.itr-card h2{font-size:20px}.itr-card>p{font-size:14px;margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){.an *,.itr-stage .anw{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* Événement des vacances (neige, guirlande, carte d'accueil) */
+#feteNeige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body.fete-on #app{position:relative;z-index:1}
+body.fete-on .vi-b .r{position:relative}body.fete-on .vi-b .r:after{content:'';position:absolute;left:-22px;top:0;border:solid transparent;border-width:0 22px 12px;border-bottom-color:#fff}
+body.fete-on .vi-b .c{box-shadow:inset -12px 0 0 rgba(0,0,0,.12),inset 0 4px 0 #fff,0 6px 0 var(--d)}body.fete-on .vi-lac{background:#DDF3FF;box-shadow:inset 0 0 0 5px #fff}
+.fete{position:relative;display:flex;align-items:center;gap:10px;width:100%;border:0;font-family:inherit;text-align:left;color:#fff;margin:8px 0 4px;padding:16px 12px 11px;border-radius:20px;overflow:hidden;cursor:pointer;
+ background:radial-gradient(120% 140% at 85% 0%,#3B2C9E 0%,rgba(59,44,158,0) 55%),linear-gradient(160deg,#1B1460,#2A1C78 55%,#3A1E7A);box-shadow:0 4px 0 #120C45,0 10px 22px rgba(40,20,120,.28)}
+.fete:active{transform:scale(.985)}
+.fete .gl{position:absolute;left:8px;right:8px;top:0;height:14px;display:flex;justify-content:space-between;pointer-events:none}
+.fete .gl:before{content:'';position:absolute;left:-8px;right:-8px;top:-9px;height:16px;border-bottom:2px solid rgba(255,255,255,.35);border-radius:0 0 50% 50%}
+.fete .gl i{position:relative;top:3px;width:7px;height:10px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:feteB 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes feteB{0%,100%{opacity:1}50%{opacity:.35}}
+.fete .fi{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.fete .ft{flex:1;min-width:0;line-height:1.2}.fete .ft b{display:block;font-size:15px;color:#FFD86B}.fete .ft .fp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.fete .ft .fp span{white-space:nowrap;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:99px;padding:2px 7px}
+.fete .fc{position:absolute;right:8px;top:6px;font-size:11px;font-weight:800;color:#3A2600;background:linear-gradient(180deg,#FFE58A,#FFC83D);border-radius:99px;padding:1px 7px}.fete .fc.der{color:#fff;background:linear-gradient(180deg,#FF6B6B,#E02424)}
+.fete .fb.lk{color:#5B3FD6;background:#EDE7FF;box-shadow:0 3px 0 #C9BCFF}.fete{padding-top:20px}
+.fete .fb{flex:none;font-size:13px;font-weight:800;color:#2B2160;background:linear-gradient(180deg,#FFFFFF,#E9E3FF);border-radius:12px;padding:8px 10px;box-shadow:0 3px 0 #B9A8FF}
+.fete-m .fh{position:relative;overflow:hidden;border-radius:18px;padding:24px 12px 14px;margin:0 0 10px;color:#fff;background:radial-gradient(120% 140% at 85% 0%,#3B2C9E 0%,rgba(59,44,158,0) 55%),linear-gradient(160deg,#1B1460,#2A1C78 55%,#3A1E7A)}
+.fete-m .fh .gl{position:absolute;left:8px;right:8px;top:0;height:14px;display:flex;justify-content:space-between}.fete-m .fh .gl:before{content:'';position:absolute;left:-8px;right:-8px;top:-9px;height:16px;border-bottom:2px solid rgba(255,255,255,.35);border-radius:0 0 50% 50%}
+.fete-m .fh .gl i{position:relative;top:3px;width:7px;height:10px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:feteB 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.fete-m .fx{font-size:54px;line-height:1;display:inline-block;animation:feteIn .45s cubic-bezier(.3,1.6,.5,1) both,feteSpin 9s linear .45s infinite}
+@keyframes feteIn{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes feteSpin{to{transform:rotate(360deg)}}
+.fete-m .fh h2{margin:8px 0 2px;font-size:22px;line-height:1.2;color:#FFD86B}.fete-m .fh p{margin:0;font-size:13px;opacity:.9}
+.fete-m ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.fete-m li{display:flex;gap:10px;align-items:center;background:#F4F1FF;border-radius:12px;padding:7px 10px;font-size:15px;font-weight:700;line-height:1.25}.fete-m li span{font-size:26px;flex:none}
+.fete-m .fd{margin:0 0 12px;font-size:12px;color:#8A86A6}
+@media (prefers-reduced-motion:reduce){.fete-m .fx,.fete-m .fh .gl i{animation:none}}
+@media (prefers-reduced-motion:reduce){.fete .gl i{animation:none}}
+.vi-go.fete-pulse{animation:fetePulse .5s ease-in-out 2}@keyframes fetePulse{50%{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -3289,7 +3318,7 @@ const Coffre={plein:false,
   nb(){const a=S.album||{};return ALBUM.filter(x=>a[x.id]).length;},
   gagne(t,why){if(!this.on()||!COFT[t])return null;const l=this.list(),d=dayKey();if(!S.cofDay||S.cofDay.d!==d)S.cofDay={d,n:0};
     if(S.cofDay.n>=CFG.cofDay)return null;if(l.length>=CFG.cofSlots){this.plein=true;return null;}
-    const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,won:Date.now(),ready:Date.now()+CFG.cofH*3600e3,why};l.push(c);S.cofDay.n++;save();this.rappel(c);return c;},
+    const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,won:Date.now(),ready:Date.now()+Fete.cofH()*3600e3,why};l.push(c);S.cofDay.n++;save();this.rappel(c);return c;},
   // rappel côté serveur : notification sur le téléphone des parents quand le coffre est prêt
   rappel(c){try{if(Acct.user&&Acct.sb&&Acct.pid)Acct.sb.rpc('malino_rappel_coffre',{p_profil:Acct.pid,p_prenom:S.name||'',p_quand:new Date(c.ready).toISOString(),p_cle:Acct.pid+':'+c.id}).then(()=>{},()=>{});}catch(e){}},
   apresPartie(sess){if(!sess||sess.type==='sprint'||!this.on())return null;const d=dayKey();if(!S.cofG||S.cofG.d!==d)S.cofG={d,n:0};if(S.cofG.n>=CFG.cofGame)return null;
@@ -4557,6 +4586,43 @@ function renderAmis(){
     ${L.length?Amis.listeCartes(L)+`<button class="am-ajout${pl?' plein':''}" data-act="amisajout">${pl?'🔒':'＋'} Ajouter un copain <small>${L.length}/${mx} équipes</small></button>`:Amis.vide()}</div>`;
 }
 
+// ---------- Événement des vacances : neige, guirlande, carte d'accueil, coffres 2× plus rapides (24/12 → 4/01) ----------
+var Fete={debut:Date.parse('2026-12-24T00:00:00+01:00'),fin:Date.parse('2027-01-05T00:00:00+01:00'),
+  on(){const n=Date.now();return n>=this.debut&&n<this.fin;},
+  // bonus réel de l'événement : les coffres s'ouvrent deux fois plus vite
+  cofH(){return CFG.cofH*(this.on()?.5:1);},
+  jours(){return Math.max(1,Math.ceil((this.fin-Date.now())/864e5));},
+  card(){if(!this.on())return '';const en=window.MLANG==='en',cols=['#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C'];
+    const maths=!!today().math,j=this.jours(),der=j<=1;
+    const cpt=der?(en?'⏳ Last day!':'⏳ Dernier jour !'):`⏳ ${j} ${en?'d':'j'}`;
+    return `<button class="fete" data-act="${maths?'nav':'startmath'}"${maths?' data-arg="amis"':''} aria-label="${en?'Holiday event: chests open twice as fast, team challenges with friends':'Événement des vacances : coffres deux fois plus rapides, défis en équipe entre copains'}"><span class="gl" aria-hidden="true">${cols.map((c,i)=>`<i style="--c:${c};--d:${(i%3)*.5}s"></i>`).join('')}</span><span class="fc${der?' der':''}">${cpt}</span>
+      <span class="fi" aria-hidden="true">❄️</span><span class="ft"><b>${en?'Holiday event':'Événement des vacances'}</b><span class="fp"><span>🗝️ ${en?'Chests 2×':'Coffres 2×'}</span><span>👫 ${en?'Team up':'Défis à deux'}</span></span></span><span class="fb${maths?'':' lk'}">${maths?(en?'Play 👫':'Jouer 👫'):(en?'🔒 After maths':'🔒 Après les maths')}</span></button>`;},
+  intro(){if(!this.on()||this.vu())return;try{if(Onb.should()||SCR!=='home'||modalOpen)return;}catch(e){return;}
+    try{localStorage.setItem('malino_fete_vu','1');}catch(e){}const en=window.MLANG==='en',maths=!!today().math,cols=['#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C','#FF6FB5','#4ADE80','#5AB8FF','#FFD45C'];
+    const titre=en?'The holiday event has begun!':'L’événement des vacances commence !';
+    queueModal(`<div class="fete-m"><div class="fh"><span class="gl" aria-hidden="true">${cols.map((c,i)=>`<i style="--c:${c};--d:${(i%3)*.5}s"></i>`).join('')}</span><span class="fx" aria-hidden="true">❄️</span><h2>${titre}</h2><p>${en?'Until January 4':'Jusqu’au 4 janvier'}</p></div>
+      <ul><li><span>🗝️</span>${en?'Chests ⚡ 2× faster':'Coffres ⚡ 2× plus vite'}</li><li><span>👫</span>${en?'Play with a friend → 💎':'Joue avec un copain → 💎'}</li><li><span>🔊</span>${en?'New Arabic voice':'Nouvelle voix arabe'}</li></ul>
+      <p class="fd">${en?'Chests open in 6 h instead of 12 h · team challenges online · clear voice for 280 Arabic words':'Coffres en 6 h au lieu de 12 h · défis d’équipe en ligne · voix claire pour 280 mots arabes'}</p>
+      <button class="btn g block" id="feteGo">${maths?(en?'Play with a friend 👫':'Jouer avec un copain 👫'):(en?'Let’s go! 🔢':'C’est parti ! 🔢')}</button></div>`,()=>{
+        try{Confetti.burst(120);}catch(e){}try{Voice.say(titre,{lang:en?'en-GB':'fr-FR'});}catch(e){}
+        const b=document.getElementById('feteGo');if(b)b.onclick=()=>{closeAllModals();if(maths){try{ACT.amis();}catch(e){}}else setTimeout(()=>{const g=document.querySelector('.vi-go');if(g){g.classList.remove('fete-pulse');void g.offsetWidth;g.classList.add('fete-pulse');}},250);};});
+    try{PH('fete_intro');}catch(e){}},
+  badge(){if(!this.on())return false;try{return localStorage.getItem('malino_fete_amis')!=='1';}catch(e){return false;}},
+  vu(){try{return localStorage.getItem('malino_fete_vu')==='1';}catch(e){return true;}},
+  // neige légère au-dessus de l'accueil et des menus (jamais pendant une partie), arrêtée si l'onglet est caché
+  neige(){if(!this.on()||this._n)return;document.body.classList.add('fete-on');const calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(calme)return;
+    const c=document.createElement('canvas');c.id='feteNeige';c.setAttribute('aria-hidden','true');document.body.insertBefore(c,document.body.firstChild);this._n=c;
+    const x=c.getContext('2d');let W=0,H=0;const F=[];
+    const taille=()=>{W=innerWidth;H=innerHeight;c.width=W;c.height=H;};taille();addEventListener('resize',taille);
+    for(let i=0;i<40;i++)F.push({x:Math.random(),y:Math.random(),r:1.5+Math.random()*2.5,v:.25+Math.random()*.55,w:Math.random()*6.28,a:.6+Math.random()*.4});
+    let last=0,vu=true;const pas=t=>{requestAnimationFrame(pas);if(document.hidden||t-last<33)return;const dt=Math.min(66,t-(last||t));last=t;
+      const vis=SCR!=='game'&&this.on();if(vis!==vu){c.style.display=vis?'block':'none';vu=vis;}if(!vis)return;
+      if(SCR==='amis')try{localStorage.setItem('malino_fete_amis','1');}catch(e){}
+      x.clearRect(0,0,W,H);x.fillStyle='#fff';x.strokeStyle='rgba(110,140,220,.4)';x.lineWidth=1;
+      for(const f of F){f.y+=f.v*dt/1000*(40/H)*f.r;f.w+=dt/1600;if(f.y>1.02){f.y=-.02;f.x=Math.random();}
+        const px=f.x*W+Math.sin(f.w)*14,py=f.y*H;x.globalAlpha=f.a;x.beginPath();x.arc(px,py,f.r,0,6.283);x.fill();x.stroke();}};
+    requestAnimationFrame(pas);}
+};
 // ---------- Accueil : le village (mission du jour + 4 lieux en 3D + barre du bas) ----------
 // Village = un gros bouton pour la mission du jour et une île avec École & jeux (réunis), Parc des amis, Ma maison.
 // Les onglets (village, école, jeux, moi) restent sur l'écran « home » ; « Amis » ouvre l'écran Entre amis.
@@ -4591,7 +4657,7 @@ document.addEventListener('tidioChat-ready',()=>{TidioUI.pret=true;try{tidioChat
 function navBas(){const a=SCR==='amis'?'amis':(HTAB==='ecole'?'jeux':HTAB);let na=0;try{na=Amis.nonLus();}catch(e){}
   let mo=false;try{mo=S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente());}catch(e){}
   const T=[['village','🏝️','Village'],['jeux','📚','École & jeux'],['amis','👫','Amis'],['moi','🏠','Moi']];
-  return `<nav class="vi-nav" aria-label="Menu">${T.map(([k,e,l])=>`<button class="vi-nt${a===k?' on':''}" data-act="nav" data-arg="${k}"${a===k?' aria-current="page"':''}><span class="e">${e}</span>${l}${k==='amis'&&na?`<i class="vi-dot">${na}</i>`:k==='moi'&&mo?'<i class="vi-dot">!</i>':''}</button>`).join('')}</nav>`;}
+  return `<nav class="vi-nav" aria-label="Menu">${T.map(([k,e,l])=>`<button class="vi-nt${a===k?' on':''}" data-act="nav" data-arg="${k}"${a===k?' aria-current="page"':''}><span class="e">${e}</span>${l}${k==='amis'&&na?`<i class="vi-dot">${na}</i>`:k==='amis'&&Fete.badge()?'<i class="vi-dot" style="background:#2A1C78;box-shadow:0 2px 0 #120C45">❄️</i>':k==='moi'&&mo?'<i class="vi-dot">!</i>':''}</button>`).join('')}</nav>`;}
 function renderHome(){try{return renderVillage();}catch(e){try{console.error(e);PH('accueil_erreur',{msg:String(e&&e.message||e).slice(0,160)});}catch(x){}return renderHomeV1();}}
 function enteteEnfant(){const li=levelInfo(S.xp);return `<div class="top hd2"><button class="me av2" data-act="${Acct.user?'who':'shop'}" aria-label="${Acct.user?'Changer d’enfant':'Mon personnage'}"><span class="avm">${avatarSVG(S.avatar)}</span>${Acct.user?'<i class="avsw" aria-hidden="true">🔄</i>':''}</button>
     <div class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="hchips"><span class="hc">🪙 ${fmtP(S.coins)}</span><span class="hc">🔥 ${curStreak()}</span><span class="xpt">${li.into} / ${li.need} XP</span></span></div>
@@ -4630,7 +4696,7 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       <i class="vi-ar" style="left:10px;top:58px">🌳</i><i class="vi-ar" style="left:264px;top:58px">🌲</i><i class="vi-ar" style="left:136px;top:226px">🌷</i><i class="vi-sp" style="left:60px;top:132px">✨</i><i class="vi-sp" style="left:232px;top:126px;animation-delay:.9s">✨</i>
       ${bat('vi-bej',['📚','🎮'],'École & jeux','htab','jeux',{dbl:1,hop:ecoleTodo,dot:ecoleTodo?'!':''})}${bat('vi-ba','👫','Parc des amis','amis','',{hop:na>0,dot:na||''})}${bat('vi-bm','🏠','Ma maison','htab','moi',{hop:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}
       </div></div></div><div class="vi-hits"><button class="vi-hit h-e" data-act="nav" data-arg="jeux" aria-label="École et jeux : la leçon du jour et tous les jeux"></button><button class="vi-hit h-a" data-act="nav" data-arg="amis" aria-label="Parc des amis"></button><button class="vi-hit h-m" data-act="nav" data-arg="moi" aria-label="Ma maison"></button></div><i class="vi-bateau" aria-hidden="true">⛵</i><p class="vi-msg">${msg}</p></div>`;
-    body=`${mission}${ile}${neuf?'':Etapes.home()}${Plan.banner()}`;
+    body=`${mission}${Fete.card()}${ile}${neuf?'':Etapes.home()}${Plan.banner()}`;if(Fete.on()&&!Fete.vu())setTimeout(()=>Fete.intro(),1200);
   }else if(tab==='jeux'){
     // École et salle de jeux réunies : la leçon du jour en haut, puis tous les jeux
     const maths=`<button class="play mathp ${avant?'pulse hero':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths${avant?'<em class="todo">À faire</em>':''}</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span>${avant&&neuf?'<span class="t3 go">👉 Touche ici pour commencer</span>':`<span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span>`}</span></button>`;
@@ -4762,8 +4828,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.07';
+const VERSION='3.08';
 const VERSIONS=[
+ ['3.08','24/12/2026 17:45','Événement des vacances jusqu’au 4 janvier : neige, village enneigé, carte de l’événement, coffres 2× plus rapides'],
  ['3.07','24/12/2026 17:20','Le lien « Entre amis » reçu par e-mail ouvre directement l’écran pour créer une équipe'],
  ['3.06','24/12/2026 12:00','Nouvelle voix arabe, claire et naturelle, pour 280 mots (jours, Ramadan, prières, animaux, couleurs, chiffres, lettres…)'],
  ['3.05','24/12/2026 11:05','Mots arabes : le début du mot n’est plus coupé (consonnes douces comme أ, ث, ق)'],
@@ -6278,6 +6345,7 @@ setInterval(()=>{if(document.visibilityState==='visible')Acct.refresh();},60000)
 setTimeout(()=>{if(localStorage.getItem('malino_invite')&&!Acct.user&&typeof ACT!=='undefined')ACT.openlogin();},1500);
 
 // ---------- Démarrage ----------
+try{setTimeout(()=>Fete.neige(),600);}catch(e){}
 try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
 setInterval(()=>{try{Coffre.tick();}catch(e){}},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>{try{Coffre.tick();}catch(e){}},400);});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')try{ckpt();}catch(e){}});addEventListener('pagehide',()=>{try{ckpt();}catch(e){}});
