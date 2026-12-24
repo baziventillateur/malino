@@ -1526,6 +1526,9 @@ body.fete-nuit .fete{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 4px 0 #0A0730,
 #feteFeux i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,190,100,.55),rgba(255,140,50,0) 70%);animation:feteFeu 3.2s ease-in-out infinite}
 @keyframes feteFeu{0%,100%{opacity:.55;transform:scale(1)}35%{opacity:.9;transform:scale(1.08)}60%{opacity:.65;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){#feteFeux i{animation:none}}
+/* Premier jeu guidé */
+.tutob{display:inline-block;margin-top:8px;font-size:15px;font-weight:800;color:#5B3FD6;background:#F1EDFF;border-radius:12px;padding:6px 12px;animation:tutoIn .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes tutoIn{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.hh.tuto{right:4px;bottom:-16px;font-size:36px}
 /* Événement des vacances (neige, guirlande, carte d'accueil) */
 #feteNeige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 body.fete-on #app{position:relative;z-index:1}
@@ -1552,6 +1555,7 @@ body.fete-on .vi-b .c{box-shadow:inset -12px 0 0 rgba(0,0,0,.12),inset 0 4px 0 #
 .fete-m ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
 .fete-m li{display:flex;gap:10px;align-items:center;background:#F4F1FF;border-radius:12px;padding:7px 10px;font-size:15px;font-weight:700;line-height:1.25}.fete-m li span{font-size:26px;flex:none}
 .fete-m .fd{margin:0 0 12px;font-size:12px;color:#8A86A6}
+.wgain{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 10px}.wgain span{font-size:14px;font-weight:800;color:#2B2160;background:#F1EDFF;border-radius:99px;padding:5px 10px}
 @media (prefers-reduced-motion:reduce){.fete-m .fx,.fete-m .fh .gl i{animation:none}}
 @media (prefers-reduced-motion:reduce){.fete .gl i{animation:none}}
 .vi-go.fete-pulse{animation:fetePulse .5s ease-in-out 2}@keyframes fetePulse{50%{transform:scale(1.06)}}
@@ -3783,6 +3787,12 @@ function drawQ(){
   if(q.type==='math')ans.innerHTML=S.settings.mode==='keys'?keypadHTML('key'):`<div class="choices">${q.choices.map(v=>`<button class="choice" data-act="choose" data-arg="${v}">${v}</button>`).join('')}</div>`;
   else ans.innerHTML=`<div class="opts ${q.optCls}">${q.opts.map(o=>`<button class="opt" data-act="pickopt" data-arg="${esc(o.v)}">${o.h||esc(o.l)}</button>`).join('')}</div>`;
   ans.className='answers';
+  // tout premier jeu : la main montre la bonne réponse à la 1re question, et la consigne est dite à voix haute
+  if(!(S.sessions&&S.sessions.length)&&!S.tuto1&&G.idx===0&&qi.kind==='main'&&G.mode!=='sprint'){S.tuto1=true;save();
+    setTimeout(()=>{if(!G||G.ended||!G.cur||G.cur.done)return;const b=[...ans.querySelectorAll('button[data-arg]')].find(x=>x.dataset.arg===String(q.ans));if(!b)return;G.cur.helped=true;
+      b.style.position='relative';b.insertAdjacentHTML('beforeend','<i class="hh tuto" aria-hidden="true"><i class="hr"></i>👆</i>');
+      card.insertAdjacentHTML('beforeend',`<div class="tutob">${window.MLANG==='en'?'👆 Tap the right answer!':'👆 Touche la bonne réponse !'}</div>`);
+      try{if(S.settings.voice)Voice.say(window.MLANG==='en'?'Tap the right answer!':'Touche la bonne réponse !',{lang:window.MLANG==='en'?'en-GB':'fr-FR'});}catch(e){}},900);}
   if(G.mode!=='sprint'){const p=$('#gprog');if(p)p.style.width=Math.round(G.idx/G.queue.length*100)+'%';}
   const tb=$('#tbar');if(tb){const T=S.settings.target*1000;tb.style.transition='none';tb.style.width='100%';void tb.offsetWidth;tb.style.transition=`width ${T}ms linear`;tb.style.width='0%';}
   if(q.type!=='math'){
@@ -3896,7 +3906,8 @@ function endGame(){
   if(after>before)cofs.push(Coffre.gagne(Math.floor(after/5)>Math.floor(before/5)?'epique':'or','niveau'));
   if((thUp||ups.length)&&Math.random()<CFG.cofWorld/100)cofs.push(Coffre.gagne('argent','monde'));
   if(badges.some(b=>b.r==='e'||b.r==='l'))cofs.push(Coffre.gagne('epique','badge'));
-  if(after>before)setTimeout(()=>{after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&G.stars>=3&&!G.wrong)setTimeout(()=>Sons.play('headshot',{max:2,fade:.3}),800);go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);Sound.play(G.mode==='sprint'?(G.record&&G.score?'level':Sound.custom('fail').length?'fail':'end'):'end');
+  if(after>before)setTimeout(()=>{after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&G.stars>=3&&!G.wrong)setTimeout(()=>Sons.play('headshot',{max:2,fade:.3}),800);go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);
+  {const r=CFG.wall-Acct.guestN();if(!Acct.user&&!Acct.restoring&&r>0&&r<=2)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?(r===1?'1 more game, then a parent saves your progress 💾':'2 more games, then a parent saves your progress 💾'):(r===1?'Encore 1 partie, puis un parent sauvegarde tes progrès 💾':'Encore 2 parties, puis un parent sauvegarde tes progrès 💾'));},2600);}Sound.play(G.mode==='sprint'?(G.record&&G.score?'level':Sound.custom('fail').length?'fail':'end'):'end');
   if(!(ups.some(u=>u[2])||thCal)&&(G.mode==='sprint'?G.record:G.stars>=2))setTimeout(()=>Confetti.burst(130),250);
   if(S.settings.voice&&!G.equipe){const nmv=S.name||'';Voice.say(G.mode==='sprint'?`${G.score} calculs justes ! ${G.record?'Nouveau record !':''}`:`Bravo ! ${G.stars} étoile${G.stars>1?'s':''} !`);}
   setTimeout(()=>{autoUpModal(ups);if(S.settings.pauseTip!==false&&TimeT.cont>=1200&&!TimeT.tipped&&!TimeT.limited()){TimeT.tipped=true;Sons.play('mario_pause',{max:3,fade:.4});queueModal(`<div class="bigemoji">🧃</div><h2>Une petite pause ?</h2><p>Ça fait 20 minutes que tu joues, bravo ! Bouge un peu, bois de l’eau, et reviens quand tu veux.</p><button class="btn y block" data-act="mclose">D’accord 👍</button>`);}if(thLock)Offre.lock(thT.n,thLock);if(thUp&&thCal)toast(`⬆️ ${thT.n} : monde ${thUp} !`);else if(thUp)queueModal(`<div class="bigemoji">${thT.e}</div><h2>${thT.n} : monde ${thUp} !</h2><p>${thT.levels[thUp-1].e} ${thT.levels[thUp-1].n}</p><button class="btn y block" data-act="mclose">Super ! 🎉</button>`,()=>{Sound.play('epic');Confetti.burst(100);});if(after>before)levelUpModal(before,after);badges.forEach(badgeModal);gifts.forEach(giftModal);Coffre.gainModal(cofs);Dem.apresNiveau(before,after);},1300);
@@ -4853,10 +4864,11 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.11';
+const VERSION='3.12';
 const VERSIONS=[
- ['3.11','24/12/2026 19:00','Premier lancement plus rapide : un seul écran de présentation, le prénom, la classe en un toucher, puis le choix du jeu (4 touchers jusqu’à la 1re question)'],
- ['3.10','24/12/2026 18:45','Vacances : tous les jeux ouverts sans passer par les maths ; textes lisibles sur le fond de nuit ; compte demandé après 5 parties'],
+ ['3.12','24/12/2026 18:55','Tout premier jeu guidé (la main montre la bonne réponse) ; avertissement 2 parties avant le compte ; la demande de compte montre ce que l’enfant a gagné'],
+ ['3.11','24/12/2026 18:43','Premier lancement plus rapide : un seul écran de présentation, le prénom, la classe en un toucher, puis le choix du jeu (4 touchers jusqu’à la 1re question)'],
+ ['3.10','24/12/2026 18:38','Vacances : tous les jeux ouverts sans passer par les maths ; textes lisibles sur le fond de nuit ; compte demandé après 5 parties'],
  ['3.09','24/12/2026 17:30','Ambiance nuit d’hiver sur l’accueil pendant l’événement : bleu nuit, étoiles, neige et lumières chaudes'],
  ['3.08','24/12/2026 17:24','Événement des vacances jusqu’au 4 janvier : neige, village enneigé, carte de l’événement, coffres 2× plus rapides'],
  ['3.07','24/12/2026 17:20','Le lien « Entre amis » reçu par e-mail ouvre directement l’écran pour créer une équipe'],
@@ -5556,7 +5568,8 @@ const Acct={restoring:(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*
   draw(){
     const el=$('#auth'),w=this.mode==='wall'&&!this.user;el.className='auth';
     const pc=!this.user&&!w&&this.view!=='pair'&&typeof Offre!=='undefined'&&Offre.pc;
-    const head=w?`${Anim.trophy(.85)}<h2>Bravo${S.name?' '+esc(S.name):''} ! 🎉</h2><p>Déjà <b>${this.guestN()} parties</b> ! Pour garder ses progrès et continuer, <b>un parent</b> crée son compte (gratuit, 1 minute) : <b>14 jours de Malino+ offerts</b>, sans carte bancaire.</p>${Offre.pc?`<p class="anote">🎟️ Ton code <b>${esc(Offre.pc)}</b> sera activé en plus.</p>`:''}`:pc?`<img class="alogo" src="logo.svg" alt=""><h2>🎁 Ton cadeau t’attend</h2><p>Code <b>${esc(Offre.pc)}</b> : crée ton compte parent (gratuit, 1 minute) et ton Malino+ offert est activé tout de suite. Sans carte bancaire.</p>`:`<img class="alogo" src="logo.svg" alt="">`+(w?'':(this.user?(this.view==='pour'?'':`<h2>Connexion</h2><p>Un parent se connecte pour retrouver la progression sur tous les appareils.</p>`):this.view==='pair'?'':`<h2>Garder les progrès 💾</h2><p>Les niveaux, les pièces et les cadeaux sont enregistrés, sur tous vos appareils. Gratuit : <b>14 jours de Malino+ offerts.</b></p>`));
+    const gagne=w?(()=>{let mt=0;try{mt=Object.values(S.facts||{}).filter(f=>f&&f.st>=3).length;}catch(e){}let cf=0;try{cf=Coffre.list().length;}catch(e){}const li=levelInfo(S.xp);return `<div class="wgain"><span>⭐ Niv. ${li.level}</span><span>🪙 ${S.coins||0}</span>${cf?`<span>🎁 ${cf} coffre${cf>1?'s':''}</span>`:''}${mt?`<span>✅ ${mt} calcul${mt>1?'s':''} maîtrisé${mt>1?'s':''}</span>`:''}</div>`;})():'';
+    const head=w?`${Anim.trophy(.85)}<h2>Bravo${S.name?' '+esc(S.name):''} ! 🎉 ${this.guestN()} parties</h2>${gagne}<p>Pour garder tout ça, <b>un parent</b> entre son e-mail : un code à 6 chiffres, 10 secondes. Gratuit, sans carte bancaire, <b>14 jours de Malino+ offerts</b>.</p><p class="hint" style="margin:-4px 0 8px">Sans compte, les progrès restent sur ce téléphone seulement.</p>${Offre.pc?`<p class="anote">🎟️ Ton code <b>${esc(Offre.pc)}</b> sera activé en plus.</p>`:''}`:pc?`<img class="alogo" src="logo.svg" alt=""><h2>🎁 Ton cadeau t’attend</h2><p>Code <b>${esc(Offre.pc)}</b> : crée ton compte parent (gratuit, 1 minute) et ton Malino+ offert est activé tout de suite. Sans carte bancaire.</p>`:`<img class="alogo" src="logo.svg" alt="">`+(w?'':(this.user?(this.view==='pour'?'':`<h2>Connexion</h2><p>Un parent se connecte pour retrouver la progression sur tous les appareils.</p>`):this.view==='pair'?'':`<h2>Garder les progrès 💾</h2><p>Les niveaux, les pièces et les cadeaux sont enregistrés, sur tous vos appareils. Gratuit : <b>14 jours de Malino+ offerts.</b></p>`));
     let body=this.note?`<p class="anote">${esc(this.note)}</p>`:'';const v=this.view;
     const back=`<button class="alink" data-act="authview" data-arg="choix">‹ Retour</button>`;
     if(v==='choix')body=`<button class="chx c1" data-act="authview" data-arg="pair"><i>🔢</i><span><b>J’ai un code</b><small>Le parent a déjà un compte : le code est sur son téléphone</small></span><span class="pkgo">›</span></button><button class="chx" data-act="authview" data-arg="email"><i>✉️</i><span><b>Je suis le parent</b><small>Connexion ou création du compte par e-mail</small></span><span class="pkgo">›</span></button>`;
