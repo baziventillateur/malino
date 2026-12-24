@@ -4762,8 +4762,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.06';
+const VERSION='3.07';
 const VERSIONS=[
+ ['3.07','24/12/2026 17:20','Le lien « Entre amis » reçu par e-mail ouvre directement l’écran pour créer une équipe'],
  ['3.06','24/12/2026 12:00','Nouvelle voix arabe, claire et naturelle, pour 280 mots (jours, Ramadan, prières, animaux, couleurs, chiffres, lettres…)'],
  ['3.05','24/12/2026 11:05','Mots arabes : le début du mot n’est plus coupé (consonnes douces comme أ, ث, ق)'],
  ['3.04','22/12/2026 14:15','« Calculs à retravailler » : seulement les calculs des mondes à la portée de l’enfant'],
@@ -5772,7 +5773,7 @@ const Plan={info:null,
     Famille.afterRefresh();InvAmis.apres();
     if(Onb.should()&&SCR!=='game')setTimeout(()=>{if(Onb.should())Onb.start();},500);
     else setTimeout(()=>Classe.ask(),1800);
-    try{const g=new URLSearchParams(location.search).get('go');if(g&&!Plan._go){Plan._go=1;setTimeout(()=>{if(SCR==='game'||Onb.should())return;if(g==='offre')ACT.parentPuis(()=>ACT.offre('mail'));else if(g==='inviter')ACT.parentPuis(()=>ACT.parrain());else if(g==='cadeaux'){adminTab='cadeaux';ACT.parent();}else if(g==='amis')InvAmis.apres();else if(g==='progres'||g==='famille'||g==='jeux'||g==='reglages'){adminTab=g==='famille'?'compte':g;ACT.parent();}},1200);}}catch(e){}
+    try{const g=new URLSearchParams(location.search).get('go');if(g&&!Plan._go){Plan._go=1;setTimeout(()=>{if(SCR==='game'||Onb.should())return;if(g==='offre')ACT.parentPuis(()=>ACT.offre('mail'));else if(g==='inviter')ACT.parentPuis(()=>ACT.parrain());else if(g==='cadeaux'){adminTab='cadeaux';ACT.parent();}else if(g==='amis'){if(InvAmis.lire())InvAmis.apres();else ACT.amis();}else if(g==='progres'||g==='famille'||g==='jeux'||g==='reglages'){adminTab=g==='famille'?'compte':g;ACT.parent();}},1200);}}catch(e){}
     if(data.cadeaux>0&&!quiet)queueModal(`<div class="bigemoji sm">🎁</div><h2>Cadeau activé !</h2><p>Malino+ est débloqué jusqu’au <b>${fmtDate(data.plus_jusqua)}</b>.</p><button class="btn g block" data-act="mclose">Génial ! 🎉</button>`,()=>Confetti.burst(140));
     if(before!==this.kind()&&SCR!=='game')render();
     return data;
