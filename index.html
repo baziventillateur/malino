@@ -3433,6 +3433,9 @@ const Push={pub:'BFLJzcDWvgan1IMMnPf51wZb-fSJOCpnpv5yd-CBrMAjsNzUSDMy0iCBp5Nzzjo
       const {error}=await Acct.sb.rpc('malino_push_abonner',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200),p_appareil:Dev.id()});if(error)throw error;
       toast('🔔 Notifications activées');this.test();}catch(e){console.warn('push',e);toast('Notifications non activées : vérifiez la connexion, puis réessayez');}this.check();},
   async test(){try{const {data}=await Acct.sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return;const r=await fetch(SB_URL+'/functions/v1/malino-push',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:SB_KEY},body:JSON.stringify({test_moi:true})});const j=await r.json().catch(()=>({}));if(!j.sent)toast('Notification de test non reçue : réessayez');}catch(e){}},
+  // Réabonnement discret : un téléphone qui garde Malino ouvert longtemps ne se réinscrit pas tout seul.
+  // Le navigateur peut changer l'adresse de notification ; l'ancienne est alors supprimée côté serveur. On la renouvelle.
+  async resync(){try{if(!this.sup()||Notification.permission!=='granted'||!Acct.user||!Acct.sb)return;const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:this.key()});const j=s.toJSON();await Acct.sb.rpc('malino_push_abonner',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200),p_appareil:Dev.id()});this.st='on';}catch(e){}},
   async disable(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s){if(Acct.sb)await Acct.sb.rpc('malino_push_desabonner',{p_endpoint:s.endpoint});await s.unsubscribe();}}catch(e){}toast('Notifications désactivées');this.check();},
   card(){if(this.st===null)this.check();const st=this.st;
     const body=st==='nosup'?`<p class="hint">${this.ios()?'Sur iPhone : touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>, ouvrez Malino depuis l’icône, puis revenez ici.':'Ce navigateur ne permet pas les notifications. Essayez Chrome ou Safari.'}</p>`
@@ -3934,19 +3937,19 @@ function endGame(){
 // ---------- Sons du Drive : classés par taille d'effet, joués avec fondu ----------
 // courts (< 4 s) · moyens (4 à 7 s) · musiques (≈ 30 s, jamais jouées en entier : coupées avec un fondu)
 const SONS_DRIVE={
- courts:['ronaldo','suiii','headshot','flashbang','warzone_notif','among_us1','splat','amogus','cod_warzone','sonic_bubble','mario_pipe','mario_pause','mario_bros','arcade','ok','omaiga','augh','alert'],
+ courts:['meme_woo','meme_gatoui','meme_ai','meme_rizz','meme_ooo','ronaldo','suiii','headshot','flashbang','warzone_notif','among_us1','splat','amogus','cod_warzone','sonic_bubble','mario_pipe','mario_pause','mario_bros','arcade','ok','omaiga','augh','alert'],
  moyens:['houngoungagne','sus','among_us2','mario_die','mama_mia','montagem','acelerada','spiderman'],
  musiques:['auraaa','aura_imran','aura_slowed','dragonball_cell','dragonball','sonic_invincible','mgs2','cod141','among_us_long']};
 const SONS_POOL={
  exc:['auraaa','aura_imran','aura_slowed'],                                   // moments exceptionnels : palier ×10, coffre épique, série d'album, badge légendaire
  pal:['dragonball_cell','dragonball','sonic_invincible','mgs2','cod141'],     // paliers intermédiaires : ×5, nouveau jeu, monde, badge épique
- lvl:['mario_bros','arcade','sonic_bubble','spiderman'],                       // montée de niveau ordinaire
- bon:['mario_pipe','arcade','mario_bros','sonic_bubble'],                      // coffre sympa
- farce:['augh','omaiga','amogus','sus','splat','mama_mia','mario_die','flashbang'],
- combo:['cod_warzone','headshot','ok'],
+ lvl:['mario_bros','arcade','sonic_bubble','spiderman','meme_woo'],                       // montée de niveau ordinaire
+ bon:['mario_pipe','arcade','mario_bros','sonic_bubble','meme_woo'],                      // coffre sympa
+ farce:['augh','omaiga','amogus','sus','splat','mama_mia','mario_die','flashbang','meme_gatoui','meme_ai','meme_ooo'],
+ combo:['cod_warzone','headshot','ok','meme_rizz'],
  record:['suiii','ronaldo','houngoungagne']};
 const Sons={buf:{},cur:null,tk:0,
-  url:n=>SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
+  url:n=>n.startsWith('meme_')?'sons/memes/'+n.slice(5)+'.mp3':SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
   ok(){return !!(S&&S.settings.sound&&S.settings.sndMode==='max');},
   pick(k){const a=SONS_POOL[k];let n;do{n=a[Math.floor(Math.random()*a.length)];}while(a.length>1&&n===this.last);return this.last=n;},
   async load(n){if(this.buf[n])return this.buf[n];Sound.unlock();const c=Sound.ctx;if(!c)return null;
@@ -4881,8 +4884,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.16';
+const VERSION='3.17';
 const VERSIONS=[
+ ['3.17','29/12/2026 14:10','Sons : 5 nouveaux mèmes (Woo, Gatoui, Ai, Rizz, Ooo maga) ; notifications : réabonnement automatique pendant le jeu'],
  ['3.16','29/12/2026 13:40','Descente automatique d’un monde : seuil immédiat ramené à 20 % de bonnes réponses'],
  ['3.15','29/12/2026 13:35','Un enfant en grande difficulté redescend tout seul d’un monde (25 % ou moins sur une partie, ou moins de 50 % deux fois de suite)'],
  ['3.14','29/12/2026 13:20','Départ plus doux selon la classe (monde 6 au plus en CM2 au lieu de 28) ; les enfants placés trop haut redescendent'],
@@ -5534,6 +5538,7 @@ const Consigne={busy:0,async verifier(){
     if(n){save();Acct.push();toast('Ton monde a été ajusté ✅');if(SCR==='home')render();}
   }catch(e){}finally{this.busy=0;}}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Consigne.verifier();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{Push.resync();}catch(e){}}});setInterval(()=>{try{Push.resync();}catch(e){}},15*60000);
 setInterval(()=>Consigne.verifier(),40000);setTimeout(()=>Consigne.verifier(),4000);
 document.addEventListener('keydown',ev=>{if(!$('#pkD')||Acct.view!=='pair')return;if(/^\d$/.test(ev.key))Acct.kpTape(ev.key);else if(ev.key==='Backspace')Acct.kpTape('x');else if(ev.key==='Enter')Acct.kpTape('ok');});
 // page parent : la liste des appareils, l'ajout par code, les réglages de chacun
