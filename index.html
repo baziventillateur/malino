@@ -3000,6 +3000,15 @@ const Limite={PAR_JEU:2,TOTAL:3,
   ok(k,n){if(n<=this.max(k))return true;const b=this.base(k),q=nm();
     queueModal(`<div class="bigemoji sm">🔒</div><h2>Pas si vite !</h2><p>${q} a atteint seul le monde <b>${b}</b>. Vous pouvez l’avancer de <b>2 mondes</b> au plus dans chaque jeu, et de <b>3 mondes</b> au total.</p><p class="hint">Pour aller plus loin, ${q} doit réussir les mondes : la suite se débloque toute seule.</p><button class="btn y block" data-act="mclose">D’accord</button>`);return false;},
   note(k){const b=this.base(k),m=this.max(k),N=this.n(k);if(m>=N&&b>=N)return '';return `<p class="hint lmt">🔒 Atteint seul : monde <b>${b}</b>. Vous pouvez aller jusqu’au monde <b>${m}</b> (2 mondes d’avance par jeu, 3 au total).</p>`;}};
+// Descente automatique : un enfant en grande difficulté redescend d'un monde (jamais sur une seule partie moyenne).
+// - dernière partie terminée à 25 % de bonnes réponses ou moins : il descend tout de suite ;
+// - ou ses 2 dernières parties de ce jeu, au même monde, toutes les deux sous 50 %.
+function autoDown(sub){const st=S.settings,th=!!THEMES[sub];if(sub!=='math'&&sub!=='fr'&&!th)return 0;
+  if((sub==='math'&&st.mathAuto===false)||(sub==='fr'&&st.frAuto===false)||(th&&!st.thAuto))return 0;
+  const lv=sub==='math'?st.mathLevel:sub==='fr'?st.frLevel:(st.lv||{})[sub];if(!(lv>1))return 0;
+  const ss=S.sessions.filter(x=>x.type===sub&&x.n>=5&&!x.p).slice(-2),last=ss[ss.length-1];if(!last||last.lvl!==lv)return 0;
+  const r=x=>x.ok/x.n,dur=r(last)<=.25,deux=ss.length===2&&ss[0].lvl===lv&&r(ss[0])<.5&&r(last)<.5;if(!dur&&!deux)return 0;
+  if(sub==='math')st.mathLevel=lv-1;else if(sub==='fr')st.frLevel=lv-1;else st.lv[sub]=lv-1;save();try{PH('monde_descente',{jeu:sub,de:lv});}catch(e){}return lv-1;}
 function autoUp(){const st=S.settings,ups=[];
   if(st.mathAuto!==false&&st.mathLevel<MATH_LEVELS.length){const p=paceOf('math',st.mathLevel);if(levelMastery('math',st.mathLevel)>=p.need){const to=Math.min(st.mathLevel+p.jump,MATH_LEVELS.length);st.mathLevel=to;Limite.gagne('math',to);ups.push(['math',to,!!p.calib]);}}
   if(st.frAuto!==false&&st.frLevel<FR_LEVELS.length){const p=paceOf('fr',st.frLevel);if(levelMastery('fr',st.frLevel)>=p.need){const to=Math.min(st.frLevel+p.jump,FR_LEVELS.length);st.frLevel=to;Limite.gagne('fr',to);ups.push(['fr',to,!!p.calib]);}}
@@ -3905,7 +3914,7 @@ function endGame(){
   }
   S.sessions.push(sess);if(S.sessions.length>800)S.sessions.splice(0,S.sessions.length-800);delete S.enCours;try{Amis.apres(sess);}catch(e){}Kpi.snap();
   S.stats.bestCombo=Math.max(S.stats.bestCombo,G.bestCombo);S.xp+=G.xp;S.coins+=G.coins;G.sess=sess;
-  TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else thLock=lv+1;thCal=!!p.calib;}}const thT=THEMES[G.sub];
+  TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();G.down=0;if(G.mode!=='sprint'&&!ups.some(u=>u[0]===G.sub))try{G.down=autoDown(G.sub);}catch(e){}let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else thLock=lv+1;thCal=!!p.calib;}}const thT=THEMES[G.sub];
   save();
   if(G.mode!=='sprint'&&G.stars>=2){const st3=G.stars>=3;setTimeout(()=>{try{if(window.Mascotte&&!Mascotte.busy)mq('danse',{text:st3?'3 étoiles !':'Bien joué !'});}catch(e){}},1300);}
   const after=levelInfo(S.xp).level,badges=checkBadges(sess),gifts=checkGifts(),cofs=[];
@@ -3914,6 +3923,7 @@ function endGame(){
   if((thUp||ups.length)&&Math.random()<CFG.cofWorld/100)cofs.push(Coffre.gagne('argent','monde'));
   if(badges.some(b=>b.r==='e'||b.r==='l'))cofs.push(Coffre.gagne('epique','badge'));
   if(after>before)setTimeout(()=>{after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&G.stars>=3&&!G.wrong)setTimeout(()=>Sons.play('headshot',{max:2,fade:.3}),800);go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);
+  if(G.down)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?'Next time: an easier world to train well 💪':'La prochaine fois : un monde plus facile pour bien t’entraîner 💪');},1400);
   {const r=CFG.wall-Acct.guestN();if(!Acct.user&&!Acct.restoring&&r>0&&r<=2)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?(r===1?'1 more game, then a parent saves your progress 💾':'2 more games, then a parent saves your progress 💾'):(r===1?'Encore 1 partie, puis un parent sauvegarde tes progrès 💾':'Encore 2 parties, puis un parent sauvegarde tes progrès 💾'));},2600);}Sound.play(G.mode==='sprint'?(G.record&&G.score?'level':Sound.custom('fail').length?'fail':'end'):'end');
   if(!(ups.some(u=>u[2])||thCal)&&(G.mode==='sprint'?G.record:G.stars>=2))setTimeout(()=>Confetti.burst(130),250);
   if(S.settings.voice&&!G.equipe){const nmv=S.name||'';Voice.say(G.mode==='sprint'?`${G.score} calculs justes ! ${G.record?'Nouveau record !':''}`:`Bravo ! ${G.stars} étoile${G.stars>1?'s':''} !`);}
@@ -4871,8 +4881,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.14';
+const VERSION='3.15';
 const VERSIONS=[
+ ['3.15','29/12/2026 13:35','Un enfant en grande difficulté redescend tout seul d’un monde (25 % ou moins sur une partie, ou moins de 50 % deux fois de suite)'],
  ['3.14','29/12/2026 13:20','Départ plus doux selon la classe (monde 6 au plus en CM2 au lieu de 28) ; les enfants placés trop haut redescendent'],
  ['3.13','29/12/2026 12:00','Changer d’enfant et Espace parents : maintien appuyé, le bouton se remplit sous le doigt'],
  ['3.12','24/12/2026 18:55','Tout premier jeu guidé (la main montre la bonne réponse) ; avertissement 2 parties avant le compte ; la demande de compte montre ce que l’enfant a gagné'],
