@@ -1526,6 +1526,13 @@ body.fete-nuit .fete{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 4px 0 #0A0730,
 #feteFeux i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,190,100,.55),rgba(255,140,50,0) 70%);animation:feteFeu 3.2s ease-in-out infinite}
 @keyframes feteFeu{0%,100%{opacity:.55;transform:scale(1)}35%{opacity:.9;transform:scale(1.08)}60%{opacity:.65;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){#feteFeux i{animation:none}}
+/* Maintien appuyé (changer d'enfant, espace parents) : le bouton se remplit tant qu'on garde le doigt dessus */
+[data-act="who"],[data-act="parent"]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.holdf{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;display:block!important;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(108,76,245,.42),rgba(155,123,255,.42));transform-origin:0 50%;transform:scaleX(var(--h,0));opacity:calc(var(--h,0)*4)}
+.holdf.rd{left:-6px!important;top:-6px!important;right:-6px!important;bottom:-6px!important;border-radius:50%!important;transform:none;opacity:1;background:conic-gradient(#FFD45C calc(var(--h,0)*360deg),rgba(255,255,255,0) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));filter:drop-shadow(0 0 6px rgba(255,212,92,.9))}
+.holding{transition:none!important}.held{animation:holdPop .32s cubic-bezier(.3,1.7,.5,1)}.holdno{animation:holdNo .4s}
+@keyframes holdPop{0%{transform:scale(.94)}55%{transform:scale(1.12)}100%{transform:none}}@keyframes holdNo{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.held,.holdno{animation:none}}
 /* Premier jeu guidé */
 .tutob{display:inline-block;margin-top:8px;font-size:15px;font-weight:800;color:#5B3FD6;background:#F1EDFF;border-radius:12px;padding:6px 12px;animation:tutoIn .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes tutoIn{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
 .hh.tuto{right:4px;bottom:-16px;font-size:36px}
@@ -4864,8 +4871,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.12';
+const VERSION='3.13';
 const VERSIONS=[
+ ['3.13','29/12/2026 12:00','Changer d’enfant et Espace parents : maintien appuyé, le bouton se remplit sous le doigt'],
  ['3.12','24/12/2026 18:55','Tout premier jeu guidé (la main montre la bonne réponse) ; avertissement 2 parties avant le compte ; la demande de compte montre ce que l’enfant a gagné'],
  ['3.11','24/12/2026 18:43','Premier lancement plus rapide : un seul écran de présentation, le prénom, la classe en un toucher, puis le choix du jeu (4 touchers jusqu’à la 1re question)'],
  ['3.10','24/12/2026 18:38','Vacances : tous les jeux ouverts sans passer par les maths ; textes lisibles sur le fond de nuit ; compte demandé après 5 parties'],
@@ -5417,9 +5425,29 @@ const ACT={
 // ---------- Écouteurs ----------
 document.addEventListener('pointerdown',()=>{Sound.unlock();Voice.unlock();},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#auth')){const b=document.querySelector('#auth .btn.p');if(b)b.click();}});
+// ---------- Maintien appuyé : changer d'enfant et espace parents s'ouvrent en gardant le doigt 0,8 s (évite les appuis par erreur) ----------
+const Hold={ACTS:new Set(['who','parent']),D:800,cur:null,
+  down(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el||!this.ACTS.has(el.getAttribute('data-act')))return;this.cancel(true);
+    const r=el.getBoundingClientRect(),rond=r.width/r.height<1.35;let f=el.querySelector('.holdf');
+    if(!f){f=document.createElement('span');f.className='holdf'+(rond?' rd':'');f.setAttribute('aria-hidden','true');if(getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(f);}
+    el.classList.remove('held','holdno');el.classList.add('holding');const c=this.cur={el,f,t0:performance.now(),step:0,raf:0};
+    const pas=t=>{if(this.cur!==c)return;const p=Math.min(1,Math.max(0,(t-c.t0)/this.D));f.style.setProperty('--h',p);el.style.transform=`scale(${1-.06*p})`;
+      const st=Math.floor(p*4);if(st>c.step){c.step=st;try{navigator.vibrate&&navigator.vibrate(8);}catch(x){}}
+      if(p>=1)this.fin(c);else c.raf=requestAnimationFrame(pas);};
+    c.raf=requestAnimationFrame(pas);},
+  fin(c){this.cur=null;c.el.classList.remove('holding');c.el.style.transform='';c.el.classList.add('held');try{navigator.vibrate&&navigator.vibrate(30);}catch(x){}
+    setTimeout(()=>{c.el.classList.remove('held');c.f.style.setProperty('--h',0);const fn=ACT[c.el.getAttribute('data-act')];if(fn)fn(c.el.getAttribute('data-arg'),c.el);},200);},
+  cancel(muet){const c=this.cur;if(!c)return;this.cur=null;cancelAnimationFrame(c.raf);c.el.classList.remove('holding');c.el.style.transform='';c.f.style.setProperty('--h',0);
+    if(!muet){c.el.classList.add('holdno');setTimeout(()=>c.el.classList.remove('holdno'),450);toast(window.MLANG==='en'?'Press and hold 👇':'Maintiens appuyé 👇');}}
+};
+document.addEventListener('pointerdown',e=>Hold.down(e));
+document.addEventListener('pointerup',()=>Hold.cancel());
+document.addEventListener('pointercancel',()=>Hold.cancel(true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-act="who"],[data-act="parent"]'))e.preventDefault();});
 document.addEventListener('click',e=>{
   const tipEl=e.target.closest&&e.target.closest('[data-tip]');if(tipEl)showTip(tipEl);
   const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;
+  if(Hold.ACTS.has(el.getAttribute('data-act'))&&e.detail!==0)return; // souris ou doigt : c'est le maintien appuyé qui déclenche (le clavier passe)
   const fn=ACT[el.getAttribute('data-act')];if(fn)fn(el.getAttribute('data-arg'),el,e);
 });
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el);});
