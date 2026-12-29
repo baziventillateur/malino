@@ -4701,7 +4701,7 @@ function navBas(){const a=SCR==='amis'?'amis':(HTAB==='ecole'?'jeux':HTAB);let n
   let mo=false;try{mo=S.gifts.some(g=>g.reached&&!g.given)||(Dem.dispo()&&!Dem.attente());}catch(e){}
   const T=[['village','🏝️','Village'],['jeux','📚','École & jeux'],['amis','👫','Amis'],['moi','🏠','Moi']];
   return `<nav class="vi-nav" aria-label="Menu">${T.map(([k,e,l])=>`<button class="vi-nt${a===k?' on':''}" data-act="nav" data-arg="${k}"${a===k?' aria-current="page"':''}><span class="e">${e}</span>${l}${k==='amis'&&na?`<i class="vi-dot">${na}</i>`:k==='amis'&&Fete.badge()?'<i class="vi-dot" style="background:#2A1C78;box-shadow:0 2px 0 #120C45">❄️</i>':k==='moi'&&mo?'<i class="vi-dot">!</i>':''}</button>`).join('')}</nav>`;}
-function renderHome(){try{return renderVillage();}catch(e){try{console.error(e);PH('accueil_erreur',{msg:String(e&&e.message||e).slice(0,160)});}catch(x){}return renderHomeV1();}}
+function renderHome(){try{Classe.adoucir();}catch(e){}try{return renderVillage();}catch(e){try{console.error(e);PH('accueil_erreur',{msg:String(e&&e.message||e).slice(0,160)});}catch(x){}return renderHomeV1();}}
 function enteteEnfant(){const li=levelInfo(S.xp);return `<div class="top hd2"><button class="me av2" data-act="${Acct.user?'who':'shop'}" aria-label="${Acct.user?'Changer d’enfant':'Mon personnage'}"><span class="avm">${avatarSVG(S.avatar)}</span>${Acct.user?'<i class="avsw" aria-hidden="true">🔄</i>':''}</button>
     <div class="mt"><span class="hello">Salut ${nm()} !</span><span class="lvlrow"><span class="lvlbadge">Niv. ${li.level}</span><span class="xpbar"><i style="width:${Math.round(li.pct*100)}%"></i></span></span><span class="hchips"><span class="hc">🪙 ${fmtP(S.coins)}</span><span class="hc">🔥 ${curStreak()}</span><span class="xpt">${li.into} / ${li.need} XP</span></span></div>
     <div class="htools">${Acct.user||Acct.restoring?'':'<button class="loginbtn lb2" data-act="openlogin"><b>Se connecter</b><small>💾 Garder mes progrès</small></button>'}</div></div>`;}
@@ -4871,8 +4871,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.13';
+const VERSION='3.14';
 const VERSIONS=[
+ ['3.14','29/12/2026 13:20','Départ plus doux selon la classe (monde 6 au plus en CM2 au lieu de 28) ; les enfants placés trop haut redescendent'],
  ['3.13','29/12/2026 12:00','Changer d’enfant et Espace parents : maintien appuyé, le bouton se remplit sous le doigt'],
  ['3.12','24/12/2026 18:55','Tout premier jeu guidé (la main montre la bonne réponse) ; avertissement 2 parties avant le compte ; la demande de compte montre ce que l’enfant a gagné'],
  ['3.11','24/12/2026 18:43','Premier lancement plus rapide : un seul écran de présentation, le prénom, la classe en un toucher, puis le choix du jeu (4 touchers jusqu’à la 1re question)'],
@@ -6143,7 +6144,16 @@ Object.assign(ACT,{immersif(){Imm.open();},immx(){Imm.close();},immb(){Imm.back(
 const Classe={L:[['gs','Grande section'],['cp','CP'],['ce1','CE1'],['ce2','CE2'],['cm1','CM1'],['cm2','CM2'],['6e','6e']],
   should(){return !!(S&&(S.name||this.premier)&&!S.classe&&!modalOpen&&!(typeof Onb!=='undefined'&&Onb.on)&&SCR==='home'&&!isTestU());},
   ask(){if(!this.should())return;queueModal(`<div class="bigemoji sm">🎒</div><h2>Tu es en quelle classe ?</h2><p class="hint" style="margin:0 0 10px">Choisis bien : Malino adapte les jeux à ta classe. Seuls tes parents pourront le changer ensuite.</p><div class="ochips">${this.L.map(([c,l])=>`<button data-act="classeset" data-arg="${c}">${l}</button>`).join('')}</div>`);},
-  set(c){if(!this.L.some(x=>x[0]===c))return;S.classe=c;save();nextModal();toast(this.premier?(window.MLANG==='en'?'Now pick a game! 🎮':'Choisis ton jeu ! 🎮'):'C’est noté ! 🎒');this.premier=false;},
+  // monde de départ [maths, lecture] selon la classe : volontairement doux (monde 6 au plus en CM2), la progression
+  // automatique fait ensuite monter vite un enfant à l'aise. ANC = l'ancien tableau, trop dur (CM2 → monde 28).
+  DEP:{gs:[1,1],cp:[1,2],ce1:[2,3],ce2:[4,4],cm1:[5,5],cm2:[6,6],'6e':[7,7]},
+  ANC:{gs:[1,1],cp:[1,3],ce1:[3,6],ce2:[16,13],cm1:[25,15],cm2:[28,17],'6e':[30,19]},
+  placer(c){const L=this.DEP[c];if(!L)return;S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);S.monde0=S.monde0||{};S.monde0.math=S.settings.mathLevel;S.monde0.fr=S.settings.frLevel;S.depFix=1;},
+  // une seule fois : un enfant resté au monde de départ de l'ancien tableau redescend au nouveau départ
+  adoucir(){if(!S||S.depFix||isTestU())return;S.depFix=1;const A=this.ANC[S.classe],N=this.DEP[S.classe];if(A&&N){S.monde0=S.monde0||{};
+      if(S.settings.mathLevel===A[0]&&A[0]>N[0]){S.settings.mathLevel=N[0];S.monde0.math=N[0];}
+      if(S.settings.frLevel===A[1]&&A[1]>N[1]){S.settings.frLevel=N[1];S.monde0.fr=N[1];}}save();},
+  set(c){if(!this.L.some(x=>x[0]===c))return;if(!S.classe&&!(S.sessions&&S.sessions.length)&&!S.xp)this.placer(c);S.classe=c;save();nextModal();toast(this.premier?(window.MLANG==='en'?'Now pick a game! 🎮':'Choisis ton jeu ! 🎮'):'C’est noté ! 🎒');this.premier=false;},
   label(){const x=this.L.find(y=>y[0]===S.classe);return x?x[1]:'';}};
 Object.assign(ACT,{classeset(a){Classe.set(a);},classepar(a){if(!adminOk)return;Classe.set(a);keepScroll(render);}});
 // ---------- Illustrations animées : présentation, accueil parent, écran du compte ----------
@@ -6277,7 +6287,7 @@ const Onb={i:0,d:{},
     if(this.i===1){
       if(d.enfant){S.name=d.enfant;if(Acct.list.length&&Acct.pid){const r=Acct.list.find(x=>x.id===Acct.pid);if(r)r.nom=d.enfant;}}
       this.genre(d.genre);
-      if(d.classe&&!S.sessions.length&&!S.xp){const L={gs:[1,1],cp:[1,3],ce1:[3,6],ce2:[16,13],cm1:[25,15],cm2:[28,17],'6e':[30,19]}[d.classe];S.settings.mathLevel=Math.min(L[0],MATH_LEVELS.length);S.settings.frLevel=Math.min(L[1],FR_LEVELS.length);Limite.gagne('math',S.settings.mathLevel);Limite.gagne('fr',S.settings.frLevel);}
+      if(d.classe&&!S.sessions.length&&!S.xp)Classe.placer(d.classe);
       if(d.classe)S.classe=d.classe;
       S.welcomed=true;save();
     }
