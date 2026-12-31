@@ -4752,7 +4752,7 @@ function renderVillage(){Dem.sync();mqHome();try{Amis.maj();}catch(e){}
       <i class="vi-ar" style="left:10px;top:58px">🌳</i><i class="vi-ar" style="left:264px;top:58px">🌲</i><i class="vi-ar" style="left:136px;top:226px">🌷</i><i class="vi-sp" style="left:60px;top:132px">✨</i><i class="vi-sp" style="left:232px;top:126px;animation-delay:.9s">✨</i>
       ${bat('vi-bej',['📚','🎮'],'École & jeux','htab','jeux',{dbl:1,hop:ecoleTodo,dot:ecoleTodo?'!':''})}${bat('vi-ba','👫','Parc des amis','amis','',{hop:na>0,dot:na||''})}${bat('vi-bm','🏠','Ma maison','htab','moi',{hop:!!(cadeaux||cle),dot:cadeaux||(cle?'🔑':'')})}
       </div></div></div><div class="vi-hits"><button class="vi-hit h-e" data-act="nav" data-arg="jeux" aria-label="École et jeux : la leçon du jour et tous les jeux"></button><button class="vi-hit h-a" data-act="nav" data-arg="amis" aria-label="Parc des amis"></button><button class="vi-hit h-m" data-act="nav" data-arg="moi" aria-label="Ma maison"></button></div><i class="vi-bateau" aria-hidden="true">⛵</i><p class="vi-msg">${msg}</p></div>`;
-    body=`${mission}${Fete.card()}${ile}${neuf?'':Etapes.home()}${Plan.banner()}`;if(Fete.on()&&!Fete.vu())setTimeout(()=>Fete.intro(),1200);
+    body=`${mission}${window.Rev?Rev.card():''}${window.Rev&&Rev.visible()&&Rev.defi()?'':Fete.card()}${ile}${neuf?'':Etapes.home()}${Plan.banner()}`;if(Fete.on()&&!Fete.vu())setTimeout(()=>Fete.intro(),1200);
   }else if(tab==='jeux'){
     // École et salle de jeux réunies : la leçon du jour en haut, puis tous les jeux
     const maths=`<button class="play mathp ${avant?'pulse hero':''}" style="--c:var(--b);--d:var(--bd)" data-act="startmath"><span class="ico">🔢</span><span class="tx"><span class="t1">Maths${avant?'<em class="todo">À faire</em>':''}</span><span class="t2">Monde ${st.mathLevel} · ${ml.n}</span>${avant&&neuf?'<span class="t3 go">👉 Touche ici pour commencer</span>':`<span class="mbar"><i style="width:${Math.round(mm*100)}%"></i></span><span class="t3">${Math.round(mm*mf)} / ${mf} calculs maîtrisés${mm>=1?' · 🏆 Monde terminé !':mm>=.8?' · Le monde suivant arrive à la fin de la partie !':''}</span>`}</span></button>`;
@@ -4884,8 +4884,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.17';
+const VERSION='3.18';
 const VERSIONS=[
+ ['3.18','31/12/2026 15:40','Quiz du Réveillon 2027 : culture générale en famille, niveau enfant ou adulte ; défi du soir : 15 minutes de jeu = 1 mois de Malino+'],
  ['3.17','29/12/2026 14:10','Sons : 5 nouveaux mèmes (Woo, Gatoui, Ai, Rizz, Ooo maga) ; notifications : réabonnement automatique pendant le jeu'],
  ['3.16','29/12/2026 13:40','Descente automatique d’un monde : seuil immédiat ramené à 20 % de bonnes réponses'],
  ['3.15','29/12/2026 13:35','Un enfant en grande difficulté redescend tout seul d’un monde (25 % ou moins sur une partie, ou moins de 50 % deux fois de suite)'],
@@ -5251,6 +5252,7 @@ function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSO
 // ---------- Actions ----------
 const lockedMsg=()=>{toast('Fais d’abord ton entraînement de maths ! 🔢');if(S.settings.voice)Voice.say('Fais d’abord ton entraînement de maths !');};
 const ACT={
+  reveillon(){if(window.Rev)Rev.open();},
   amis(a,el){if(el&&el.classList&&el.classList.contains('locked')){toast('🔒 Fais d’abord ta séance de maths : Entre amis se débloque juste après !');if(S.settings.voice)try{Voice.say('Fais d’abord ta séance de maths, et Entre amis se débloque !');}catch(e){}return setTimeout(()=>startGame('math','train'),900);}
     Amis.t=0;Amis.d=Amis.frais();go('amis');if(!S.amisOnb&&!Amis._lien&&Acct.user)setTimeout(()=>{if(SCR==='amis')Amis.presente();},600);if(Amis.ok()){Amis.charger('salon').then(()=>{if(SCR!=='amis')return;Amis.accueil();Amis.nouveaux();render();});Amis.vivre();}},
   amispartage(c){Amis.partage(c);},amisajout(){Amis.ajout();},amkp(k){Amis.kpTape(k);},amisparent(){closeAllModals();Amis.goSec=1;adminTab='compte';ACT.parent();},
@@ -5881,7 +5883,7 @@ const TimeT={last:0,acc:{m:0,f:0,o:0},n:0,cont:0,lastAct:0,tipped:false,
   weekDays(min){return this.weekKeys().filter(k=>this.sec(k)>=min).length;},
   all(c){let t=0;Object.keys(S.time||{}).forEach(k=>{if(k!==dayKey()){const x=S.time[k];t+=c?(x[c]||0):(x.m||0)+(x.f||0)+(x.o||0);}});const d=this.d();return t+(c?d[c]:this.tot(d));},
   tick(){
-    if(document.visibilityState!=='visible'||SCR==='admin'||!$('#auth').classList.contains('hidden')||!$('#onb').classList.contains('hidden'))return;
+    if(window.REV_ON||document.visibilityState!=='visible'||SCR==='admin'||!$('#auth').classList.contains('hidden')||!$('#onb').classList.contains('hidden'))return;
     const now=Date.now();if(now-this.last>(SCR==='game'?40000:20000))return;
     this.acc[SCR==='game'&&G?(G.sub==='math'?'m':G.sub==='fr'?'f':'o'):'o']++;
     if(now-this.lastAct>300000){this.cont=0;this.tipped=false;}this.lastAct=now;this.cont++;
@@ -6217,7 +6219,7 @@ const Intro={i:0,on:false,T:6500,el:null,tm:null,
      {c:['#4C8DFF','#4A36E0'],a:()=>Anim.parent(),t:'Vous suivez ses progrès',p:'Ce qu’il maîtrise, ce qu’il doit revoir, et <b>des cadeaux à fixer ensemble</b> pour le motiver.'}],
   should(){try{if(Acct.user||localStorage.getItem('malino_intro')||localStorage.getItem('malino_pid')||(S.sessions||[]).length||S.xp)return false;
     if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))return false;
-    const q=new URLSearchParams(window.__Q0||location.search);return !['code','invite','cadeau','offrir','paye','salon','admin','go','famille'].some(k=>q.has(k));}catch(e){return false;}},
+    const q=new URLSearchParams(window.__Q0||location.search);return !['code','invite','cadeau','offrir','paye','salon','admin','go','famille','reveillon'].some(k=>q.has(k));}catch(e){return false;}},
   start(){if(this.on)return;this.on=true;this.i=0;const el=document.createElement('div');el.id='intro';el.className='itr';el.setAttribute('data-noi18n','');document.body.appendChild(el);this.el=el;
     el.addEventListener('pointerdown',e=>{if(e.target.closest('.itr-stage'))this.pause();});
     el.addEventListener('pointerup',e=>{if(e.target.closest('.itr-stage')&&!$('#pcBox:not(.hidden)'))this.resume();});
@@ -6531,5 +6533,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
+<script src="reveillon.js?v=3.18"></script>
 </body>
 </html>

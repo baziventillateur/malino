@@ -1,0 +1,235 @@
+/* Quiz du Réveillon 2027 : culture générale en famille, chacun son niveau (enfant ou adulte), sur un seul téléphone.
+   Ouvert depuis l'accueil ou par le lien malino.paceapp.fr/reveillon, sans compte.
+   Défi du soir : 15 min de jeu le 31/12 (jusqu'au 1er janvier 6 h) = 1 mois de Malino+ (vérifié par la fonction SQL malino_reveillon). */
+(function(){
+// [question, bonne réponse, 3 mauvaises, le petit plus]
+const ENF=[
+['Combien de pattes a une araignée ?','8',['6','10','4'],'Les insectes, eux, en ont 6.'],
+['Quel est le plus grand animal du monde ?','La baleine bleue',['L’éléphant','La girafe','Le requin blanc'],'Elle peut mesurer 30 mètres !'],
+['Quelle est la capitale de la France ?','Paris',['Lyon','Marseille','Lille'],''],
+['Combien y a-t-il de mois dans une année ?','12',['10','7','24'],''],
+['Quel est le premier mois de l’année ?','Janvier',['Décembre','Mars','Septembre'],'Et il commence cette nuit !'],
+['Quelle couleur fait-on avec du bleu et du jaune ?','Le vert',['Le violet','L’orange','Le marron'],''],
+['Comment s’appelle notre planète ?','La Terre',['Mars','La Lune','Jupiter'],''],
+['Quel animal fabrique le miel ?','L’abeille',['La mouche','La fourmi','Le papillon'],''],
+['Combien y a-t-il de jours dans une semaine ?','7',['5','10','12'],''],
+['Quel animal chante « cocorico » ?','Le coq',['Le canard','Le hibou','Le pigeon'],''],
+['Où vivent les manchots empereurs ?','En Antarctique',['Dans le désert','Dans la jungle','À la ferme'],'C’est tout au sud de la Terre, et il y fait très froid.'],
+['Combien de côtés a un triangle ?','3',['4','5','6'],''],
+['Quel animal porte sa maison sur son dos ?','L’escargot',['Le lapin','Le hérisson','La grenouille'],''],
+['En quelle saison beaucoup d’arbres perdent-ils leurs feuilles ?','En automne',['Au printemps','En été','Jamais'],''],
+['Comment s’appelle le bébé de la vache ?','Le veau',['Le poulain','L’agneau','Le chaton'],''],
+['Comment s’appelle le bébé de la brebis ?','L’agneau',['Le veau','Le chevreau','Le poussin'],''],
+['Quelle étoile nous éclaire le jour ?','Le Soleil',['La Lune','Mars','Saturne'],'Le Soleil est bien une étoile !'],
+['Combien as-tu de doigts sur tes deux mains ?','10',['5','8','20'],''],
+['Quel animal court le plus vite ?','Le guépard',['Le cheval','La tortue','L’éléphant'],'Il peut dépasser 100 km/h.'],
+['Que devient la chenille ?','Un papillon',['Une araignée','Un oiseau','Un escargot'],''],
+['Avec quel légume fait-on des frites ?','La pomme de terre',['La carotte','La tomate','Le concombre'],''],
+['Que dit-on à minuit, le 31 décembre ?','Bonne année !',['Bon appétit !','Bonne rentrée !','À tes souhaits !'],''],
+['Quel animal vit dans le désert avec une bosse ?','Le dromadaire',['Le pingouin','Le kangourou','L’ours polaire'],'Le chameau de Bactriane, lui, en a deux.'],
+['Que devient l’eau quand elle gèle ?','De la glace',['Du sable','De la vapeur','Du sel'],'Elle gèle à 0 degré.'],
+['Quel animal a une trompe ?','L’éléphant',['Le lion','Le zèbre','Le singe'],''],
+['Quel monument en fer trouve-t-on à Paris ?','La tour Eiffel',['La tour de Pise','Les pyramides','Big Ben'],''],
+['Quelle couleur fait-on avec du rouge et du blanc ?','Le rose',['Le vert','Le bleu','Le noir'],''],
+['Combien de roues a un vélo ?','2',['3','4','1'],''],
+['Sur quel continent vivent les girafes sauvages ?','En Afrique',['En Europe','En Antarctique','En Océanie'],''],
+['Quel animal a un très long cou ?','La girafe',['Le cochon','La vache','Le lapin'],''],
+['Quel est le double de 6 ?','12',['8','10','16'],'6 + 6 = 12'],
+['Comment dit-on « bonjour » en anglais ?','Hello',['Ciao','Hola','Goodbye'],''],
+['Comment dit-on « merci » en arabe ?','Choukran',['Hello','Gracias','Ciao'],''],
+['Comment dit-on « un » en arabe ?','Wahid',['Thalatha','Khamsa','Achara'],'Les trois autres veulent dire trois, cinq et dix.'],
+['De quelle couleur est le panneau « STOP » ?','Rouge',['Bleu','Vert','Jaune'],''],
+['Quel organe fait circuler le sang ?','Le cœur',['L’estomac','Le nez','Le genou'],''],
+['Avec quoi sent-on les odeurs ?','Le nez',['Les oreilles','Les yeux','Les coudes'],''],
+['Quel animal peut changer de couleur ?','Le caméléon',['Le chien','La poule','Le cheval'],''],
+['Combien de couleurs a un feu tricolore ?','3',['2','4','5'],'« Tri » veut dire trois.'],
+['Où l’oiseau pond-il souvent ses œufs ?','Dans un nid',['Dans un terrier','Dans une ruche','Dans une coquille'],''],
+['Qui éteint les incendies ?','Les pompiers',['Les boulangers','Les facteurs','Les coiffeurs'],''],
+['Quel jour vient après mercredi ?','Jeudi',['Mardi','Vendredi','Lundi'],''],
+['Quelle lettre vient après le D ?','E',['C','F','B'],''],
+['Quel animal vole mais n’est pas un oiseau ?','La chauve-souris',['La mouette','Le pigeon','L’aigle'],'C’est un mammifère.'],
+['Quel dinosaure avait trois cornes ?','Le tricératops',['Le diplodocus','Le tyrannosaure','Le vélociraptor'],''],
+['Combien y a-t-il d’heures dans une journée ?','24',['12','60','10'],'Le jour et la nuit ensemble.'],
+['Qui se déguise en grand-mère dans Le Petit Chaperon rouge ?','Le loup',['Le renard','L’ours','Le chasseur'],''],
+['Que commence-t-on souvent à perdre vers 6 ans ?','Ses dents de lait',['Ses cheveux','Ses ongles','Ses oreilles'],''],
+['Quel goût a l’eau de mer ?','Salé',['Sucré','Acide','Aucun goût'],''],
+['Avec quoi fait-on le beurre ?','Du lait',['De la farine','Des œufs','Du miel'],'Plus précisément avec la crème du lait.'],
+['Quel animal noir et blanc mange du bambou ?','Le panda',['Le zèbre','La vache','Le manchot'],''],
+['Combien y a-t-il de minutes dans une heure ?','60',['30','100','24'],''],
+['Quel animal dort tout l’hiver ?','La marmotte',['La poule','Le cheval','Le chat'],'On dit qu’elle hiberne.'],
+['En quelle année entre-t-on à minuit, le 31 décembre 2026 ?','2027',['2026','2028','2017'],''],
+['Quel fruit jaune faut-il éplucher ?','La banane',['La fraise','La cerise','La myrtille'],''],
+['Quel sport se joue avec une raquette ?','Le tennis',['Le football','Le judo','La natation'],''],
+['Combien de pattes a une abeille ?','6',['4','8','2'],'Comme tous les insectes.'],
+['Dans quel pays peut-on voir la pyramide de Khéops ?','En Égypte',['En Italie','Au Canada','En Suède'],''],
+['Quel animal saute et porte son bébé dans une poche ?','Le kangourou',['Le lièvre','La grenouille','L’écureuil'],'Il vit en Australie.'],
+['Que voit-on souvent quand il y a du soleil et de la pluie ?','Un arc-en-ciel',['Une étoile filante','De la neige','Un volcan'],'']
+];
+const ADU=[
+['Quelle est la capitale de l’Australie ?','Canberra',['Sydney','Melbourne','Perth'],''],
+['Quel élément chimique a pour symbole Au ?','L’or',['L’argent','L’aluminium','Le cuivre'],'Du latin « aurum ».'],
+['Qui a peint le plafond de la chapelle Sixtine ?','Michel-Ange',['Raphaël','Léonard de Vinci','Botticelli'],''],
+['En quelle année le mur de Berlin est-il tombé ?','1989',['1991','1985','1979'],'Le 9 novembre 1989.'],
+['Quel est le plus grand océan ?','Le Pacifique',['L’Atlantique','L’océan Indien','L’Arctique'],''],
+['Quel élément chimique a pour symbole K ?','Le potassium',['Le krypton','Le calcium','Le phosphore'],'Du latin « kalium », lui-même tiré de l’arabe « al-qali ».'],
+['Dans quel roman trouve-t-on Jean Valjean ?','Les Misérables',['Germinal','Le Père Goriot','Notre-Dame de Paris'],'De Victor Hugo, 1862.'],
+['Quel est le plus haut sommet d’Afrique ?','Le Kilimandjaro',['Le mont Kenya','Le Toubkal','Le mont Cameroun'],'5 895 mètres, en Tanzanie.'],
+['Combien d’os compte le corps d’un adulte ?','206',['186','256','312'],'Un bébé en a davantage : certains se soudent en grandissant.'],
+['Quelle est la plus grande planète du système solaire ?','Jupiter',['Saturne','Neptune','Uranus'],''],
+['Le mot « algèbre » vient du titre d’un livre. De quel savant ?','Al-Khwarizmi',['Ibn Battuta','Averroès','Ibn Khaldoun'],'Son nom a aussi donné le mot « algorithme ».'],
+['Lequel de ces mots français vient de l’arabe ?','Sucre',['Table','Fenêtre','Pain'],'De « sukkar », passé par l’italien.'],
+['Quelle est la capitale du Canada ?','Ottawa',['Toronto','Montréal','Vancouver'],''],
+['Quel est le plus grand pays du monde par sa superficie ?','La Russie',['Le Canada','La Chine','Les États-Unis'],''],
+['Qui fut le premier homme dans l’espace ?','Youri Gagarine',['Neil Armstrong','John Glenn','Alan Shepard'],'Le 12 avril 1961.'],
+['En quelle année l’homme a-t-il marché sur la Lune pour la première fois ?','1969',['1965','1972','1959'],''],
+['Quel pays a accueilli la Coupe du monde de football 2022 ?','Le Qatar',['La Russie','Le Brésil','L’Afrique du Sud'],''],
+['Quelle est la capitale du Maroc ?','Rabat',['Casablanca','Marrakech','Fès'],''],
+['Quelle est la capitale de la Turquie ?','Ankara',['Istanbul','Izmir','Antalya'],''],
+['Quel est le plus grand désert chaud du monde ?','Le Sahara',['Le Gobi','Le Kalahari','Le désert d’Arabie'],''],
+['Quel est le plus grand pays d’Afrique par sa superficie ?','L’Algérie',['L’Égypte','Le Nigeria','Le Mali'],'Environ 2,38 millions de km².'],
+['Quel fleuve traverse Le Caire ?','Le Nil',['Le Congo','Le Niger','L’Euphrate'],''],
+['Qui a découvert la pénicilline ?','Alexander Fleming',['Louis Pasteur','Robert Koch','Marie Curie'],'En 1928, en partie par hasard.'],
+['Qui a reçu un prix Nobel de physique puis un prix Nobel de chimie ?','Marie Curie',['Albert Einstein','Niels Bohr','Irène Joliot-Curie'],'En 1903 et en 1911.'],
+['En quelle année la Bastille a-t-elle été prise ?','1789',['1793','1776','1804'],''],
+['Quelle est, environ, la vitesse de la lumière dans le vide ?','300 000 km/s',['30 000 km/s','3 000 km/s','3 millions de km/s'],''],
+['Quel gaz est le plus présent dans l’air ?','L’azote',['L’oxygène','Le gaz carbonique','L’argon'],'Environ 78 %, contre 21 % d’oxygène.'],
+['Dans quel musée se trouve La Joconde ?','Le Louvre',['Le musée d’Orsay','Le Prado','Les Offices'],''],
+['Qui a écrit « L’Étranger » ?','Albert Camus',['Jean-Paul Sartre','André Malraux','Boris Vian'],'Le roman se passe à Alger.'],
+['Quelle langue a le plus de locuteurs de naissance ?','Le mandarin',['L’anglais','L’espagnol','L’hindi'],''],
+['Quelle est la monnaie du Japon ?','Le yen',['Le yuan','Le won','Le baht'],''],
+['Combien de touches a un piano classique ?','88',['76','92','100'],'52 blanches et 36 noires.'],
+['Quelle est la distance d’un marathon ?','42,195 km',['40 km','45,5 km','38,195 km'],''],
+['Combien de joueurs par équipe sur un terrain de handball ?','7',['6','5','9'],'Gardien compris.'],
+['Qui a écrit « Candide » ?','Voltaire',['Rousseau','Diderot','Montesquieu'],''],
+['Dans quel pays se trouve la cité de Pétra ?','La Jordanie',['La Syrie','Le Liban','L’Égypte'],''],
+['Dans quelle ville se trouve le palais de l’Alhambra ?','Grenade',['Séville','Cordoue','Tolède'],''],
+['Quel grand voyageur est né à Tanger en 1304 ?','Ibn Battuta',['Marco Polo','Al-Idrissi','Avicenne'],''],
+['Lequel de ces pays passe à la nouvelle année en premier ?','Les Kiribati',['Le Japon','L’Islande','Le Brésil'],'Une partie de l’archipel a 13 heures d’avance sur Paris en hiver.'],
+['Quel roi de France a fixé le début de l’année au 1er janvier ?','Charles IX',['Louis XIV','François Ier','Henri IV'],'Par l’édit de Roussillon, en 1564.'],
+['De quel dieu romain le mois de janvier tire-t-il son nom ?','Janus',['Jupiter','Junon','Mars'],'Le dieu à deux visages, tourné vers le passé et l’avenir.'],
+['Quelle est la particularité du nombre 2027 ?','Il est premier',['Il est divisible par 3','Il est divisible par 7','C’est un carré parfait'],'Il n’est divisible que par 1 et par lui-même.'],
+['Quel jour de la semaine tombe le 1er janvier 2027 ?','Un vendredi',['Un jeudi','Un samedi','Un lundi'],''],
+['Quelle planète est surnommée la planète rouge ?','Mars',['Vénus','Mercure','Saturne'],''],
+['Qui a composé « Les Quatre Saisons » ?','Vivaldi',['Mozart','Bach','Beethoven'],''],
+['Qui a peint « Guernica » ?','Picasso',['Dalí','Miró','Goya'],'En 1937.'],
+['Combien de cordes a un violon ?','4',['5','6','3'],''],
+['Quel est l’os le plus long du corps humain ?','Le fémur',['Le tibia','L’humérus','Le radius'],''],
+['Quelle est la capitale du Brésil ?','Brasília',['Rio de Janeiro','São Paulo','Salvador'],''],
+['Quel détroit sépare l’Espagne du Maroc ?','Gibraltar',['Le Bosphore','Ormuz','Messine'],'Le nom vient de l’arabe « Djebel Tariq », la montagne de Tariq.'],
+['Qui a mis au point l’imprimerie à caractères mobiles en Europe ?','Gutenberg',['Galilée','Copernic','Érasme'],'Vers 1450.'],
+['Dans quel recueil Shéhérazade raconte-t-elle des histoires ?','Les Mille et Une Nuits',['Les Fables','Le Décaméron','L’Odyssée'],''],
+['Quel est le pH de l’eau pure à 25 °C ?','7',['0','5','10'],'Ni acide, ni basique.'],
+['Dans quel pays se trouve la ville de Tombouctou ?','Le Mali',['Le Niger','Le Tchad','Le Sénégal'],''],
+['Quelle reine d’Égypte s’est alliée à Jules César puis à Marc Antoine ?','Cléopâtre VII',['Néfertiti','Hatchepsout','Néfertari'],''],
+['Quel est le nom courant de H₂O₂ en solution ?','L’eau oxygénée',['L’eau de Javel','L’eau distillée','L’ammoniaque'],''],
+['Combien de zéros faut-il pour écrire un milliard ?','9',['6','8','12'],''],
+['Dans quelle ville se trouve la tour Burj Khalifa ?','Dubaï',['Abou Dhabi','Doha','Riyad'],'Elle mesure 828 mètres.'],
+['Quelle est la capitale de la Nouvelle-Zélande ?','Wellington',['Auckland','Christchurch','Dunedin'],''],
+['Qui a écrit « Le Petit Prince » ?','Antoine de Saint-Exupéry',['Jules Verne','Marcel Pagnol','Jacques Prévert'],'']
+];
+const FIN_DEFI=Date.parse('2027-01-01T06:00:00+01:00'),FIN_RECLAME=Date.parse('2027-01-05T00:00:00+01:00'),CIBLE=900;
+const AV=['🦉','🦁','🐼','🦊','🐸','🐯','🦄','🐙'],LK='malino_rev_vu';
+const e=s=>esc(String(s)).replace(/« /g,'«\u00a0').replace(/ ([»?!:%])/g,'\u00a0$1');
+const lire=()=>{try{return JSON.parse(localStorage.getItem(LK))||{};}catch(x){return {};}};
+const css=`#rev .vrs{text-wrap:balance}body.rev-on #confetti{z-index:9600}body.rev-on #toast{z-index:9700}#rev{position:fixed;inset:0;z-index:9500;overflow:auto;color:#fff;font-family:inherit;background:radial-gradient(90% 50% at 80% 0%,#4B2FB0 0%,rgba(75,47,176,0) 70%),radial-gradient(80% 45% at 10% 100%,#7A2C6E 0%,rgba(122,44,110,0) 70%),#130D3A;padding:calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
+#rev *{box-sizing:border-box}#rev button,#rev input{font-family:inherit}#rev .vrw{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:10px;min-height:100%}
+#rev .vrt{display:flex;align-items:center;gap:8px}#rev .vrt b{flex:1;font-size:15px;color:#FFD86B}#rev .vrx{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
+#rev h2{margin:0;font-size:25px;line-height:1.15;color:#FFD86B;text-align:center}#rev .vrs{margin:0;text-align:center;font-size:14px;opacity:.88}
+#rev .r27{display:block;text-align:center;font-size:44px;line-height:1;margin:2px 0}
+#rev .vrp{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border-radius:14px;padding:6px 8px}#rev .vrp .a{font-size:23px;border:0;background:none;padding:2px;cursor:pointer}
+#rev .vrp input{flex:1;min-width:0;border:0;border-radius:10px;background:rgba(255,255,255,.95);color:#24263A;font-size:16px;font-weight:700;padding:8px 9px}
+#rev .vrn{border:0;border-radius:10px;padding:9px 9px;font-size:13px;font-weight:800;cursor:pointer;background:#4ADE80;color:#083B1B;white-space:nowrap}#rev .vrn.g{background:#FFB347;color:#4A2500}
+#rev .vrd{border:0;background:none;color:#fff;opacity:.75;font-size:16px;padding:8px 4px;cursor:pointer}
+#rev .vrl{display:flex;gap:6px;justify-content:center;align-items:center;font-size:13px}#rev .vrl button{border:0;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:800;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#rev .vrl button.on{background:#fff;color:#2B2160}
+#rev .vrb{border:0;border-radius:16px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;color:#3A2600;background:linear-gradient(180deg,#FFE58A,#FFC02E);box-shadow:0 4px 0 #B97F00}#rev .vrb:active{transform:translateY(2px);box-shadow:0 2px 0 #B97F00}
+#rev .vrb.s{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;font-size:15px;padding:11px}
+#rev .vrj{background:rgba(255,255,255,.1);border-radius:14px;padding:8px 11px;font-size:13px;line-height:1.35}#rev .vrj i{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}#rev .vrj i u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#4ADE80,#FFD45C);transition:width .4s}
+#rev .vrj button{border:0;border-radius:10px;padding:8px 12px;margin-top:7px;font-weight:800;font-size:14px;background:#fff;color:#2B2160;cursor:pointer}
+#rev .vrq{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:4px}#rev .vrq .a{font-size:38px;line-height:1}#rev .vrq .n{font-size:15px;font-weight:800}#rev .vrq small{font-size:12px;opacity:.8}
+#rev .vrc{background:#fff;color:#24263A;border-radius:20px;padding:18px 14px;text-align:center;font-size:19px;font-weight:800;line-height:1.3;position:relative}#rev .vrc .v{border:0;background:#F1EDFF;border-radius:10px;font-size:17px;padding:6px 9px;margin-top:9px;cursor:pointer}
+#rev .vro{display:grid;gap:8px}#rev .vro button{border:0;border-radius:15px;padding:13px 12px;font-size:16.5px;font-weight:800;text-align:left;background:#EDE7FF;color:#2B2160;cursor:pointer;box-shadow:0 3px 0 #B9A8FF}
+#rev .vro button:disabled{cursor:default;opacity:.55}#rev .vro button.ok{background:#4ADE80;color:#083B1B;box-shadow:0 3px 0 #1F9A4B;opacity:1}#rev .vro button.ko{background:#FF8A8A;color:#5A0A0A;box-shadow:0 3px 0 #C94A4A;opacity:1}
+#rev .vrf{min-height:42px;text-align:center;font-size:15px;line-height:1.35}#rev .vrf b{color:#FFD86B}
+#rev .vrr{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:14px;padding:9px 12px;font-size:16px;font-weight:700}#rev .vrr.w{background:linear-gradient(180deg,#FFE58A,#FFC02E);color:#3A2600}#rev .vrr span:nth-child(3){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#rev .vrr small{font-weight:600;opacity:.75}
+.fete.rev{background:radial-gradient(120% 140% at 85% 0%,#A0348C 0%,rgba(160,52,140,0) 60%),linear-gradient(160deg,#1B1460,#4A1C78);padding-top:12px}`;
+const R=window.Rev={J:null,n:5,o:0,sec:0,last:0,gagne:false,
+  defi(){return Date.now()<FIN_DEFI;},
+  visible(){return window.MLANG!=='en'&&typeof Fete!=='undefined'&&Fete.on();},
+  // temps du défi : tous les jeux Malino du 31/12 (et de la nuit), plus le temps passé dans le quiz
+  temps(){let t=0;try{t=(+(S.rev&&S.rev.s)||0)+TimeT.sec('2026-12-31')+(this.defi()?TimeT.sec('2027-01-01'):0);}catch(x){}return t+this.sec;},
+  card(){if(!this.visible())return '';const d=this.defi()&&!this.fait();
+    return `<button class="fete rev" data-act="reveillon" aria-label="Quiz du Réveillon 2027 : à jouer en famille"><span class="fi" aria-hidden="true">🎆</span><span class="ft"><b>Quiz du Réveillon 2027</b><span class="fp"><span>👨‍👩‍👧 En famille</span>${d?'<span>🎁 15 min = 1 mois offert</span>':'<span>🧠 Enfants et adultes</span>'}</span></span><span class="fb">Jouer ▶</span></button>`;},
+  fait(){return !!(S&&S.rev&&S.rev.ok);},
+  open(){if(window.REV_ON)return;try{if(typeof modalOpen!=='undefined'&&modalOpen)closeAllModals();}catch(x){}
+    if(!document.getElementById('revCss')){const s=document.createElement('style');s.id='revCss';s.textContent=css;document.head.appendChild(s);}
+    const d=document.createElement('div');d.id='rev';d.setAttribute('role','dialog');d.setAttribute('aria-label','Quiz du Réveillon 2027');document.body.appendChild(d);document.body.style.overflow='hidden';window.REV_ON=true;document.body.classList.add('rev-on');this.o=1;this.last=Date.now();
+    d.addEventListener('click',ev=>{this.last=Date.now();const b=ev.target.closest('[data-r]');if(b&&!b.disabled)this.act(b.dataset.r,b.dataset.v,b);});
+    d.addEventListener('input',ev=>{const i=ev.target.dataset.i;if(i!=null)this.J[+i].nom=ev.target.value.slice(0,14);});
+    if(!this.J)this.J=[{nom:S.name||'',a:AV[0],g:false},{nom:'',a:AV[1],g:true}];
+    this.iv=setInterval(()=>this.tic(),1000);this.setup();try{PH('reveillon_ouvert',{});}catch(x){}},
+  close(){this.garde();clearInterval(this.iv);try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
+  // le quiz a son propre compteur : le jeu des parents ne gonfle pas le temps d'écran de l'enfant
+  tic(){if(document.visibilityState!=='visible'||Date.now()-this.last>60000||!this.defi())return;this.sec++;if(this.sec>=20)this.garde();
+    const t=this.temps(),u=document.querySelector('#rev .vrj u'),m=document.querySelector('#rev .vrj .m');if(u)u.style.width=Math.min(100,t/CIBLE*100)+'%';if(m)m.textContent=Math.min(15,Math.floor(t/60));
+    if(t>=CIBLE&&!this.fait()&&!this._at){this._at=1;this.garde();this.maj();}
+    if(t>=CIBLE&&!this.fait()&&Date.now()-(this._es||0)>12000)this.reclame();},
+  garde(){if(!this.sec)return;S.rev=S.rev||{s:0};S.rev.s=(S.rev.s||0)+this.sec;this.sec=0;save();},
+  async reclame(){if(this.fait()||!Acct.user||!Acct.sb||this._rq||Date.now()>FIN_RECLAME)return;this._rq=1;this._es=Date.now();
+    try{const {data}=await Acct.sb.rpc('malino_reveillon');if(data&&data.ok){S.rev=S.rev||{s:0};S.rev.ok=1;save();this.maj();try{Plan.refresh();}catch(x){}
+      if(data.nouveau){const f=new Date(data.fin).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});try{Confetti.burst(160);Sound.play('epic');}catch(x){}toast('🎁 Défi réussi : Malino+ offert jusqu’au '+f);try{PH('reveillon_gagne',{});}catch(x){}}}}catch(x){}this._rq=0;},
+  jauge(){if(this.fait())return '<div class="vrj">🎁 <b>Défi réussi !</b> 1 mois de Malino+ a été ajouté à votre compte.</div>';if(!this.defi())return '';
+    const t=this.temps(),co=!!Acct.user;if(t>=CIBLE)return co?'<div class="vrj">🎁 <b>15 minutes atteintes !</b> On ajoute votre mois de Malino+…</div>':'<div class="vrj">🎁 <b>15 minutes atteintes !</b> Un parent se connecte pour recevoir le mois offert.<br><button data-r="login">Recevoir mon mois</button></div>';
+    return `<div class="vrj">🎁 <b>Défi du soir :</b> 15 min de jeu = 1 mois de Malino+ offert · <b><span class="m">${Math.floor(t/60)}</span>/15 min</b><i><u style="width:${Math.min(100,t/CIBLE*100)}%"></u></i></div>`;},
+  maj(){const j=document.querySelector('#rev .vrj');if(j){const d=document.createElement('div');d.innerHTML=this.jauge();if(d.firstChild)j.replaceWith(d.firstChild);}},
+  page(h){const d=document.getElementById('rev');if(!d)return;d.innerHTML=`<div class="vrw"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
+  nom(p,i){return (p.nom||'').trim()||(p.g?'Adulte':'Enfant')+' '+(i+1);},
+  setup(){this.etat='setup';const J=this.J;
+    this.page(`<span class="r27" aria-hidden="true">🥳</span><h2>Bienvenue en 2027 !</h2><p class="vrs">Un seul téléphone, chacun son tour, chacun son niveau.</p>
+    ${J.map((p,i)=>`<div class="vrp"><button class="a" data-r="av" data-v="${i}" aria-label="Changer d’animal">${p.a}</button><input data-i="${i}" maxlength="14" value="${e(p.nom)}" placeholder="${p.g?'Papa, maman…':'Prénom'}" aria-label="Prénom du joueur ${i+1}"><button class="vrn${p.g?' g':''}" data-r="niv" data-v="${i}" aria-label="Niveau : ${p.g?'adulte':'enfant'}, toucher pour changer">${p.g?'🧠 Adulte':'🧒 Enfant'} ⇄</button>${J.length>1?`<button class="vrd" data-r="del" data-v="${i}" aria-label="Retirer ce joueur">✕</button>`:''}</div>`).join('')}
+    ${J.length<6?'<button class="vrb s" data-r="add">＋ Ajouter un joueur</button>':''}
+    <div class="vrl"><span>Questions chacun</span>${[5,10,15].map(n=>`<button data-r="nb" data-v="${n}" class="${this.n===n?'on':''}">${n}</button>`).join('')}</div>
+    <button class="vrb" data-r="go">C’est parti ! 🎉</button>${this.jauge()}`);},
+  // les questions déjà vues ne reviennent qu'une fois toute la liste jouée
+  tire(g,k){const B=g?ADU:ENF,c=g?'a':'e',L=lire();let vu=new Set(L[c]||[]),r=[];
+    while(r.length<k){let l=B.map((_,i)=>i).filter(i=>!vu.has(i)&&!r.includes(i));if(!l.length){vu=new Set(r);l=B.map((_,i)=>i).filter(i=>!r.includes(i));}r.push(l[Math.floor(Math.random()*l.length)]);}
+    return r;},
+  note(g,i){const c=g?'a':'e',L=lire(),B=g?ADU:ENF;let v=(L[c]||[]).filter(x=>x!==i);v.push(i);if(v.length>=B.length)v=[i];L[c]=v;try{localStorage.setItem(LK,JSON.stringify(L));}catch(x){}},
+  go(){const J=this.J,ne=J.filter(p=>!p.g).length*this.n,na=J.filter(p=>p.g).length*this.n;
+    const E=this.tire(false,Math.min(ne,ENF.length)),A=this.tire(true,Math.min(na,ADU.length));let ie=0,ia=0;
+    J.forEach(p=>{p.s=0;});this.Q=[];for(let t=0;t<this.n;t++)J.forEach((p,i)=>{const k=p.g?A[ia++%A.length]:E[ie++%E.length];this.Q.push([i,k]);});
+    this.k=0;this.question();try{PH('reveillon_partie',{joueurs:J.length,adultes:J.filter(p=>p.g).length,questions:this.n});}catch(x){}},
+  question(){this.etat='q';const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k];this.rep=0;this.opts=shuffle([q[1]].concat(q[2]));
+    this.page(`<div class="vrq"><span class="a" aria-hidden="true">${p.a}</span><span class="n">${this.J.length>1?'À toi, ':''}${e(this.nom(p,i))}${this.J.length>1?' !':''}</span><small>${p.g?'🧠 Adulte':'🧒 Enfant'} · question ${Math.floor(this.k/this.J.length)+1} / ${this.n} · ${p.s} ⭐</small></div>
+    <div class="vrc">${e(q[0])}<br><button class="v" data-r="lire" aria-label="Écouter la question">🔊</button></div>
+    <div class="vro">${this.opts.map((o,j)=>`<button data-r="rep" data-v="${j}">${e(o)}</button>`).join('')}</div><div class="vrf" aria-live="polite"></div>${this.jauge()}`);
+    this.last=Date.now();if(!p.g)this.lit();},
+  lit(){const [i,k]=this.Q[this.k],q=(this.J[i].g?ADU:ENF)[k];try{if(S.settings.voice)Voice.say(q[0],{lang:'fr-FR'});}catch(x){}},
+  repond(j){if(this.rep)return;this.rep=1;const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k],ok=this.opts[j]===q[1];this.note(p.g,k);if(ok)p.s++;
+    document.querySelectorAll('#rev .vro button').forEach((b,x)=>{b.disabled=true;if(this.opts[x]===q[1])b.classList.add('ok');else if(x===+j)b.classList.add('ko');});
+    try{Sound.play(ok?'good':'bad');}catch(x){}
+    const der=this.k===this.Q.length-1,sv=der?null:this.J[this.Q[this.k+1][0]];
+    const f=document.querySelector('#rev .vrf');f.innerHTML=`<b>${ok?'Bravo ! +1 ⭐':'C’était : '+e(q[1])}</b>${q[3]?'<br>'+e(q[3]):''}<br><button class="vrb" data-r="suite" style="width:100%;margin-top:9px">${der?'Voir le résultat 🏆':this.J.length>1?`Passe le téléphone à ${e(this.nom(sv,this.J.indexOf(sv)))} ${sv.a}`:'Question suivante ▶'}</button>`;
+    f.scrollIntoView({block:'nearest',behavior:'smooth'});},
+  fin(){this.etat='fin';const L=this.J.map((p,i)=>({p,i})).sort((a,b)=>b.p.s-a.p.s),mx=L[0].p.s,G=L.filter(x=>x.p.s===mx),seul=this.J.length===1;
+    this.page(`<span class="r27" aria-hidden="true">🏆</span><h2>${seul?`${mx} / ${this.n}, bravo !`:G.length>1?'Égalité !':e(this.nom(G[0].p,G[0].i))+' gagne !'}</h2><p class="vrs">Bonne année 2027 à toute la famille 🎉</p>
+    ${L.map(x=>{const r=L.filter(y=>y.p.s>x.p.s).length;return `<div class="vrr${r===0&&mx?' w':''}"><span>${['🥇','🥈','🥉'][r]||'🎈'}</span><span>${x.p.a}</span><span>${e(this.nom(x.p,x.i))} <small>${x.p.g?'adulte':'enfant'}</small></span><span>${x.p.s} / ${this.n}</span></div>`;}).join('')}
+    <button class="vrb" data-r="go">Rejouer 🔁</button><button class="vrb s" data-r="partage">📲 Défier une autre famille</button><button class="vrb s" data-r="setup">Changer les joueurs</button>${this.jauge()}`);
+    try{Confetti.burst(140);Sound.play('epic');}catch(x){}this.garde();},
+  async partage(){const u='https://malino.paceapp.fr/reveillon',t='🎆 On joue au Quiz du Réveillon 2027 en famille ! Enfants contre parents, chacun son niveau. À vous :';try{PH('reveillon_partage',{});}catch(x){}
+    if(navigator.share){try{await navigator.share({text:t,url:u});}catch(x){}return;}try{await navigator.clipboard.writeText(t+' '+u);toast('Lien copié ✅');}catch(x){toast(u);}},
+  act(r,v){const J=this.J;
+    if(r==='close'){this.close();return;}if(r==='setup')return this.setup();if(r==='go')return this.go();if(r==='lire')return this.lit();if(r==='partage')return this.partage();
+    if(r==='rep')return this.repond(v);if(r==='suite'){this.k++;return this.k>=this.Q.length?this.fin():this.question();}
+    if(r==='login'){this.close();Acct.note='🎁 Crée ton compte (ou connecte-toi) pour recevoir ton mois de Malino+.';Acct.show('login');return;}
+    try{Sound.play('tap');}catch(x){}
+    if(r==='niv')J[v].g=!J[v].g;if(r==='av')J[v].a=AV[(AV.indexOf(J[v].a)+1)%AV.length];if(r==='del')J.splice(+v,1);if(r==='nb')this.n=+v;
+    if(r==='add')J.push({nom:'',a:AV.find(a=>!J.some(p=>p.a===a))||AV[0],g:J.filter(p=>p.g).length<J.filter(p=>!p.g).length});
+    this.setup();}
+};
+R.B={ENF,ADU};
+// le mois est aussi crédité si les 15 minutes ont été faites dans les autres jeux, ou si le parent se connecte après coup
+setInterval(()=>{try{if(!window.REV_ON&&S&&!R.fait()&&R.temps()>=CIBLE&&Date.now()<FIN_RECLAME&&Date.now()-(R._es||0)>20000)R.reclame();}catch(x){}},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')try{R.garde();}catch(x){}});
+try{if(new URLSearchParams(location.search).has('reveillon')){history.replaceState(null,'',location.pathname);setTimeout(()=>R.open(),500);}}catch(x){}
+try{if(R.visible()&&SCR==='home'&&!modalOpen)render();}catch(x){}
+})();
