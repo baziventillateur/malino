@@ -2225,8 +2225,8 @@ const ArLesson={
   check(c){const t=this.queueQ[0],b=[...document.querySelectorAll('#arles [data-act=archk]')],ok=c===t.ar;
     b.forEach(x=>{x.disabled=true;if(x.dataset.arg===t.ar)x.classList.add('good');else if(x.dataset.arg===c)x.classList.add('bad');});
     Sound.play(ok?'good':'bad');if(!ok){this.miss.add(t.ar);setTimeout(()=>this.say(t.ar),350);}
-    setTimeout(()=>{this.queueQ.shift();if(!ok)this.queueQ.push(t);if(!this.queueQ.length){this.phase='end';S.arLesson=S.arLesson||{};S.arLesson[this.g]=Date.now();save();Sound.play('level');Confetti.burst(120);}this.draw();},ok?650:1500);},
-  end(){nextModal();const d=this.done;this.done=null;if(d)setTimeout(d,150);}
+    setTimeout(()=>{this.queueQ.shift();if(!ok)this.queueQ.push(t);if(!this.queueQ.length){this.phase='end';S.arLesson=S.arLesson||{};S.arLesson[this.g]=Date.now();save();Sound.play('level');setTimeout(()=>{if(this.phase==='end'&&this.el())Sons.arabe();},700);Confetti.burst(120);}this.draw();},ok?650:1500);},
+  end(){Sons.stop(.5);nextModal();const d=this.done;this.done=null;if(d)setTimeout(d,150);}
 };
 // ---------- Qui a changé ? et Chiffres éclair (jeux de mémoire) ----------
 const CHG_E=['🍎','🍌','🍓','🚗','⭐','🐱','🐶','🌸','⚽','🎈','🐟','🍪','🚀','🦋','🌙','🎲','🍇','🐸','🎸','🧸','🌳','🍕','🐢','🎩','🚲','☂️','🏀','🍩','🐧','🔔'];
@@ -3957,7 +3957,7 @@ function endGame(){
   if(after>before)cofs.push(Coffre.gagne(Math.floor(after/5)>Math.floor(before/5)?'epique':'or','niveau'));
   if((thUp||ups.length)&&Math.random()<CFG.cofWorld/100)cofs.push(Coffre.gagne('argent','monde'));
   if(badges.some(b=>b.r==='e'||b.r==='l'))cofs.push(Coffre.gagne('epique','badge'));
-  if(after>before)setTimeout(()=>{after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&G.stars>=2)setTimeout(()=>{if(SCR==='result')Sons.fin(G&&G.wrong?8:12);},S.settings.voice?2400:900);else setTimeout(()=>{if(SCR==='result')Sons.juste();},S.settings.voice?2400:900);go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);
+  if(after>before)setTimeout(()=>{if(G&&(G.sub==='arabe'||G.sub==='ramadan'))Sons.arabe();else after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&G.stars>=2)setTimeout(()=>{if(SCR==='result')Sons.fin(G&&G.wrong?8:12);},S.settings.voice?2400:900);else setTimeout(()=>{if(SCR==='result')Sons.juste();},S.settings.voice?2400:900);go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);
   if(G.down)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?'Next time: an easier world to train well 💪':'La prochaine fois : un monde plus facile pour bien t’entraîner 💪');},1400);
   {const r=CFG.wall-Acct.guestN();if(!Acct.user&&!Acct.restoring&&r>0&&r<=2)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?(r===1?'1 more game, then a parent saves your progress 💾':'2 more games, then a parent saves your progress 💾'):(r===1?'Encore 1 partie, puis un parent sauvegarde tes progrès 💾':'Encore 2 parties, puis un parent sauvegarde tes progrès 💾'));},2600);}Sound.play(G.mode==='sprint'?(G.record&&G.score?'level':Sound.custom('fail').length?'fail':'end'):'end');
   if(!(ups.some(u=>u[2])||thCal)&&(G.mode==='sprint'?G.record:G.stars>=2))setTimeout(()=>Confetti.burst(130),250);
@@ -3985,9 +3985,11 @@ const SONS_POOL={
  // de temps en temps après une bonne réponse
  juste:['ok','arcade','sonic_bubble','mario_bros','mario_pipe','meme_woo','meme_rizz','cod_warzone','b_one-up','b_mario-mushroom','b_secret-zelda','b_wiii','b_yeet','b_nom-nom-nom'],
  // petite musique de fin de partie, coupée en fondu
+ // jeux d'arabe, Ramadan et fêtes : morceau fourni par Samy, qui en a acheté les droits (deux extraits en alternance)
+ arabe:['arabe1','arabe2'],
  fin:['dragonball_cell','dragonball','sonic_invincible','mgs2','cod141','auraaa','aura_imran','aura_slowed','among_us_long','montagem','acelerada','spiderman','b_legend-of-zelda','b_ocarina-of-time','b_song-of-storms','b_zelda-majora','b_spiritual']};
 const Sons={buf:{},cur:null,tk:0,
-  url:n=>n.startsWith('b_')?'bruitages/'+n.slice(2)+'.mp3':n.startsWith('meme_')?'sons/memes/'+n.slice(5)+'.mp3':SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
+  url:n=>n.startsWith('arabe')?'musiques/'+n+'.mp3':n.startsWith('b_')?'bruitages/'+n.slice(2)+'.mp3':n.startsWith('meme_')?'sons/memes/'+n.slice(5)+'.mp3':SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
   // « Moyen » : les mêmes sons, plus doux et un peu moins souvent ; « Beaucoup » : tout ; « Un peu » et « Muet » : aucun
   ok(){return !!(S&&S.settings.sound&&!this.sobre()&&(S.settings.sndMode==='max'||S.settings.sndMode==='soft'));},
   max(){return S.settings.sndMode==='max';},
@@ -4002,7 +4004,8 @@ const Sons={buf:{},cur:null,tk:0,
   pick(k){const n=this.pret[k]||this.tire(k);this.pret[k]=null;setTimeout(()=>this.prepare(k),400);return n;},
   rate(){this.play(this.pick('rate'),{max:2.4,fade:.35,vol:.6});},
   juste(){this.play(this.pick('juste'),{max:1.7,fade:.3,vol:.5});},
-  fin(max){this.play(this.pick('fin'),{max:max||9,fade:1.6,vol:.6});},
+  arabe(){this.play(this.pick('arabe'),{max:14.5,fade:1.5,vol:.6});},
+  fin(max){if(G&&(G.sub==='arabe'||G.sub==='ramadan')&&SCR==='result')return this.arabe();this.play(this.pick('fin'),{max:max||9,fade:1.6,vol:.6});},
   async load(n){if(this.buf[n])return this.buf[n];Sound.unlock();const c=Sound.ctx;if(!c)return null;
     try{const r=await fetch(this.url(n));if(!r.ok)return null;const a=await r.arrayBuffer();return this.buf[n]=await new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko));}catch(e){return null;}},
   // arrêt en douceur (fondu), jamais sec
@@ -4940,8 +4943,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.28';
+const VERSION='3.29';
 const VERSIONS=[
+ ['3.29','01/01/2027 00:50','Jeux d’arabe, Ramadan et fêtes : une musique joyeuse à la fin des parties et des leçons'],
  ['3.28','01/01/2027 00:50','Prière et Coran : plus de sons rigolos ni de musiques de jeux, seulement des sons simples'],
  ['3.27','31/12/2026 21:45','Quiz du Réveillon adapté à l’ordinateur : grande question, réponses en deux colonnes, classement sur le côté, jeu au clavier'],
  ['3.26','31/12/2026 19:19','Voix enregistrées : tous les jeux sont couverts, en français et en anglais, mots vérifiés un par un'],
