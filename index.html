@@ -3596,26 +3596,58 @@ const VoixC={m:null,p:null,buf:{},nx:{},last:{},cur:null,tok:0,
     const c=Sound.ctx;if(c.state==='suspended')try{c.resume();}catch(e){}
     ArAudio.stop();const o=this.cur;if(o)try{o.stop();}catch(e){}const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=b.g||1;s.connect(g);g.connect(c.destination);s.start(0,b.off||0);this.cur=s;s.onended=()=>{if(this.cur===s)this.cur=null;};return true;}
 };
+// Voix enregistrées des questions et des consignes, en français et en anglais (voix/<empreinte>.mp3, liste dans voix/index.txt).
+// Une phrase longue est jouée par morceaux (« 7 plus 5 » puis « égale 12 ») ; s'il en manque un, la voix du téléphone lit tout.
+const SonV={ix:null,buf:{},cur:[],tok:0,cache:{},
+  init(){return this.p||(this.p=fetch('voix/index.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const S=new Set();for(let i=0;i+8<=t.length;i+=8)S.add(t.substr(i,8));this.ix=S;this.cache={};}).catch(()=>{this.p=null;}));},
+  // texte réellement dit et sa langue (en anglais, le texte français passe d'abord par le dictionnaire)
+  res(t,lang){t=String(t||'').trim();if(!t||/^ar/i.test(lang||''))return null;if(!lang&&window.I18N&&I18N.on){t=I18N.text(t,'v');return t?['en',t.trim()]:null;}return [/^en/i.test(lang||'')?'en':'fr',t];},
+  has(l,t){return this.ix.has(ArAudio.key(l+'|'+t));},
+  // liste [empreinte, pause après en secondes] ou null si la phrase n'est pas entièrement enregistrée
+  plan(t,lang){if(!this.ix)return null;const R=this.res(t,lang);if(!R)return null;const l=R[0],k=l+'|'+R[1];if(k in this.cache)return this.cache[k];
+    const out=[],cut=x=>x.replace(/^[ ,]+|[ ,]+$/g,''),one=(x,g)=>{x=cut(x);if(!x)return true;if(!this.has(l,x))return false;out.push([ArAudio.key(l+'|'+x),g]);return true;};
+    const all=(L,g)=>{const n=out.length;for(let i=0;i<L.length;i++)if(!one(L[i],g)){out.length=n;return false;}return true;};
+    const bout=x=>{if(one(x,.22))return true;
+      let m=x.match(/^(.*) (égale|equals|=) (-?[\d ,.]+.*)$/);if(m){const q=m[1]+(l==='fr'?' ?':'?'),e=(m[2]==='='?(l==='fr'?'égale':'equals'):m[2])+' '+m[3],a=cut(m[1]);if(this.has(l,a)?all([a,e],.05):all([q,e],.05))return true;}
+      m=x.match(/^(.*?)((?: ?\d+){2,})$/);if(m&&all([m[1],...m[2].trim().split(/\s+/)],.12))return true;
+      const c=x.split(', ');return c.length>1&&all(c,.12);};
+    const ok=one(R[1],.22)||R[1].split(/(?<=[.!?:…])\s+/).every(bout);
+    return this.cache[k]=ok&&out.length?out:null;},
+  load(h){if(this.buf[h])return this.buf[h];Sound.unlock();const c=Sound.ctx;if(!c)return Promise.resolve(null);
+    const p=fetch('voix/'+h+'.mp3?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko))).then(b=>{p.b=b;return b;}).catch(()=>{delete this.buf[h];return null;});
+    return this.buf[h]=p;},
+  charge(t,lang){const P=this.plan(t,lang);return P?Promise.all(P.map(x=>this.load(x[0]))):null;},
+  dur(t,lang){const P=this.plan(t,lang);if(!P)return 0;let d=0;for(const x of P){const b=this.buf[x[0]];if(!b||!b.b)return 0;d+=b.b.duration+x[1];}return d;},
+  stop(){this.tok++;const L=this.cur;this.cur=[];L.forEach(s=>{try{s.stop();}catch(e){}});},
+  // rend vrai si la voix enregistrée part (ou a été remplacée entre-temps), faux s'il faut la voix du téléphone
+  async play(t,lang){const P=this.plan(t,lang);if(!P)return false;this.stop();const my=this.tok;
+    const B=await Promise.race([Promise.all(P.map(x=>this.load(x[0]))),new Promise(r=>setTimeout(()=>r(null),2500))]);
+    if(my!==this.tok)return true;const c=Sound.ctx;if(!B||!c||B.some(b=>!b))return false;
+    if(c.state!=='running'){try{await Promise.race([c.resume(),new Promise(r=>setTimeout(r,500))]);}catch(e){}if(my!==this.tok)return true;if(c.state!=='running')return false;}
+    try{Sons.stop(.25);Sound.coupeLong();}catch(e){} // la voix passe avant les musiques et les mèmes
+    let at=c.currentTime+.03;const L=B.map((b,i)=>{const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(at);at+=b.duration+P[i][1];return s;});
+    this.cur=L;L[L.length-1].onended=()=>{if(this.cur===L)this.cur=[];};return true;}
+};
 const Voice={v:null,ok:'speechSynthesis' in window,warm:false,t:0,cur:null,
   init(){if(!this.ok)return;const pv=()=>{const all=speechSynthesis.getVoices();this.n=all.length;this.ar=all.find(v=>/^ar[-_]SA/i.test(v.lang))||all.find(v=>/^ar/i.test(v.lang))||null;const es=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));this.en=es.find(v=>/en[-_]GB/i.test(v.lang))||es.find(v=>/en[-_]US/i.test(v.lang))||es[0]||null;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));this.v=vs.find(v=>/fr[-_]FR/i.test(v.lang)&&/google|amélie|amelie|audrey|thomas|marie|hortense|denise|julie/i.test(v.name))||vs.find(v=>/fr[-_]FR/i.test(v.lang))||vs[0]||null;};pv();try{speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',pv):(speechSynthesis.onvoiceschanged=pv);}catch(e){}},
   unlock(){Rec.unlock();if(!this.ok||this.warm)return;this.warm=true;try{const u=new SpeechSynthesisUtterance(' ');u.lang='fr-FR';u.volume=0;speechSynthesis.speak(u);}catch(e){}},
   busy(){try{return this.ok&&(speechSynthesis.speaking||speechSynthesis.pending);}catch(e){return false;}},
-  speak(text,o){o=o||{};if(text&&/^ar/i.test(o.lang||'')){ArAudio.play(text);return;}{const r=ArAudio.reste();if(r>.05&&r<6){this.t=setTimeout(()=>this.speak(text,o),Math.round(r*1000)+150);return;}}const vk=VoixC.key(text,o.lang);if(VoixC.useV(vk,false)){VoixC.play(vk);return;}const fk=frKey(text,o.lang);if(fk){FrAudio.play(fk).then(ok=>{if(!ok)this.native(text,o);});return;}this.native(text,o);},
-  native(text,o){if(!this.ok||!text)return;o=o||{};try{const u=new SpeechSynthesisUtterance(text);const isAr=/^ar/i.test(o.lang||'');if(isAr&&!this.ar&&this.n)return;u.lang=o.lang||'fr-FR';const vv=isAr?this.ar:o.lang?this.en:this.v;if(vv)u.voice=vv;u.rate=o.rate||.9;u.pitch=1.05;u.volume=1;this.cur=u;if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){}},
-  hush(){clearTimeout(this.t);ArAudio.stop();VoixC.stop();try{FrAudio.stop();}catch(e){}try{if(this.busy())speechSynthesis.cancel();}catch(e){}},
+  speak(text,o){o=o||{};if(text&&/^ar/i.test(o.lang||'')){ArAudio.play(text);return;}{const r=ArAudio.reste();if(r>.05&&r<6){this.t=setTimeout(()=>this.speak(text,o),Math.round(r*1000)+150);return;}}const vk=VoixC.key(text,o.lang);if(VoixC.useV(vk,false)){VoixC.play(vk);return;}const fk=frKey(text,o.lang);if(fk){FrAudio.play(fk).then(ok=>{if(!ok)this.native(text,o);});return;}if(SonV.plan(text,o.lang||'fr')){const g=this.gen;SonV.play(text,o.lang||'fr').then(ok=>{if(!ok&&g===this.gen)this.native(text,o);});return;}this.native(text,o);},
+  native(text,o){if(!this.ok||!text)return;o=o||{};try{const u=new SpeechSynthesisUtterance(text);const isAr=/^ar/i.test(o.lang||'');if(isAr&&!this.ar&&this.n)return;u.lang=o.lang||'fr-FR';const vv=isAr?this.ar:o.lang?this.en:this.v;if(vv)u.voice=vv;u.rate=o.rate||.9;u.pitch=1.05;u.volume=1;this.cur=u;if(speechSynthesis.paused)speechSynthesis.resume();let dit=false;u.onstart=u.onend=()=>{dit=true;};speechSynthesis.speak(u);if(!o.re){const g=this.gen;setTimeout(()=>{if(!dit&&this.cur===u&&g===this.gen&&!document.hidden){try{speechSynthesis.cancel();}catch(e){}setTimeout(()=>{if(g===this.gen)this.native(text,Object.assign({},o,{re:1}));},120);}},900);}}catch(e){}},
+  hush(){this.gen=(this.gen||0)+1;clearTimeout(this.t);SonV.stop();ArAudio.stop();VoixC.stop();try{FrAudio.stop();}catch(e){}try{if(this.busy())speechSynthesis.cancel();}catch(e){}},
   // Annuler puis parler immédiatement fait taire certains navigateurs : on laisse 90 ms entre les deux
-  say(text,o){Chain.stop();Rec.stopPlay();if(text&&o&&/^ar/i.test(o.lang||'')){this.hush();ArAudio.play(text);return;}if(!this.ok||!text)return;{const r=ArAudio.reste();if(r>.05&&r<6){clearTimeout(this.t);this.t=setTimeout(()=>this.say(text,o),Math.round(r*1000)+150);return;}}const b=this.busy();this.hush();if(b)this.t=setTimeout(()=>this.speak(text,o),90);else this.speak(text,o);},
+  say(text,o){Chain.stop();Rec.stopPlay();if(text&&o&&/^ar/i.test(o.lang||'')){this.hush();ArAudio.play(text);return;}if(!text)return;{const r=ArAudio.reste();if(r>.05&&r<6){clearTimeout(this.t);this.t=setTimeout(()=>this.say(text,o),Math.round(r*1000)+150);return;}}const b=this.busy();this.hush();if(b)this.t=setTimeout(()=>this.speak(text,o),90);else this.speak(text,o);},
   stop(){Chain.stop();this.hush();Rec.stopPlay();},
   label(){if(!this.ok)return '❌ Voix non disponible sur ce navigateur';const v=window.MLANG==='en'?this.en:this.v;return v?`✅ Voix : ${v.name}`:'⚠️ Pas de voix française trouvée';}
 };
 const estMs=(t,r)=>Math.round((320+String(t).length*72)/(r||.9));
 // Enchaîne voix, sons enregistrés et effets visuels (ex. « s… e… se »)
 const Chain={t:[],
-  run(steps,done){const ar=(steps||[]).filter(st=>st&&st.say&&/^ar/i.test(st.lang||'')&&!ArAudio.dur(st.say));
-    if(ar.length){Voice.stop();this.stop();const my=this.gen;Promise.race([Promise.all(ar.map(st=>ArAudio.load(st.say))),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(my===this.gen)this._run(steps,done);});return 0;}
+  run(steps,done){const ar=(steps||[]).filter(st=>st&&st.say&&(/^ar/i.test(st.lang||'')?!ArAudio.dur(st.say):!frKey(st.say,st.lang)&&SonV.plan(st.say,st.lang)&&!SonV.dur(st.say,st.lang)));
+    if(ar.length){Voice.stop();this.stop();const my=this.gen;Promise.race([Promise.all(ar.map(st=>/^ar/i.test(st.lang||'')?ArAudio.load(st.say):SonV.charge(st.say,st.lang))),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(my===this.gen)this._run(steps,done);});return 0;}
     return this._run(steps,done);},
-  _run(steps,done){Voice.stop();let at=Voice.busy()?120:30;const add=(fn,d)=>this.t.push(setTimeout(fn,d));
-    (steps||[]).forEach(st=>{if(!st)return;if(st.fn)add(st.fn,at);else if(st.say){const tx=st.say,r=st.rate,lg=st.lang;add(()=>Voice.speak(tx,{rate:r,lang:lg}),at);const fk=frKey(tx,lg),ad=/^ar/i.test(lg||'')?ArAudio.dur(tx):VoixC.dur(VoixC.key(tx,lg))||(fk?FrAudio.dur(fk):0);at+=ad?Math.round(ad*1000)+250:estMs(tx,r);}else if(st.rec){const k=st.rec;add(()=>Rec.play(k),at);at+=1050;}else if(st.wait)at+=st.wait;});
+  _run(steps,done){const oc=Voice.busy();Voice.stop();let at=oc?140:30;const add=(fn,d)=>this.t.push(setTimeout(fn,d));
+    (steps||[]).forEach(st=>{if(!st)return;if(st.fn)add(st.fn,at);else if(st.say){const tx=st.say,r=st.rate,lg=st.lang;add(()=>Voice.speak(tx,{rate:r,lang:lg}),at);const fk=frKey(tx,lg),ad=/^ar/i.test(lg||'')?ArAudio.dur(tx):VoixC.dur(VoixC.key(tx,lg))||(fk?FrAudio.dur(fk):SonV.dur(tx,lg));at+=ad?Math.round(ad*1000)+250:estMs(tx,r);}else if(st.rec){const k=st.rec;add(()=>Rec.play(k),at);at+=1050;}else if(st.wait)at+=st.wait;});
     if(done)add(done,at);return at;},
   stop(){this.gen=(this.gen||0)+1;this.t.forEach(clearTimeout);this.t=[];}
 };
@@ -4884,8 +4916,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.21';
+const VERSION='3.22';
 const VERSIONS=[
+ ['3.22','31/12/2026 17:25','Le son de la question part à chaque fois, même quand on passe vite à la suivante ; dans le quiz, il est lu aussi pour les adultes ; premières voix enregistrées pour les calculs'],
  ['3.21','31/12/2026 17:10','Quiz du Réveillon : 120 nouvelles questions (islam, actualité 2026, culture générale), toutes lues par la voix enregistrée ; 240 en tout'],
  ['3.20','31/12/2026 16:40','Quiz du Réveillon : questions lues par une voix enregistrée plus naturelle, à la place de la voix du téléphone'],
  ['3.19','31/12/2026 16:05','Quiz du Réveillon : réponses animées (suspense, bonne réponse qui rebondit, étoile qui s’envole, séries 🔥, podium révélé du dernier au premier)'],
@@ -5247,7 +5280,7 @@ function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
 function paneData(){
   return `<section class="acard"><h3>🪙 Bonus des parents</h3><p class="hint">Pour récompenser un effort de la vraie vie.</p><div class="seg"><button data-act="bonus" data-arg="10">+10 🪙</button><button data-act="bonus" data-arg="25">+25 🪙</button><button data-act="bonus" data-arg="50">+50 🪙</button><button data-act="bonus" data-arg="100">+100 🪙</button></div></section>
   <section class="acard"><h3>💾 Sauvegarde</h3><p class="hint">La progression est enregistrée dans ce navigateur, sur cet appareil. Exportez-la pour la garder ou la transférer sur une autre tablette.</p><div class="seg"><button data-act="export">⬇️ Exporter</button><button data-act="import">⬆️ Importer</button></div><input type="file" id="importFile" accept="application/json,.json" class="hidden"></section>
-  <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0). Questions du quiz du Réveillon : voix de synthèse Kokoro et Piper, même corpus SIWIS.</p></section>
+  <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0). Questions et consignes : voix de synthèse Kokoro (Apache 2.0) et Piper, corpus SIWIS pour le français.</p></section>
   <section class="acard"><h3>♻️ Remise à zéro</h3><p class="hint">Efface pièces, niveaux, badges et statistiques. Les réglages, le code et les cadeaux sont conservés.</p><button class="btn r sm" data-act="reset">Tout remettre à zéro</button></section>`;
 }
 function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!('xp' in d))throw 0;S=deepMerge(defaultState(),d);S.resetAt=Date.now();try{arMigrate();ecoMigrate();cleMigrate();}catch(e){}save();toast('Sauvegarde importée ✅');render();}catch(e){toast('Fichier non reconnu');}};r.readAsText(file);}
@@ -6470,7 +6503,7 @@ const Maj={dispo:null,dernier:0,
     try{const de=localStorage.getItem('malino-maj-de');if(de){localStorage.removeItem('malino-maj-de');if(de!==VERSION)setTimeout(()=>toast(`Malino est à jour : v${VERSION} ✅`),1500);}}catch(e){}
     document.addEventListener('visibilitychange',()=>this.verifier());addEventListener('focus',()=>this.verifier());setInterval(()=>this.verifier(),5*60000);setTimeout(()=>this.verifier(),4000);}};
 Maj.init();
-Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.reprise();Offre.fromUrl();cfgLoad();});
+Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();SonV.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.reprise();Offre.fromUrl();cfgLoad();});
 if(S.refund){const r=S.refund;S.refund=0;save();queueModal(`<div class="bigemoji sm">🛍️</div><h2>Nouvelle boutique !</h2><p>Des objets en bois, cuivre, argent, or… jusqu’au <b>Plasma</b> !</p><p>Certains anciens objets sont partis : tu récupères <b>${fmtP(r)} 🪙</b>.</p><button class="btn y block" data-act="mclose">Super !</button>`);}
 function kidWelcome(){S.welcomed=true;save();const en=window.MLANG==='en';queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>${en?'Hi! 👋':'Coucou ! 👋'}</h2>${S.name?`<p><b>${esc(S.name)}</b></p>`:`<label class="fld" style="text-align:left">${en?'What’s your name?':'Comment tu t’appelles ?'}<input id="wname" maxlength="20" autocomplete="off" enterkeyhint="go" placeholder="${en?'Your name':'Ton prénom'}"></label>`}<button class="btn g block" data-act="wstart">✅ ${en?'Let’s play!':'C’est parti !'}</button>${S.name?'':`<button class="alink" data-act="wstart" data-arg="passer">${en?'Skip':'Passer'}</button>`}`,()=>{const e=$('#wname');if(e){setTimeout(()=>{try{e.focus();}catch(x){}},250);e.addEventListener('keydown',ev=>{if(ev.key==='Enter')ACT.wstart();});}try{if(S.settings.voice)Voice.say(en?'Hi! What’s your name?':'Coucou ! Comment tu t’appelles ?',{lang:en?'en-GB':'fr-FR'});}catch(x){}});}
 if(Intro.should())Intro.start();
@@ -6536,6 +6569,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.21"></script>
+<script src="reveillon.js?v=3.22"></script>
 </body>
 </html>

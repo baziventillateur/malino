@@ -9,7 +9,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(req.then(res=>{
     if(r.mode==='navigate'&&res.redirected)return Response.redirect(res.url,302); // ex. /radya → /radya/ : une page redirigée ne peut pas être rendue telle quelle à la navigation
     if(r.mode==='navigate'){if(res.ok&&/^\/(index\.html)?$/.test(new URL(r.url).pathname)){const c=res.clone();caches.open(C).then(k=>k.put('./',c));}} // seule l'appli sert de page hors ligne (pas l'admin ni les contributions)
-    else if(res.ok&&/\/(lang-[a-z]+\.js|ar\/[0-9a-f]{8}\.mp3)$/.test(new URL(r.url).pathname)){const c=res.clone();caches.open(C).then(k=>k.put(r,c));} // dictionnaires de langue : disponibles hors ligne
+    else if(res.ok&&/\/(lang-[a-z]+\.js|(ar|voix)\/[0-9a-f]{8}\.mp3|quiz\/[ea]\d+\.mp3|voix\/index\.txt)$/.test(new URL(r.url).pathname)){const c=res.clone();caches.open(C).then(k=>k.put(r,c));} // dictionnaires de langue et voix déjà entendues : disponibles hors ligne
     return res;
   }).catch(()=>caches.match(r).then(m=>m||(r.mode==='navigate'?caches.match('./'):Response.error()))));
   // Hors ligne, seule la navigation retombe sur la page en cache : la vérification des mises à jour ne doit pas lire l'ancienne page et conclure « à jour ».
