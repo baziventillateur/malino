@@ -3500,7 +3500,7 @@ const Sound={ctx:null,buf:{},loaded:false,last:{},
     else{o.frequency.setValueAtTime(75,t);o.frequency.linearRampToValueAtTime(62,t+D);const am=c.createGain();lfo.frequency.value=22;ld.gain.value=.5;lfo.connect(ld);ld.connect(am.gain);am.gain.value=.6;o.connect(am);am.connect(flt);flt.type='lowpass';flt.frequency.value=700;flt.connect(g);o.start(t);lfo.start(t);o.stop(t+D);lfo.stop(t+D);return;}
     o.connect(flt);flt.connect(g);o.start(t);lfo.start(t);o.stop(t+D);lfo.stop(t+D);},
   tone(f,t0,dur,type,vol,f2){const c=this.ctx;if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05);},
-  custom(n){if(S.settings.sndMode!=='max')return [];return Pack.list.filter(p=>p.cat===n&&this.buf['u:'+p.id]).map(p=>'u:'+p.id).concat(this.shared.filter(p=>p.c===n&&this.buf['p:'+p.f]).map(p=>'p:'+p.f));},
+  custom(n){if(S.settings.sndMode!=='max'||Sons.sobre())return [];return Pack.list.filter(p=>p.cat===n&&this.buf['u:'+p.id]).map(p=>'u:'+p.id).concat(this.shared.filter(p=>p.c===n&&this.buf['p:'+p.f]).map(p=>'p:'+p.f));},
   shared:[],
   loadShared(){const mine=new Set(Pack.list.map(p=>p.name.toLowerCase())),seen=new Set(),dec=(p,url)=>fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b&&this.ctx)this.ctx.decodeAudioData(b,x=>{this.buf['p:'+p.f]=x;},()=>{});}).catch(()=>{});
     const add=(l,base)=>(Array.isArray(l)?l:[]).forEach(p=>{const k=String(p.n).toLowerCase();if(mine.has(k)||seen.has(k))return;seen.add(k);this.shared.push(p);dec(p,base+encodeURIComponent(p.f));});
@@ -3989,8 +3989,10 @@ const SONS_POOL={
 const Sons={buf:{},cur:null,tk:0,
   url:n=>n.startsWith('b_')?'bruitages/'+n.slice(2)+'.mp3':n.startsWith('meme_')?'sons/memes/'+n.slice(5)+'.mp3':SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
   // « Moyen » : les mêmes sons, plus doux et un peu moins souvent ; « Beaucoup » : tout ; « Un peu » et « Muet » : aucun
-  ok(){return !!(S&&S.settings.sound&&(S.settings.sndMode==='max'||S.settings.sndMode==='soft'));},
+  ok(){return !!(S&&S.settings.sound&&!this.sobre()&&(S.settings.sndMode==='max'||S.settings.sndMode==='soft'));},
   max(){return S.settings.sndMode==='max';},
+  // « Prière et Coran » : ni mèmes ni musiques de jeux, seulement les sons simples
+  sobre(){return !!(G&&G.sub==='priere'&&(SCR==='game'||SCR==='result'));},
   // tirage « sac » : tous les sons de la liste passent avant qu'un seul ne revienne ; l'ordre est gardé d'une partie à l'autre
   sac:null,tire(k){if(!this.sac)try{this.sac=JSON.parse(localStorage.getItem('malino_sacs'))||{};}catch(e){this.sac={};}
     let L=(this.sac[k]||[]).filter(n=>SONS_POOL[k].includes(n));if(!L.length){L=shuffle(SONS_POOL[k].slice());if(L.length>1&&L[0]===this.last)L.push(L.shift());}
@@ -4938,8 +4940,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.27';
+const VERSION='3.28';
 const VERSIONS=[
+ ['3.28','01/01/2027 00:50','Prière et Coran : plus de sons rigolos ni de musiques de jeux, seulement des sons simples'],
  ['3.27','31/12/2026 21:45','Quiz du Réveillon adapté à l’ordinateur : grande question, réponses en deux colonnes, classement sur le côté, jeu au clavier'],
  ['3.26','31/12/2026 19:19','Voix enregistrées : tous les jeux sont couverts, en français et en anglais, mots vérifiés un par un'],
  ['3.25','31/12/2026 18:29','Voix enregistrées : mots courts refaits, plus nets ; suite des phrases'],
