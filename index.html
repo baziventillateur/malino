@@ -4884,8 +4884,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.20';
+const VERSION='3.21';
 const VERSIONS=[
+ ['3.21','31/12/2026 17:10','Quiz du Réveillon : 120 nouvelles questions (islam, actualité 2026, culture générale), toutes lues par la voix enregistrée ; 240 en tout'],
  ['3.20','31/12/2026 16:40','Quiz du Réveillon : questions lues par une voix enregistrée plus naturelle, à la place de la voix du téléphone'],
  ['3.19','31/12/2026 16:05','Quiz du Réveillon : réponses animées (suspense, bonne réponse qui rebondit, étoile qui s’envole, séries 🔥, podium révélé du dernier au premier)'],
  ['3.18','31/12/2026 15:40','Quiz du Réveillon 2027 : culture générale en famille, niveau enfant ou adulte ; défi du soir : 15 minutes de jeu = 1 mois de Malino+'],
@@ -6535,6 +6536,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.20"></script>
+<script src="reveillon.js?v=3.21"></script>
 </body>
 </html>
