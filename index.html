@@ -4916,8 +4916,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.22';
+const VERSION='3.23';
 const VERSIONS=[
+ ['3.23','31/12/2026 17:58','Quiz du Réveillon : le classement des joueurs s’affiche en direct pendant la partie, avec une animation quand quelqu’un passe devant un autre'],
  ['3.22','31/12/2026 17:25','Le son de la question part à chaque fois, même quand on passe vite à la suivante ; dans le quiz, il est lu aussi pour les adultes ; premières voix enregistrées pour les calculs'],
  ['3.21','31/12/2026 17:10','Quiz du Réveillon : 120 nouvelles questions (islam, actualité 2026, culture générale), toutes lues par la voix enregistrée ; 240 en tout'],
  ['3.20','31/12/2026 16:40','Quiz du Réveillon : questions lues par une voix enregistrée plus naturelle, à la place de la voix du téléphone'],
@@ -6569,6 +6570,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.22"></script>
+<script src="reveillon.js?v=3.23"></script>
 </body>
 </html>
