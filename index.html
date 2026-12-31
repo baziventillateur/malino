@@ -4938,8 +4938,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.26';
+const VERSION='3.27';
 const VERSIONS=[
+ ['3.27','31/12/2026 21:45','Quiz du Réveillon adapté à l’ordinateur : grande question, réponses en deux colonnes, classement sur le côté, jeu au clavier'],
  ['3.26','31/12/2026 19:19','Voix enregistrées : tous les jeux sont couverts, en français et en anglais, mots vérifiés un par un'],
  ['3.25','31/12/2026 18:29','Voix enregistrées : mots courts refaits, plus nets ; suite des phrases'],
  ['3.24','31/12/2026 18:20','Quiz du Réveillon en grande affiche : feux d’artifice, compte à rebours, nouvelles couleurs ; une trentaine de sons différents pour les erreurs, petites musiques de fin de partie ; suite des voix enregistrées'],
@@ -6595,6 +6596,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.24"></script>
+<script src="reveillon.js?v=3.27"></script>
 </body>
 </html>

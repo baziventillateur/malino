@@ -256,6 +256,7 @@ const ADU=[
 const MINUIT=Date.parse('2027-01-01T00:00:00+01:00'),FIN_DEFI=Date.parse('2027-01-01T06:00:00+01:00'),FIN_RECLAME=Date.parse('2027-01-05T00:00:00+01:00'),CIBLE=900;
 const AV=['🦉','🦁','🐼','🦊','🐸','🐯','🦄','🐙'],LK='malino_rev_vu';
 const e=s=>esc(String(s)).replace(/« /g,'«\u00a0').replace(/ ([»?!:%])/g,'\u00a0$1');
+const PC=()=>{try{return matchMedia('(min-width:1000px) and (min-height:560px)').matches;}catch(x){return false;}};
 const calme=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(x){return false;}};
 const REB='cubic-bezier(.34,1.56,.64,1)',DOUX='cubic-bezier(.22,1,.36,1)';
 // mouvement réduit : seuls les fondus sont gardés
@@ -298,7 +299,35 @@ const css=`#rev .vrc{box-shadow:0 0 0 3px #FFC02E,0 6px 0 1px #A87200}#rev .vro{
 .rvh .rvc:after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:rvB 2.8s ease-in-out infinite}
 .rvh .rvp{display:block;margin-top:11px;font-size:13px;font-weight:700}.rvh .rvp b{display:block;margin-top:4px;font-size:12px;color:#FFC02E}.rvh .rvp u{display:block;height:9px;margin-top:6px;box-shadow:0 0 0 1.5px #FFC02E;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;text-decoration:none}.rvh .rvp u i{display:block;height:100%;border-radius:9px;background:#FFC02E}
 @keyframes rvG{50%{box-shadow:0 0 0 3px #FFE58A,0 7px 0 1px #A87200,0 0 54px rgba(255,192,46,.85)}}@keyframes rvS{0%,30%,100%{transform:none}12%{transform:translateY(-9px) scale(1.08)}}@keyframes rvB{0%,35%{left:-90px}75%,100%{left:110%}}
-@media (prefers-reduced-motion:reduce){.rvh,.rvh .rvn i,.rvh .rvc:after{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.rvh,.rvh .rvn i,.rvh .rvc:after{animation:none}}.vA,.vP,.vB{display:contents}#rev .vk,#rev .nk{display:none}body.rev-on #tidio-chat,body.rev-on iframe[id^=tidio]{display:none!important}
+@media (min-width:700px) and (min-height:700px){#rev .vrw{max-width:620px;gap:13px}#rev h2{font-size:32px}#rev .vrs{font-size:17px}#rev .vrc{font-size:25px;padding:24px 20px}#rev .vro button{font-size:21px;padding:17px 16px}#rev .vrf{font-size:18px}}
+@media (min-width:1000px) and (min-height:560px){
+#rev{padding:14px 32px 16px;overflow:auto}#rev .vrw{max-width:1200px;min-height:0;height:100%;display:grid;gap:12px 24px;align-content:start}
+#rev .vrt{grid-column:1/-1;height:46px}#rev .vrt b{font-size:21px}#rev .vrx{width:44px;height:44px;font-size:19px}
+#rev .vk{display:block;margin:0;text-align:center;font-size:16px;opacity:.85}#rev kbd{font:inherit;font-weight:800;background:rgba(255,255,255,.16);border-radius:7px;padding:2px 8px}
+#rev .vA,#rev .vP,#rev .vB{display:flex;flex-direction:column;gap:10px;min-width:0}
+#rev .vrj{font-size:16px;padding:12px 14px}#rev .vrj button{font-size:16px}
+#rev button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#rev .pj,#rev .pf{max-width:1100px}#rev .pj{grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:46px auto 1fr;column-gap:36px}
+#rev .pj .vP{grid-column:1;grid-row:2/4}#rev .pj .vA{grid-column:2;grid-row:2;gap:6px}#rev .pj .vB{grid-column:2;grid-row:3;gap:16px;padding-top:6px}
+#rev .r27{font-size:56px}#rev h2{font-size:36px}#rev .vrs{font-size:18px}
+#rev .vrp{padding:9px 14px;gap:12px;border-radius:18px;min-height:64px}#rev .vrp .a{font-size:34px}#rev .vrp input{font-size:22px;padding:9px 14px}#rev .vrn{font-size:18px;padding:11px 14px}#rev .vrd{font-size:20px;padding:8px}
+#rev .vP .vrb.s{font-size:20px;min-height:60px}#rev .vrl{font-size:18px;gap:10px}#rev .vrl button{font-size:20px;padding:9px 20px}
+#rev .vB .vrb{font-size:24px;min-height:64px}#rev .vB .vrb.s{font-size:18px;min-height:52px}
+#rev .pq{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:46px 52px minmax(120px,190px) auto auto 1fr}#rev .pq.solo{max-width:920px;grid-template-columns:1fr}
+#rev .pq .vrq{grid-column:1;grid-row:2;margin:0;display:grid;grid-template-columns:auto auto 1fr;justify-content:start;align-items:center;gap:0 14px}#rev .pq .vrq .a{font-size:42px;grid-row:auto}#rev .pq .vrq .n{font-size:27px}#rev .pq .vrq small{font-size:18px}
+#rev .pq .vrc{grid-column:1;grid-row:3;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1.25;padding:16px 76px;text-wrap:balance}#rev .vrc br{display:none}#rev .vrc .v{position:absolute;right:14px;top:14px;margin:0;width:48px;height:48px;font-size:22px;padding:0}
+#rev .pq .vro,#rev .pq .vro.g2{grid-column:1;grid-row:4;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 0}#rev .pq .vro button{display:flex;align-items:center;gap:14px;text-align:left;font-size:26px;line-height:1.15;min-height:86px;padding:10px 52px 10px 16px}#rev .pq .vro.lg button{font-size:21px}
+#rev .pq .vro button:hover{background:#fff}#rev .pq .vro button.ok:hover{background:#4ADE80}#rev .pq .vro button.ko:hover{background:#FF8A8A}#rev .pq .vro.fige button.off{opacity:.6}
+#rev .nk{display:flex;flex:none;width:38px;height:38px;border-radius:11px;align-items:center;justify-content:center;background:#6B4DF0;color:#fff;font-size:20px}
+#rev .pq .vrf{grid-column:1;grid-row:5;min-height:96px!important;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;font-size:20px}#rev .pq .vrf .vk{flex:1}#rev .pq .vrf .tx>b:first-child{font-size:24px}#rev .pq .vrf .vrb{width:auto!important;flex:none;min-width:300px;max-width:420px;min-height:64px;margin:0!important;font-size:22px}
+#rev .pq .vrg{grid-column:2;grid-row:2/6;flex-direction:column;justify-content:flex-start;gap:9px;padding:0}#rev .pq .vrg li,#rev .pq .vrg.gd li:not(.t){flex:0 0 58px;display:grid;grid-template-columns:38px 36px minmax(0,1fr) auto;align-items:center;justify-content:stretch;gap:7px;padding:0 14px 0 10px;border-radius:16px}
+#rev .pq .vrg .r{position:static;margin:0;font-size:15px;padding:4px 5px}#rev .pq .vrg .a,#rev .pq .vrg .t .a{font-size:29px}#rev .pq .vrg .p,#rev .pq .vrg.gd li:not(.t) .p{display:block;font-size:20px;text-align:left}#rev .pq .vrg .c,#rev .pq .vrg.gd li:not(.t) .c{font-size:20px;letter-spacing:0}#rev .pq .vrg .pl{right:-8px;top:-8px;font-size:16px;padding:2px 9px}
+#rev .pq .vrj{grid-column:2;grid-row:5/7;align-self:start}#rev .pq.solo .vrj{grid-column:1;grid-row:6}#rev .pq .vrg{grid-row:2/5}
+#rev .vol{font-size:46px}#rev .serie{font-size:20px}
+#rev .pf{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:46px auto 1fr;column-gap:32px;row-gap:18px}#rev .pf .vA{grid-column:1/-1;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:2px 18px}#rev .pf .r27{grid-row:1/3;font-size:72px}#rev .pf h2{font-size:44px;text-align:left}#rev .pf .vrs{font-size:20px;text-align:left}
+#rev .pf .vrr{font-size:22px;min-height:58px;padding:8px 18px;gap:16px;border-radius:18px}#rev .pf .vrr.w{font-size:30px;min-height:84px}#rev .pf .vrr.w:has(+.w),#rev .pf .vrr.w+.w{min-height:60px;font-size:24px}#rev .pf .vB{gap:12px}#rev .pj .vP,#rev .pj .vA,#rev .pf .vA{margin-top:clamp(0px,calc((100vh - 640px)/2.5),120px)}}
+`;
 // Lecture des questions : voix enregistrées (dossier quiz/), voix du téléphone seulement si le fichier n'arrive pas en 2,5 s.
 const Lect={b:{},cur:null,tok:0,
   charge(f){if(!f)return Promise.resolve(null);if(this.b[f])return this.b[f];try{Sound.unlock();}catch(x){}const c=Sound.ctx;if(!c)return Promise.resolve(null);
@@ -345,14 +374,14 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     const t=this.temps(),co=!!Acct.user;if(t>=CIBLE)return co?'<div class="vrj">🎁 <b>15 minutes atteintes !</b> On ajoute votre mois de Malino+…</div>':'<div class="vrj">🎁 <b>15 minutes atteintes !</b> Un parent se connecte pour recevoir le mois offert.<br><button data-r="login">Recevoir mon mois</button></div>';
     return `<div class="vrj">🎁 <b>Défi du soir :</b> 15 min de jeu = 1 mois de Malino+ offert · <b><span class="m">${Math.floor(t/60)}</span>/15 min</b><i><u style="width:${Math.min(100,t/CIBLE*100)}%"></u></i></div>`;},
   maj(){const j=document.querySelector('#rev .vrj');if(j){const d=document.createElement('div');d.innerHTML=this.jauge();if(d.firstChild)j.replaceWith(d.firstChild);}},
-  page(h){const d=document.getElementById('rev');if(!d)return;this.vide();d.innerHTML=`<canvas id="revF" aria-hidden="true"></canvas><div class="vrw"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
+  page(h,t){const d=document.getElementById('rev');if(!d)return;this.vide();d.innerHTML=`<canvas id="revF" aria-hidden="true"></canvas><div class="vrw ${t||''}"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
   nom(p,i){return (p.nom||'').trim()||(p.g?'Adulte':'Enfant')+' '+(i+1);},
   setup(){this.etat='setup';const J=this.J;
-    this.page(`<span class="r27" aria-hidden="true">🥳</span><h2>${Date.now()<MINUIT?'En route vers 2027 !':'Bonne année 2027 !'}</h2><p class="vrs">Un seul téléphone, chacun son tour, chacun son niveau.</p>
+    this.page(`<div class="vA"><span class="r27" aria-hidden="true">🥳</span><h2>${Date.now()<MINUIT?'En route vers 2027 !':'Bonne année 2027 !'}</h2><p class="vrs">Un seul écran, chacun son tour, chacun son niveau.</p></div><div class="vP">
     ${J.map((p,i)=>`<div class="vrp"><button class="a" data-r="av" data-v="${i}" aria-label="Changer d’animal">${p.a}</button><input data-i="${i}" maxlength="14" value="${e(p.nom)}" placeholder="${p.g?'Papa, maman…':'Prénom'}" aria-label="Prénom du joueur ${i+1}"><button class="vrn${p.g?' g':''}" data-r="niv" data-v="${i}" aria-label="Niveau : ${p.g?'adulte':'enfant'}, toucher pour changer">${p.g?'🧠 Adulte':'🧒 Enfant'} ⇄</button>${J.length>1?`<button class="vrd" data-r="del" data-v="${i}" aria-label="Retirer ce joueur">✕</button>`:''}</div>`).join('')}
-    ${J.length<6?'<button class="vrb s" data-r="add">＋ Ajouter un joueur</button>':''}
-    <div class="vrl"><span>Questions chacun</span>${[5,10,15].map(n=>`<button data-r="nb" data-v="${n}" class="${this.n===n?'on':''}">${n}</button>`).join('')}</div>
-    <button class="vrb" data-r="go">C’est parti ! 🎉</button>${this.jauge()}`);},
+    ${J.length<6?'<button class="vrb s" data-r="add">＋ Ajouter un joueur</button>':''}</div>
+    <div class="vB"><div class="vrl"><span>Questions chacun</span>${[5,10,15].map(n=>`<button data-r="nb" data-v="${n}" class="${this.n===n?'on':''}">${n}</button>`).join('')}</div>
+    <button class="vrb" data-r="go">C’est parti ! 🎉</button><p class="vk">⌨️ <kbd>Entrée</kbd> pour lancer</p>${this.jauge()}</div>`,'pj');},
   // les questions déjà vues ne reviennent qu'une fois toute la liste jouée
   tire(g,k){const B=g?ADU:ENF,c=g?'a':'e',L=lire();let vu=new Set(L[c]||[]),r=[];
     while(r.length<k){let l=B.map((_,i)=>i).filter(i=>!vu.has(i)&&!r.includes(i));if(!l.length){vu=new Set(r);l=B.map((_,i)=>i).filter(i=>!r.includes(i));}r.push(l[Math.floor(Math.random()*l.length)]);}
@@ -370,15 +399,15 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
   // les joueurs glissent vers leur nouvelle place ; celui qui double saute par-dessus les autres
   double(moi,dep){const L=document.querySelector('#rev .vrg');if(!L)return;const A={};L.querySelectorAll('li').forEach(l=>{A[l.dataset.j]=l.getBoundingClientRect();});
     L.innerHTML=this.ord.map((i,x)=>this.pastille(i,x,moi)).join('');
-    L.querySelectorAll('li').forEach(l=>{const a=A[l.dataset.j],b=l.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2,h=+l.dataset.j===moi;if(h){l.style.zIndex=3;const n=document.createElement('span');n.className='pl';n.textContent='+1';n.setAttribute('aria-hidden','true');l.appendChild(n);const x=anim(n,[{transform:'scale(0)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.25},{transform:'none',opacity:1,offset:.75},{transform:'translateY(-10px)',opacity:0}],1000,{fill:'both'});if(x)x.onfinish=()=>n.remove();else n.remove();}
-      if(h&&dep)anim(l,[{transform:`translateX(${dx}px)`},{transform:`translate(${dx}px,-9px) scale(1.12)`,offset:.2},{transform:'translate(0,-9px) scale(1.12)',offset:.75},{transform:'none'}],720,{easing:'ease-in-out'});
+    L.querySelectorAll('li').forEach(l=>{const a=A[l.dataset.j],b=l.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2,dy=a.top-b.top,h=+l.dataset.j===moi;if(h){l.style.zIndex=3;const n=document.createElement('span');n.className='pl';n.textContent='+1';n.setAttribute('aria-hidden','true');l.appendChild(n);const x=anim(n,[{transform:'scale(0)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.25},{transform:'none',opacity:1,offset:.75},{transform:'translateY(-10px)',opacity:0}],1000,{fill:'both'});if(x)x.onfinish=()=>n.remove();else n.remove();}
+      if(h&&dep)anim(l,[{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx}px,${dy-9}px) scale(1.12)`,offset:.2},{transform:'translate(0,-9px) scale(1.12)',offset:.75},{transform:'none'}],720,{easing:'ease-in-out'});
       else if(h)anim(l,[{transform:'none'},{transform:'scale(1.14)',offset:.4},{transform:'none'}],340,{easing:REB});
-      else if(Math.abs(dx)>1)anim(l,[{transform:`translateX(${dx}px)`},{transform:`translateX(${dx}px)`,offset:.3},{transform:`translateX(${-dx*.06}px)`,offset:.85},{transform:'none'}],720,{easing:'ease-in-out'});});
+      else if(Math.abs(dx)>1||Math.abs(dy)>1)anim(l,[{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx}px,${dy}px)`,offset:.3},{transform:`translate(${-dx*.06}px,${-dy*.06}px)`,offset:.85},{transform:'none'}],720,{easing:'ease-in-out'});});
     if(dep){try{Sound.play('level');}catch(x){}vib([15,30,15]);}},
   question(){this.etat='q';const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k];this.rep=0;this.opts=shuffle([q[1]].concat(q[2]));
     const multi=this.J.length>1;this.page(`${this.course(i)}<div class="vrq${multi?' c':''}"><span class="a" aria-hidden="true">${p.a}</span><span class="n">${this.J.length>1?'À toi, ':''}${e(this.nom(p,i))}${this.J.length>1?' !':''}</span><small>${p.g?'🧠 Adulte':'🧒 Enfant'} · question ${Math.floor(this.k/this.J.length)+1} / ${this.n}${multi?'':` · <span class="sc"><span class="nb">${p.s}</span> ⭐</span>`}</small></div>
     <div class="vrc">${e(q[0])}<br><button class="v" data-r="lire" aria-label="Écouter la question">🔊</button></div>
-    <div class="vro${this.opts.every(o=>String(o).length<9)?' g2':''}">${this.opts.map((o,j)=>`<button data-r="rep" data-v="${j}">${e(o)}</button>`).join('')}</div><div class="vrf" aria-live="polite"></div>${this.jauge()}`);
+    <div class="vro${this.opts.every(o=>String(o).length<9)?' g2':''}${this.opts.some(o=>String(o).length>26)?' lg':''}">${this.opts.map((o,j)=>`<button data-r="rep" data-v="${j}"><span class="nk" aria-hidden="true">${j+1}</span>${e(o)}</button>`).join('')}</div><div class="vrf" aria-live="polite"><p class="vk">⌨️ <kbd>1</kbd> à <kbd>4</kbd> pour répondre · <kbd>L</kbd> pour réécouter</p></div>${this.jauge()}`,'pq'+(multi?'':' solo'));
     this.last=Date.now();const d=document.getElementById('rev');
     anim(d.querySelector('.vrq .a'),[{transform:'scale(.4) rotate(-20deg)',opacity:0},{transform:'scale(1.18) rotate(6deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],420);
     anim(d.querySelector('.vrc'),[{transform:'translateY(18px) scale(.95)',opacity:0},{transform:'none',opacity:1}],280,{delay:60});
@@ -409,15 +438,15 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     else this.plus(T.g,()=>{b.classList.add('off');vert();});
     const der=this.k===this.Q.length-1,sv=der?null:this.J[this.Q[this.k+1][0]],f=D.querySelector('.vrf'),monte=[{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1}];
     this.plus(T.t,()=>{f.innerHTML=`<div class="tx"><b>${ok?(p.serie>=3?'🔥 ':'')+'Bravo ! +1 ⭐':(p.g?'Raté ! ':'Presque ! ')+'C’était : '+e(q[1])}</b>${ex>=0?`<br><b class="dep">🤝 ${e(this.nom(p,i))} rejoint ${e(this.nom(this.J[ex],ex))}${this.rang(i)===1?' en tête':''} !</b>`:dep?`<br><b class="dep">🏁 ${e(this.nom(p,i))} passe devant ${e(this.nom(this.J[vu],vu))} !</b>`:''}${q[3]?'<br>'+e(q[3]):''}</div>`;anim(f.firstChild,monte,240);});
-    this.plus(T.s,()=>{f.insertAdjacentHTML('beforeend',`<button class="vrb" data-r="suite" style="width:100%;margin-top:9px">${der?'Voir le résultat 🏆':this.J.length>1?`Passe le téléphone à ${e(this.nom(sv,this.J.indexOf(sv)))} ${sv.a}`:'Question suivante ▶'}</button>`);
+    this.plus(T.s,()=>{f.insertAdjacentHTML('beforeend',`<button class="vrb" data-r="suite" style="width:100%;margin-top:9px">${der?'Voir le résultat 🏆':this.J.length>1?`${PC()?'Au tour de':'Passe le téléphone à'} ${e(this.nom(sv,this.J.indexOf(sv)))} ${sv.a}`:'Question suivante ▶'}</button>`);
       const z=f.lastChild;anim(z,[{transform:'translateY(16px) scale(.94)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'none',opacity:1}],320);z.scrollIntoView({block:'nearest',behavior:'smooth'});});},
   // passage au joueur suivant : l'écran glisse, puis la nouvelle question arrive
   suite(){if(this._s)return;this._s=1;const w=document.querySelector('#rev .vrw');this.k++;const go=()=>{this._s=0;if(!window.REV_ON)return;this.k>=this.Q.length?this.fin():this.question();};
     if(calme()||!w)return go();anim(w,[{transform:'none',opacity:1},{transform:'translateX(-40px)',opacity:0}],150,{fill:'both',easing:'ease-in'});setTimeout(go,150);},
   fin(){this.etat='fin';const L=this.trie().map(i=>({p:this.J[i],i})),mx=L[0].p.s,G=L.filter(x=>x.p.s===mx),seul=this.J.length===1;
-    this.page(`<span class="r27" aria-hidden="true">🏆</span><h2>${seul?`${mx} / ${this.n}, bravo !`:G.length>1?'Égalité !':e(this.nom(G[0].p,G[0].i))+' gagne !'}</h2><p class="vrs">Bonne année 2027 à toute la famille 🎉</p>
-    ${L.map(x=>{const r=L.filter(y=>y.p.s>x.p.s).length;return `<div class="vrr${r===0&&mx?' w':''}"><span>${['🥇','🥈','🥉'][r]||'🎈'}</span><span>${x.p.a}</span><span>${e(this.nom(x.p,x.i))} <small>${x.p.g?'adulte':'enfant'}</small></span><span>${x.p.s} / ${this.n}</span></div>`;}).join('')}
-    <button class="vrb" data-r="go">Rejouer 🔁</button><button class="vrb s" data-r="partage">📲 Défier une autre famille</button><button class="vrb s" data-r="setup">Changer les joueurs</button>${this.jauge()}`);
+    this.page(`<div class="vA"><span class="r27" aria-hidden="true">🏆</span><h2>${seul?`${mx} / ${this.n}, bravo !`:G.length>1?'Égalité !':e(this.nom(G[0].p,G[0].i))+' gagne !'}</h2><p class="vrs">Bonne année 2027 à toute la famille 🎉</p></div><div class="vP">
+    ${L.map(x=>{const r=L.filter(y=>y.p.s>x.p.s).length;return `<div class="vrr${r===0&&mx?' w':''}"><span>${['🥇','🥈','🥉'][r]||'🎈'}</span><span>${x.p.a}</span><span>${e(this.nom(x.p,x.i))} <small>${x.p.g?'adulte':'enfant'}</small></span><span>${x.p.s} / ${this.n}</span></div>`;}).join('')}</div>
+    <div class="vB"><button class="vrb" data-r="go">Rejouer 🔁</button><button class="vrb s" data-r="partage">📲 Défier une autre famille</button><button class="vrb s" data-r="setup">Changer les joueurs</button>${this.jauge()}</div>`,'pf');
     const D=document.getElementById('rev'),W=[...D.querySelectorAll('.vrr')],pas=calme()?0:350,tf=calme()?0:Math.min(1700,(W.length-1)*pas+350);
     W.forEach((el,x)=>{const n=W.length-1-x;anim(el,x?[{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}]:[{transform:'scale(.6)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'none',opacity:1}],x?300:520,{delay:x?Math.min(n*pas,tf-200):tf});if(x&&pas)this.plus(Math.min(n*pas,tf-200),()=>{try{Sound.play('tick');}catch(z){}});});
     anim(D.querySelector('.r27'),[{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(1.4) rotate(10deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],560,{delay:tf});
@@ -435,9 +464,17 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     this.setup();}
 };
 R.B={ENF,ADU};
+// clavier (ordinateur) : 1 à 4 répondre, Entrée ou Espace continuer, L réécouter, Échap quitter (deux fois en pleine partie)
+document.addEventListener('keydown',ev=>{if(!window.REV_ON||ev.repeat||ev.ctrlKey||ev.metaKey||ev.altKey||(typeof modalOpen!=='undefined'&&modalOpen))return;const D=document.getElementById('rev');if(!D)return;
+  const t=ev.target,ch=t&&t.tagName==='INPUT',m=/^(?:Digit|Numpad)([1-4])$/.exec(ev.code||''),va=q=>{const b=D.querySelector(q);if(!b)return;ev.preventDefault();b.click();};
+  if(ev.key==='Escape'){if(ch){t.blur();return;}if(R.etat==='q'&&Date.now()-(R._ech||0)>3000){R._ech=Date.now();try{toast('Appuie encore sur Échap pour quitter la partie');}catch(x){}return;}return va('[data-r="close"]');}
+  if(ch){if(ev.key==='Enter'){ev.preventDefault();const L=[...D.querySelectorAll('.vrp input')],n=L[L.indexOf(t)+1];n?n.focus():t.blur();}return;}
+  if(R.etat==='q'&&m)return va(`.vro:not(.fige) button[data-v="${m[1]-1}"]`);
+  if(R.etat==='q'&&(ev.key==='l'||ev.key==='L'))return va('[data-r="lire"]');
+  if(ev.key==='Enter'||ev.key===' '){if(t&&t.tagName==='BUTTON'&&t!==document.body&&D.contains(t)&&R.etat!=='q')return;va(R.etat==='q'?'[data-r="suite"]':'[data-r="go"]');}});
 // feux d'artifice (or, blanc, violet) derrière l'affiche et dans le quiz ; arrêtés dès qu'ils ne sont plus à l'écran
 const Feux={F:[],n:0,
-  tir(w,h){const q=window.REV_ON,x=q?w*(.12+Math.random()*.76):w*(Math.random()<.5?.06+Math.random()*.14:.8+Math.random()*.14),y=h*(q?.72+Math.random()*.2:.28+Math.random()*.34),c=['#FFC02E','#9B7BFF','#FFE58A'][this.n++%3],k=26+Math.floor(Math.random()*12),v=(window.REV_ON?1.7:1)+Math.random()*.9;for(let i=0;i<k;i++){const a=i/k*6.283,u=v*(.75+Math.random()*.35);this.F.push({x,y,a:u*Math.cos(a),b:u*Math.sin(a),l:1,c});}},
+  tir(w,h){const q=window.REV_ON,pc=q&&w>=1000,x=pc?w*(Math.random()<.5?.02+Math.random()*.06:.92+Math.random()*.06):q?w*(.12+Math.random()*.76):w*(Math.random()<.5?.06+Math.random()*.14:.8+Math.random()*.14),y=h*(pc?.2+Math.random()*.6:q?.72+Math.random()*.2:.28+Math.random()*.34),c=['#FFC02E','#9B7BFF','#FFE58A'][this.n++%3],k=26+Math.floor(Math.random()*12),v=(window.REV_ON?1.7:1)+Math.random()*.9;for(let i=0;i<k;i++){const a=i/k*6.283,u=v*(.75+Math.random()*.35);this.F.push({x,y,a:u*Math.cos(a),b:u*Math.sin(a),l:1,c});}},
   pas(t){requestAnimationFrame(x=>this.pas(x));if(t-(this.t||0)<33)return;this.t=t;const c=document.querySelector(window.REV_ON?'#revF':'.rvh .rvf');if(!c||document.hidden){this.F=[];return;}
     if(!window.REV_ON){const b=c.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;}
     const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
