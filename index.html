@@ -4884,8 +4884,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.18';
+const VERSION='3.19';
 const VERSIONS=[
+ ['3.19','31/12/2026 16:05','Quiz du Réveillon : réponses animées (suspense, bonne réponse qui rebondit, étoile qui s’envole, séries 🔥, podium révélé du dernier au premier)'],
  ['3.18','31/12/2026 15:40','Quiz du Réveillon 2027 : culture générale en famille, niveau enfant ou adulte ; défi du soir : 15 minutes de jeu = 1 mois de Malino+'],
  ['3.17','29/12/2026 14:10','Sons : 5 nouveaux mèmes (Woo, Gatoui, Ai, Rizz, Ooo maga) ; notifications : réabonnement automatique pendant le jeu'],
  ['3.16','29/12/2026 13:40','Descente automatique d’un monde : seuil immédiat ramené à 20 % de bonnes réponses'],
@@ -6533,6 +6534,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.18"></script>
+<script src="reveillon.js?v=3.19"></script>
 </body>
 </html>

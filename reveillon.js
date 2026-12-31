@@ -130,8 +130,13 @@ const ADU=[
 const FIN_DEFI=Date.parse('2027-01-01T06:00:00+01:00'),FIN_RECLAME=Date.parse('2027-01-05T00:00:00+01:00'),CIBLE=900;
 const AV=['🦉','🦁','🐼','🦊','🐸','🐯','🦄','🐙'],LK='malino_rev_vu';
 const e=s=>esc(String(s)).replace(/« /g,'«\u00a0').replace(/ ([»?!:%])/g,'\u00a0$1');
+const calme=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(x){return false;}};
+const REB='cubic-bezier(.34,1.56,.64,1)',DOUX='cubic-bezier(.22,1,.36,1)';
+// mouvement réduit : seuls les fondus sont gardés
+const anim=(el,k,ms,o)=>{if(!el||!el.animate)return;if(calme()){k=k.map(x=>x.opacity==null?null:{opacity:x.opacity}).filter(Boolean);if(k.length<2)return;ms=120;}try{return el.animate(k,Object.assign({duration:ms,easing:DOUX,fill:'backwards'},o));}catch(x){}};
+const vib=v=>{try{if(navigator.vibrate)navigator.vibrate(v);}catch(x){}};
 const lire=()=>{try{return JSON.parse(localStorage.getItem(LK))||{};}catch(x){return {};}};
-const css=`#rev .vrs{text-wrap:balance}body.rev-on #confetti{z-index:9600}body.rev-on #toast{z-index:9700}#rev{position:fixed;inset:0;z-index:9500;overflow:auto;color:#fff;font-family:inherit;background:radial-gradient(90% 50% at 80% 0%,#4B2FB0 0%,rgba(75,47,176,0) 70%),radial-gradient(80% 45% at 10% 100%,#7A2C6E 0%,rgba(122,44,110,0) 70%),#130D3A;padding:calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
+const css=`#rev .vro button{position:relative;transition:opacity .2s}#rev .vro.fige button{pointer-events:none}#rev .vro.fige button.off{opacity:.45}#rev .vro button.sel{background:#FFF1B8;outline:3px solid #FFD45C;outline-offset:-3px;opacity:1}#rev .vro button.ok,#rev .vro button.ko{outline:0}#rev .vro button.ok{opacity:1}#rev .vro .mk{position:absolute;right:12px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;background:#fff;color:#1F9A4B;line-height:1}#rev .vro .ko .mk{color:#C94A4A}#rev .halo{position:absolute;inset:0;border-radius:15px;border:4px solid #4ADE80;pointer-events:none;opacity:0}#rev .sc{display:inline-block}#rev .vrf{min-height:124px!important}#rev .vol{position:fixed;left:0;top:0;font-size:34px;line-height:1;z-index:9550;pointer-events:none}#rev .serie{align-self:center;background:linear-gradient(180deg,#FFB347,#F2541B);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;position:absolute;left:50%;top:-14px;white-space:nowrap;color:#fff}#rev .vrs{text-wrap:balance}body.rev-on #confetti{z-index:9600}body.rev-on #toast{z-index:9700}#rev{position:fixed;inset:0;z-index:9500;overflow:auto;color:#fff;font-family:inherit;background:radial-gradient(90% 50% at 80% 0%,#4B2FB0 0%,rgba(75,47,176,0) 70%),radial-gradient(80% 45% at 10% 100%,#7A2C6E 0%,rgba(122,44,110,0) 70%),#130D3A;padding:calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
 #rev *{box-sizing:border-box}#rev button,#rev input{font-family:inherit}#rev .vrw{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:10px;min-height:100%}
 #rev .vrt{display:flex;align-items:center;gap:8px}#rev .vrt b{flex:1;font-size:15px;color:#FFD86B}#rev .vrx{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
 #rev h2{margin:0;font-size:25px;line-height:1.15;color:#FFD86B;text-align:center}#rev .vrs{margin:0;text-align:center;font-size:14px;opacity:.88}
@@ -152,7 +157,7 @@ const css=`#rev .vrs{text-wrap:balance}body.rev-on #confetti{z-index:9600}body.r
 #rev .vrf{min-height:42px;text-align:center;font-size:15px;line-height:1.35}#rev .vrf b{color:#FFD86B}
 #rev .vrr{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:14px;padding:9px 12px;font-size:16px;font-weight:700}#rev .vrr.w{background:linear-gradient(180deg,#FFE58A,#FFC02E);color:#3A2600}#rev .vrr span:nth-child(3){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#rev .vrr small{font-weight:600;opacity:.75}
 .fete.rev{background:radial-gradient(120% 140% at 85% 0%,#A0348C 0%,rgba(160,52,140,0) 60%),linear-gradient(160deg,#1B1460,#4A1C78);padding-top:12px}`;
-const R=window.Rev={J:null,n:5,o:0,sec:0,last:0,gagne:false,
+const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
   defi(){return Date.now()<FIN_DEFI;},
   visible(){return window.MLANG!=='en'&&typeof Fete!=='undefined'&&Fete.on();},
   // temps du défi : tous les jeux Malino du 31/12 (et de la nuit), plus le temps passé dans le quiz
@@ -167,7 +172,8 @@ const R=window.Rev={J:null,n:5,o:0,sec:0,last:0,gagne:false,
     d.addEventListener('input',ev=>{const i=ev.target.dataset.i;if(i!=null)this.J[+i].nom=ev.target.value.slice(0,14);});
     if(!this.J)this.J=[{nom:S.name||'',a:AV[0],g:false},{nom:'',a:AV[1],g:true}];
     this.iv=setInterval(()=>this.tic(),1000);this.setup();try{PH('reveillon_ouvert',{});}catch(x){}},
-  close(){this.garde();clearInterval(this.iv);try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
+  plus(ms,fn){this.tm.push(setTimeout(fn,ms));},vide(){this.tm.forEach(clearTimeout);this.tm=[];document.querySelectorAll('#rev .vol').forEach(x=>x.remove());},
+  close(){this.vide();this.garde();clearInterval(this.iv);try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
   // le quiz a son propre compteur : le jeu des parents ne gonfle pas le temps d'écran de l'enfant
   tic(){if(document.visibilityState!=='visible'||Date.now()-this.last>60000||!this.defi())return;this.sec++;if(this.sec>=20)this.garde();
     const t=this.temps(),u=document.querySelector('#rev .vrj u'),m=document.querySelector('#rev .vrj .m');if(u)u.style.width=Math.min(100,t/CIBLE*100)+'%';if(m)m.textContent=Math.min(15,Math.floor(t/60));
@@ -181,7 +187,7 @@ const R=window.Rev={J:null,n:5,o:0,sec:0,last:0,gagne:false,
     const t=this.temps(),co=!!Acct.user;if(t>=CIBLE)return co?'<div class="vrj">🎁 <b>15 minutes atteintes !</b> On ajoute votre mois de Malino+…</div>':'<div class="vrj">🎁 <b>15 minutes atteintes !</b> Un parent se connecte pour recevoir le mois offert.<br><button data-r="login">Recevoir mon mois</button></div>';
     return `<div class="vrj">🎁 <b>Défi du soir :</b> 15 min de jeu = 1 mois de Malino+ offert · <b><span class="m">${Math.floor(t/60)}</span>/15 min</b><i><u style="width:${Math.min(100,t/CIBLE*100)}%"></u></i></div>`;},
   maj(){const j=document.querySelector('#rev .vrj');if(j){const d=document.createElement('div');d.innerHTML=this.jauge();if(d.firstChild)j.replaceWith(d.firstChild);}},
-  page(h){const d=document.getElementById('rev');if(!d)return;d.innerHTML=`<div class="vrw"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
+  page(h){const d=document.getElementById('rev');if(!d)return;this.vide();d.innerHTML=`<div class="vrw"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
   nom(p,i){return (p.nom||'').trim()||(p.g?'Adulte':'Enfant')+' '+(i+1);},
   setup(){this.etat='setup';const J=this.J;
     this.page(`<span class="r27" aria-hidden="true">🥳</span><h2>Bienvenue en 2027 !</h2><p class="vrs">Un seul téléphone, chacun son tour, chacun son niveau.</p>
@@ -196,30 +202,59 @@ const R=window.Rev={J:null,n:5,o:0,sec:0,last:0,gagne:false,
   note(g,i){const c=g?'a':'e',L=lire(),B=g?ADU:ENF;let v=(L[c]||[]).filter(x=>x!==i);v.push(i);if(v.length>=B.length)v=[i];L[c]=v;try{localStorage.setItem(LK,JSON.stringify(L));}catch(x){}},
   go(){const J=this.J,ne=J.filter(p=>!p.g).length*this.n,na=J.filter(p=>p.g).length*this.n;
     const E=this.tire(false,Math.min(ne,ENF.length)),A=this.tire(true,Math.min(na,ADU.length));let ie=0,ia=0;
-    J.forEach(p=>{p.s=0;});this.Q=[];for(let t=0;t<this.n;t++)J.forEach((p,i)=>{const k=p.g?A[ia++%A.length]:E[ie++%E.length];this.Q.push([i,k]);});
+    J.forEach(p=>{p.s=0;p.serie=0;});this.Q=[];for(let t=0;t<this.n;t++)J.forEach((p,i)=>{const k=p.g?A[ia++%A.length]:E[ie++%E.length];this.Q.push([i,k]);});
     this.k=0;this.question();try{PH('reveillon_partie',{joueurs:J.length,adultes:J.filter(p=>p.g).length,questions:this.n});}catch(x){}},
   question(){this.etat='q';const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k];this.rep=0;this.opts=shuffle([q[1]].concat(q[2]));
-    this.page(`<div class="vrq"><span class="a" aria-hidden="true">${p.a}</span><span class="n">${this.J.length>1?'À toi, ':''}${e(this.nom(p,i))}${this.J.length>1?' !':''}</span><small>${p.g?'🧠 Adulte':'🧒 Enfant'} · question ${Math.floor(this.k/this.J.length)+1} / ${this.n} · ${p.s} ⭐</small></div>
+    this.page(`<div class="vrq"><span class="a" aria-hidden="true">${p.a}</span><span class="n">${this.J.length>1?'À toi, ':''}${e(this.nom(p,i))}${this.J.length>1?' !':''}</span><small>${p.g?'🧠 Adulte':'🧒 Enfant'} · question ${Math.floor(this.k/this.J.length)+1} / ${this.n} · <span class="sc"><span class="nb">${p.s}</span> ⭐</span></small></div>
     <div class="vrc">${e(q[0])}<br><button class="v" data-r="lire" aria-label="Écouter la question">🔊</button></div>
     <div class="vro">${this.opts.map((o,j)=>`<button data-r="rep" data-v="${j}">${e(o)}</button>`).join('')}</div><div class="vrf" aria-live="polite"></div>${this.jauge()}`);
-    this.last=Date.now();if(!p.g)this.lit();},
+    this.last=Date.now();const d=document.getElementById('rev');
+    anim(d.querySelector('.vrq .a'),[{transform:'scale(.4) rotate(-20deg)',opacity:0},{transform:'scale(1.18) rotate(6deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],420);
+    anim(d.querySelector('.vrc'),[{transform:'translateY(18px) scale(.95)',opacity:0},{transform:'none',opacity:1}],280,{delay:60});
+    d.querySelectorAll('.vro button').forEach((b,x)=>anim(b,[{transform:`translateX(${x%2?40:-40}px)`,opacity:0},{transform:'none',opacity:1}],260,{delay:140+x*60}));
+    if(!p.g)this.lit();},
   lit(){const [i,k]=this.Q[this.k],q=(this.J[i].g?ADU:ENF)[k];try{if(S.settings.voice)Voice.say(q[0],{lang:'fr-FR'});}catch(x){}},
-  repond(j){if(this.rep)return;this.rep=1;const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k],ok=this.opts[j]===q[1];this.note(p.g,k);if(ok)p.s++;
-    document.querySelectorAll('#rev .vro button').forEach((b,x)=>{b.disabled=true;if(this.opts[x]===q[1])b.classList.add('ok');else if(x===+j)b.classList.add('ko');});
-    try{Sound.play(ok?'good':'bad');}catch(x){}
-    const der=this.k===this.Q.length-1,sv=der?null:this.J[this.Q[this.k+1][0]];
-    const f=document.querySelector('#rev .vrf');f.innerHTML=`<b>${ok?'Bravo ! +1 ⭐':'C’était : '+e(q[1])}</b>${q[3]?'<br>'+e(q[3]):''}<br><button class="vrb" data-r="suite" style="width:100%;margin-top:9px">${der?'Voir le résultat 🏆':this.J.length>1?`Passe le téléphone à ${e(this.nom(sv,this.J.indexOf(sv)))} ${sv.a}`:'Question suivante ▶'}</button>`;
-    f.scrollIntoView({block:'nearest',behavior:'smooth'});},
+  // appui → petit suspense → révélation → réaction → suite (1 s si c'est juste, 1,6 s si c'est faux, pour voir la bonne réponse)
+  repond(j){if(this.rep)return;this.rep=1;const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k],ok=this.opts[j]===q[1];this.note(p.g,k);if(ok)p.s++;p.serie=ok?(p.serie||0)+1:0;
+    const D=document.getElementById('rev'),O=D.querySelector('.vro'),B=[...O.querySelectorAll('button')],b=B[+j],g=B[this.opts.indexOf(q[1])],av=D.querySelector('.vrq .a'),c=calme(),T=c?{r:250,g:450,t:500,s:500}:ok?{r:500,g:500,t:1000,s:1000}:{r:500,g:950,t:1250,s:1550};
+    try{Voice.stop&&Voice.stop();}catch(x){}try{Sound.play('tap');}catch(x){}vib(10);
+    O.classList.add('fige');b.classList.add('sel');B.forEach(x=>{if(x!==b)x.classList.add('off');});
+    anim(b,[{transform:'none'},{transform:'scale(.95)',offset:.12},{transform:'scale(1.02)',offset:.34},{transform:'scale(1.05)',offset:.62},{transform:'scale(1.02)',offset:.85},{transform:'scale(1.02)'}],500);
+    const marque=(el,t)=>{const m=document.createElement('span');m.className='mk';m.setAttribute('aria-hidden','true');m.textContent=t;el.appendChild(m);anim(m,[{transform:'scale(0) rotate(-90deg)',opacity:0},{transform:'scale(1.35) rotate(8deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],340);};
+    const vert=()=>{g.classList.remove('off','sel');g.classList.add('ok');marque(g,'✓');anim(g,[{transform:'scale(.96)'},{transform:'scale(1.08)',offset:.45},{transform:'none'}],420,{easing:REB});
+      const h=document.createElement('span');h.className='halo';g.appendChild(h);if(!c)anim(h,[{transform:'none',opacity:.9},{transform:'scale(1.12,1.5)',opacity:0}],560);};
+    this.plus(T.r,()=>{
+      if(ok){vert();const s5=p.serie>=5;try{Sound.play(s5?'epic':'good');}catch(x){}vib(25);
+        anim(av,[{transform:'none'},{transform:'translateY(-18px) rotate(-8deg) scale(1.12)',offset:.35},{transform:'translateY(0) rotate(6deg)',offset:.7},{transform:'none'}],480);
+        if(p.serie===3||p.serie===5){const z=document.createElement('span');z.className='serie';z.textContent=`🔥 ${p.serie} de suite !`;const V=D.querySelector('.vrc');V.appendChild(z);z.style.transform='translateX(-50%)';anim(z,[{transform:'translateX(-50%) scale(0)',opacity:0},{transform:'translateX(-50%) scale(1.2)',opacity:1,offset:.6},{transform:'translateX(-50%)',opacity:1}],420);try{Confetti.burst(p.serie*12);}catch(x){}}
+      }else{b.classList.remove('sel');b.classList.add('ko');marque(b,'✕');try{Sound.play('bad');}catch(x){}vib([30,40,30]);
+        anim(b,[0,-10,9,-7,5,-2,0].map(x=>({transform:`translateX(${x}px)`})),420,{easing:'linear'});
+        anim(av,[{transform:'none'},{transform:'rotate(-14deg)',offset:.3},{transform:'rotate(10deg)',offset:.65},{transform:'none'}],560);}});
+    if(ok){this.plus(T.r+100,()=>{if(c)return;const A=b.getBoundingClientRect(),Z=D.querySelector('.sc').getBoundingClientRect(),v=document.createElement('span');v.className='vol';v.textContent='⭐';v.setAttribute('aria-hidden','true');D.appendChild(v);
+        const x0=A.left+A.width/2-17,y0=A.top+A.height/2-17,x1=Z.right-24,y1=Z.top-8,an=anim(v,[{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:0},{transform:`translate(${x0}px,${y0-34}px) scale(1.5) rotate(40deg)`,opacity:1,offset:.3},{transform:`translate(${x1}px,${y1}px) scale(.6) rotate(360deg)`,opacity:1}],560,{fill:'both',easing:'ease-in-out'});if(an)an.onfinish=()=>v.remove();else v.remove();});
+      this.plus(c?T.t:T.r+640,()=>{const n=D.querySelector('.nb');if(n)n.textContent=p.s;anim(D.querySelector('.sc'),[{transform:'none'},{transform:'scale(1.5)',offset:.4},{transform:'none'}],300,{easing:REB});});}
+    else this.plus(T.g,()=>{b.classList.add('off');vert();});
+    const der=this.k===this.Q.length-1,sv=der?null:this.J[this.Q[this.k+1][0]],f=D.querySelector('.vrf'),monte=[{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1}];
+    this.plus(T.t,()=>{f.innerHTML=`<div class="tx"><b>${ok?(p.serie>=3?'🔥 ':'')+'Bravo ! +1 ⭐':(p.g?'Raté ! ':'Presque ! ')+'C’était : '+e(q[1])}</b>${q[3]?'<br>'+e(q[3]):''}</div>`;anim(f.firstChild,monte,240);});
+    this.plus(T.s,()=>{f.insertAdjacentHTML('beforeend',`<button class="vrb" data-r="suite" style="width:100%;margin-top:9px">${der?'Voir le résultat 🏆':this.J.length>1?`Passe le téléphone à ${e(this.nom(sv,this.J.indexOf(sv)))} ${sv.a}`:'Question suivante ▶'}</button>`);
+      const z=f.lastChild;anim(z,[{transform:'translateY(16px) scale(.94)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'none',opacity:1}],320);z.scrollIntoView({block:'nearest',behavior:'smooth'});});},
+  // passage au joueur suivant : l'écran glisse, puis la nouvelle question arrive
+  suite(){if(this._s)return;this._s=1;const w=document.querySelector('#rev .vrw');this.k++;const go=()=>{this._s=0;if(!window.REV_ON)return;this.k>=this.Q.length?this.fin():this.question();};
+    if(calme()||!w)return go();anim(w,[{transform:'none',opacity:1},{transform:'translateX(-40px)',opacity:0}],150,{fill:'both',easing:'ease-in'});setTimeout(go,150);},
   fin(){this.etat='fin';const L=this.J.map((p,i)=>({p,i})).sort((a,b)=>b.p.s-a.p.s),mx=L[0].p.s,G=L.filter(x=>x.p.s===mx),seul=this.J.length===1;
     this.page(`<span class="r27" aria-hidden="true">🏆</span><h2>${seul?`${mx} / ${this.n}, bravo !`:G.length>1?'Égalité !':e(this.nom(G[0].p,G[0].i))+' gagne !'}</h2><p class="vrs">Bonne année 2027 à toute la famille 🎉</p>
     ${L.map(x=>{const r=L.filter(y=>y.p.s>x.p.s).length;return `<div class="vrr${r===0&&mx?' w':''}"><span>${['🥇','🥈','🥉'][r]||'🎈'}</span><span>${x.p.a}</span><span>${e(this.nom(x.p,x.i))} <small>${x.p.g?'adulte':'enfant'}</small></span><span>${x.p.s} / ${this.n}</span></div>`;}).join('')}
     <button class="vrb" data-r="go">Rejouer 🔁</button><button class="vrb s" data-r="partage">📲 Défier une autre famille</button><button class="vrb s" data-r="setup">Changer les joueurs</button>${this.jauge()}`);
-    try{Confetti.burst(140);Sound.play('epic');}catch(x){}this.garde();},
+    const D=document.getElementById('rev'),W=[...D.querySelectorAll('.vrr')],pas=calme()?0:350,tf=calme()?0:Math.min(1700,(W.length-1)*pas+350);
+    W.forEach((el,x)=>{const n=W.length-1-x;anim(el,x?[{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}]:[{transform:'scale(.6)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'none',opacity:1}],x?300:520,{delay:x?Math.min(n*pas,tf-200):tf});if(x&&pas)this.plus(Math.min(n*pas,tf-200),()=>{try{Sound.play('tick');}catch(z){}});});
+    anim(D.querySelector('.r27'),[{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(1.4) rotate(10deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],560,{delay:tf});
+    anim(D.querySelector('h2'),[{transform:'scale(.5)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.6},{transform:'none',opacity:1}],480,{delay:tf+80});
+    this.plus(tf+120,()=>{try{Confetti.burst(140);Sound.play('epic');}catch(x){}vib([40,60,80]);});this.garde();},
   async partage(){const u='https://malino.paceapp.fr/reveillon',t='🎆 On joue au Quiz du Réveillon 2027 en famille ! Enfants contre parents, chacun son niveau. À vous :';try{PH('reveillon_partage',{});}catch(x){}
     if(navigator.share){try{await navigator.share({text:t,url:u});}catch(x){}return;}try{await navigator.clipboard.writeText(t+' '+u);toast('Lien copié ✅');}catch(x){toast(u);}},
   act(r,v){const J=this.J;
     if(r==='close'){this.close();return;}if(r==='setup')return this.setup();if(r==='go')return this.go();if(r==='lire')return this.lit();if(r==='partage')return this.partage();
-    if(r==='rep')return this.repond(v);if(r==='suite'){this.k++;return this.k>=this.Q.length?this.fin():this.question();}
+    if(r==='rep')return this.repond(v);if(r==='suite')return this.suite();
     if(r==='login'){this.close();Acct.note='🎁 Crée ton compte (ou connecte-toi) pour recevoir ton mois de Malino+.';Acct.show('login');return;}
     try{Sound.play('tap');}catch(x){}
     if(r==='niv')J[v].g=!J[v].g;if(r==='av')J[v].a=AV[(AV.indexOf(J[v].a)+1)%AV.length];if(r==='del')J.splice(+v,1);if(r==='nb')this.n=+v;
