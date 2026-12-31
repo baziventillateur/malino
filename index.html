@@ -3614,7 +3614,7 @@ const SonV={ix:null,buf:{},cur:[],tok:0,cache:{},
     const ok=one(R[1],.22)||R[1].split(/(?<=[.!?:…])\s+/).every(bout);
     return this.cache[k]=ok&&out.length?out:null;},
   load(h){if(this.buf[h])return this.buf[h];Sound.unlock();const c=Sound.ctx;if(!c)return Promise.resolve(null);
-    const p=fetch('voix/'+h+'.mp3?v=2').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko))).then(b=>{p.b=b;return b;}).catch(()=>{delete this.buf[h];return null;});
+    const p=fetch('voix/'+h+'.mp3?v=3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko))).then(b=>{p.b=b;return b;}).catch(()=>{delete this.buf[h];return null;});
     return this.buf[h]=p;},
   charge(t,lang){const P=this.plan(t,lang);return P?Promise.all(P.map(x=>this.load(x[0]))):null;},
   dur(t,lang){const P=this.plan(t,lang);if(!P)return 0;let d=0;for(const x of P){const b=this.buf[x[0]];if(!b||!b.b)return 0;d+=b.b.duration+x[1];}return d;},
@@ -4938,8 +4938,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.25';
+const VERSION='3.26';
 const VERSIONS=[
+ ['3.26','31/12/2026 19:19','Voix enregistrées : tous les jeux sont couverts, en français et en anglais, mots vérifiés un par un'],
  ['3.25','31/12/2026 18:29','Voix enregistrées : mots courts refaits, plus nets ; suite des phrases'],
  ['3.24','31/12/2026 18:20','Quiz du Réveillon en grande affiche : feux d’artifice, compte à rebours, nouvelles couleurs ; une trentaine de sons différents pour les erreurs, petites musiques de fin de partie ; suite des voix enregistrées'],
  ['3.23','31/12/2026 17:58','Quiz du Réveillon : le classement des joueurs s’affiche en direct pendant la partie, avec une animation quand quelqu’un passe devant un autre'],
