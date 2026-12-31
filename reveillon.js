@@ -253,7 +253,7 @@ const ADU=[
 ['Quel fleuve est le plus long de France ?','La Loire',['La Seine','Le Rhône','La Garonne'],'Environ 1 000 kilomètres.'],
 ['Quelle ville était la capitale d’Al-Andalus sous les Omeyyades ?','Cordoue',['Grenade','Séville','Tolède'],'']
 ];
-const FIN_DEFI=Date.parse('2027-01-01T06:00:00+01:00'),FIN_RECLAME=Date.parse('2027-01-05T00:00:00+01:00'),CIBLE=900;
+const MINUIT=Date.parse('2027-01-01T00:00:00+01:00'),FIN_DEFI=Date.parse('2027-01-01T06:00:00+01:00'),FIN_RECLAME=Date.parse('2027-01-05T00:00:00+01:00'),CIBLE=900;
 const AV=['🦉','🦁','🐼','🦊','🐸','🐯','🦄','🐙'],LK='malino_rev_vu';
 const e=s=>esc(String(s)).replace(/« /g,'«\u00a0').replace(/ ([»?!:%])/g,'\u00a0$1');
 const calme=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(x){return false;}};
@@ -262,14 +262,14 @@ const REB='cubic-bezier(.34,1.56,.64,1)',DOUX='cubic-bezier(.22,1,.36,1)';
 const anim=(el,k,ms,o)=>{if(!el||!el.animate)return;if(calme()){k=k.map(x=>x.opacity==null?null:{opacity:x.opacity}).filter(Boolean);if(k.length<2)return;ms=120;}try{return el.animate(k,Object.assign({duration:ms,easing:DOUX,fill:'backwards'},o));}catch(x){}};
 const vib=v=>{try{if(navigator.vibrate)navigator.vibrate(v);}catch(x){}};
 const lire=()=>{try{return JSON.parse(localStorage.getItem(LK))||{};}catch(x){return {};}};
-const css=`#rev .vro button{position:relative;transition:opacity .2s}#rev .vro.fige button{pointer-events:none}#rev .vro.fige button.off{opacity:.45}#rev .vro button.sel{background:#FFF1B8;outline:3px solid #FFD45C;outline-offset:-3px;opacity:1}#rev .vro button.ok,#rev .vro button.ko{outline:0}#rev .vro button.ok{opacity:1}#rev .vro .mk{position:absolute;right:12px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;background:#fff;color:#1F9A4B;line-height:1}#rev .vro .ko .mk{color:#C94A4A}#rev .halo{position:absolute;inset:0;border-radius:15px;border:4px solid #4ADE80;pointer-events:none;opacity:0}#rev .sc{display:inline-block}#rev .vrf{min-height:124px!important}#rev .vol{position:fixed;left:0;top:0;font-size:34px;line-height:1;z-index:9550;pointer-events:none}#rev .serie{align-self:center;background:linear-gradient(180deg,#FFB347,#F2541B);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;position:absolute;left:50%;top:-14px;white-space:nowrap;color:#fff}#rev .vrs{text-wrap:balance}body.rev-on #confetti{z-index:9600}body.rev-on #toast{z-index:9700}#rev{position:fixed;inset:0;z-index:9500;overflow:auto;color:#fff;font-family:inherit;background:radial-gradient(90% 50% at 80% 0%,#4B2FB0 0%,rgba(75,47,176,0) 70%),radial-gradient(80% 45% at 10% 100%,#7A2C6E 0%,rgba(122,44,110,0) 70%),#130D3A;padding:calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
+const css=`#rev .vrc{box-shadow:0 0 0 3px #FFC02E,0 6px 0 1px #A87200}#rev .vro{margin-top:6px}#rev .vro.g2{grid-template-columns:1fr 1fr}#rev .vro.g2 button{text-align:center;font-size:23px;padding:19px 8px}#rev .vro.g2 .mk{right:6px}#revF{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#rev .vrw{position:relative;z-index:1}#rev .vro button{position:relative;transition:opacity .2s}#rev .vro.fige button{pointer-events:none}#rev .vro.fige button.off{opacity:.45}#rev .vro button.sel{background:#FFF1B8;outline:3px solid #FFD45C;outline-offset:-3px;opacity:1}#rev .vro button.ok,#rev .vro button.ko{outline:0}#rev .vro button.ok{opacity:1}#rev .vro .mk{position:absolute;right:12px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;background:#fff;color:#1F9A4B;line-height:1}#rev .vro .ko .mk{color:#C94A4A}#rev .halo{position:absolute;inset:0;border-radius:15px;border:4px solid #4ADE80;pointer-events:none;opacity:0}#rev .sc{display:inline-block}#rev .vrf{min-height:124px!important}#rev .vol{position:fixed;left:0;top:0;font-size:34px;line-height:1;z-index:9550;pointer-events:none}#rev .serie{align-self:center;background:linear-gradient(180deg,#FFE58A,#FFC02E);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;position:absolute;left:50%;top:-14px;white-space:nowrap;color:#3A2600}#rev .vrs{text-wrap:balance}body.rev-on #confetti{z-index:9600}body.rev-on #toast{z-index:9700}#rev{position:fixed;inset:0;z-index:9500;overflow:auto;color:#fff;font-family:inherit;background:radial-gradient(90% 50% at 80% 0%,#5B3FE0 0%,rgba(91,63,224,0) 70%),radial-gradient(90% 45% at 10% 100%,#3B27A6 0%,rgba(59,39,166,0) 70%),#120C3C;padding:calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
 #rev *{box-sizing:border-box}#rev button,#rev input{font-family:inherit}#rev .vrw{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:10px;min-height:100%}
 #rev .vrt{display:flex;align-items:center;gap:8px}#rev .vrt b{flex:1;font-size:15px;color:#FFD86B}#rev .vrx{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
 #rev h2{margin:0;font-size:25px;line-height:1.15;color:#FFD86B;text-align:center}#rev .vrs{margin:0;text-align:center;font-size:14px;opacity:.88}
 #rev .r27{display:block;text-align:center;font-size:44px;line-height:1;margin:2px 0}
 #rev .vrp{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border-radius:14px;padding:6px 8px}#rev .vrp .a{font-size:23px;border:0;background:none;padding:2px;cursor:pointer}
 #rev .vrp input{flex:1;min-width:0;border:0;border-radius:10px;background:rgba(255,255,255,.95);color:#24263A;font-size:16px;font-weight:700;padding:8px 9px}
-#rev .vrn{border:0;border-radius:10px;padding:9px 9px;font-size:13px;font-weight:800;cursor:pointer;background:#4ADE80;color:#083B1B;white-space:nowrap}#rev .vrn.g{background:#FFB347;color:#4A2500}
+#rev .vrn{border:0;border-radius:10px;padding:9px 9px;font-size:13px;font-weight:800;cursor:pointer;background:#fff;color:#3A2599;white-space:nowrap}#rev .vrn.g{background:#6B4DF0;color:#fff}
 #rev .vrd{border:0;background:none;color:#fff;opacity:.75;font-size:16px;padding:8px 4px;cursor:pointer}
 #rev .vrl{display:flex;gap:6px;justify-content:center;align-items:center;font-size:13px}#rev .vrl button{border:0;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:800;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#rev .vrl button.on{background:#fff;color:#2B2160}
 #rev .vrb{border:0;border-radius:16px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;color:#3A2600;background:linear-gradient(180deg,#FFE58A,#FFC02E);box-shadow:0 4px 0 #B97F00}#rev .vrb:active{transform:translateY(2px);box-shadow:0 2px 0 #B97F00}
@@ -285,7 +285,20 @@ const css=`#rev .vro button{position:relative;transition:opacity .2s}#rev .vro.f
 #rev .vrg{list-style:none;margin:0;padding:9px 0 0;display:flex;gap:6px;align-items:stretch}#rev .vrg li{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:13px;padding:7px 3px 5px;background:rgba(255,255,255,.12);font-size:12px;font-weight:800;line-height:1.15;will-change:transform}#rev .vrg li.t{flex-grow:1.5}#rev .vrg .a{font-size:21px;line-height:1.1}#rev .vrg .t .a{font-size:25px}#rev .vrg .p{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}#rev .vrg .c{font-size:13.5px;white-space:nowrap}
 #rev .vrg .r{position:absolute;top:-8px;left:50%;margin-left:-13px;min-width:26px;padding:2px 5px;border-radius:99px;text-align:center;font-size:11px;line-height:1.2;background:#5B4A9E;color:#fff}#rev .vrg .r1{background:linear-gradient(180deg,#FFE58A,#FFC02E);color:#3A2600;box-shadow:0 2px 0 #B97F00}#rev .vrg .r1 .r{background:#fff;color:#3A2600}#rev .vrg .r2 .r{background:#DCE3EE;color:#24263A}#rev .vrg .r3 .r{background:#E8A56B;color:#3A1E00}#rev .vrg .moi{outline:3px solid #4ADE80;outline-offset:1px}#rev .vrg .pl{position:absolute;right:2px;top:2px;color:#083B1B;background:#4ADE80;border-radius:99px;padding:1px 6px;font-size:13px}
 #rev .vrg.gd{gap:4px}#rev .vrg.gd li:not(.t) .p{display:none}#rev .vrg.gd li:not(.t){justify-content:center}#rev .vrg.gd li:not(.t) .c{font-size:11px;letter-spacing:-.3px}#rev .vrg .r1 .c{background:#3A2600;color:#FFE58A;border-radius:99px;padding:1px 7px}#rev .vrq.c{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 9px;margin-top:2px}#rev .vrq.c .a{font-size:32px;grid-row:1/3}#rev .vrq.c .n,#rev .vrq.c small{line-height:1.25}#rev .dep{color:#FFD86B}
-.fete.rev{background:radial-gradient(120% 140% at 85% 0%,#A0348C 0%,rgba(160,52,140,0) 60%),linear-gradient(160deg,#1B1460,#4A1C78);padding-top:12px}`;
+.fete.rev{background:linear-gradient(150deg,#5B3FE0,#1B1460 70%);padding-top:12px}.fete.rev .fb{color:#3A2600;background:linear-gradient(180deg,#FFE58A,#FFC02E);box-shadow:0 3px 0 #B97F00}
+.rvh{position:relative;display:block;width:100%;box-sizing:border-box;border:0;font-family:inherit;text-align:center;color:#fff;cursor:pointer;margin:2px 0 12px;padding:14px 14px 15px;border-radius:24px;overflow:hidden;isolation:isolate;background:radial-gradient(110% 90% at 50% -10%,#6B4DF0 0%,rgba(107,77,240,0) 65%),#170F4D;box-shadow:0 0 0 3px #FFC02E,0 7px 0 1px #A87200,0 0 34px rgba(255,192,46,.5);animation:rvG 2.6s ease-in-out infinite}
+.rvh:active{transform:translateY(2px)}
+.rvh .rvf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.rvh .rvt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
+.rvh .rvt span{border-radius:99px;padding:4px 10px;background:rgba(255,255,255,.14)}.rvh .rvt .o{background:#FFC02E;color:#3A2600}
+.rvh .rva{display:block;margin:10px 0 0;font-size:19px;font-weight:800;line-height:1.1}
+.rvh .rvn{display:block;font-size:58px;line-height:1;font-weight:900;letter-spacing:1px;color:#FFC02E;text-shadow:0 3px 0 #A87200,0 0 26px rgba(255,192,46,.65)}.rvh .rvn i{display:inline-block;font-style:normal;animation:rvS 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+.rvh .rvs{display:block;margin:4px 0 10px;font-size:13.5px;font-weight:700;opacity:.95}
+.rvh .rvc{position:relative;display:block;overflow:hidden;border-radius:16px;padding:13px 10px;font-size:18px;font-weight:900;color:#3A2600;background:linear-gradient(180deg,#FFE58A,#FFC02E);box-shadow:0 4px 0 #A87200}
+.rvh .rvc:after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:rvB 2.8s ease-in-out infinite}
+.rvh .rvp{display:block;margin-top:11px;font-size:13px;font-weight:700}.rvh .rvp b{display:block;margin-top:4px;font-size:12px;color:#FFC02E}.rvh .rvp u{display:block;height:9px;margin-top:6px;box-shadow:0 0 0 1.5px #FFC02E;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;text-decoration:none}.rvh .rvp u i{display:block;height:100%;border-radius:9px;background:#FFC02E}
+@keyframes rvG{50%{box-shadow:0 0 0 3px #FFE58A,0 7px 0 1px #A87200,0 0 54px rgba(255,192,46,.85)}}@keyframes rvS{0%,30%,100%{transform:none}12%{transform:translateY(-9px) scale(1.08)}}@keyframes rvB{0%,35%{left:-90px}75%,100%{left:110%}}
+@media (prefers-reduced-motion:reduce){.rvh,.rvh .rvn i,.rvh .rvc:after{animation:none}}`;
 // Lecture des questions : voix enregistrées (dossier quiz/), voix du téléphone seulement si le fichier n'arrive pas en 2,5 s.
 const Lect={b:{},cur:null,tok:0,
   charge(f){if(!f)return Promise.resolve(null);if(this.b[f])return this.b[f];try{Sound.unlock();}catch(x){}const c=Sound.ctx;if(!c)return Promise.resolve(null);
@@ -297,23 +310,28 @@ const Lect={b:{},cur:null,tok:0,
       try{Sons.stop(.2);Sound.coupeLong();}catch(x){} // la question passe avant les autres sons
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();this.cur=s;s.onended=()=>{if(this.cur===s)this.cur=null;};}catch(x){secours();}});}
 };
+if(!document.getElementById('revCss')){const s=document.createElement('style');s.id='revCss';s.textContent=css;document.head.appendChild(s);}
 const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
   defi(){return Date.now()<FIN_DEFI;},
   visible(){return window.MLANG!=='en'&&typeof Fete!=='undefined'&&Fete.on();},
   // temps du défi : tous les jeux Malino du 31/12 (et de la nuit), plus le temps passé dans le quiz
   temps(){let t=0;try{t=(+(S.rev&&S.rev.s)||0)+TimeT.sec('2026-12-31')+(this.defi()?TimeT.sec('2027-01-01'):0);}catch(x){}return t+this.sec;},
-  card(){if(!this.visible())return '';const d=this.defi()&&!this.fait();
+  // grande affiche le soir de l'événement (jusqu'au 1er janvier 6 h), puis petite carte
+  soir(){return this.visible()&&this.defi();},
+  cd(){const m=MINUIT-Date.now();if(m<=0)return '🎉 Bonne année !';const p=x=>String(x).padStart(2,'0'),t=Math.floor(m/1000);return t<86400?`⏳ 2027 dans ${p(Math.floor(t/3600))}:${p(Math.floor(t/60)%60)}:${p(t%60)}`:'🎆 Bientôt 2027';},
+  affiche(){const t=Math.min(CIBLE,this.temps()),ok=this.fait();
+    return `<button class="rvh" data-act="reveillon" aria-label="Événement : quiz du Réveillon 2027, à jouer en famille ce soir"><canvas class="rvf" aria-hidden="true"></canvas><span class="rvt"><span class="o">${Date.now()<MINUIT?'🎆 Événement ce soir':'🎆 Nuit du Nouvel An'}</span><span id="rvCd">${this.cd()}</span></span><span class="rva">Le grand quiz du Réveillon</span><span class="rvn" aria-hidden="true">${[...'2027'].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span><span class="rvs">240 questions, enfants contre parents !</span><span class="rvc">Jouer en famille ▶</span><span class="rvp">${ok?'🎁 Bravo, ton mois de Malino+ est gagné !':`🎁 Jouez 15 min ce soir = 1 mois de Malino+ offert<u><i style="width:${Math.round(t/CIBLE*100)}%"></i></u><b>${Math.floor(t/60)} / 15 min</b>`}</span></button>`;},
+  card(){if(!this.visible())return '';if(this.soir())return this.affiche();const d=this.defi()&&!this.fait();
     return `<button class="fete rev" data-act="reveillon" aria-label="Quiz du Réveillon 2027 : à jouer en famille"><span class="fi" aria-hidden="true">🎆</span><span class="ft"><b>Quiz du Réveillon 2027</b><span class="fp"><span>👨‍👩‍👧 En famille</span>${d?'<span>🎁 15 min = 1 mois offert</span>':'<span>🧠 Enfants et adultes</span>'}</span></span><span class="fb">Jouer ▶</span></button>`;},
   fait(){return !!(S&&S.rev&&S.rev.ok);},
   open(){if(window.REV_ON)return;try{if(typeof modalOpen!=='undefined'&&modalOpen)closeAllModals();}catch(x){}
-    if(!document.getElementById('revCss')){const s=document.createElement('style');s.id='revCss';s.textContent=css;document.head.appendChild(s);}
     const d=document.createElement('div');d.id='rev';d.setAttribute('role','dialog');d.setAttribute('aria-label','Quiz du Réveillon 2027');document.body.appendChild(d);document.body.style.overflow='hidden';window.REV_ON=true;document.body.classList.add('rev-on');this.o=1;this.last=Date.now();
     d.addEventListener('click',ev=>{this.last=Date.now();const b=ev.target.closest('[data-r]');if(b&&!b.disabled)this.act(b.dataset.r,b.dataset.v,b);});
     d.addEventListener('input',ev=>{const i=ev.target.dataset.i;if(i!=null)this.J[+i].nom=ev.target.value.slice(0,14);});
     if(!this.J)this.J=[{nom:S.name||'',a:AV[0],g:false},{nom:'',a:AV[1],g:true}];
     this.iv=setInterval(()=>this.tic(),1000);this.setup();try{PH('reveillon_ouvert',{});}catch(x){}},
   plus(ms,fn){this.tm.push(setTimeout(fn,ms));},vide(){this.tm.forEach(clearTimeout);this.tm=[];document.querySelectorAll('#rev .vol').forEach(x=>x.remove());},
-  close(){this.vide();this.garde();clearInterval(this.iv);Lect.stop();try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
+  close(){this.vide();this.garde();clearInterval(this.iv);Lect.stop();try{Sons.stop(.4);}catch(x){}try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
   // le quiz a son propre compteur : le jeu des parents ne gonfle pas le temps d'écran de l'enfant
   tic(){if(document.visibilityState!=='visible'||Date.now()-this.last>60000||!this.defi())return;this.sec++;if(this.sec>=20)this.garde();
     const t=this.temps(),u=document.querySelector('#rev .vrj u'),m=document.querySelector('#rev .vrj .m');if(u)u.style.width=Math.min(100,t/CIBLE*100)+'%';if(m)m.textContent=Math.min(15,Math.floor(t/60));
@@ -327,10 +345,10 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     const t=this.temps(),co=!!Acct.user;if(t>=CIBLE)return co?'<div class="vrj">🎁 <b>15 minutes atteintes !</b> On ajoute votre mois de Malino+…</div>':'<div class="vrj">🎁 <b>15 minutes atteintes !</b> Un parent se connecte pour recevoir le mois offert.<br><button data-r="login">Recevoir mon mois</button></div>';
     return `<div class="vrj">🎁 <b>Défi du soir :</b> 15 min de jeu = 1 mois de Malino+ offert · <b><span class="m">${Math.floor(t/60)}</span>/15 min</b><i><u style="width:${Math.min(100,t/CIBLE*100)}%"></u></i></div>`;},
   maj(){const j=document.querySelector('#rev .vrj');if(j){const d=document.createElement('div');d.innerHTML=this.jauge();if(d.firstChild)j.replaceWith(d.firstChild);}},
-  page(h){const d=document.getElementById('rev');if(!d)return;this.vide();d.innerHTML=`<div class="vrw"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
+  page(h){const d=document.getElementById('rev');if(!d)return;this.vide();d.innerHTML=`<canvas id="revF" aria-hidden="true"></canvas><div class="vrw"><div class="vrt"><b>🎆 Quiz du Réveillon</b><button class="vrx" data-r="close" aria-label="Fermer">✕</button></div>${h}</div>`;d.scrollTop=0;},
   nom(p,i){return (p.nom||'').trim()||(p.g?'Adulte':'Enfant')+' '+(i+1);},
   setup(){this.etat='setup';const J=this.J;
-    this.page(`<span class="r27" aria-hidden="true">🥳</span><h2>Bienvenue en 2027 !</h2><p class="vrs">Un seul téléphone, chacun son tour, chacun son niveau.</p>
+    this.page(`<span class="r27" aria-hidden="true">🥳</span><h2>${Date.now()<MINUIT?'En route vers 2027 !':'Bonne année 2027 !'}</h2><p class="vrs">Un seul téléphone, chacun son tour, chacun son niveau.</p>
     ${J.map((p,i)=>`<div class="vrp"><button class="a" data-r="av" data-v="${i}" aria-label="Changer d’animal">${p.a}</button><input data-i="${i}" maxlength="14" value="${e(p.nom)}" placeholder="${p.g?'Papa, maman…':'Prénom'}" aria-label="Prénom du joueur ${i+1}"><button class="vrn${p.g?' g':''}" data-r="niv" data-v="${i}" aria-label="Niveau : ${p.g?'adulte':'enfant'}, toucher pour changer">${p.g?'🧠 Adulte':'🧒 Enfant'} ⇄</button>${J.length>1?`<button class="vrd" data-r="del" data-v="${i}" aria-label="Retirer ce joueur">✕</button>`:''}</div>`).join('')}
     ${J.length<6?'<button class="vrb s" data-r="add">＋ Ajouter un joueur</button>':''}
     <div class="vrl"><span>Questions chacun</span>${[5,10,15].map(n=>`<button data-r="nb" data-v="${n}" class="${this.n===n?'on':''}">${n}</button>`).join('')}</div>
@@ -360,7 +378,7 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
   question(){this.etat='q';const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k];this.rep=0;this.opts=shuffle([q[1]].concat(q[2]));
     const multi=this.J.length>1;this.page(`${this.course(i)}<div class="vrq${multi?' c':''}"><span class="a" aria-hidden="true">${p.a}</span><span class="n">${this.J.length>1?'À toi, ':''}${e(this.nom(p,i))}${this.J.length>1?' !':''}</span><small>${p.g?'🧠 Adulte':'🧒 Enfant'} · question ${Math.floor(this.k/this.J.length)+1} / ${this.n}${multi?'':` · <span class="sc"><span class="nb">${p.s}</span> ⭐</span>`}</small></div>
     <div class="vrc">${e(q[0])}<br><button class="v" data-r="lire" aria-label="Écouter la question">🔊</button></div>
-    <div class="vro">${this.opts.map((o,j)=>`<button data-r="rep" data-v="${j}">${e(o)}</button>`).join('')}</div><div class="vrf" aria-live="polite"></div>${this.jauge()}`);
+    <div class="vro${this.opts.every(o=>String(o).length<9)?' g2':''}">${this.opts.map((o,j)=>`<button data-r="rep" data-v="${j}">${e(o)}</button>`).join('')}</div><div class="vrf" aria-live="polite"></div>${this.jauge()}`);
     this.last=Date.now();const d=document.getElementById('rev');
     anim(d.querySelector('.vrq .a'),[{transform:'scale(.4) rotate(-20deg)',opacity:0},{transform:'scale(1.18) rotate(6deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],420);
     anim(d.querySelector('.vrc'),[{transform:'translateY(18px) scale(.95)',opacity:0},{transform:'none',opacity:1}],280,{delay:60});
@@ -404,7 +422,7 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     W.forEach((el,x)=>{const n=W.length-1-x;anim(el,x?[{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}]:[{transform:'scale(.6)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'none',opacity:1}],x?300:520,{delay:x?Math.min(n*pas,tf-200):tf});if(x&&pas)this.plus(Math.min(n*pas,tf-200),()=>{try{Sound.play('tick');}catch(z){}});});
     anim(D.querySelector('.r27'),[{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(1.4) rotate(10deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],560,{delay:tf});
     anim(D.querySelector('h2'),[{transform:'scale(.5)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.6},{transform:'none',opacity:1}],480,{delay:tf+80});
-    this.plus(tf+120,()=>{try{Confetti.burst(140);Sound.play('epic');}catch(x){}vib([40,60,80]);});this.garde();},
+    this.plus(tf+120,()=>{try{Confetti.burst(140);if(Sons.ok())Sons.fin(14);else Sound.play('epic');}catch(x){}vib([40,60,80]);});this.garde();},
   async partage(){const u='https://malino.paceapp.fr/reveillon',t='🎆 On joue au Quiz du Réveillon 2027 en famille ! Enfants contre parents, chacun son niveau. À vous :';try{PH('reveillon_partage',{});}catch(x){}
     if(navigator.share){try{await navigator.share({text:t,url:u});}catch(x){}return;}try{await navigator.clipboard.writeText(t+' '+u);toast('Lien copié ✅');}catch(x){toast(u);}},
   act(r,v){const J=this.J;
@@ -417,6 +435,20 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     this.setup();}
 };
 R.B={ENF,ADU};
+// feux d'artifice (or, blanc, violet) derrière l'affiche et dans le quiz ; arrêtés dès qu'ils ne sont plus à l'écran
+const Feux={F:[],n:0,
+  tir(w,h){const q=window.REV_ON,x=q?w*(.12+Math.random()*.76):w*(Math.random()<.5?.06+Math.random()*.14:.8+Math.random()*.14),y=h*(q?.72+Math.random()*.2:.28+Math.random()*.34),c=['#FFC02E','#9B7BFF','#FFE58A'][this.n++%3],k=26+Math.floor(Math.random()*12),v=(window.REV_ON?1.7:1)+Math.random()*.9;for(let i=0;i<k;i++){const a=i/k*6.283,u=v*(.75+Math.random()*.35);this.F.push({x,y,a:u*Math.cos(a),b:u*Math.sin(a),l:1,c});}},
+  pas(t){requestAnimationFrame(x=>this.pas(x));if(t-(this.t||0)<33)return;this.t=t;const c=document.querySelector(window.REV_ON?'#revF':'.rvh .rvf');if(!c||document.hidden){this.F=[];return;}
+    if(!window.REV_ON){const b=c.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;}
+    const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+    if(this.c!==c){this.c=c;this.F=[];this.q=0;}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+    if(t>(this.q||0)){this.tir(w,h);this.q=t+(window.REV_ON?1000:650)+Math.random()*500;}
+    const op=window.REV_ON?.75:.95;this.F=this.F.filter(p=>{p.x+=p.a;p.y+=p.b;p.b+=.022;p.a*=.985;p.b*=.985;p.l-=.02;if(p.l<=0)return false;g.globalAlpha=p.l*op;g.fillStyle=p.c;g.strokeStyle=p.c;g.lineWidth=1+p.l*1.8;g.lineCap='round';g.beginPath();g.moveTo(p.x-p.a*4,p.y-p.b*4);g.lineTo(p.x,p.y);g.stroke();return true;});g.globalAlpha=1;}
+};
+if(!calme())requestAnimationFrame(t=>Feux.pas(t));
+setInterval(()=>{const e=document.getElementById('rvCd');if(!e||document.hidden)return;const t=R.cd();if(e.textContent!==t)e.textContent=t;
+  // minuit : la fête se déclenche toute seule sur l'accueil
+  if(Date.now()>=MINUIT&&Date.now()<MINUIT+6e4&&!R._mn){R._mn=1;try{Confetti.burst(260);setTimeout(()=>Confetti.burst(200),700);Sound.play('epic');}catch(x){}}},1000);
 // le mois est aussi crédité si les 15 minutes ont été faites dans les autres jeux, ou si le parent se connecte après coup
 setInterval(()=>{try{if(!window.REV_ON&&S&&!R.fait()&&R.temps()>=CIBLE&&Date.now()<FIN_RECLAME&&Date.now()-(R._es||0)>20000)R.reclame();}catch(x){}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')try{R.garde();}catch(x){}});
