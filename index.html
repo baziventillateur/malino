@@ -4884,8 +4884,9 @@ function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button class
 function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="sw ${S.settings[k]?'on':''}" data-act="toggle" data-arg="${k}" aria-label="${esc(l)}"><i></i></button></div>`;}
 // Version : à incrémenter à chaque publication (la plus récente en premier, 8 lignes au plus)
 {const _sp=Sound.play.bind(Sound);Sound.play=function(n){_sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.19';
+const VERSION='3.20';
 const VERSIONS=[
+ ['3.20','31/12/2026 16:40','Quiz du Réveillon : questions lues par une voix enregistrée plus naturelle, à la place de la voix du téléphone'],
  ['3.19','31/12/2026 16:05','Quiz du Réveillon : réponses animées (suspense, bonne réponse qui rebondit, étoile qui s’envole, séries 🔥, podium révélé du dernier au premier)'],
  ['3.18','31/12/2026 15:40','Quiz du Réveillon 2027 : culture générale en famille, niveau enfant ou adulte ; défi du soir : 15 minutes de jeu = 1 mois de Malino+'],
  ['3.17','29/12/2026 14:10','Sons : 5 nouveaux mèmes (Woo, Gatoui, Ai, Rizz, Ooo maga) ; notifications : réabonnement automatique pendant le jeu'],
@@ -5245,7 +5246,7 @@ function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
 function paneData(){
   return `<section class="acard"><h3>🪙 Bonus des parents</h3><p class="hint">Pour récompenser un effort de la vraie vie.</p><div class="seg"><button data-act="bonus" data-arg="10">+10 🪙</button><button data-act="bonus" data-arg="25">+25 🪙</button><button data-act="bonus" data-arg="50">+50 🪙</button><button data-act="bonus" data-arg="100">+100 🪙</button></div></section>
   <section class="acard"><h3>💾 Sauvegarde</h3><p class="hint">La progression est enregistrée dans ce navigateur, sur cet appareil. Exportez-la pour la garder ou la transférer sur une autre tablette.</p><div class="seg"><button data-act="export">⬇️ Exporter</button><button data-act="import">⬆️ Importer</button></div><input type="file" id="importFile" accept="application/json,.json" class="hidden"></section>
-  <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0).</p></section>
+  <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0). Questions du quiz du Réveillon : voix de synthèse Kokoro et Piper, même corpus SIWIS.</p></section>
   <section class="acard"><h3>♻️ Remise à zéro</h3><p class="hint">Efface pièces, niveaux, badges et statistiques. Les réglages, le code et les cadeaux sont conservés.</p><button class="btn r sm" data-act="reset">Tout remettre à zéro</button></section>`;
 }
 function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!('xp' in d))throw 0;S=deepMerge(defaultState(),d);S.resetAt=Date.now();try{arMigrate();ecoMigrate();cleMigrate();}catch(e){}save();toast('Sauvegarde importée ✅');render();}catch(e){toast('Fichier non reconnu');}};r.readAsText(file);}
@@ -6534,6 +6535,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.19"></script>
+<script src="reveillon.js?v=3.20"></script>
 </body>
 </html>

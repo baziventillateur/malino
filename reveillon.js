@@ -157,6 +157,15 @@ const css=`#rev .vro button{position:relative;transition:opacity .2s}#rev .vro.f
 #rev .vrf{min-height:42px;text-align:center;font-size:15px;line-height:1.35}#rev .vrf b{color:#FFD86B}
 #rev .vrr{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:14px;padding:9px 12px;font-size:16px;font-weight:700}#rev .vrr.w{background:linear-gradient(180deg,#FFE58A,#FFC02E);color:#3A2600}#rev .vrr span:nth-child(3){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#rev .vrr small{font-weight:600;opacity:.75}
 .fete.rev{background:radial-gradient(120% 140% at 85% 0%,#A0348C 0%,rgba(160,52,140,0) 60%),linear-gradient(160deg,#1B1460,#4A1C78);padding-top:12px}`;
+// Lecture des questions : voix enregistrées (dossier quiz/), voix du téléphone seulement si le fichier n'arrive pas en 2,5 s.
+const Lect={b:{},cur:null,tok:0,
+  charge(f){if(!f)return Promise.resolve(null);if(this.b[f])return this.b[f];try{Sound.unlock();}catch(x){}const c=Sound.ctx;if(!c)return Promise.resolve(null);
+    return this.b[f]=fetch('quiz/'+f+'.mp3?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko))).catch(()=>{delete this.b[f];return null;});},
+  stop(){this.tok++;const s=this.cur;this.cur=null;if(s)try{s.stop();}catch(x){}},
+  joue(f,secours){this.stop();try{Voice.stop();}catch(x){}const my=this.tok;
+    Promise.race([this.charge(f),new Promise(r=>setTimeout(()=>r(null),2500))]).then(b=>{if(my!==this.tok||!window.REV_ON)return;const c=Sound.ctx;if(!b||!c)return secours();
+      try{if(c.state==='suspended')c.resume();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();this.cur=s;s.onended=()=>{if(this.cur===s)this.cur=null;};}catch(x){secours();}});}
+};
 const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
   defi(){return Date.now()<FIN_DEFI;},
   visible(){return window.MLANG!=='en'&&typeof Fete!=='undefined'&&Fete.on();},
@@ -173,7 +182,7 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     if(!this.J)this.J=[{nom:S.name||'',a:AV[0],g:false},{nom:'',a:AV[1],g:true}];
     this.iv=setInterval(()=>this.tic(),1000);this.setup();try{PH('reveillon_ouvert',{});}catch(x){}},
   plus(ms,fn){this.tm.push(setTimeout(fn,ms));},vide(){this.tm.forEach(clearTimeout);this.tm=[];document.querySelectorAll('#rev .vol').forEach(x=>x.remove());},
-  close(){this.vide();this.garde();clearInterval(this.iv);try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
+  close(){this.vide();this.garde();clearInterval(this.iv);Lect.stop();try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
   // le quiz a son propre compteur : le jeu des parents ne gonfle pas le temps d'écran de l'enfant
   tic(){if(document.visibilityState!=='visible'||Date.now()-this.last>60000||!this.defi())return;this.sec++;if(this.sec>=20)this.garde();
     const t=this.temps(),u=document.querySelector('#rev .vrj u'),m=document.querySelector('#rev .vrj .m');if(u)u.style.width=Math.min(100,t/CIBLE*100)+'%';if(m)m.textContent=Math.min(15,Math.floor(t/60));
@@ -212,12 +221,13 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     anim(d.querySelector('.vrq .a'),[{transform:'scale(.4) rotate(-20deg)',opacity:0},{transform:'scale(1.18) rotate(6deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],420);
     anim(d.querySelector('.vrc'),[{transform:'translateY(18px) scale(.95)',opacity:0},{transform:'none',opacity:1}],280,{delay:60});
     d.querySelectorAll('.vro button').forEach((b,x)=>anim(b,[{transform:`translateX(${x%2?40:-40}px)`,opacity:0},{transform:'none',opacity:1}],260,{delay:140+x*60}));
-    if(!p.g)this.lit();},
-  lit(){const [i,k]=this.Q[this.k],q=(this.J[i].g?ADU:ENF)[k];try{if(S.settings.voice)Voice.say(q[0],{lang:'fr-FR'});}catch(x){}},
+    if(!p.g)this.lit();Lect.charge(this.cle(this.k));Lect.charge(this.cle(this.k+1));},
+  cle(n){const t=this.Q[n];return t?(this.J[t[0]].g?'a':'e')+String(t[1]).padStart(2,'0'):'';},
+  lit(){const [i,k]=this.Q[this.k],q=(this.J[i].g?ADU:ENF)[k];if(!S.settings.voice)return;Lect.joue(this.cle(this.k),()=>{try{Voice.say(q[0],{lang:'fr-FR'});}catch(x){}});},
   // appui → petit suspense → révélation → réaction → suite (1 s si c'est juste, 1,6 s si c'est faux, pour voir la bonne réponse)
   repond(j){if(this.rep)return;this.rep=1;const [i,k]=this.Q[this.k],p=this.J[i],q=(p.g?ADU:ENF)[k],ok=this.opts[j]===q[1];this.note(p.g,k);if(ok)p.s++;p.serie=ok?(p.serie||0)+1:0;
     const D=document.getElementById('rev'),O=D.querySelector('.vro'),B=[...O.querySelectorAll('button')],b=B[+j],g=B[this.opts.indexOf(q[1])],av=D.querySelector('.vrq .a'),c=calme(),T=c?{r:250,g:450,t:500,s:500}:ok?{r:500,g:500,t:1000,s:1000}:{r:500,g:950,t:1250,s:1550};
-    try{Voice.stop&&Voice.stop();}catch(x){}try{Sound.play('tap');}catch(x){}vib(10);
+    Lect.stop();try{Voice.stop&&Voice.stop();}catch(x){}try{Sound.play('tap');}catch(x){}vib(10);
     O.classList.add('fige');b.classList.add('sel');B.forEach(x=>{if(x!==b)x.classList.add('off');});
     anim(b,[{transform:'none'},{transform:'scale(.95)',offset:.12},{transform:'scale(1.02)',offset:.34},{transform:'scale(1.05)',offset:.62},{transform:'scale(1.02)',offset:.85},{transform:'scale(1.02)'}],500);
     const marque=(el,t)=>{const m=document.createElement('span');m.className='mk';m.setAttribute('aria-hidden','true');m.textContent=t;el.appendChild(m);anim(m,[{transform:'scale(0) rotate(-90deg)',opacity:0},{transform:'scale(1.35) rotate(8deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],340);};
