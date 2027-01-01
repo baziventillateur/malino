@@ -105,7 +105,7 @@ textarea{font:inherit;border:1px solid #D9D3F3;border-radius:9px;padding:6px 8px
 .plot{position:relative;flex:1;min-width:0}.plot .gl{position:absolute;left:0;right:0;border-top:1px dashed #E6E3F2;pointer-events:none}
 .plot .bars{position:relative;padding-top:0}.bc{position:relative;cursor:pointer}.bc b{position:absolute;left:-4px;right:-4px;text-align:center;font-size:9px;font-weight:700;color:var(--vd);line-height:1;pointer-events:none}
 .chartw .barax{margin-left:40px}.bc.sel i{background:#F59E0B}.bc.sel{box-shadow:inset 0 0 0 1px #FCD34D}.barsel{margin:6px 0 0;color:#4B4180}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 8px}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:6px 6px}
 .tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 1px 4px;font-size:10.5px;line-height:1.15;border-radius:12px;white-space:nowrap}
 .tabs button i{font-style:normal;font-size:17px;line-height:1.1}
 .tabs b:not(:empty){position:absolute;top:1px;right:4px;margin:0;min-width:16px;padding:0 4px;font-size:10px;line-height:16px}.tabs b.g:not(:empty){background:#22C55E;box-shadow:0 0 8px rgba(34,197,94,.6)}
@@ -192,9 +192,10 @@ details.nouv{background:#F8F6FF;border-radius:10px;padding:6px 8px;margin-bottom
 </head>
 <body>
 <header><img src="logo.svg" alt=""><h1>Malino · Admin</h1><button class="o bell" id="bell" title="Notifications">🔔<b id="bellN"></b></button><button class="o" id="refresh" title="Actualiser">↻</button><a href="./" style="font-size:13px;color:var(--vd);font-weight:600;text-decoration:none">Appli</a></header>
-<nav id="tabs" class="tabs hidden"><button data-view="tableau"><i>📊</i>Tableau<b id="tabA"></b></button><button data-view="familles"><i>👨‍👩‍👧</i>Familles<b class="g" id="tabF"></b></button><button data-view="ventes"><i>💶</i>Ventes</button><button data-view="emails"><i>📨</i>E-mails</button><button data-view="contrib"><i>🤝</i>Contrib.<b id="tabN"></b></button><button data-view="reglages"><i>⚙️</i>Réglages</button></nav>
+<nav id="tabs" class="tabs hidden"><button data-view="tableau"><i>📊</i>Tableau<b id="tabA"></b></button><button data-view="familles"><i>👨‍👩‍👧</i>Familles<b class="g" id="tabF"></b></button><button data-view="ventes"><i>💶</i>Ventes</button><button data-view="emails"><i>📨</i>E-mails</button><button data-view="contrib"><i>🤝</i>Contrib.<b id="tabN"></b></button><button data-view="sons"><i>🎵</i>Sons</button><button data-view="reglages"><i>⚙️</i>Réglages</button></nav>
 <main id="app"><p class="mut">Chargement…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="admin-sons.js?v=1"></script>
 <script>
 function uiDlg(o){return new Promise(res=>{const bg=document.createElement('div');bg.className='dlg-bg';const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 bg.innerHTML=`<div class="dlg ${o.danger?'dg':''}" role="dialog" aria-modal="true"><div class="di">${o.icon||'💬'}</div><h3>${esc(o.title||'')}</h3><p>${esc(o.msg||'')}</p>${o.input!=null?`<input id="dlgIn" value="${esc(o.input)}" ${o.type?`inputmode="${o.type}"`:''}>`:''}<div class="db">${o.cancel===false?'':`<button class="dn" data-r="0">${esc(o.no||'Annuler')}</button>`}<button class="dy" data-r="1">${esc(o.ok||'OK')}</button></div></div>`;
@@ -222,7 +223,7 @@ const jours=x=>Math.max(0,Math.ceil((Date.parse(x)-Date.now())/864e5));
 const JEU0={xpK:425,xpE:2.15,coinLv:5,coinMul:100,cofDay:3,cofSlots:4,cofH:12,cof3:25,cof2:8,cofGame:1,cofWorld:40,keyDays:5,keyMin:180,keyChest:6,wall:20,objPartie:1,
   u_heure:3,u_quoi:4,u_formes:5,u_chiffres:6,u_probl:7,u_drapeaux:8,u_espace:10,u_ortho:12,plusOff:8};
 let JEU=Object.assign({},JEU0);
-const VUESOK=['tableau','familles','ventes','emails','contrib','reglages'];
+const VUESOK=['tableau','familles','ventes','emails','contrib','sons','reglages'];
 let D=null,email='',q='',VIEW=/^#(contrib|dev)$/.test(location.hash)?'contrib':VUESOK.includes(location.hash.slice(1))?location.hash.slice(1):(VUESOK.includes(localStorage.getItem('adm_vue'))?localStorage.getItem('adm_vue'):'tableau');
 
 function loginView(step,msg){
@@ -508,7 +509,7 @@ function devLink(){const el=$('#devlink');if(!el)return;if(!DV){el.innerHTML='';
   $('#goC').onclick=()=>setView('contrib');}
 function setView(v){VIEW=v;try{localStorage.setItem('adm_vue',v);history.replaceState(null,'',v==='tableau'?location.pathname:'#'+v);}catch(e){}
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));window.scrollTo(0,0);render();}
-function render(){if(!D)return;if(VIEW==='contrib')drawContrib();else if(VIEW==='reglages')drawJeu();else draw();if(VIEW==='contrib'||VIEW==='reglages')tabBadges(nAlertes());LIVE.app();}
+function render(){if(!D)return;if(VIEW==='contrib')drawContrib();else if(VIEW==='reglages')drawJeu();else if(VIEW==='sons')drawSons();else draw();if(VIEW==='contrib'||VIEW==='reglages'||VIEW==='sons')tabBadges(nAlertes());LIVE.app();}
 function persItems(dm,r){const f=r.fichiers||{};return `<div class="its">${dm.items.map(x=>{const e=f[x.id];return `<div class="it"><span class="ar" ${/[؀-ۿ]/.test(x.texte)?'dir="rtl"':''}>${esc(x.texte)}</span><span class="s">${esc(x.sens||'')}</span>${!e?'<span class="small mut">pas encore</span>':e.texte?`<span>${esc(e.texte)}</span>`:`<audio controls preload="none" data-path="${esc(e.path)}"></audio>${adoptBtn(r.id,x,e)}<a class="dl" data-dl="${esc(e.path)}" title="Télécharger">⬇️</a>`}</div>`;}).join('')}</div>`;}
 function drawContrib(){
   if(!DV){app.innerHTML=`<div class="card"><h2>🤝 Contributions</h2><p class="small mut">${DVERR==='base'?'La base des contributions doit être mise à jour sur Supabase.':DVERR?'Chargement impossible.':'Chargement…'}</p></div>`;return;}

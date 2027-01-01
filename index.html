@@ -1566,6 +1566,7 @@ body.fete-on .vi-b .c{box-shadow:inset -12px 0 0 rgba(0,0,0,.12),inset 0 4px 0 #
 @media (prefers-reduced-motion:reduce){.fete-m .fx,.fete-m .fh .gl i{animation:none}}
 @media (prefers-reduced-motion:reduce){.fete .gl i{animation:none}}
 .vi-go.fete-pulse{animation:fetePulse .5s ease-in-out 2}@keyframes fetePulse{50%{transform:scale(1.06)}}
+#sonCred{position:fixed;left:50%;bottom:calc(4px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9650;max-width:92vw;padding:2px 9px;border-radius:99px;background:rgba(20,16,60,.72);color:#fff;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3988,44 +3989,57 @@ const SONS_POOL={
  // jeux d'arabe, Ramadan et fêtes : morceau fourni par Samy, qui en a acheté les droits (deux extraits en alternance)
  arabe:['arabe1','arabe2'],
  fin:['dragonball_cell','dragonball','sonic_invincible','mgs2','cod141','auraaa','aura_imran','aura_slowed','among_us_long','montagem','acelerada','spiderman','b_legend-of-zelda','b_ocarina-of-time','b_song-of-storms','b_zelda-majora','b_spiritual']};
+// Sons gérés depuis le panel admin (table sons_app) : ajoutés aux listes ci-dessus, ou sons livrés mis en pause
+const SonsApp={L:[],B:null,
+  pose(L){if(!Array.isArray(L))return;this.B=this.B||JSON.parse(JSON.stringify(SONS_POOL));this.L=L.filter(x=>!x.integre&&x.actif&&x.f&&SONS_POOL[x.moment]);const off=new Set(L.filter(x=>x.integre&&!x.actif).map(x=>x.id));
+    for(const k of ['rate','juste','lvl','fin','arabe'])SONS_POOL[k]=this.L.filter(x=>x.moment===k).map(x=>x.id).concat(this.B[k].filter(n=>!off.has(k+':'+n)));
+    for(const k in Sons.pret)if(Sons.pret[k]&&!SONS_POOL[k].includes(Sons.pret[k]))Sons.pret[k]=null;
+    // un nouveau son entre tout de suite dans le tirage en cours
+    let V=[];try{V=JSON.parse(localStorage.getItem('malino_sons_vus'))||[];}catch(e){}this.L.filter(x=>!V.includes(x.id)).forEach(x=>{if(!Sons.sac)try{Sons.sac=JSON.parse(localStorage.getItem('malino_sacs'))||{};}catch(e){Sons.sac={};}const s=Sons.sac[x.moment];if(s&&s.length)s.splice(Math.floor(Math.random()*Math.min(3,s.length+1)),0,x.id);});
+    try{localStorage.setItem('malino_sons_vus',JSON.stringify(this.L.map(x=>x.id)));}catch(e){}},
+  init(){try{this.pose(JSON.parse(localStorage.getItem('malino_sons_app')));}catch(e){}
+    fetch(SB_URL+'/rest/v1/sons_app?select=id,nom,artiste,moment,f,actif,integre',{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():null).then(L=>{if(!L)return;this.pose(L);try{localStorage.setItem('malino_sons_app',JSON.stringify(L));}catch(e){}}).catch(()=>{});},
+  info(n){return this.L.find(x=>x.id===n);},
+  // titre et auteur, en petit en bas, le temps du son
+  credit(n,d){const x=this.info(n);let e=document.getElementById('sonCred');if(!x||!x.artiste){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='sonCred';document.body.appendChild(e);}e.textContent='🎵 '+x.nom+' · '+x.artiste;clearTimeout(this.t);this.t=setTimeout(()=>e.remove(),Math.max(2500,d*1000));}};
 const Sons={buf:{},cur:null,tk:0,
-  url:n=>n.startsWith('arabe')?'musiques/'+n+'.mp3':n.startsWith('b_')?'bruitages/'+n.slice(2)+'.mp3':n.startsWith('meme_')?'sons/memes/'+n.slice(5)+'.mp3':SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
+  url:n=>n.startsWith('x_')?SB_URL+'/storage/v1/object/public/bruitages/app/'+n+'.mp3':n.startsWith('arabe')?'musiques/'+n+'.mp3':n.startsWith('b_')?'bruitages/'+n.slice(2)+'.mp3':n.startsWith('meme_')?'sons/memes/'+n.slice(5)+'.mp3':SB_URL+'/storage/v1/object/public/cris/sons/'+n+'.mp3',
   // « Moyen » : les mêmes sons, plus doux et un peu moins souvent ; « Beaucoup » : tout ; « Un peu » et « Muet » : aucun
   ok(){return !!(S&&S.settings.sound&&!this.sobre()&&(S.settings.sndMode==='max'||S.settings.sndMode==='soft'));},
   max(){return S.settings.sndMode==='max';},
   // « Prière et Coran » : ni mèmes ni musiques de jeux, seulement les sons simples
   sobre(){return !!(G&&G.sub==='priere'&&(SCR==='game'||SCR==='result'));},
   // tirage « sac » : tous les sons de la liste passent avant qu'un seul ne revienne ; l'ordre est gardé d'une partie à l'autre
-  sac:null,tire(k){if(!this.sac)try{this.sac=JSON.parse(localStorage.getItem('malino_sacs'))||{};}catch(e){this.sac={};}
+  sac:null,tire(k){if(!SONS_POOL[k].length)return null;if(!this.sac)try{this.sac=JSON.parse(localStorage.getItem('malino_sacs'))||{};}catch(e){this.sac={};}
     let L=(this.sac[k]||[]).filter(n=>SONS_POOL[k].includes(n));if(!L.length){L=shuffle(SONS_POOL[k].slice());if(L.length>1&&L[0]===this.last)L.push(L.shift());}
     const n=L.shift();this.sac[k]=L;try{localStorage.setItem('malino_sacs',JSON.stringify(this.sac));}catch(e){}return this.last=n;},
   // le prochain son est tiré et chargé d'avance, pour partir sans retard
-  pret:{},prepare(k){if(this.ok()&&!this.pret[k]){this.pret[k]=this.tire(k);this.load(this.pret[k]);}},
+  pret:{},prepare(k){if(this.ok()&&!this.pret[k]){this.pret[k]=this.tire(k);if(this.pret[k])this.load(this.pret[k]);}},
   pick(k){const n=this.pret[k]||this.tire(k);this.pret[k]=null;setTimeout(()=>this.prepare(k),400);return n;},
   // sons courts (6 s au plus) : toujours joués jusqu'au bout ; la voix attend leur fin au lieu de les couper
   finC:0,reste(){try{const c=Sound.ctx;if(!c||c.state!=='running')return 0;const n=c.currentTime,L=Sound.long,l=L&&L.fin?L.fin-n:0;return Math.max(0,this.finC-n,l<=6?l:0);}catch(e){return 0;}},
   rate(){this.play(this.pick('rate'),{vol:.6});},
   juste(){this.play(this.pick('juste'),{vol:.5});},
-  arabe(){this.play(this.pick('arabe'),{max:14.5,fade:1.5,vol:.6});},
-  fin(max){if(G&&(G.sub==='arabe'||G.sub==='ramadan')&&SCR==='result')return this.arabe();this.play(this.pick('fin'),{max:max||9,fade:1.6,vol:.6});},
+  arabe(){this.play(this.pick('arabe'),{max:15,fade:1.5,vol:.6});},
+  fin(max){if(G&&(G.sub==='arabe'||G.sub==='ramadan')&&SCR==='result'&&SONS_POOL.arabe.length)return this.arabe();this.play(this.pick('fin'),{max:max||9,fade:1.6,vol:.6});},
   async load(n){if(this.buf[n])return this.buf[n];Sound.unlock();const c=Sound.ctx;if(!c)return null;
     try{const r=await fetch(this.url(n));if(!r.ok)return null;const a=await r.arrayBuffer();return this.buf[n]=await new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko));}catch(e){return null;}},
   // arrêt en douceur (fondu), jamais sec
-  stop(f,tout){const k=this.cur;if(!tout&&(k?k.court:this.reste()>.05))return;this.tk++;if(tout)this.finC=0;if(!k)return;this.cur=null;f=f||.4;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+f);k.s.stop(t+f+.03);}catch(e){}},
+  stop(f,tout){const k=this.cur;if(!tout&&(k?k.court:this.reste()>.05))return;this.tk++;if(tout)this.finC=0;if(!k)return;{const e=document.getElementById('sonCred');if(e)e.remove();}this.cur=null;f=f||.4;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+f);k.s.stop(t+f+.03);}catch(e){}},
   // max = durée maxi en secondes (0 = en entier) ; fade = durée du fondu final
-  async play(n,o){o=o||{};if(!this.ok())return;const my=++this.tk;this.stopSoft();{const b0=this.buf[n],c0=Sound.ctx;if(b0&&c0&&c0.state==='running'){const d0=o.max?Math.min(o.max,b0.duration):b0.duration;if(d0<=6)this.finC=Math.max(this.finC,c0.currentTime+.02+d0);}}const b=await this.load(n);if(!b||my!==this.tk||!this.ok())return;
+  async play(n,o){o=o||{};if(!n||!this.ok())return;const my=++this.tk;this.stopSoft();{const b0=this.buf[n],c0=Sound.ctx;if(b0&&c0&&c0.state==='running'){const d0=o.max?Math.min(o.max,b0.duration):b0.duration;if(d0<=6)this.finC=Math.max(this.finC,c0.currentTime+.02+d0);}}const b=await this.load(n);if(!b||my!==this.tk||!this.ok())return;
     const c=Sound.ctx;if(c.state==='suspended')try{c.resume();}catch(e){}
     const s=c.createBufferSource(),g=c.createGain(),vol=(o.vol||.8)*(this.max()?1:.6),t=c.currentTime+.02,d=o.max?Math.min(o.max,b.duration):b.duration,fade=Math.min(o.fade||1,d/2);
     s.buffer=b;s.connect(g);g.connect(c.destination);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(d>8?.25:.04));
     if(d<b.duration-.05||d>8){g.gain.setValueAtTime(vol,t+d-fade);g.gain.linearRampToValueAtTime(.0001,t+d);}
     const court=d<=6;if(court)this.finC=Math.max(this.finC,t+d);
-    this.cur={s,g,court};s.onended=()=>{if(this.cur&&this.cur.s===s)this.cur=null;};
+    SonsApp.credit(n,d);this.cur={s,g,court};s.onended=()=>{if(this.cur&&this.cur.s===s)this.cur=null;};
     try{s.start(t);if(d<b.duration||d>8)s.stop(t+d+.03);}catch(e){this.cur=null;}},
   stopSoft(){const k=this.cur;if(!k)return;this.cur=null;if(k.court)return;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+.15);k.s.stop(t+.18);}catch(e){}},
   exc(){this.play(this.pick('exc'),{max:14,fade:1.2});},
   pal(){this.play(this.pick('pal'),{max:8,fade:1});},
-  lvl(){this.play(this.pick('lvl'),{max:5,fade:.5});},
+  lvl(){this.play(this.pick('lvl'),{max:6,fade:.5});},
   bon(){this.play(this.pick('bon'),{max:6,fade:.4});},
   farce(){this.play(this.pick('farce'),{max:6,fade:.4});},
   combo(n){if(n===10||(n>10&&n%25===0))this.play(this.pick('combo'),{max:6,fade:.4,vol:.7});},
@@ -4946,8 +4960,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.30';
+const VERSION='3.31';
 const VERSIONS=[
+ ['3.31','01/01/2027 02:10','Admin : nouvel onglet Sons pour ajouter, écouter, activer ou retirer les sons ; titre et auteur affichés en petit pendant la musique'],
  ['3.30','01/01/2027 01:10','Les sons d’erreur et de réussite vont jusqu’au bout ; la voix de la question part juste après, sans les couper'],
  ['3.29','01/01/2027 00:50','Jeux d’arabe, Ramadan et fêtes : une musique joyeuse à la fin des parties et des leçons'],
  ['3.28','01/01/2027 00:50','Prière et Coran : plus de sons rigolos ni de musiques de jeux, seulement des sons simples'],
@@ -5318,7 +5333,7 @@ function paneGifts(){setTimeout(()=>Dem.parentCharger(),0);
 function paneData(){
   return `<section class="acard"><h3>🪙 Bonus des parents</h3><p class="hint">Pour récompenser un effort de la vraie vie.</p><div class="seg"><button data-act="bonus" data-arg="10">+10 🪙</button><button data-act="bonus" data-arg="25">+25 🪙</button><button data-act="bonus" data-arg="50">+50 🪙</button><button data-act="bonus" data-arg="100">+100 🪙</button></div></section>
   <section class="acard"><h3>💾 Sauvegarde</h3><p class="hint">La progression est enregistrée dans ce navigateur, sur cet appareil. Exportez-la pour la garder ou la transférer sur une autre tablette.</p><div class="seg"><button data-act="export">⬇️ Exporter</button><button data-act="import">⬆️ Importer</button></div><input type="file" id="importFile" accept="application/json,.json" class="hidden"></section>
-  <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0). Questions et consignes : voix de synthèse Kokoro (Apache 2.0) et Piper, corpus SIWIS pour le français.</p></section>
+  <section class="acard"><h3>ℹ️ Crédits</h3><p class="hint">Bruitages : pack « uisfx », thème arcade, domaine public (CC0). Cris d’animaux et voix arabes des mots : arabophones de Wikimedia Commons et Lingua Libre (CC BY, CC BY-SA, CC0), <a href="ar/sources-mots.txt" target="_blank" rel="noopener">auteurs et licences</a>. Noms des lettres arabes : dépôt « arabic-alphabet-audio » (MIT). Autres mots arabes : voix de synthèse libre Piper. Sons des lettres et syllabes en français : voix Piper « siwis » (corpus SIWIS, université d’Édimbourg, CC BY 4.0). Questions et consignes : voix de synthèse Kokoro (Apache 2.0) et Piper, corpus SIWIS pour le français.${SonsApp.L.some(x=>x.artiste)?' Musiques et sons : '+SonsApp.L.filter(x=>x.artiste).map(x=>`« ${esc(x.nom)} », ${esc(x.artiste)}`).join(' ; ')+'.':''}</p></section>
   <section class="acard"><h3>♻️ Remise à zéro</h3><p class="hint">Efface pièces, niveaux, badges et statistiques. Les réglages, le code et les cadeaux sont conservés.</p><button class="btn r sm" data-act="reset">Tout remettre à zéro</button></section>`;
 }
 function importFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!('xp' in d))throw 0;S=deepMerge(defaultState(),d);S.resetAt=Date.now();try{arMigrate();ecoMigrate();cleMigrate();}catch(e){}save();toast('Sauvegarde importée ✅');render();}catch(e){toast('Fichier non reconnu');}};r.readAsText(file);}
@@ -6541,7 +6556,7 @@ const Maj={dispo:null,dernier:0,
     try{const de=localStorage.getItem('malino-maj-de');if(de){localStorage.removeItem('malino-maj-de');if(de!==VERSION)setTimeout(()=>toast(`Malino est à jour : v${VERSION} ✅`),1500);}}catch(e){}
     document.addEventListener('visibilitychange',()=>this.verifier());addEventListener('focus',()=>this.verifier());setInterval(()=>this.verifier(),5*60000);setTimeout(()=>this.verifier(),4000);}};
 Maj.init();
-Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();SonV.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.reprise();Offre.fromUrl();cfgLoad();});
+Rec.load();Pack.load();load();recoverPartial();Voice.init();VoixC.init();SonV.init();SonsApp.init();Plan.load();Confetti.init();TimeT.init();render();autoUpModal(autoUp());Acct.init().then(()=>{Offre.reprise();Offre.fromUrl();cfgLoad();});
 if(S.refund){const r=S.refund;S.refund=0;save();queueModal(`<div class="bigemoji sm">🛍️</div><h2>Nouvelle boutique !</h2><p>Des objets en bois, cuivre, argent, or… jusqu’au <b>Plasma</b> !</p><p>Certains anciens objets sont partis : tu récupères <b>${fmtP(r)} 🪙</b>.</p><button class="btn y block" data-act="mclose">Super !</button>`);}
 function kidWelcome(){S.welcomed=true;save();const en=window.MLANG==='en';queueModal(`<div class="mav">${avatarSVG(S.avatar)}</div><h2>${en?'Hi! 👋':'Coucou ! 👋'}</h2>${S.name?`<p><b>${esc(S.name)}</b></p>`:`<label class="fld" style="text-align:left">${en?'What’s your name?':'Comment tu t’appelles ?'}<input id="wname" maxlength="20" autocomplete="off" enterkeyhint="go" placeholder="${en?'Your name':'Ton prénom'}"></label>`}<button class="btn g block" data-act="wstart">✅ ${en?'Let’s play!':'C’est parti !'}</button>${S.name?'':`<button class="alink" data-act="wstart" data-arg="passer">${en?'Skip':'Passer'}</button>`}`,()=>{const e=$('#wname');if(e){setTimeout(()=>{try{e.focus();}catch(x){}},250);e.addEventListener('keydown',ev=>{if(ev.key==='Enter')ACT.wstart();});}try{if(S.settings.voice)Voice.say(en?'Hi! What’s your name?':'Coucou ! Comment tu t’appelles ?',{lang:en?'en-GB':'fr-FR'});}catch(x){}});}
 if(Intro.should())Intro.start();
