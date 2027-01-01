@@ -3959,7 +3959,7 @@ function endGame(){
   if(after>before)cofs.push(Coffre.gagne(Math.floor(after/5)>Math.floor(before/5)?'epique':'or','niveau'));
   if((thUp||ups.length)&&Math.random()<CFG.cofWorld/100)cofs.push(Coffre.gagne('argent','monde'));
   if(badges.some(b=>b.r==='e'||b.r==='l'))cofs.push(Coffre.gagne('epique','badge'));
-  if(after>before)setTimeout(()=>{if(G&&(G.sub==='arabe'||G.sub==='ramadan'))Sons.arabe();else after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&G.stars>=2)setTimeout(()=>{if(SCR==='result')Sons.fin(G&&G.wrong?8:12);},S.settings.voice?2400:900);else setTimeout(()=>{if(SCR==='result')Sons.juste();},S.settings.voice?2400:900);go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);
+  if(after>before)setTimeout(()=>{if(G&&(G.sub==='arabe'||G.sub==='ramadan'))Sons.arabe();else after%10===0?Sons.exc():after%5===0?Sons.pal():Sons.lvl();},1000);else if(G.mode==='sprint'&&G.record&&G.score)setTimeout(()=>Sons.record(),800);else if(G.mode!=='sprint'&&(G.stars===3||G.monte))setTimeout(()=>{if(SCR==='result')Sons.fin(12);},S.settings.voice?2400:900); /* musique : 3 étoiles ou monde/niveau suivant seulement */go('result');setTimeout(()=>{if(Acct.wall()&&SCR==='result')Acct.show('wall');},3800);
   if(G.down)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?'Next time: an easier world to train well 💪':'La prochaine fois : un monde plus facile pour bien t’entraîner 💪');},1400);
   {const r=CFG.wall-Acct.guestN();if(!Acct.user&&!Acct.restoring&&r>0&&r<=2)setTimeout(()=>{if(SCR==='result')toast(window.MLANG==='en'?(r===1?'1 more game, then a parent saves your progress 💾':'2 more games, then a parent saves your progress 💾'):(r===1?'Encore 1 partie, puis un parent sauvegarde tes progrès 💾':'Encore 2 parties, puis un parent sauvegarde tes progrès 💾'));},2600);}Sound.play(G.mode==='sprint'?(G.record&&G.score?'level':Sound.custom('fail').length?'fail':'end'):'end');
   if(!(ups.some(u=>u[2])||thCal)&&(G.mode==='sprint'?G.record:G.stars>=2))setTimeout(()=>Confetti.burst(130),250);
@@ -4970,8 +4970,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.32';
+const VERSION='3.33';
 const VERSIONS=[
+ ['3.33','01/01/2027 02:40','Musique de fin de partie seulement avec 3 étoiles, un nouveau monde, un nouveau niveau ou un record'],
  ['3.32','01/01/2027 02:35','Fin de partie plus claire : « Partie suivante », « Monde suivant », « Nouveau défi » ou « Ouvrir mon coffre » en grand, l’accueil en petit'],
  ['3.31','01/01/2027 02:10','Admin : nouvel onglet Sons pour ajouter, écouter, activer ou retirer les sons ; titre et auteur affichés en petit pendant la musique'],
  ['3.30','01/01/2027 01:10','Les sons d’erreur et de réussite vont jusqu’au bout ; la voix de la question part juste après, sans les couper'],
