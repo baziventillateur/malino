@@ -2975,12 +2975,16 @@ const factStatus=s=>!s||!s.n?'new':s.st>=3?'ok':(s.st>=1||s.lo)?'mid':'weak';
 // - très bonnes et rapides (≥90 % justes, ≥50 % rapides) : seuil bas et saut de 2 niveaux
 // - bonnes (≥90 % justes) : seuil plus bas, 1 niveau
 // - en difficulté (<60 % justes) : on reste plus longtemps (seuil plus haut)
+// Passage express : 3 parties terminées d'affilée au même monde, 100 % justes du premier coup et rapides
+// (au moins 70 % de réponses rapides dans chacune) = monde suivant, un seul à la fois.
+function serieParfaite(sub,lv){let k=0;const L=S.sessions.filter(s=>s.type===sub&&!s.p&&s.n>=5);for(let i=L.length-1;i>=0&&k<3;i--){const s=L[i];if(s.lvl!==lv||s.ok<s.n||(s.fast||0)<s.n*.7)break;k++;}return k;}
 function paceOf(sub,lv){
   const ss=S.sessions.filter(s=>s.type===sub&&s.lvl===lv&&s.n>=4).slice(-2),n=ss.reduce((a,s)=>a+s.n,0);
   if(!n)return {m:'normal',need:.8,jump:1};
   // calage : aux premiers niveaux, une seule séance parfaite et rapide suffit pour monter de 3 niveaux d’un coup
   const last=ss[ss.length-1];
   if(lv<=3&&last.n>=6&&last.ok>=last.n&&(last.fast||0)>=last.n*.5&&(last.dur||0)/last.n<=5){const exc=last.n>=8&&(last.fast||0)>=last.n*.8&&(last.dur||0)/last.n<=3;return {m:'fast',need:0,jump:exc?2:1,calib:true};}
+  if(serieParfaite(sub,lv)>=3)return {m:'fast',need:0,jump:1,express:true};
   const acc=ss.reduce((a,s)=>a+s.ok,0)/n,fr=ss.reduce((a,s)=>a+(s.fast||0),0)/n,sq=ss.reduce((a,s)=>a+(s.dur||0),0)/n;
   if(acc<.6)return {m:'stay',need:.95,jump:1};
   // saut de niveau : seulement si tout est juste (ou presque), quasiment toujours rapide, sur 2 séances complètes
@@ -3953,7 +3957,7 @@ function endGame(){
   }
   S.sessions.push(sess);if(S.sessions.length>800)S.sessions.splice(0,S.sessions.length-800);delete S.enCours;try{Amis.apres(sess);}catch(e){}Kpi.snap();
   S.stats.bestCombo=Math.max(S.stats.bestCombo,G.bestCombo);S.xp+=G.xp;S.coins+=G.coins;G.sess=sess;
-  TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();G.down=0;if(G.mode!=='sprint'&&!ups.some(u=>u[0]===G.sub))try{G.down=autoDown(G.sub);}catch(e){}let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else thLock=lv+1;thCal=!!p.calib;}}G.monte=!!thUp||ups.some(u=>u[0]===G.sub);const thT=THEMES[G.sub];
+  TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();G.down=0;if(G.mode!=='sprint'&&!ups.some(u=>u[0]===G.sub))try{G.down=autoDown(G.sub);}catch(e){}let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else if(!p.express||S.expLock!==dayKey()){thLock=lv+1;if(p.express)S.expLock=dayKey();}thCal=!!p.calib;}}G.monte=!!thUp||ups.some(u=>u[0]===G.sub);const thT=THEMES[G.sub];
   save();
   if(G.mode!=='sprint'&&G.stars>=2){const st3=G.stars>=3;setTimeout(()=>{try{if(window.Mascotte&&!Mascotte.busy)mq('danse',{text:st3?'3 étoiles !':'Bien joué !'});}catch(e){}},1300);}
   const after=levelInfo(S.xp).level,badges=checkBadges(sess),gifts=checkGifts(),cofs=[];
@@ -4903,6 +4907,7 @@ function renderResult(){
   if(s.type==='sprint')return `<div class="result"><div class="bigemoji">⚡</div><h1>Défi éclair terminé !</h1><div class="bigscore">${s.score}</div><div class="rsub">calculs justes en ${s.sec} secondes</div>${G.record&&s.score?'<div class="newrec">🏆 Nouveau record !</div>':G.prevBest?`<div class="cmp">Ton record : ${G.prevBest} calculs</div>`:''}<div class="rgrid"><div class="rtile"><b>${s.wrong}</b><span>erreurs</span></div><div class="rtile"><b>${s.avgMs?sec(s.avgMs):'–'}</b><span>par calcul</span></div></div><div class="gains"><span>+${s.xp} XP</span><span>+${fmtP(s.coins)} 🪙</span></div><div class="stack">${finBtns(s)}</div></div>`;
   let cmp='';
   if(G.prevAvg&&s.avgMs){const d=G.prevAvg-s.avgMs;cmp=d>150?`🚀 Plus rapide que la dernière fois !<br><small>${sec(G.prevAvg)} → ${sec(s.avgMs)} par réponse</small>`:s.ok===s.n?'🎯 Tout juste du premier coup !':d<-300?`🐢 Un peu plus lent que la dernière fois<br><small>${sec(G.prevAvg)} → ${sec(s.avgMs)} — on s’entraîne et ça va accélérer !</small>`:`⚖️ Même vitesse que la dernière fois<br><small>${sec(s.avgMs)} par réponse</small>`;}
+  {const k=G.monte||s.defi||s.eq?0:serieParfaite(s.type,s.lvl),st=S.settings,auto=s.type==='math'?st.mathAuto!==false:s.type==='fr'?st.frAuto!==false:st.thAuto;if(auto&&k>0&&k<3&&s.lvl===Limite.cur(s.type)&&s.lvl<Limite.n(s.type)&&(!THEMES[s.type]||s.lvl<Plan.thMax(s.type)))cmp=`🎯 Parfait et rapide : ${k} sur 3<br><small>À 3 d’affilée, tu passes au monde suivant 🚀</small>`;}
   const title=s.stars===3?`Parfait ${nm()} !`:s.stars===2?`Bravo ${nm()} !`:`Bien joué ${nm()} !`;
   return `<div class="result"><div class="stars">${[1,2,3].map(i=>`<span class="st ${i<=s.stars?'on':''}" style="animation-delay:${i*.25}s">⭐</span>`).join('')}</div><h1>${title}</h1>
   <div class="rgrid"><div class="rtile"><b>${s.ok}/${s.n}</b><span>du premier coup</span></div><div class="rtile"><b>⚡ ${s.fast}</b><span>réponses rapides</span></div><div class="rtile"><b>${s.avgMs?sec(s.avgMs):'–'}</b><span>temps moyen</span></div><div class="rtile"><b>🔥 ${s.combo}</b><span>meilleur combo</span></div></div>
@@ -4972,8 +4977,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.34';
+const VERSION='3.35';
 const VERSIONS=[
+ ['3.35','01/01/2027 14:10','Passage express : 3 parties d’affilée parfaites et rapides dans un jeu = monde suivant, avec un compteur en fin de partie'],
  ['3.34','01/01/2027 13:50','Arabe : les 84 syllabes (a, i, ou) ont été réenregistrées, l’ancienne voix était souvent méconnaissable'],
  ['3.33','01/01/2027 02:40','Musique de fin de partie seulement avec 3 étoiles, un nouveau monde, un nouveau niveau ou un record'],
  ['3.32','01/01/2027 02:35','Fin de partie plus claire : « Partie suivante », « Monde suivant », « Nouveau défi » ou « Ouvrir mon coffre » en grand, l’accueil en petit'],
