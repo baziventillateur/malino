@@ -753,7 +753,8 @@ h1,h2,h3,h4{font-weight:700}
 .bigscore{font-size:100px;font-weight:700;line-height:1;color:var(--v)}
 .rsub{font-size:18px;color:var(--ink2);font-weight:600;margin-bottom:10px}
 .newrec{display:inline-block;background:var(--r);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:20px;animation:pulse 1s infinite;margin:6px 0 12px}
-.stack{display:flex;flex-direction:column;gap:12px}
+.stack{display:flex;flex-direction:column;gap:12px}.deux{display:flex;gap:10px}.deux .btn{flex:1;padding-left:6px;padding-right:6px}
+@media (max-height:660px){.result .stars{font-size:44px;margin:0}.result h1{font-size:26px;margin-bottom:8px}.result .rgrid .rtile{padding:8px}.result .rgrid .rtile b{font-size:22px}.result .cmp{padding:8px;margin-bottom:8px;font-size:15px}.result .gains{margin-bottom:12px}.result .gains span{font-size:17px;padding:6px 14px}}
 
 /* Sous-pages */
 .stop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -3950,7 +3951,7 @@ function endGame(){
   }
   S.sessions.push(sess);if(S.sessions.length>800)S.sessions.splice(0,S.sessions.length-800);delete S.enCours;try{Amis.apres(sess);}catch(e){}Kpi.snap();
   S.stats.bestCombo=Math.max(S.stats.bestCombo,G.bestCombo);S.xp+=G.xp;S.coins+=G.coins;G.sess=sess;
-  TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();G.down=0;if(G.mode!=='sprint'&&!ups.some(u=>u[0]===G.sub))try{G.down=autoDown(G.sub);}catch(e){}let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else thLock=lv+1;thCal=!!p.calib;}}const thT=THEMES[G.sub];
+  TimeT.flush();const ups=G.mode==='sprint'?[]:autoUp();G.down=0;if(G.mode!=='sprint'&&!ups.some(u=>u[0]===G.sub))try{G.down=autoDown(G.sub);}catch(e){}let thUp=0,thLock=0,thCal=false;if(THEMES[G.sub]&&S.settings.thAuto){const lv=S.settings.lv[G.sub],len=THEMES[G.sub].levels.length,p=paceOf(G.sub,lv);if(lv<len&&levelMastery(G.sub,lv)>=p.need){let tgt=Math.min(lv+p.jump,len);for(let k=lv+1;k<tgt;k++){const Lk=THEMES[G.sub].levels[k-1];if(Lk&&Lk.lesson&&!(S.arLesson||{})[Lk.lesson]){tgt=k;break;}}const cap=Plan.thMax(G.sub);if(tgt<=cap)S.settings.lv[G.sub]=thUp=tgt;else if(lv<cap)S.settings.lv[G.sub]=thUp=cap;if(thUp)Limite.gagne(G.sub,thUp);else thLock=lv+1;thCal=!!p.calib;}}G.monte=!!thUp||ups.some(u=>u[0]===G.sub);const thT=THEMES[G.sub];
   save();
   if(G.mode!=='sprint'&&G.stars>=2){const st3=G.stars>=3;setTimeout(()=>{try{if(window.Mascotte&&!Mascotte.busy)mq('danse',{text:st3?'3 étoiles !':'Bien joué !'});}catch(e){}},1300);}
   const after=levelInfo(S.xp).level,badges=checkBadges(sess),gifts=checkGifts(),cofs=[];
@@ -4326,9 +4327,9 @@ const Amis={d:null,t:0,res:null,dres:null,load:null,mot:'bravo',voix:'normale',t
   recap(){const e=this.eqRes.e,c=e.copain,qui=esc(this.nom(c)),o=e.objectif,tot=e.moi+e.lui,tot0=Math.min(e.moi0+e.lui0,tot),gLui=Math.max(0,e.lui-e.lui0),gMoi=Math.max(0,e.moi-e.moi0),h=this.main();
     const pal=[25,50,75,100].map(f=>Math.round(o*f/100)).find(v=>v>tot),etape=tot>=o?'🏆 <b>Partie gagnée !</b> Ton 💎 coffre en diamant t’attend.':`Prochaine étape : <b>${pal===o?'💎':'⭐'} ${pal}</b> · encore <b>${pal-tot}</b>`;
     const bas=tot<o&&this.deseq(e.moi,e.lui)?`<div class="trec-pause">✋ <b>Pause !</b> Tu as ${e.moi} points, ${qui} ${e.lui}. Laisse-le te rattraper.</div>
-        <button class="btn o block am-go" data-act="amisrelance" data-arg="${e.id}"><span class="am-ic">📣</span> Dire à ${qui} de jouer${h}</button><button class="alink" data-act="amisrejouer">Rejouer quand même</button>`
+        <button class="btn o block am-go" data-act="amisrelance" data-arg="${e.id}"><span class="am-ic">📣</span> Dire à ${qui} de jouer${h}</button><button class="alink" data-act="amisrejouer">Jouer quand même</button>`
       :tot>=o?`<button class="btn y block am-go" data-act="amis"><span class="am-ic">💎</span> Ouvrir le coffre${h}</button><button class="btn r block am-go" style="margin-top:10px" data-act="amisvocal" data-arg="${e.id}"><span class="am-ic">🎙️</span> Dis bravo à ${qui} !</button>`
-      :`<button class="btn g block am-go" data-act="amisrejouer"><span class="am-ic">▶</span> Rejouer${h}</button>`;
+      :`<button class="btn g block am-go" data-act="amisrejouer"><span class="am-ic">▶</span> Partie suivante${h}</button>`;
     return `<div class="trec" style="${this.cols(e.cre)}">
       <div class="trec-duo"><div class="trec-p pm">${this.av(this.moi(),'sm')}<b>Toi</b><span class="trec-g">+${gMoi}</span></div>
         <div class="trec-tot"><small>🤝 Équipe</small><b id="trN" data-a="${tot0}" data-b="${tot}">${tot0}</b><small>sur ${o}</small></div>
@@ -4778,7 +4779,7 @@ var Nav={ord:['village','jeux','amis','moi'],entree:null,t:0,
 window.addEventListener('popstate',()=>{const c=Nav.cur();if(c&&c!=='village'){try{if(modalOpen)closeAllModals();}catch(e){}Nav.retourDemande=0;Nav.anim('back',null,()=>Nav.faire('village'));}});
 // Bulle d'aide (Tidio) : cachée sur l'accueil et Entre amis (elle couvrait la barre du bas) ; elle revient quand Samy écrit, et « Aide » l'ouvre
 var TidioUI={pret:false,nonLu:false,
-  maj(){if(!this.pret||!window.tidioChatApi)return;try{if(document.body.classList.contains('navb')&&!this.nonLu&&!document.body.classList.contains('tdo'))tidioChatApi.hide();else tidioChatApi.show();}catch(e){}},
+  maj(){if(!this.pret||!window.tidioChatApi)return;try{if((document.body.classList.contains('navb')||SCR==='result')&&!this.nonLu&&!document.body.classList.contains('tdo'))tidioChatApi.hide();else tidioChatApi.show();}catch(e){}},
   ouvrir(){try{if(this.pret&&window.tidioChatApi){tidioChatApi.show();tidioChatApi.open();return true;}}catch(e){}return false;}};
 document.addEventListener('tidioChat-ready',()=>{TidioUI.pret=true;try{tidioChatApi.on('open',()=>{document.body.classList.add('tdo');TidioUI.nonLu=false;});tidioChatApi.on('close',()=>{document.body.classList.remove('tdo');TidioUI.maj();});tidioChatApi.on('messageFromOperator',()=>{TidioUI.nonLu=true;TidioUI.maj();});}catch(e){}TidioUI.maj();});
 function navBas(){const a=SCR==='amis'?'amis':(HTAB==='ecole'?'jeux':HTAB);let na=0;try{na=Amis.nonLus();}catch(e){}
@@ -4881,21 +4882,30 @@ function renderGame(){
   <div class="gmid"><div class="gav" id="gav">${avatarSVG(S.avatar)}</div><div class="sscore" id="sscore">${G.mode==='sprint'?'✅ 0':'🪙 0'}</div></div>
   <div class="praise" id="praise"></div><div class="qcard" id="qcard"></div><div class="answers" id="answers"></div><div class="fix hidden" id="fix"></div></div>`;
 }
+// Bas de l'écran de fin : un gros bouton pour avancer, un petit pour l'accueil (temps de jeu écoulé : l'accueil seulement)
+function finBtns(s){
+  const fini=TimeT.limited(),acc=fini?'<button class="btn g block" data-act="home">🏠 Accueil</button>':'<button class="btn w sm block" data-act="home">🏠 Accueil</button>';
+  const suite=(c,t)=>`<button class="btn ${c} block" data-act="suite">${t}</button>`,avance=G.mode==='sprint'?'⚡ Nouveau défi':G.monte?'🚀 Monde suivant':'▶️ Partie suivante';
+  if(s.defi||s.eq)return '<button class="btn g block" data-act="amis">👫 Voir l’équipe</button>'+(fini?acc.replace('btn g','btn w sm'):acc);
+  if(chestAvailable())return '<button class="btn o block" data-act="suitecoffre">🎁 Ouvrir mon coffre</button>'+(fini?acc.replace('btn g','btn w sm'):`<div class="deux">${suite('w sm',avance)}${acc}</div>`);
+  if(fini)return acc;
+  if(s.type==='math'&&frOnNow()&&!today().fr)return '<button class="btn p block" data-act="gofr">📖 Maintenant, la lecture !</button>'+acc;
+  return suite('g',avance)+acc;
+}
 function renderResult(){
   const s=G.sess;
   if(s.eq&&s.type!=='sprint'){const tt=s.stars===3?`Parfait ${nm()} !`:s.stars===2?`Bravo ${nm()} !`:`Bien joué ${nm()} !`;if(Amis.eqRes)setTimeout(()=>Amis.recAnim(),60);
     return `<div class="result rteam"><div class="rt-top"><div class="stars sm">${[1,2,3].map(i=>`<span class="st ${i<=s.stars?'on':''}" style="animation-delay:${i*.2}s">⭐</span>`).join('')}</div><h1>${tt}</h1></div>
       <div class="rt-chips"><span>✅ ${s.ok}/${s.n}</span><span>+${s.xp} XP</span><span>+${fmtP(s.coins)} 🪙</span>${chestAvailable()?'<span class="rt-cof">🎁 Coffre</span>':''}</div>
-      <div id="amisRes">${Amis.resHTML()||'<div class="trec trec-att"><p>🤝 On compte les points de l’équipe…</p></div>'}</div><button class="alink" data-act="amis">👫 Voir l’équipe</button></div>`;}
-  if(s.type==='sprint')return `<div class="result"><div class="bigemoji">⚡</div><h1>Défi éclair terminé !</h1><div class="bigscore">${s.score}</div><div class="rsub">calculs justes en ${s.sec} secondes</div>${G.record&&s.score?'<div class="newrec">🏆 Nouveau record !</div>':G.prevBest?`<div class="cmp">Ton record : ${G.prevBest} calculs</div>`:''}<div class="rgrid"><div class="rtile"><b>${s.wrong}</b><span>erreurs</span></div><div class="rtile"><b>${s.avgMs?sec(s.avgMs):'–'}</b><span>par calcul</span></div></div><div class="gains"><span>+${s.xp} XP</span><span>+${fmtP(s.coins)} 🪙</span></div><div class="stack"><button class="btn o block" data-act="startsprint">Rejouer ⚡</button><button class="btn g block" data-act="home">Accueil 🏠</button></div></div>`;
-  const t=today();let cmp='';
-  if(G.prevAvg&&s.avgMs){const d=G.prevAvg-s.avgMs;cmp=d>150?`🚀 Plus rapide que la dernière fois !<br><small>${sec(G.prevAvg)} → ${sec(s.avgMs)} par réponse</small>`:d<-300?`🐢 Un peu plus lent que la dernière fois<br><small>${sec(G.prevAvg)} → ${sec(s.avgMs)} — on s’entraîne et ça va accélérer !</small>`:`⚖️ Même vitesse que la dernière fois<br><small>${sec(s.avgMs)} par réponse</small>`;}
+      <div id="amisRes">${Amis.resHTML()||'<div class="trec trec-att"><p>🤝 On compte les points de l’équipe…</p></div>'}</div><div class="orow"><button class="alink" data-act="amis">👫 Voir l’équipe</button><button class="alink" data-act="home">🏠 Accueil</button></div></div>`;}
+  if(s.type==='sprint')return `<div class="result"><div class="bigemoji">⚡</div><h1>Défi éclair terminé !</h1><div class="bigscore">${s.score}</div><div class="rsub">calculs justes en ${s.sec} secondes</div>${G.record&&s.score?'<div class="newrec">🏆 Nouveau record !</div>':G.prevBest?`<div class="cmp">Ton record : ${G.prevBest} calculs</div>`:''}<div class="rgrid"><div class="rtile"><b>${s.wrong}</b><span>erreurs</span></div><div class="rtile"><b>${s.avgMs?sec(s.avgMs):'–'}</b><span>par calcul</span></div></div><div class="gains"><span>+${s.xp} XP</span><span>+${fmtP(s.coins)} 🪙</span></div><div class="stack">${finBtns(s)}</div></div>`;
+  let cmp='';
+  if(G.prevAvg&&s.avgMs){const d=G.prevAvg-s.avgMs;cmp=d>150?`🚀 Plus rapide que la dernière fois !<br><small>${sec(G.prevAvg)} → ${sec(s.avgMs)} par réponse</small>`:s.ok===s.n?'🎯 Tout juste du premier coup !':d<-300?`🐢 Un peu plus lent que la dernière fois<br><small>${sec(G.prevAvg)} → ${sec(s.avgMs)} — on s’entraîne et ça va accélérer !</small>`:`⚖️ Même vitesse que la dernière fois<br><small>${sec(s.avgMs)} par réponse</small>`;}
   const title=s.stars===3?`Parfait ${nm()} !`:s.stars===2?`Bravo ${nm()} !`:`Bien joué ${nm()} !`;
-  const next=s.defi||s.eq?`<button class="btn w block" data-act="amis">👫 Voir l’équipe</button>`:s.type==='math'&&frOnNow()&&!t.fr?`<button class="btn p block" data-act="gofr">📖 Maintenant, la lecture !</button><button class="btn w block" data-act="home">Accueil 🏠</button>`:'<button class="btn g block" data-act="home">Continuer ➜</button>';
   return `<div class="result"><div class="stars">${[1,2,3].map(i=>`<span class="st ${i<=s.stars?'on':''}" style="animation-delay:${i*.25}s">⭐</span>`).join('')}</div><h1>${title}</h1>
   <div class="rgrid"><div class="rtile"><b>${s.ok}/${s.n}</b><span>du premier coup</span></div><div class="rtile"><b>⚡ ${s.fast}</b><span>réponses rapides</span></div><div class="rtile"><b>${s.avgMs?sec(s.avgMs):'–'}</b><span>temps moyen</span></div><div class="rtile"><b>🔥 ${s.combo}</b><span>meilleur combo</span></div></div>
-  ${cmp?`<div class="cmp">${cmp}</div>`:''}${chestAvailable()?'<div class="cmp">🎁 Mission du jour terminée ! Ton coffre t’attend à l’accueil.</div>':''}
-  <div class="gains"><span>+${s.xp} XP</span><span>+${fmtP(s.coins)} 🪙</span></div><div id="amisRes">${Amis.resHTML()}</div><div class="stack">${next}</div></div>`;
+  ${cmp?`<div class="cmp">${cmp}</div>`:''}${chestAvailable()?'<div class="cmp">🎁 Mission du jour terminée !</div>':''}
+  <div class="gains"><span>+${s.xp} XP</span><span>+${fmtP(s.coins)} 🪙</span></div><div id="amisRes">${Amis.resHTML()}</div><div class="stack">${finBtns(s)}</div></div>`;
 }
 function renderShop(){setTimeout(()=>{shopAnim=false;shopBought=null;},700);
   const L=levelInfo(S.xp).level,pv=shopPrev?ITEM[shopPrev]:null,av=pv?Object.assign({},S.avatar,{[pv.cat]:pv.id}):S.avatar;
@@ -4960,8 +4970,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.31';
+const VERSION='3.32';
 const VERSIONS=[
+ ['3.32','01/01/2027 02:35','Fin de partie plus claire : « Partie suivante », « Monde suivant », « Nouveau défi » ou « Ouvrir mon coffre » en grand, l’accueil en petit'],
  ['3.31','01/01/2027 02:10','Admin : nouvel onglet Sons pour ajouter, écouter, activer ou retirer les sons ; titre et auteur affichés en petit pendant la musique'],
  ['3.30','01/01/2027 01:10','Les sons d’erreur et de réussite vont jusqu’au bout ; la voix de la question part juste après, sans les couper'],
  ['3.29','01/01/2027 00:50','Jeux d’arabe, Ramadan et fêtes : une musique joyeuse à la fin des parties et des leçons'],
@@ -5388,6 +5399,8 @@ const ACT={
   startdoubles(a,el){if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{doubles:true});},
   startoubli(a,el){if(isTestU())return adminLvPick('moubli');if(el.classList.contains('locked'))return lockedMsg();startGame('math','sprint',{oubli:true});},
   startfr(a,el){if(isTestU())return adminLvPick('fr');if(el.classList.contains('locked'))return lockedMsg();startGame('fr','train');},
+  suite(){const g=G;if(!g)return go('home');startGame(g.sub,g.mode,{oubli:g.oubli,doubles:g.doubles,adm:isTestU()});},
+  suitecoffre(){go('home');ACT.chest();},
   gofr(){startGame('fr','train');},
   sndpanel(){sndPanel();},
   sndtoggle(){sndToggle();},
