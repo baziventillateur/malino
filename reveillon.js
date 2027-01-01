@@ -336,7 +336,8 @@ const Lect={b:{},cur:null,tok:0,
   joue(f,secours){this.stop();try{Voice.stop();}catch(x){}const my=this.tok;
     Promise.race([this.charge(f),new Promise(r=>setTimeout(()=>r(null),2500))]).then(async b=>{if(my!==this.tok||!window.REV_ON)return;const c=Sound.ctx;if(!b||!c)return secours();
       try{if(c.state!=='running'){await Promise.race([c.resume(),new Promise(r=>setTimeout(r,500))]);if(my!==this.tok)return;if(c.state!=='running')return secours();}
-      try{Sons.stop(.2);Sound.coupeLong();}catch(x){} // la question passe avant les autres sons
+      const rs=Sons.reste();if(rs>.05){await new Promise(r=>setTimeout(r,rs*1000+60));if(my!==this.tok||!window.REV_ON)return;} // un son court finit d'abord
+      try{Sons.stop(.2);Sound.coupeLong();}catch(x){} // les musiques s'effacent devant la question
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();this.cur=s;s.onended=()=>{if(this.cur===s)this.cur=null;};}catch(x){secours();}});}
 };
 if(!document.getElementById('revCss')){const s=document.createElement('style');s.id='revCss';s.textContent=css;document.head.appendChild(s);}
@@ -360,7 +361,7 @@ const R=window.Rev={tm:[],J:null,n:5,o:0,sec:0,last:0,gagne:false,
     if(!this.J)this.J=[{nom:S.name||'',a:AV[0],g:false},{nom:'',a:AV[1],g:true}];
     this.iv=setInterval(()=>this.tic(),1000);this.setup();try{PH('reveillon_ouvert',{});}catch(x){}},
   plus(ms,fn){this.tm.push(setTimeout(fn,ms));},vide(){this.tm.forEach(clearTimeout);this.tm=[];document.querySelectorAll('#rev .vol').forEach(x=>x.remove());},
-  close(){this.vide();this.garde();clearInterval(this.iv);Lect.stop();try{Sons.stop(.4);}catch(x){}try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
+  close(){this.vide();this.garde();clearInterval(this.iv);Lect.stop();try{Sons.stop(.4,1);}catch(x){}try{Voice.stop&&Voice.stop();}catch(x){}const d=document.getElementById('rev');if(d)d.remove();document.body.style.overflow='';window.REV_ON=false;document.body.classList.remove('rev-on');try{TimeT.touch();if(SCR==='home')render();}catch(x){}},
   // le quiz a son propre compteur : le jeu des parents ne gonfle pas le temps d'écran de l'enfant
   tic(){if(document.visibilityState!=='visible'||Date.now()-this.last>60000||!this.defi())return;this.sec++;if(this.sec>=20)this.garde();
     const t=this.temps(),u=document.querySelector('#rev .vrj u'),m=document.querySelector('#rev .vrj .m');if(u)u.style.width=Math.min(100,t/CIBLE*100)+'%';if(m)m.textContent=Math.min(15,Math.floor(t/60));

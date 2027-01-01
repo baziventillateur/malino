@@ -3624,7 +3624,7 @@ const SonV={ix:null,buf:{},cur:[],tok:0,cache:{},
     const B=await Promise.race([Promise.all(P.map(x=>this.load(x[0]))),new Promise(r=>setTimeout(()=>r(null),2500))]);
     if(my!==this.tok)return true;const c=Sound.ctx;if(!B||!c||B.some(b=>!b))return false;
     if(c.state!=='running'){try{await Promise.race([c.resume(),new Promise(r=>setTimeout(r,500))]);}catch(e){}if(my!==this.tok)return true;if(c.state!=='running')return false;}
-    try{Sons.stop(.25);Sound.coupeLong();}catch(e){} // la voix passe avant les musiques et les mèmes
+    try{Sons.stop(.25);if(Sons.reste()<.05)Sound.coupeLong();}catch(e){} // les musiques s'effacent devant la voix ; un son court finit d'abord (voir Voice)
     let at=c.currentTime+.03;const L=B.map((b,i)=>{const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(at);at+=b.duration+P[i][1];return s;});
     this.cur=L;L[L.length-1].onended=()=>{if(this.cur===L)this.cur=[];};return true;}
 };
@@ -3632,11 +3632,11 @@ const Voice={v:null,ok:'speechSynthesis' in window,warm:false,t:0,cur:null,
   init(){if(!this.ok)return;const pv=()=>{const all=speechSynthesis.getVoices();this.n=all.length;this.ar=all.find(v=>/^ar[-_]SA/i.test(v.lang))||all.find(v=>/^ar/i.test(v.lang))||null;const es=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));this.en=es.find(v=>/en[-_]GB/i.test(v.lang))||es.find(v=>/en[-_]US/i.test(v.lang))||es[0]||null;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));this.v=vs.find(v=>/fr[-_]FR/i.test(v.lang)&&/google|amélie|amelie|audrey|thomas|marie|hortense|denise|julie/i.test(v.name))||vs.find(v=>/fr[-_]FR/i.test(v.lang))||vs[0]||null;};pv();try{speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',pv):(speechSynthesis.onvoiceschanged=pv);}catch(e){}},
   unlock(){Rec.unlock();if(!this.ok||this.warm)return;this.warm=true;try{const u=new SpeechSynthesisUtterance(' ');u.lang='fr-FR';u.volume=0;speechSynthesis.speak(u);}catch(e){}},
   busy(){try{return this.ok&&(speechSynthesis.speaking||speechSynthesis.pending);}catch(e){return false;}},
-  speak(text,o){o=o||{};if(text&&/^ar/i.test(o.lang||'')){ArAudio.play(text);return;}{const r=ArAudio.reste();if(r>.05&&r<6){this.t=setTimeout(()=>this.speak(text,o),Math.round(r*1000)+150);return;}}const vk=VoixC.key(text,o.lang);if(VoixC.useV(vk,false)){VoixC.play(vk);return;}const fk=frKey(text,o.lang);if(fk){FrAudio.play(fk).then(ok=>{if(!ok)this.native(text,o);});return;}if(SonV.plan(text,o.lang||'fr')){const g=this.gen;SonV.play(text,o.lang||'fr').then(ok=>{if(!ok&&g===this.gen)this.native(text,o);});return;}this.native(text,o);},
+  speak(text,o){o=o||{};{const r=Sons.reste();if(r>.05){clearTimeout(this.t);this.t=setTimeout(()=>this.speak(text,o),Math.round(r*1000)+60);return;}}if(text&&/^ar/i.test(o.lang||'')){ArAudio.play(text);return;}{const r=ArAudio.reste();if(r>.05&&r<6){this.t=setTimeout(()=>this.speak(text,o),Math.round(r*1000)+150);return;}}const vk=VoixC.key(text,o.lang);if(VoixC.useV(vk,false)){VoixC.play(vk);return;}const fk=frKey(text,o.lang);if(fk){FrAudio.play(fk).then(ok=>{if(!ok)this.native(text,o);});return;}if(SonV.plan(text,o.lang||'fr')){const g=this.gen;SonV.play(text,o.lang||'fr').then(ok=>{if(!ok&&g===this.gen)this.native(text,o);});return;}this.native(text,o);},
   native(text,o){if(!this.ok||!text)return;o=o||{};try{const u=new SpeechSynthesisUtterance(text);const isAr=/^ar/i.test(o.lang||'');if(isAr&&!this.ar&&this.n)return;u.lang=o.lang||'fr-FR';const vv=isAr?this.ar:o.lang?this.en:this.v;if(vv)u.voice=vv;u.rate=o.rate||.9;u.pitch=1.05;u.volume=1;this.cur=u;if(speechSynthesis.paused)speechSynthesis.resume();let dit=false;u.onstart=u.onend=()=>{dit=true;};speechSynthesis.speak(u);if(!o.re){const g=this.gen;setTimeout(()=>{if(!dit&&this.cur===u&&g===this.gen&&!document.hidden){try{speechSynthesis.cancel();}catch(e){}setTimeout(()=>{if(g===this.gen)this.native(text,Object.assign({},o,{re:1}));},120);}},900);}}catch(e){}},
   hush(){this.gen=(this.gen||0)+1;clearTimeout(this.t);SonV.stop();ArAudio.stop();VoixC.stop();try{FrAudio.stop();}catch(e){}try{if(this.busy())speechSynthesis.cancel();}catch(e){}},
   // Annuler puis parler immédiatement fait taire certains navigateurs : on laisse 90 ms entre les deux
-  say(text,o){Chain.stop();Rec.stopPlay();if(text&&o&&/^ar/i.test(o.lang||'')){this.hush();ArAudio.play(text);return;}if(!text)return;{const r=ArAudio.reste();if(r>.05&&r<6){clearTimeout(this.t);this.t=setTimeout(()=>this.say(text,o),Math.round(r*1000)+150);return;}}const b=this.busy();this.hush();if(b)this.t=setTimeout(()=>this.speak(text,o),90);else this.speak(text,o);},
+  say(text,o){Chain.stop();Rec.stopPlay();{const r=text?Sons.reste():0;if(r>.05){this.hush();this.t=setTimeout(()=>this.say(text,o),Math.round(r*1000)+60);return;}}if(text&&o&&/^ar/i.test(o.lang||'')){this.hush();ArAudio.play(text);return;}if(!text)return;{const r=ArAudio.reste();if(r>.05&&r<6){clearTimeout(this.t);this.t=setTimeout(()=>this.say(text,o),Math.round(r*1000)+150);return;}}const b=this.busy();this.hush();if(b)this.t=setTimeout(()=>this.speak(text,o),90);else this.speak(text,o);},
   stop(){Chain.stop();this.hush();Rec.stopPlay();},
   label(){if(!this.ok)return '❌ Voix non disponible sur ce navigateur';const v=window.MLANG==='en'?this.en:this.v;return v?`✅ Voix : ${v.name}`:'⚠️ Pas de voix française trouvée';}
 };
@@ -3646,7 +3646,7 @@ const Chain={t:[],
   run(steps,done){const ar=(steps||[]).filter(st=>st&&st.say&&(/^ar/i.test(st.lang||'')?!ArAudio.dur(st.say):!frKey(st.say,st.lang)&&SonV.plan(st.say,st.lang)&&!SonV.dur(st.say,st.lang)));
     if(ar.length){Voice.stop();this.stop();const my=this.gen;Promise.race([Promise.all(ar.map(st=>/^ar/i.test(st.lang||'')?ArAudio.load(st.say):SonV.charge(st.say,st.lang))),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(my===this.gen)this._run(steps,done);});return 0;}
     return this._run(steps,done);},
-  _run(steps,done){const oc=Voice.busy();Voice.stop();let at=oc?140:30;const add=(fn,d)=>this.t.push(setTimeout(fn,d));
+  _run(steps,done){const oc=Voice.busy();Voice.stop();let at=(oc?140:30)+Math.round(Sons.reste()*1000);const add=(fn,d)=>this.t.push(setTimeout(fn,d));
     (steps||[]).forEach(st=>{if(!st)return;if(st.fn)add(st.fn,at);else if(st.say){const tx=st.say,r=st.rate,lg=st.lang;add(()=>Voice.speak(tx,{rate:r,lang:lg}),at);const fk=frKey(tx,lg),ad=/^ar/i.test(lg||'')?ArAudio.dur(tx):VoixC.dur(VoixC.key(tx,lg))||(fk?FrAudio.dur(fk):SonV.dur(tx,lg));at+=ad?Math.round(ad*1000)+250:estMs(tx,r);}else if(st.rec){const k=st.rec;add(()=>Rec.play(k),at);at+=1050;}else if(st.wait)at+=st.wait;});
     if(done)add(done,at);return at;},
   stop(){this.gen=(this.gen||0)+1;this.t.forEach(clearTimeout);this.t=[];}
@@ -4002,31 +4002,34 @@ const Sons={buf:{},cur:null,tk:0,
   // le prochain son est tiré et chargé d'avance, pour partir sans retard
   pret:{},prepare(k){if(this.ok()&&!this.pret[k]){this.pret[k]=this.tire(k);this.load(this.pret[k]);}},
   pick(k){const n=this.pret[k]||this.tire(k);this.pret[k]=null;setTimeout(()=>this.prepare(k),400);return n;},
-  rate(){this.play(this.pick('rate'),{max:2.4,fade:.35,vol:.6});},
-  juste(){this.play(this.pick('juste'),{max:1.7,fade:.3,vol:.5});},
+  // sons courts (6 s au plus) : toujours joués jusqu'au bout ; la voix attend leur fin au lieu de les couper
+  finC:0,reste(){try{const c=Sound.ctx;if(!c||c.state!=='running')return 0;const n=c.currentTime,L=Sound.long,l=L&&L.fin?L.fin-n:0;return Math.max(0,this.finC-n,l<=6?l:0);}catch(e){return 0;}},
+  rate(){this.play(this.pick('rate'),{vol:.6});},
+  juste(){this.play(this.pick('juste'),{vol:.5});},
   arabe(){this.play(this.pick('arabe'),{max:14.5,fade:1.5,vol:.6});},
   fin(max){if(G&&(G.sub==='arabe'||G.sub==='ramadan')&&SCR==='result')return this.arabe();this.play(this.pick('fin'),{max:max||9,fade:1.6,vol:.6});},
   async load(n){if(this.buf[n])return this.buf[n];Sound.unlock();const c=Sound.ctx;if(!c)return null;
     try{const r=await fetch(this.url(n));if(!r.ok)return null;const a=await r.arrayBuffer();return this.buf[n]=await new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko));}catch(e){return null;}},
   // arrêt en douceur (fondu), jamais sec
-  stop(f){const k=this.cur;this.tk++;if(!k)return;this.cur=null;f=f||.4;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+f);k.s.stop(t+f+.03);}catch(e){}},
+  stop(f,tout){const k=this.cur;if(!tout&&(k?k.court:this.reste()>.05))return;this.tk++;if(tout)this.finC=0;if(!k)return;this.cur=null;f=f||.4;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+f);k.s.stop(t+f+.03);}catch(e){}},
   // max = durée maxi en secondes (0 = en entier) ; fade = durée du fondu final
-  async play(n,o){o=o||{};if(!this.ok())return;const my=++this.tk;this.stopSoft();const b=await this.load(n);if(!b||my!==this.tk||!this.ok())return;
+  async play(n,o){o=o||{};if(!this.ok())return;const my=++this.tk;this.stopSoft();{const b0=this.buf[n],c0=Sound.ctx;if(b0&&c0&&c0.state==='running'){const d0=o.max?Math.min(o.max,b0.duration):b0.duration;if(d0<=6)this.finC=Math.max(this.finC,c0.currentTime+.02+d0);}}const b=await this.load(n);if(!b||my!==this.tk||!this.ok())return;
     const c=Sound.ctx;if(c.state==='suspended')try{c.resume();}catch(e){}
     const s=c.createBufferSource(),g=c.createGain(),vol=(o.vol||.8)*(this.max()?1:.6),t=c.currentTime+.02,d=o.max?Math.min(o.max,b.duration):b.duration,fade=Math.min(o.fade||1,d/2);
     s.buffer=b;s.connect(g);g.connect(c.destination);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(d>8?.25:.04));
-    if(d<b.duration||d>8){g.gain.setValueAtTime(vol,t+d-fade);g.gain.linearRampToValueAtTime(.0001,t+d);}
-    this.cur={s,g};s.onended=()=>{if(this.cur&&this.cur.s===s)this.cur=null;};
+    if(d<b.duration-.05||d>8){g.gain.setValueAtTime(vol,t+d-fade);g.gain.linearRampToValueAtTime(.0001,t+d);}
+    const court=d<=6;if(court)this.finC=Math.max(this.finC,t+d);
+    this.cur={s,g,court};s.onended=()=>{if(this.cur&&this.cur.s===s)this.cur=null;};
     try{s.start(t);if(d<b.duration||d>8)s.stop(t+d+.03);}catch(e){this.cur=null;}},
-  stopSoft(){const k=this.cur;if(!k)return;this.cur=null;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+.15);k.s.stop(t+.18);}catch(e){}},
+  stopSoft(){const k=this.cur;if(!k)return;this.cur=null;if(k.court)return;try{const c=Sound.ctx,t=c.currentTime,g=k.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(.0001,t+.15);k.s.stop(t+.18);}catch(e){}},
   exc(){this.play(this.pick('exc'),{max:14,fade:1.2});},
   pal(){this.play(this.pick('pal'),{max:8,fade:1});},
   lvl(){this.play(this.pick('lvl'),{max:5,fade:.5});},
-  bon(){this.play(this.pick('bon'),{max:3,fade:.4});},
-  farce(){this.play(this.pick('farce'),{max:4,fade:.4});},
-  combo(n){if(n===10||(n>10&&n%25===0))this.play(this.pick('combo'),{max:2.5,fade:.4,vol:.7});},
-  record(){this.play(this.pick('record'),{max:3.5,fade:.5});}};
+  bon(){this.play(this.pick('bon'),{max:6,fade:.4});},
+  farce(){this.play(this.pick('farce'),{max:6,fade:.4});},
+  combo(n){if(n===10||(n>10&&n%25===0))this.play(this.pick('combo'),{max:6,fade:.4,vol:.7});},
+  record(){this.play(this.pick('record'),{max:6,fade:.5});}};
 
 // ---------- Écrans ----------
 let shopSeen=1,shopAnim=false,shopBought=null;
@@ -4943,8 +4946,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.29';
+const VERSION='3.30';
 const VERSIONS=[
+ ['3.30','01/01/2027 01:10','Les sons d’erreur et de réussite vont jusqu’au bout ; la voix de la question part juste après, sans les couper'],
  ['3.29','01/01/2027 00:50','Jeux d’arabe, Ramadan et fêtes : une musique joyeuse à la fin des parties et des leçons'],
  ['3.28','01/01/2027 00:50','Prière et Coran : plus de sons rigolos ni de musiques de jeux, seulement des sons simples'],
  ['3.27','31/12/2026 21:45','Quiz du Réveillon adapté à l’ordinateur : grande question, réponses en deux colonnes, classement sur le côté, jeu au clavier'],
@@ -6603,6 +6607,6 @@ if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('l
 }catch(e){}})();
 </script>
 <script src="mascotte.js"></script>
-<script src="reveillon.js?v=3.27"></script>
+<script src="reveillon.js?v=3.30"></script>
 </body>
 </html>
