@@ -4982,8 +4982,9 @@ function tog(k,l,sub){return `<div class="tog"><span>${l}${sub?`<small>${sub}</s
     if(n==='bad'&&Math.random()<(Sons.max()?.85:.6)){Sound.unlock();Sons.rate();return;}
     if((n==='good'||n==='fast')&&++nj%(Sons.max()?4:6)===0){_sp('good');Sons.juste();return;}}
   _sp(n);if(n==='epic')setTimeout(()=>Sons.pal(),250);};}
-const VERSION='3.36';
+const VERSION='3.37';
 const VERSIONS=[
+ ['3.37','02/01/2027 10:45','La réduction envoyée par e-mail s’affiche aussi pendant un accès Malino+ offert'],
  ['3.36','01/01/2027 15:20','Fond de nuit : textes du bandeau, « Ajouter un copain », boutons gris et jeux verrouillés de nouveau bien lisibles'],
  ['3.35','01/01/2027 14:10','Passage express : 3 parties d’affilée parfaites et rapides dans un jeu = monde suivant, avec un compteur en fin de partie'],
  ['3.34','01/01/2027 13:50','Arabe : les 84 syllabes (a, i, ou) ont été réenregistrées, l’ancienne voix était souvent méconnaissable'],
@@ -6106,7 +6107,7 @@ const Offre={after:null,src:'',
     Trace.go('paiement_clic',`Malino+ ${f} (${prix}) · depuis ${Trace.src(Offre.src)}`,{formule:f,prix,promo:of?(of.code||('−'+of.pct+' %')):null,src:Offre.src||null,...Trace.ctx()}).then(()=>{location.href=url;});
   },
   // réduction personnelle en cours (envoyée par e-mail), tant qu'elle n'a pas expiré
-  promo(){const o=Plan.info&&Plan.info.offre;return o&&Date.parse(o.jusqua)>Date.now()&&Plan.kind()!=='plus'?o:null;},
+  promo(){const o=Plan.info&&Plan.info.offre;return o&&Date.parse(o.jusqua)>Date.now()&&(Plan.kind()!=='plus'||Plan.offert())?o:null;},
   portail(){location.href=`${PAY.portail}?prefilled_email=${encodeURIComponent((Acct.user&&Acct.user.email)||'')}`;},
   // ----- offrir Malino+ -----
   gift(){const m=Offre.gm||3,em=(Acct.user&&Acct.user.email)||'';
